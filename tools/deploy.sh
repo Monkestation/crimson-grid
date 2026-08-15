@@ -51,6 +51,8 @@ cp -r tgui/public/* $1/tgui/public/
 #this regrettably doesn't work with windows find
 #find $1/_maps -name "*.dm" -type f -delete
 
+cp ./libbyond_memprofile.so $1/
+
 #dlls on windows
 if [ "$(uname -o)" = "Msys" ]; then
 	cp ./*.dll $1/
