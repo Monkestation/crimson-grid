@@ -34,3 +34,7 @@ export CUTTER_VERSION=v5.0.1
 # byond-memorystats version
 export BYONDMEMORYSTATS_VERSION=0.2.0
 
+# navmap_pathfinder repo & git tag
+export NAVMAP_PATHFINDER_REPO="CabinetOnFire/navmap-pathfinder"
+export NAVMAP_PATHFINDER_VERSION=v1.0.14
+
