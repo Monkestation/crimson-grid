@@ -38,7 +38,11 @@
 	if(.)
 		return
 	var/mob/living/living_target = target
-	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/vertigo, success_count)
+	var/datum/status_effect/mastery_of_mortal_shell/vertigo/old_effect = living_target.has_status_effect(/datum/status_effect/mastery_of_mortal_shell/vertigo)
+	if(old_effect)
+		old_effect.duration += success_count * 1 TURNS
+	else
+		living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/vertigo, success_count)
 
 /datum/status_effect/mastery_of_mortal_shell/vertigo
 	duration = 1 MINUTES
@@ -95,7 +99,13 @@
 	if(.)
 		return
 	var/mob/living/living_target = target
-	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/contortion, success_count, check_zone(owner.zone_selected))
+	var/selected_zone = check_zone(owner.zone_selected)
+
+	var/datum/status_effect/mastery_of_mortal_shell/contortion/old_effect = living_target.has_status_effect(/datum/status_effect/mastery_of_mortal_shell/contortion)
+	if(old_effect && old_effect.body_zone == selected_zone)
+		old_effect.duration += success_count * 1 TURNS
+	else
+		living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/contortion, success_count, check_zone(owner.zone_selected))
 
 /datum/status_effect/mastery_of_mortal_shell/contortion
 	/// target body zone
@@ -107,8 +117,6 @@
 
 /datum/status_effect/mastery_of_mortal_shell/contortion/on_apply()
 	. = ..()
-	if(!body_zone)
-		owner.say("No bodyzone")
 	switch(body_zone)
 		if(BODY_ZONE_L_LEG)
 			ADD_TRAIT(owner, TRAIT_PARALYSIS_L_LEG, TRAIT_STATUS_EFFECT(src))
@@ -162,7 +170,11 @@
 	if(.)
 		return
 	var/mob/living/living_target = target
-	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure, success_count)
+	var/datum/status_effect/mastery_of_mortal_shell/seizure/old_effect = living_target.has_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure)
+	if(old_effect)
+		old_effect.duration += success_count * 1 TURNS
+	else
+		living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure, success_count)
 
 /datum/status_effect/mastery_of_mortal_shell/seizure
 	/// cooldown for the damage we do per turn
