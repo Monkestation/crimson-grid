@@ -18,9 +18,9 @@
 	alert_type = null
 
 /datum/status_effect/mastery_of_mortal_shell/on_creation(mob/living/new_owner, success_count)
-	. = ..()
 	if(success_count)
 		duration = success_count * 1 TURNS
+	return ..()
 
 // LEVEL 1
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/one
@@ -119,7 +119,7 @@
 		if(BODY_ZONE_R_ARM)
 			ADD_TRAIT(owner, TRAIT_PARALYSIS_R_ARM, TRAIT_STATUS_EFFECT(src))
 		if(BODY_ZONE_HEAD)
-			owner.adjust_slurring(duration)
+			owner.set_slurring_if_lower(duration)
 
 	to_chat(owner, span_danger("Your [parse_zone(body_zone)] convulses and shuts down!"))
 	RegisterSignal(owner, COMSIG_LIVING_PRE_DICE_ROLLED, PROC_REF(on_dice_rolled))
@@ -141,7 +141,7 @@
 	else if(body_zone == BODY_ZONE_R_LEG || body_zone == BODY_ZONE_L_LEG)
 		if((STAT_DEXTERITY in roll_datum.applicable_stats) || (STAT_ATHLETICS in roll_datum.applicable_stats))
 			*difficulty += 1
-	// A head affected by the power makes the person lose in social rolls
+	// Head affected by the power makes the person lose in social rolls
 	else if(body_zone == BODY_ZONE_HEAD)
 		if((STAT_CHARISMA in roll_datum.applicable_stats) || (STAT_PERFORMANCE in roll_datum.applicable_stats) || (STAT_APPEARANCE in roll_datum.applicable_stats))
 			*difficulty += 3
@@ -265,7 +265,8 @@
 	violates_masquerade = TRUE
 	var/datum/weakref/controller
 
-/datum/discipline_power/dominate/possession/pre_activation_checks(mob/living/carbon/human/target)
+/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/marionette/pre_activation_checks(mob/living/carbon/human/target)
+	. = ..()
 	if(target.possessed)
 		to_chat(owner, span_warning("This target is already controlled by someone!"))
 		return FALSE

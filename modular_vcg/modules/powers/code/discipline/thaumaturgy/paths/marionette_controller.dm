@@ -10,10 +10,8 @@
 	var/datum/weakref/the_observer
 	/// Are we currently active?
 	var/active = FALSE
-	/// Stored action on the controlled body
+	/// Stored action to swap bodies
 	var/datum/action/swap_marionette_bodies/swap_bodies
-	/// Stored action on the original caster body
-	var/datum/action/swap_marionette_bodies/controlling_swap_bodies
 
 /datum/martionatte_controller/New(mob/living/carbon/human/controlling, mob/living/carbon/human/controlled)
 	original_body = WEAKREF(controlling)
@@ -48,15 +46,12 @@
 	if(controlled.mind)
 		observer.mind = controlled.mind
 
-	controlled.ckey = controlling.ckey
-	controlled.mind = controlling.mind
+	controlled.ckey = caster_ckey
+	controlled.mind = caster_mind
 
-	// Action to swap bodies is given to both of them
-	controlled_swap_bodies = new(src)
-	controlled_swap_bodies.Grant(controlled)
-
-	controlling_swap_bodies = new(src)
-	controlling_swap_bodies.Grant(controlling)
+	// Action to swap bodies
+	swap_bodies = new(src)
+	swap_bodies.Grant(controlled)
 
 	var/datum/action/seize_control/resistance = new(src)
 	resistance.Grant(observer)
@@ -97,12 +92,11 @@
 	var/mob/living/carbon/human/controlled = controlled_body?.resolve()
 
 	active = FALSE
+	QDEL_NULL(swap_bodies)
 	if(controlling)
 		UnregisterSignal(controlling, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_PRE_DICE_ROLLED))
-		QDEL_NULL(controlling_swap_bodies)
 	if(controlled)
 		UnregisterSignal(controlled, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_PRE_DICE_ROLLED))
-		QDEL_NULL(controlled_swap_bodies)
 	if(observer)
 		for(var/datum/action/seize_control/action in observer.actions)
 			action.Remove(action.owner)
@@ -197,6 +191,8 @@
 	swapping_to.ckey = our_controller?.caster_ckey
 	swapping_to.mind = our_controller?.caster_mind
 
+	our_controller?.swap_bodies.Grant(swapping_to)
+
 // Action we use to temporary be able to control our body
 /datum/action/seize_control
 	name = "Attempt resistance"
@@ -233,8 +229,8 @@
 	controlled.mind = owner.mind
 
 	// Temporary remove actions
-	our_controller?.controlling_swap_bodies.Remove(controlling)
-	our_controller?.controlled_swap_bodies.Remove(controlled)
+	our_controller?.swap_bodies.Remove(controlling)
+	our_controller?.swap_bodies.Remove(controlled)
 
 	addtimer(CALLBACK(src, PROC_REF(return_to_body)), 10 SECONDS)
 
@@ -253,5 +249,4 @@
 	if(controlled.mind)
 		observer.mind = controlled.mind
 
-	our_controller?.controlling_swap_bodies.Grant(controlling)
-	our_controller?.controlled_swap_bodies.Grant(controlled)
+	our_controller?.swap_bodies.Grant(controlling)
