@@ -126,7 +126,7 @@
 /datum/martionatte_controller/proc/check_can_see(mob/living/carbon/human/controlling, mob/living/carbon/human/controlled)
 	if(QDELETED(controlling) | QDELETED(controlled))
 		return FALSE
-	if(controlling.is_blind())
+	if(controlling.is_blind() || IS_UNCONSCIOUS(controlling))
 		return FALSE
 	if(!can_see(controlling, controlled, 8))
 		return FALSE

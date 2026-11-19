@@ -1,7 +1,7 @@
 /datum/discipline/path/mastery_of_mortal_shell
 	name = "mastery_of_mortal_shell"
 	desc = "..."
-	icon_state = "mind"
+	icon_state = "mortalshell"
 	icon = 'modular_vcg/modules/paths/icons/paths.dmi'
 	power_type = /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell
 
@@ -14,19 +14,27 @@
 // We can only have one type of power active on the target, so a new cast replaces previous effect
 /datum/status_effect/mastery_of_mortal_shell
 	id = "mastery_of_mortal_shell"
-	status_type = STATUS_EFFECT_REPLACE
+	status_type = STATUS_EFFECT_REFRESH
 	alert_type = null
+	/// Max duration we can have
+	var/max_duration = 30 SECONDS
 
 /datum/status_effect/mastery_of_mortal_shell/on_creation(mob/living/new_owner, success_count)
+	. = ..()
 	if(success_count)
-		duration = success_count * 1 TURNS
-	return ..()
+		// Let's not make it last forever
+		duration = min(success_count * 1 TURNS, max_duration)
+
+/datum/status_effect/mastery_of_mortal_shell/refresh(effect, success_count)
+	duration = min(duration + (success_count * 1 TURNS), max_duration)
 
 // LEVEL 1
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/one
 	name = "Vertigo"
+	desc = "A single touch invokes disorientation and dizziness in the target. All of victim's physical actions also gain +1 difficulty for the duration."
 
 	level = 1
+	cooldown_length = 3 TURNS
 	target_type = TARGET_LIVING
 	check_flags = DISC_CHECK_FREE_HAND | DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED
 	range = 1
@@ -38,14 +46,10 @@
 	if(.)
 		return
 	var/mob/living/living_target = target
-	var/datum/status_effect/mastery_of_mortal_shell/vertigo/old_effect = living_target.has_status_effect(/datum/status_effect/mastery_of_mortal_shell/vertigo)
-	if(old_effect)
-		old_effect.duration += success_count * 1 TURNS
-	else
-		living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/vertigo, success_count)
+	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/vertigo, success_count)
 
 /datum/status_effect/mastery_of_mortal_shell/vertigo
-	duration = 1 MINUTES
+	id = "vertigo"
 
 /datum/status_effect/mastery_of_mortal_shell/vertigo/on_apply()
 	. = ..()
@@ -77,8 +81,10 @@
 // LEVEL 2
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/two
 	name = "Contortion"
-
+	desc = "By making physical contact with one of the target's limbs it renders it useless. \
+		Depending on the limb actions either gain +1 difficulty to physical actions or +3 difficulty to social rolls if power was used on the head."
 	level = 2
+	cooldown_length = 3 TURNS
 	target_type = TARGET_LIVING
 	check_flags = DISC_CHECK_FREE_HAND | DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED
 	range = 1
@@ -88,7 +94,7 @@
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/two/can_activate(atom/target)
 	. = ..()
 	if (!.)
-		return .
+		return
 	var/selected_area = check_zone(owner.zone_selected)
 	if(!(selected_area in list(BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_ARM, BODY_ZONE_R_LEG)))
 		to_chat(owner, span_warning("You must target head, arms, or legs!"))
@@ -98,16 +104,12 @@
 	. = ..()
 	if(.)
 		return
+	var/selected_area = check_zone(owner.zone_selected)
 	var/mob/living/living_target = target
-	var/selected_zone = check_zone(owner.zone_selected)
-
-	var/datum/status_effect/mastery_of_mortal_shell/contortion/old_effect = living_target.has_status_effect(/datum/status_effect/mastery_of_mortal_shell/contortion)
-	if(old_effect && old_effect.body_zone == selected_zone)
-		old_effect.duration += success_count * 1 TURNS
-	else
-		living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/contortion, success_count, check_zone(owner.zone_selected))
+	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/contortion, success_count, selected_area)
 
 /datum/status_effect/mastery_of_mortal_shell/contortion
+	id = "contortion"
 	/// target body zone
 	var/body_zone
 
@@ -117,7 +119,24 @@
 
 /datum/status_effect/mastery_of_mortal_shell/contortion/on_apply()
 	. = ..()
-	switch(body_zone)
+	do_bodyzone_effect(body_zone)
+
+	RegisterSignal(owner, COMSIG_LIVING_PRE_DICE_ROLLED, PROC_REF(on_dice_rolled))
+
+/datum/status_effect/mastery_of_mortal_shell/contortion/on_remove()
+	. = ..()
+	owner.remove_traits(list(TRAIT_PARALYSIS_R_ARM, TRAIT_PARALYSIS_L_ARM, TRAIT_PARALYSIS_R_LEG, TRAIT_PARALYSIS_L_LEG), TRAIT_STATUS_EFFECT(src))
+	UnregisterSignal(owner, COMSIG_LIVING_PRE_DICE_ROLLED)
+
+/datum/status_effect/mastery_of_mortal_shell/contortion/refresh(effect, success_count, body_zone)
+	if(src.body_zone == body_zone)
+		return ..()
+	owner.remove_traits(list(TRAIT_PARALYSIS_R_ARM, TRAIT_PARALYSIS_L_ARM, TRAIT_PARALYSIS_R_LEG, TRAIT_PARALYSIS_L_LEG), TRAIT_STATUS_EFFECT(src))
+	do_bodyzone_effect(body_zone)
+	duration = success_count * 1 TURNS
+
+/datum/status_effect/mastery_of_mortal_shell/contortion/proc/do_bodyzone_effect(zone)
+	switch(zone)
 		if(BODY_ZONE_L_LEG)
 			ADD_TRAIT(owner, TRAIT_PARALYSIS_L_LEG, TRAIT_STATUS_EFFECT(src))
 		if(BODY_ZONE_R_LEG)
@@ -129,13 +148,7 @@
 		if(BODY_ZONE_HEAD)
 			owner.set_slurring_if_lower(duration)
 
-	to_chat(owner, span_danger("Your [parse_zone(body_zone)] convulses and shuts down!"))
-	RegisterSignal(owner, COMSIG_LIVING_PRE_DICE_ROLLED, PROC_REF(on_dice_rolled))
-
-/datum/status_effect/mastery_of_mortal_shell/contortion/on_remove()
-	. = ..()
-	owner.remove_traits(list(TRAIT_PARALYSIS_R_ARM, TRAIT_PARALYSIS_L_ARM, TRAIT_PARALYSIS_R_LEG, TRAIT_PARALYSIS_L_LEG), TRAIT_STATUS_EFFECT(src))
-	UnregisterSignal(owner, COMSIG_LIVING_PRE_DICE_ROLLED)
+	to_chat(owner, span_danger("Your [parse_zone(zone)] convulses and shuts down!"))
 
 /datum/status_effect/mastery_of_mortal_shell/contortion/proc/on_dice_rolled(mob/living/roller, datum/storyteller_roll/roll_datum, atom/target, atom/using_item, bonus, difficulty)
 	SIGNAL_HANDLER
@@ -159,6 +172,7 @@
 	name = "Seizure"
 
 	level = 3
+	cooldown_length = 3 TURNS
 	target_type = TARGET_LIVING
 	check_flags = DISC_CHECK_FREE_HAND | DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED
 	range = 1
@@ -170,13 +184,10 @@
 	if(.)
 		return
 	var/mob/living/living_target = target
-	var/datum/status_effect/mastery_of_mortal_shell/seizure/old_effect = living_target.has_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure)
-	if(old_effect)
-		old_effect.duration += success_count * 1 TURNS
-	else
-		living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure, success_count)
+	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure, success_count)
 
 /datum/status_effect/mastery_of_mortal_shell/seizure
+	id = "seizure"
 	/// cooldown for the damage we do per turn
 	COOLDOWN_DECLARE(damage_cooldown)
 	/// emote cooldown so we don't spam it
@@ -230,6 +241,7 @@
 	name = "Body Failure"
 
 	level = 4
+	cooldown_length = 3 TURNS
 	target_type = TARGET_LIVING
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED | DISC_CHECK_SEE
 	range = 8
@@ -245,6 +257,7 @@
 
 // body failure is basically seizure but more severe
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure
+	id = "body_failure"
 	duration = STATUS_EFFECT_PERMANENT
 	damage_per_turn = 1 LETHAL_TTRPG_DAMAGE
 	/// Organ slots we can damage
@@ -270,6 +283,7 @@
 	name = "Marionette"
 
 	level = 5
+	cooldown_length = 2 MINUTES
 	target_type = TARGET_HUMAN
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED | DISC_CHECK_SEE
 	range = 8
@@ -299,7 +313,7 @@
 /obj/item/path_spellbook/mastery_of_mortal_shell
 	name = "mastery of mortal shell"
 	icon = 'modular_vcg/modules/paths/icons/paths.dmi'
-	icon_state = "mind_spellbook"
+	icon_state = "mortalshell_spellbook"
 	path_type = /datum/discipline/path/mastery_of_mortal_shell
 	identified = TRUE
 	do_after_time = 1
