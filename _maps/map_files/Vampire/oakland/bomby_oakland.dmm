@@ -167,6 +167,12 @@
 /obj/item/detective_scanner/darkpack,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/police/upstairs)
+"acb" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
+	},
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "acf" = (
 /obj/structure/closet/cabinet,
 /obj/item/clothing/under/vampire/brujah/female,
@@ -216,6 +222,10 @@
 /obj/machinery/light/prince/directional/north,
 /turf/open/floor/wood/herring,
 /area/vtm/interior/littleitaly)
+"act" = (
+/obj/effect/turf_decal/siding/dark/inner_corner,
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "acw" = (
 /turf/open/misc/grass/nosmooth,
 /area/vtm)
@@ -1017,10 +1027,6 @@
 	},
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower/f2)
-"alS" = (
-/obj/machinery/light/red/directional/north,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "alX" = (
 /obj/machinery/light/prince/directional/south,
 /obj/structure/bookcase/random/nonfiction,
@@ -3077,6 +3083,7 @@
 /obj/effect/mapping_helpers/door/access/pentex,
 /obj/effect/mapping_helpers/door/bash_difficulty/five,
 /obj/effect/mapping_helpers/door/unlock,
+/obj/effect/mapping_helpers/door/lock_difficulty/five,
 /turf/open/floor/plating/grate,
 /area/vtm/interior/wyrm_corrupted)
 "aMl" = (
@@ -5017,6 +5024,12 @@
 /obj/effect/decal/pallet,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/apartment)
+"bjf" = (
+/obj/structure/chair/sofa/corp{
+	dir = 4
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "bjg" = (
 /obj/structure/chair/wood/darkpack/red{
 	dir = 8
@@ -7131,6 +7144,9 @@
 /obj/effect/decal/wallpaper/blue,
 /turf/closed/wall/vampwall/rich,
 /area/vtm/interior/jazzclub)
+"bHQ" = (
+/turf/closed/wall/vampwall/metal/reinforced,
+/area/vtm)
 "bHZ" = (
 /obj/structure/bodycontainer/crematorium{
 	id = 11
@@ -8322,10 +8338,6 @@
 /obj/effect/turf_decal/siding/wideplating/dark,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/anarch/basement)
-"bWu" = (
-/obj/effect/decal/garou_glyph/conceal,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "bWB" = (
 /obj/structure/platform/lowwall/market/window,
 /obj/effect/decal/wallpaper/paper/darkgreen/low,
@@ -8979,6 +8991,12 @@
 	color = "#bfbfbf"
 	},
 /area/vtm/interior/sewer)
+"cdP" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 8
+	},
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "cdW" = (
 /obj/effect/turf_decal/siding/wideplating/green{
 	dir = 1
@@ -9556,6 +9574,26 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police/upstairs)
+"cjD" = (
+/obj/structure/table,
+/obj/item/clothing/head/vampire/blackbag{
+	pixel_x = 2;
+	pixel_y = -5
+	},
+/obj/item/clothing/head/vampire/blackbag{
+	pixel_x = 8;
+	pixel_y = 1
+	},
+/obj/item/clothing/head/vampire/blackbag{
+	pixel_x = -6;
+	pixel_y = -6
+	},
+/obj/item/clothing/head/vampire/blackbag{
+	pixel_x = -8;
+	pixel_y = 2
+	},
+/turf/open/floor/plating/canal,
+/area/vtm)
 "cjK" = (
 /obj/structure/table,
 /obj/item/stack/sheet/mineral/sandbags{
@@ -10398,10 +10436,6 @@
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/police)
-"ctd" = (
-/obj/effect/decal/garou_glyph/hive,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "ctj" = (
 /obj/structure/lattice/pentex,
 /obj/effect/turf_decal/siding/grey{
@@ -10891,6 +10925,10 @@
 	icon_state = "stone8"
 	},
 /area/vtm/interior/sewer/nosferatu_warren)
+"cyd" = (
+/obj/machinery/light/red/directional/north,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "cyf" = (
 /obj/machinery/light/prince/directional/west,
 /obj/effect/turf_decal/siding/wood/light,
@@ -11219,6 +11257,10 @@
 /obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/city/industrial,
 /area/vtm/interior/sewer/nosferatu_warren)
+"cCw" = (
+/obj/structure/chair/stool/bar/darkpack/red,
+/turf/open/floor/plating/canal,
+/area/vtm)
 "cCE" = (
 /obj/effect/decal/wallpaper/paper/darkgreen/low,
 /obj/structure/sign/poster/city/dmc,
@@ -12455,6 +12497,9 @@
 	},
 /turf/open/water/beach/vamp/deep,
 /area/vtm)
+"cTw" = (
+/turf/open/floor/city/circled,
+/area/vtm)
 "cTx" = (
 /obj/effect/decal/rugs,
 /obj/machinery/light/small/red/directional/west,
@@ -13224,6 +13269,10 @@
 "deB" = (
 /turf/open/floor/plating/rough,
 /area/vtm/interior/wyld/caern)
+"deO" = (
+/obj/effect/decal/garou_glyph/dancers,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "deU" = (
 /obj/machinery/sprinkler,
 /turf/open/floor/city/plating_mono,
@@ -13787,6 +13836,7 @@
 /obj/effect/mapping_helpers/door/access/pentex,
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
 /turf/open/floor/plating/grate,
 /area/vtm/interior/wyrm_corrupted)
 "dkZ" = (
@@ -15507,6 +15557,10 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/jazzclub)
+"dES" = (
+/obj/effect/decal/garou_glyph/conceal,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "dEY" = (
 /obj/effect/turf_decal/siding/wideplating/green{
 	dir = 6
@@ -16223,10 +16277,6 @@
 /obj/effect/mapping_helpers/door/lock_difficulty/two,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer/nosferatu_bar)
-"dOS" = (
-/obj/effect/decal/garou_glyph/wyrm,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "dPf" = (
 /obj/structure/chair/wood/darkpack{
 	dir = 4;
@@ -17639,6 +17689,10 @@
 	},
 /turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/salubri)
+"eeB" = (
+/obj/structure/table/wood/bar,
+/turf/open/floor/plating/grate,
+/area/vtm)
 "eeH" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -18242,6 +18296,10 @@
 	},
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/chantry/basement)
+"ekE" = (
+/obj/machinery/light/red/directional/east,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "ekH" = (
 /obj/effect/turf_decal/darkpack/dirt{
 	dir = 9
@@ -18605,6 +18663,12 @@
 /obj/machinery/sprinkler,
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/giovanni)
+"eoI" = (
+/obj/effect/decal/wallpaper/stone/low{
+	pixel_y = 24
+	},
+/turf/open/water/vamp_sewer,
+/area/vtm)
 "eoK" = (
 /obj/effect/turf_decal/siding/wood/dark,
 /obj/machinery/sprinkler,
@@ -18846,6 +18910,11 @@
 	icon_state = "stone8"
 	},
 /area/vtm/interior/sewer/nosferatu_warren)
+"eug" = (
+/obj/structure/table,
+/obj/machinery/chem_dispenser/drinks/fullupgrade,
+/turf/open/floor/plating/grate,
+/area/vtm)
 "eus" = (
 /obj/structure/railing/corner,
 /turf/open/water/acid,
@@ -21766,6 +21835,11 @@
 "fdB" = (
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/police)
+"fdC" = (
+/obj/structure/table,
+/obj/machinery/chem_dispenser/drinks/beer/fullupgrade,
+/turf/open/floor/plating/grate,
+/area/vtm)
 "fdE" = (
 /obj/machinery/vending/boozeomat{
 	pixel_y = 28;
@@ -21862,6 +21936,12 @@
 /obj/item/toy/cards/deck,
 /turf/open/floor/plating/rough,
 /area/vtm/interior)
+"feC" = (
+/obj/structure/vampfence/rich{
+	dir = 4
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "feE" = (
 /obj/effect/decal/pallet,
 /obj/structure/sign/warning/fire/directional/north,
@@ -23219,6 +23299,11 @@
 /obj/structure/roofstuff/alt2,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm)
+"fur" = (
+/obj/structure/table,
+/obj/item/knife/vamp,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "fus" = (
 /obj/structure/curtain,
 /turf/open/floor/city/circled,
@@ -23538,6 +23623,28 @@
 "fyn" = (
 /turf/open/water/vamp_sewer,
 /area/vtm/interior/sabbat_lair)
+"fyA" = (
+/obj/structure/rack/tall/metal_shelf{
+	pixel_x = 0;
+	pixel_y = 16
+	},
+/obj/item/knife/vamp{
+	pixel_x = -1;
+	pixel_y = 7
+	},
+/obj/item/knife/vamp{
+	pixel_x = -1;
+	pixel_y = 16
+	},
+/obj/item/knife/vamp{
+	pixel_x = -1;
+	pixel_y = 25
+	},
+/turf/open/floor/plating/grate{
+	icon_state = "lattice_new_dirt";
+	dir = 1
+	},
+/area/vtm)
 "fyC" = (
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 8
@@ -24819,6 +24926,9 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
+"fON" = (
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "fOX" = (
 /obj/effect/decal/fakelattice{
 	density = 0
@@ -25090,6 +25200,12 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/clinic/haven)
+"fRO" = (
+/obj/machinery/door/poddoor/shutters{
+	id = "BSDPrison"
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "fRQ" = (
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/jazzclub)
@@ -26478,6 +26594,12 @@
 /obj/machinery/telecomms/hub,
 /turf/open/floor/circuit,
 /area/vtm/interior)
+"ghs" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 4
+	},
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "ghy" = (
 /obj/structure/railing{
 	dir = 4
@@ -27398,6 +27520,9 @@
 	},
 /turf/open/floor/carpet/black,
 /area/vtm/interior/strip)
+"gtO" = (
+/turf/open/floor/iron/stairs/black,
+/area/vtm)
 "gtQ" = (
 /obj/structure/lattice/catwalk{
 	color = "#b5b5b5"
@@ -31252,6 +31377,14 @@
 "hmv" = (
 /turf/open/misc/dirt,
 /area/vtm/outside/pacificheights)
+"hmy" = (
+/obj/structure/platform/rusty,
+/obj/structure/werewolf_totem/generic/wyrm{
+	pixel_x = 0;
+	pixel_y = 11
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "hmR" = (
 /obj/structure/table/wood/fancy/royalblack,
 /obj/effect/turf_decal/siding/grey{
@@ -33033,10 +33166,6 @@
 /obj/item/knife/vamp,
 /turf/open/floor/wood/old,
 /area/vtm/interior/ghetto)
-"hJa" = (
-/obj/item/clothing/mask/vampire/fomori_chaser,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "hJc" = (
 /obj/structure/chair/sofa/corp/right{
 	dir = 4
@@ -33811,6 +33940,12 @@
 	},
 /turf/open/floor/carpet/blue,
 /area/vtm/interior/museum)
+"hTd" = (
+/obj/effect/decal/wallpaper/stone/low{
+	pixel_y = 24
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "hTl" = (
 /turf/open/floor/city/bacotell,
 /area/vtm/interior)
@@ -35565,10 +35700,6 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/littleitaly/apartments)
-"inX" = (
-/obj/item/pen/charcoal,
-/turf/open/floor/city/circled,
-/area/vtm/interior/wyrm_corrupted)
 "inZ" = (
 /obj/structure/railing{
 	dir = 8
@@ -37740,6 +37871,10 @@
 	},
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
+"iKH" = (
+/obj/structure/platform/rusty,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "iKK" = (
 /obj/structure/chair/office/darkpack/blue{
 	dir = 1
@@ -38504,6 +38639,12 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/interior/wyld/caern)
+"iUB" = (
+/obj/structure/statue/bone/rib{
+	dir = 1
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "iUJ" = (
 /obj/structure/platform/lowwall/market/window,
 /turf/open/floor/plating/rough,
@@ -41842,6 +41983,12 @@
 /obj/effect/turf_decal/darkpack/dirt/corner,
 /turf/open/misc/grass/nosmooth,
 /area/vtm/outside/park)
+"jGK" = (
+/obj/structure/chair/sofa/corp/right{
+	dir = 4
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "jGR" = (
 /obj/structure/chair/sofa/left/brown{
 	color = "#525252";
@@ -42688,6 +42835,10 @@
 	},
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f3)
+"jSF" = (
+/obj/effect/turf_decal/siding/dark,
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "jSH" = (
 /obj/structure/railing/wooden_fence{
 	dir = 4
@@ -43008,6 +43159,10 @@
 /obj/item/clothing/under/pants/camo,
 /turf/open/floor/city/plating_mono,
 /area/vtm/westfield_mall/interior)
+"jVY" = (
+/obj/item/reagent_containers/cup/glass/baggie/meth/cocaine,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "jWb" = (
 /turf/open/water/beach/vamp/deep,
 /area/vtm/outside/giovanni/courtyard)
@@ -44008,6 +44163,9 @@
 /obj/structure/hedge,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
+"khP" = (
+/turf/closed/wall/vampwall/rustbad,
+/area/vtm)
 "khV" = (
 /obj/item/kirbyplants/darkpack/random,
 /turf/open/floor/city/plating_stone,
@@ -45060,6 +45218,21 @@
 /obj/effect/decal/rugs,
 /turf/open/floor/city/toilet,
 /area/vtm/interior)
+"kuh" = (
+/obj/structure/table,
+/obj/item/surgery_tray,
+/obj/item/blood_filter/cruel,
+/obj/item/bonesetter/cruel,
+/obj/item/cautery/cruel,
+/obj/item/circular_saw/cruel,
+/obj/item/hemostat/cruel,
+/obj/item/retractor/cruel,
+/obj/item/scalpel/cruel,
+/obj/item/surgicaldrill/cruel,
+/obj/item/surgical_drapes,
+/obj/machinery/light/red/directional/east,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "kuj" = (
 /obj/structure/hedge{
 	pixel_y = 6
@@ -48485,10 +48658,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights/community)
-"lkp" = (
-/obj/effect/decal/garou_glyph/dancers,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "lkt" = (
 /obj/structure/curtain/bounty{
 	pixel_y = 40
@@ -49099,10 +49268,6 @@
 /obj/structure/flora/bush/sparsegrass/style_random,
 /turf/open/misc/grass,
 /area/vtm/outside/giovanni/courtyard)
-"lsk" = (
-/obj/item/reagent_containers/cup/glass/baggie/meth/cocaine,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "lss" = (
 /obj/structure/chair/sofa/corp/right{
 	dir = 4
@@ -49286,6 +49451,10 @@
 	},
 /turf/open/floor/carpet/red,
 /area/vtm/interior/clinic/haven)
+"luP" = (
+/obj/effect/decal/garou_glyph/wyrm,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "luZ" = (
 /obj/structure/flora/tree/vamp/pine,
 /obj/structure/flora/bush/flowers_yw,
@@ -50145,10 +50314,6 @@
 /obj/structure/chair/stool/bar/darkpack/green,
 /turf/open/floor/city/plating,
 /area/vtm/interior/endron_facility)
-"lGP" = (
-/obj/structure/werewolf_totem/generic/wyrm,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "lGR" = (
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
@@ -53336,10 +53501,6 @@
 /obj/structure/flora/bush/flowers_yw/style_random,
 /turf/open/floor/plating/granite/black,
 /area/vtm)
-"mqd" = (
-/obj/item/reagent_containers/cup/glass/baggie/meth,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "mqf" = (
 /obj/effect/turf_decal/bordur{
 	dir = 1
@@ -53761,6 +53922,12 @@
 	},
 /turf/open/misc/grass/nosmooth,
 /area/vtm/outside/park)
+"mvN" = (
+/obj/structure/chair/darkpack{
+	dir = 4
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "mwl" = (
 /obj/effect/decal/cleanable/blood/old{
 	icon_state = "floor7-old"
@@ -54534,6 +54701,10 @@
 /obj/effect/decal/shadow,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/millennium_tower/f3)
+"mGS" = (
+/obj/structure/bed,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "mGT" = (
 /obj/structure/chair/wood/darkpack/red{
 	dir = 4
@@ -56787,6 +56958,14 @@
 "nhF" = (
 /turf/closed/wall/vampwall/old,
 /area/vtm/interior/shop)
+"nhG" = (
+/obj/structure/table,
+/obj/item/storage/box/handcuffs{
+	pixel_x = 0;
+	pixel_y = 10
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "nhL" = (
 /obj/structure/flora/bush/reed/style_random{
 	pixel_x = 1;
@@ -57544,6 +57723,10 @@
 /obj/structure/vampdoor/wood,
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/giovanni)
+"nqi" = (
+/obj/effect/decal/garou_glyph/hive,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "nql" = (
 /obj/machinery/griddle,
 /turf/open/floor/city/factory,
@@ -58845,6 +59028,13 @@
 	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/police)
+"nFK" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "trails_2-old";
+	dir = 4
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "nFL" = (
 /obj/structure/table/wood/fancy/black,
 /obj/effect/turf_decal/siding/wood/dark{
@@ -60253,10 +60443,6 @@
 /obj/structure/flora/bush/style_random,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
-"nWP" = (
-/obj/item/pen/charcoal,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "nWS" = (
 /obj/item/flashlight/flare/candle/infinite{
 	pixel_x = -9;
@@ -60592,6 +60778,25 @@
 	},
 /turf/open/misc/grass/nosmooth,
 /area/vtm/outside/pacificheights/community)
+"nZW" = (
+/obj/structure/rack/tall/metal_shelf{
+	pixel_x = 0;
+	pixel_y = 16
+	},
+/obj/item/claymore/machete{
+	pixel_x = 8;
+	pixel_y = 26
+	},
+/obj/item/claymore/machete{
+	pixel_x = 8;
+	pixel_y = 17
+	},
+/obj/item/claymore/machete{
+	pixel_x = 8;
+	pixel_y = 8
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "oab" = (
 /turf/closed/wall/vampwall/rich/old,
 /area/vtm/interior/library)
@@ -62166,6 +62371,10 @@
 	icon_state = "stone8"
 	},
 /area/vtm/interior/caves)
+"opD" = (
+/obj/effect/gibspawner/human,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "opJ" = (
 /obj/machinery/computer/security/telescreen/entertainment/directional/north,
 /turf/open/floor/wood/smooth/old,
@@ -64472,6 +64681,10 @@
 	color = "#b5b5b5"
 	},
 /area/vtm/outside/giovanni/courtyard)
+"oSw" = (
+/obj/structure/statue/bone/rib,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "oSB" = (
 /obj/structure/toilet{
 	dir = 8;
@@ -65449,6 +65662,10 @@
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/clinic/haven)
+"pdO" = (
+/obj/item/clothing/mask/vampire/fomori_chaser,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "pdT" = (
 /obj/structure/table,
 /obj/item/reagent_containers/cup/bowl,
@@ -66622,6 +66839,12 @@
 	dir = 8
 	},
 /area/vtm/interior/giovanni)
+"prz" = (
+/obj/structure/chair/sofa/corp/left{
+	dir = 4
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "prA" = (
 /obj/machinery/iv_drip,
 /obj/machinery/light/directional/west,
@@ -68488,10 +68711,6 @@
 	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/chinatown)
-"pND" = (
-/obj/machinery/light/red/directional/east,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "pNI" = (
 /obj/structure/rack/food/rand,
 /turf/open/floor/city/plating_mono,
@@ -69360,13 +69579,6 @@
 /obj/structure/table/wood/poker,
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/sewer/nosferatu_warren)
-"pYN" = (
-/obj/item/reagent_containers/cup/glass/baggie/meth/cocaine,
-/obj/effect/decal/fakelattice{
-	density = 0
-	},
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "pYR" = (
 /obj/machinery/griddle,
 /turf/open/floor/wood/smooth/old,
@@ -69710,6 +69922,9 @@
 /obj/structure/guillotine,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/theatre)
+"qcR" = (
+/turf/closed/wall/vampwall/metal/alt,
+/area/vtm)
 "qcS" = (
 /obj/structure/platform/lowwall/city,
 /obj/structure/table/wood,
@@ -72030,6 +72245,10 @@
 /obj/structure/sink/directional/south,
 /turf/open/floor/city/factory,
 /area/vtm/interior/millennium_tower/f3)
+"qEQ" = (
+/obj/item/pen/charcoal,
+/turf/open/floor/city/circled,
+/area/vtm)
 "qEV" = (
 /obj/structure/table,
 /obj/item/pizzabox/meat{
@@ -72246,6 +72465,11 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/baywalk)
+"qHd" = (
+/turf/open/floor/iron/stairs/black{
+	dir = 1
+	},
+/area/vtm)
 "qHe" = (
 /obj/structure/sink/directional/east,
 /turf/open/floor/city/plating_mono,
@@ -73508,6 +73732,12 @@
 	},
 /turf/open/floor/wood/rough,
 /area/vtm)
+"qWm" = (
+/obj/machinery/button/door{
+	id = "pentexhq_BSDhall"
+	},
+/turf/closed/wall/vampwall/rock,
+/area/vtm/interior/wyrm_corrupted)
 "qWu" = (
 /obj/effect/decal/cleanable/trash,
 /turf/open/floor/plating/rough/cave{
@@ -75550,6 +75780,12 @@
 /mob/living/carbon/human/npc/shop,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop)
+"rwc" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 10
+	},
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "rwd" = (
 /obj/effect/landmark/start/darkpack/chantry/gargoyle,
 /obj/structure/chair/wood/darkpack/red{
@@ -76697,6 +76933,10 @@
 /obj/structure/chair/wood/darkpack,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sabbat_lair)
+"rJb" = (
+/obj/item/reagent_containers/cup/glass/baggie/meth,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "rJk" = (
 /obj/structure/chair/sofa/corp/right,
 /turf/open/floor/city/plating_stone,
@@ -76940,6 +77180,12 @@
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/clinic)
+"rLX" = (
+/obj/machinery/door/poddoor/shutters{
+	id = "pentexhq_BSDhall"
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm/interior/wyrm_corrupted)
 "rMb" = (
 /obj/structure/railing{
 	dir = 5
@@ -77199,6 +77445,12 @@
 	},
 /turf/open/misc/dirt,
 /area/vtm/outside/forest)
+"rQw" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 5
+	},
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "rQE" = (
 /obj/structure/railing{
 	dir = 4
@@ -78363,6 +78615,12 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture)
+"sfp" = (
+/obj/structure/chair/darkpack{
+	dir = 1
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "sfu" = (
 /obj/item/kirbyplants/random/dead{
 	pixel_y = 20
@@ -78751,6 +79009,10 @@
 	},
 /turf/open/floor/carpet/red,
 /area/vtm/interior/library)
+"skD" = (
+/obj/machinery/light/red/directional/south,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "skK" = (
 /obj/structure/vampipe{
 	icon_state = "piping43"
@@ -82892,6 +83154,7 @@
 /obj/effect/mapping_helpers/door/access/pentex,
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
 /turf/open/floor/plating/grate,
 /area/vtm/interior/wyrm_corrupted)
 "thT" = (
@@ -89013,6 +89276,9 @@
 	},
 /turf/open/floor/carpet/black,
 /area/vtm/interior/nosferatu_office)
+"uDT" = (
+/turf/open/water/vamp_sewer,
+/area/vtm)
 "uDV" = (
 /obj/effect/landmark/start/darkpack/forest_wolves/keeper,
 /turf/open/floor/plating/rough/cave{
@@ -89335,6 +89601,10 @@
 /obj/structure/sign/flag/china/directional/north,
 /turf/open/floor/plating/rough,
 /area/vtm/interior)
+"uGI" = (
+/obj/effect/decal/garou_glyph/dancers,
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "uGL" = (
 /obj/machinery/sprinkler,
 /turf/open/floor/wood/smooth/old,
@@ -89895,6 +90165,10 @@
 	},
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/baywalk)
+"uMX" = (
+/obj/structure/kitchenspike,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "uMZ" = (
 /obj/effect/decal/wallpaper/gold/alt,
 /turf/closed/wall/vampwall/rich,
@@ -91114,6 +91388,12 @@
 /obj/effect/decal/wallpaper/blue,
 /turf/closed/wall/vampwall/city,
 /area/vtm/interior/ghetto)
+"vdq" = (
+/obj/structure/chair/darkpack{
+	dir = 8
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "vdt" = (
 /obj/structure/toilet{
 	dir = 8;
@@ -93377,6 +93657,15 @@
 	},
 /turf/open/floor/city/bacotell,
 /area/vtm/interior)
+"vGV" = (
+/obj/structure/table,
+/obj/item/storage/box/drinkingglasses,
+/obj/item/storage/box/drinkingglasses{
+	pixel_x = 7;
+	pixel_y = 12
+	},
+/turf/open/floor/plating/grate,
+/area/vtm)
 "vHf" = (
 /obj/effect/decal/fakelattice{
 	density = 0
@@ -93576,6 +93865,12 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/clinic/haven)
+"vJV" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "vJX" = (
 /obj/structure/chair/comfy/darkpack/dark{
 	dir = 1
@@ -94432,6 +94727,13 @@
 /obj/effect/turf_decal/siding/wideplating/dark,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/apartment)
+"vUm" = (
+/obj/item/reagent_containers/cup/glass/baggie/meth/cocaine,
+/obj/effect/decal/fakelattice{
+	density = 0
+	},
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "vUE" = (
 /obj/effect/turf_decal/bordur{
 	dir = 1
@@ -94673,10 +94975,6 @@
 /obj/effect/turf_decal/siding/wood/dark,
 /turf/open/openspace,
 /area/vtm/interior)
-"vXN" = (
-/obj/machinery/light/red/directional/south,
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "vXO" = (
 /obj/effect/decal/cleanable/trash{
 	icon_state = "trash7"
@@ -96876,13 +97174,6 @@
 /obj/effect/decal/pallet,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
-"wvN" = (
-/obj/effect/decal/cleanable/blood{
-	icon_state = "trails_2-old";
-	dir = 4
-	},
-/turf/open/indestructible/necropolis/air,
-/area/vtm/interior/wyrm_corrupted)
 "wvQ" = (
 /obj/effect/decal/pallet,
 /obj/structure/closet/crate/large,
@@ -99119,6 +99410,10 @@
 	},
 /turf/open/floor/city/circled,
 /area/vtm/interior)
+"wVc" = (
+/obj/item/pen/charcoal,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "wVf" = (
 /obj/effect/mapping_helpers/door/lock_difficulty/six,
 /obj/effect/mapping_helpers/door/lock,
@@ -100811,6 +101106,9 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/police/upstairs)
+"xoB" = (
+/turf/open/floor/plating/canalplating,
+/area/vtm)
 "xoD" = (
 /obj/structure/dresser,
 /obj/item/camera,
@@ -102104,6 +102402,10 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/shop)
+"xDI" = (
+/obj/structure/table,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "xDL" = (
 /obj/structure/table/countertop/bubway,
 /obj/effect/turf_decal/siding/white{
@@ -102670,6 +102972,10 @@
 /obj/structure/vampdoor/oldwood,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/ghetto)
+"xKc" = (
+/obj/structure/chair/darkpack,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "xKd" = (
 /obj/structure/stairs/north,
 /turf/open/floor/plating/sidewalk,
@@ -103776,6 +104082,10 @@
 /obj/effect/decal/wallpaper/blue,
 /turf/closed/wall/vampwall/brick,
 /area/vtm/interior/shop)
+"xYJ" = (
+/obj/structure/werewolf_totem/generic/wyrm,
+/turf/open/indestructible/necropolis/air,
+/area/vtm)
 "xYN" = (
 /obj/structure/flora/rock/stalagmite,
 /turf/open/floor/plating/stone,
@@ -104737,6 +105047,9 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/city/plating_mono,
 /area/vtm/westfield_mall/interior)
+"yki" = (
+/turf/open/floor/plating/grate,
+/area/vtm)
 "ykk" = (
 /obj/effect/turf_decal/siding/white,
 /obj/effect/mapping_helpers/door/access/park_ranger,
@@ -105539,17 +105852,17 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+bHQ
+bHQ
+iUB
+nFK
+vUm
+fON
+qEQ
+fON
+iUB
+bHQ
+bHQ
 uvs
 uvs
 uvs
@@ -105743,17 +106056,17 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+bHQ
+iUB
+fON
+nFK
+nFK
+cTw
+luP
+rJb
+fON
+iUB
+bHQ
 uvs
 uvs
 uvs
@@ -105947,17 +106260,17 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+bHQ
+pdO
+fON
+nqi
+wVc
+fON
+fON
+fON
+fON
+fON
+bHQ
 uvs
 uvs
 uvs
@@ -106151,17 +106464,17 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+bHQ
+cyd
+fON
+fON
+fON
+fON
+fON
+deO
+fON
+skD
+bHQ
 uvs
 uvs
 uvs
@@ -106355,17 +106668,17 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+bHQ
+fON
+rJb
+fON
+dES
+xYJ
+fON
+wVc
+pdO
+fON
+bHQ
 uvs
 uvs
 uvs
@@ -106559,17 +106872,17 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+bHQ
+bHQ
+oSw
+fON
+fON
+fON
+jVY
+fON
+oSw
+bHQ
+bHQ
 uvs
 uvs
 uvs
@@ -106764,15 +107077,15 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+bHQ
+bHQ
+oSw
+fON
+ekE
+fON
+oSw
+bHQ
+bHQ
 uvs
 uvs
 uvs
@@ -106969,13 +107282,13 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+bHQ
+qcR
+qcR
+qcR
+qcR
+qcR
+bHQ
 uvs
 uvs
 uvs
@@ -107782,12 +108095,12 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+xDI
+prz
+bjf
+bjf
+jGK
+xDI
 uvs
 uvs
 uvs
@@ -107983,16 +108296,16 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
 uvs
 uvs
 uvs
@@ -108186,18 +108499,18 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+bxC
 uvs
 uvs
 uvs
@@ -108389,19 +108702,19 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+mvN
+fON
+fON
+mvN
+mvN
+mvN
+fON
+fON
+mvN
+fON
+fON
+fON
+bxC
 uvs
 uvs
 uvs
@@ -108593,19 +108906,19 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+xDI
+fON
+fON
+acb
+cdP
+cdP
+cdP
+cdP
+cdP
+rwc
+hTd
+fON
+bxC
 uvs
 uvs
 uvs
@@ -108797,22 +109110,22 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+vdq
+fON
+fON
+vJV
+bxC
+bxC
+bxC
+bxC
+bxC
+jSF
+hTd
+fON
+cCw
+eeB
+yki
+fdC
 uvs
 uvs
 uvs
@@ -108983,10 +109296,10 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+iUB
 uvs
 uvs
 uvs
@@ -109000,23 +109313,23 @@ xxo
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+vJV
+bxC
+xoB
+xoB
+xoB
+bxC
+jSF
+hTd
+fON
+cCw
+eeB
+yki
+eug
 uvs
 uvs
 uvs
@@ -109185,13 +109498,13 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+iUB
+fON
+fON
+fON
+fON
+fON
+fON
 uvs
 uvs
 jmr
@@ -109205,22 +109518,22 @@ jmr
 jmr
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+qHd
+vJV
+bxC
+xoB
+uGI
+xoB
+bxC
+jSF
+gtO
+fON
+cCw
+eeB
+yki
+vGV
 uvs
 uvs
 uvs
@@ -109388,15 +109701,15 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+opD
+fON
+wVc
+fON
+fON
+fON
+opD
+fON
 uvs
 jmr
 roF
@@ -109409,22 +109722,22 @@ roF
 jmr
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+vJV
+bxC
+xoB
+xoB
+xoB
+bxC
+jSF
+hTd
+fON
+cCw
+eeB
+yki
+yki
 uvs
 uvs
 uvs
@@ -109592,15 +109905,15 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+fON
+deO
+fON
+fON
+fON
 uvs
 jmr
 jmr
@@ -109612,23 +109925,23 @@ xGm
 xGm
 jmr
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+vJV
+bxC
+bxC
+bxC
+bxC
+bxC
+jSF
+hTd
+fON
+cCw
+eeB
+yki
+yki
 uvs
 uvs
 uvs
@@ -109796,43 +110109,43 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-jmr
-jmr
-uGf
-wvN
-pYN
+hmy
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+roF
+roF
+roF
 xEJ
-inX
 xEJ
-uGf
-jmr
-jmr
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+xEJ
+xEJ
+xEJ
+xEJ
+xEJ
+xEJ
+fON
+fON
+fON
+fON
+rQw
+ghs
+ghs
+ghs
+ghs
+ghs
+act
+hTd
+fON
+bxC
+yki
+yki
+yki
 uvs
 uvs
 uvs
@@ -110000,42 +110313,42 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-jmr
-uGf
+iKH
+fON
+fON
+luP
+fON
+fON
+fON
+fON
+fON
+rLX
 xEJ
-wvN
-wvN
-sto
-dOS
-mqd
 xEJ
-uGf
-jmr
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+xEJ
+xEJ
+xEJ
+xEJ
+xEJ
+xEJ
+xEJ
+xEJ
+fON
+fON
+fON
+fON
+fON
+vdq
+fON
+fON
+vdq
+vdq
+fON
+fON
+fON
+bxC
+yki
+yki
 uvs
 uvs
 uvs
@@ -110204,41 +110517,41 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-jmr
-hJa
-xEJ
-ctd
-nWP
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+wVc
+fON
+rLX
 xEJ
 xEJ
 xEJ
 xEJ
 xEJ
-jmr
+xEJ
+xEJ
+xEJ
+xEJ
+xEJ
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+bxC
+yki
 uvs
 uvs
 uvs
@@ -110408,40 +110721,40 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-jmr
-alS
+fON
+fON
+fON
+fON
+fON
+fON
+nqi
+fON
+fON
+qWm
 xEJ
 xEJ
 xEJ
 xEJ
 xEJ
-lkp
 xEJ
-vXN
-jmr
+xEJ
+xEJ
+xEJ
+roF
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+bxC
 uvs
 uvs
 uvs
@@ -110613,36 +110926,36 @@ uvs
 uvs
 uvs
 uvs
+oSw
+fON
+fON
+opD
+fON
+fON
+fON
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-jmr
+roF
+roF
 xEJ
-mqd
 xEJ
-bWu
-lGP
 xEJ
-nWP
-hJa
 xEJ
-jmr
+xEJ
+xEJ
+xEJ
+xEJ
+xEJ
 uvs
 uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+xKc
+xDI
+sfp
+xKc
+xDI
+sfp
 uvs
 uvs
 uvs
@@ -110818,26 +111131,26 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
+fON
+oSw
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-jmr
-jmr
-fhB
+roF
 xEJ
 xEJ
 xEJ
-lsk
+roF
 xEJ
-fhB
-jmr
-jmr
-uvs
-uvs
+xEJ
+xEJ
+roF
+xEJ
+xEJ
+fON
+fON
 uvs
 uvs
 uvs
@@ -111023,32 +111336,32 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
 uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-jmr
-jmr
-fhB
+fON
 xEJ
-pND
 xEJ
-fhB
-jmr
-jmr
+roF
+roF
+roF
+xEJ
+xEJ
+roF
+roF
+fON
+fON
+fON
+fON
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+feC
+eoI
+uDT
 uvs
 uvs
 uvs
@@ -111233,28 +111546,28 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
+xEJ
+roF
+roF
+roF
+xEJ
+xEJ
+xEJ
 uvs
 uvs
-jmr
-xGm
-xGm
-xGm
-xGm
-xGm
-jmr
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+fON
+fON
+feC
+eoI
+uDT
+uDT
+uDT
 uvs
 uvs
 uvs
@@ -111427,38 +111740,38 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
+fON
+fON
+fON
+uvs
+uvs
+uvs
+fON
+fON
+fON
 uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+uMX
+fON
+fON
+fON
+fON
+khP
+eoI
+uDT
+uDT
+uDT
 uvs
 uvs
 uvs
@@ -111630,39 +111943,39 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
+fON
 uvs
 uvs
 uvs
 uvs
+iUB
+fON
+fON
+fON
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fur
+fON
+fON
+fON
+fON
+fRO
+gtO
+uDT
+uDT
+uDT
 uvs
 uvs
 uvs
@@ -111832,41 +112145,41 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
+fON
+fON
+uvs
+uvs
+uvs
+fON
+fON
+fON
+fON
+fON
 uvs
 uvs
 uvs
 uvs
+nZW
+fON
+fON
+fON
+fON
+cjD
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+uMX
+fON
+fON
+fON
+fON
+khP
+eoI
+uDT
+uDT
+uDT
 uvs
 uvs
 uvs
@@ -112035,41 +112348,41 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
+fON
+fON
 uvs
 uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
 uvs
 uvs
 uvs
 uvs
 uvs
+xDI
+fON
+fON
+fON
+fON
+nhG
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+fON
+feC
+eoI
+uDT
+uDT
 uvs
 uvs
 uvs
@@ -112238,6 +112551,10 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
+fON
 uvs
 uvs
 uvs
@@ -112253,26 +112570,22 @@ uvs
 uvs
 uvs
 uvs
+fyA
+fON
+fON
+fON
+fON
+xDI
 uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+kuh
+mGS
+xDI
+feC
+eoI
+uDT
 uvs
 uvs
 uvs
@@ -112442,6 +112755,9 @@ uvs
 uvs
 uvs
 uvs
+fON
+fON
+fON
 uvs
 uvs
 uvs
@@ -112459,13 +112775,10 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+fON
+fON
+fON
+oSw
 uvs
 uvs
 uvs
@@ -112644,10 +112957,10 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
+oyz
+oyz
+oyz
+fON
 uvs
 uvs
 uvs
@@ -112667,7 +112980,7 @@ uvs
 uvs
 uvs
 uvs
-uvs
+xDI
 uvs
 uvs
 uvs
@@ -112845,12 +113158,12 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+oyz
+oyz
+oyz
+oyz
+oyz
+fON
 uvs
 uvs
 uvs
@@ -113047,13 +113360,13 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+oyz
+oyz
+oyz
+oyz
+oyz
+oyz
+fON
 uvs
 uvs
 uvs
@@ -113251,11 +113564,11 @@ uvs
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
-uvs
+oyz
+oyz
+oyz
+oyz
+oyz
 uvs
 uvs
 uvs
@@ -113454,10 +113767,10 @@ tuX
 uvs
 uvs
 uvs
-uvs
-uvs
-uvs
-uvs
+oyz
+oyz
+oyz
+oyz
 uvs
 uvs
 uvs
