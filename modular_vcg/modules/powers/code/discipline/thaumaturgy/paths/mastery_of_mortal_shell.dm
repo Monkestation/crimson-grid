@@ -11,7 +11,6 @@
 
 	effect_sound = 'sound/effects/magic/repulse.ogg'
 
-// We can only have one type of power active on the target, so a new cast replaces previous effect
 /datum/status_effect/mastery_of_mortal_shell
 	id = "mastery_of_mortal_shell"
 	status_type = STATUS_EFFECT_REFRESH
@@ -32,7 +31,6 @@
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/one
 	name = "Vertigo"
 	desc = "A single touch invokes disorientation and dizziness in the target. All of victim's physical actions also gain +1 difficulty for the duration."
-
 	level = 1
 	cooldown_length = 3 TURNS
 	target_type = TARGET_LIVING
@@ -65,7 +63,6 @@
 		owner.set_eye_blur_if_lower(5 SECONDS * seconds_between_ticks)
 		owner.set_confusion_if_lower(5 SECONDS * seconds_between_ticks)
 		owner.set_dizzy_if_lower(5 SECONDS * seconds_between_ticks)
-		to_chat(owner, span_warning("You feel awful!"))
 
 /datum/status_effect/mastery_of_mortal_shell/vertigo/on_remove()
 	. = ..()
@@ -113,7 +110,7 @@
 	/// target body zone
 	var/body_zone
 
-/datum/status_effect/mastery_of_mortal_shell/contortion/on_creation(mob/living/new_owner, duration, body_zone)
+/datum/status_effect/mastery_of_mortal_shell/contortion/on_creation(mob/living/new_owner, success_count, body_zone)
 	src.body_zone = body_zone
 	return ..()
 
@@ -128,12 +125,17 @@
 	owner.remove_traits(list(TRAIT_PARALYSIS_R_ARM, TRAIT_PARALYSIS_L_ARM, TRAIT_PARALYSIS_R_LEG, TRAIT_PARALYSIS_L_LEG), TRAIT_STATUS_EFFECT(src))
 	UnregisterSignal(owner, COMSIG_LIVING_PRE_DICE_ROLLED)
 
-/datum/status_effect/mastery_of_mortal_shell/contortion/refresh(effect, success_count, body_zone)
-	if(src.body_zone == body_zone)
+/datum/status_effect/mastery_of_mortal_shell/contortion/refresh(effect, success_count, new_body_zone)
+	if(body_zone == new_body_zone)
 		return ..()
 	owner.remove_traits(list(TRAIT_PARALYSIS_R_ARM, TRAIT_PARALYSIS_L_ARM, TRAIT_PARALYSIS_R_LEG, TRAIT_PARALYSIS_L_LEG), TRAIT_STATUS_EFFECT(src))
-	do_bodyzone_effect(body_zone)
+	body_zone = new_body_zone
 	duration = success_count * 1 TURNS
+	do_bodyzone_effect(body_zone)
+
+/datum/status_effect/mastery_of_mortal_shell/contortion/tick(seconds_between_ticks)
+	if(body_zone == BODY_ZONE_HEAD)
+		owner.set_slurring_if_lower(5 SECONDS * seconds_between_ticks)
 
 /datum/status_effect/mastery_of_mortal_shell/contortion/proc/do_bodyzone_effect(zone)
 	switch(zone)
@@ -145,8 +147,6 @@
 			ADD_TRAIT(owner, TRAIT_PARALYSIS_L_ARM, TRAIT_STATUS_EFFECT(src))
 		if(BODY_ZONE_R_ARM)
 			ADD_TRAIT(owner, TRAIT_PARALYSIS_R_ARM, TRAIT_STATUS_EFFECT(src))
-		if(BODY_ZONE_HEAD)
-			owner.set_slurring_if_lower(duration)
 
 	to_chat(owner, span_danger("Your [parse_zone(zone)] convulses and shuts down!"))
 
@@ -215,7 +215,7 @@
 			COOLDOWN_START(src, emote_cooldown, 5 SECONDS)
 
 	// It's stated that mortals can chocke to their deaths when under effects of seizure
-	if(SPT_PROB(15, seconds_between_ticks))
+	if(SPT_PROB(5, seconds_between_ticks))
 		owner.adjust_oxy_loss(60)
 		owner.set_stutter_if_lower(10 SECONDS)
 		to_chat(owner, span_danger("You choke as your tongue cuts off your air supply!"))
@@ -237,6 +237,7 @@
 	if((STAT_STRENGTH in roll_datum.applicable_stats) || (STAT_DEXTERITY in roll_datum.applicable_stats) || (STAT_STAMINA in roll_datum.applicable_stats))
 		*difficulty += 2
 
+// LEVEL 4
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four
 	name = "Body Failure"
 
@@ -253,7 +254,7 @@
 	if(.)
 		return
 	var/mob/living/living_target = target
-	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure/body_failure)
+	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure/body_failure, null, owner)
 
 // body failure is basically seizure but more severe
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure
@@ -270,15 +271,30 @@
 		ORGAN_SLOT_STOMACH,
 		ORGAN_SLOT_BRAIN
 	)
+	/// Ref of the caster
+	var/mob/living/caster
+
+/datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_creation(mob/living/new_owner, success_count, caster)
+	src.caster = caster
+	return ..()
 
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/tick(seconds_between_ticks)
+	if(!can_see(caster, owner, 8) || caster.is_blind())
+		to_chat(caster, span_warning("[owner] leaves your view, stopping the effects of the power!"))
+		qdel(src)
+		return
+	owner.adjust_organ_loss(pick(organs_to_kill), rand(5, 15) * seconds_between_ticks)
+	return ..()
+
+/datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_remove()
 	. = ..()
-	owner.adjust_organ_loss(pick(organs_to_kill), rand(10, 25) * seconds_between_ticks)
+	caster = null
 
 // Penalty applies to all actions
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_dice_rolled(mob/living/roller, datum/storyteller_roll/roll_datum, atom/target, atom/using_item, bonus, difficulty)
 	*difficulty += 2
 
+// LEVEL 5
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/marionette
 	name = "Marionette"
 
@@ -289,6 +305,7 @@
 	range = 8
 	hostile = TRUE
 	violates_masquerade = TRUE
+	/// weakref of our controller
 	var/datum/weakref/controller
 
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/marionette/pre_activation_checks(mob/living/carbon/human/target)
