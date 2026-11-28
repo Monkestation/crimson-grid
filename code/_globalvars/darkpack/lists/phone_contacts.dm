@@ -23,12 +23,8 @@ GLOBAL_LIST_EMPTY(sabbat_network)
 // CRIMSON EDIT ADD - Triad / Liaison
 GLOBAL_LIST_EMPTY(triad_network)
 // CRIMSON EDIT END - Triad
-// CRIMSON EDIT ADD - Helios Overnight Services - Start
-GLOBAL_LIST_EMPTY(hos_network)
-// CRIMSON EDIT END - Helios Overnight Services - End
-// CRIMSON EDIT ADD - City Services: CG Edition - Start
-GLOBAL_LIST_EMPTY(mail_network)
-// CRIMSON EDIT END - City Services: CG Edition - End
+GLOBAL_LIST_EMPTY(hos_network) // CRIMSON EDIT ADD - Helios Overnight Services
+GLOBAL_LIST_EMPTY(mail_network) // CRIMSON EDIT ADD - City Services: CG Edition
 GLOBAL_LIST_EMPTY(law_enforcement_liaison_network) // PR - Rangers/Police/FBI leadership network
 // CRIMSON EDIT END - Triad / Liaison
 
@@ -50,12 +46,8 @@ GLOBAL_LIST_EMPTY(law_enforcement_liaison_network) // PR - Rangers/Police/FBI le
 // CRIMSON EDIT ADD - Triads / Liaison
 #define TRIAD_NETWORK 16
 // CRIMSON EDIT END - Triads
-// CRIMSON EDIT ADD - Helios Overnight Services - Start
-#define HELIOS_NETWORK 18
-// CRIMSON EDIT END - Helios Overnight Services - End
-// CRIMSON EDIT ADD - City Services: CG Edition - Start
-#define MAIL_NETWORK 19
-// CRIMSON EDIT END - City Services: CG Edition - End
+#define HELIOS_NETWORK 18 // CRIMSON EDIT ADD - Helios Overnight Services
+#define MAIL_NETWORK 19 // CRIMSON EDIT ADD - City Services: CG Edition
 #define LAW_ENFORCEMENT_LIAISON_NETWORK 17
 // CRIMSON EDIT END - Triads / Liaison
 
@@ -80,9 +72,7 @@ GLOBAL_LIST_INIT(contact_networks, alist(
 	TRIAD_NETWORK = GLOB.triad_network,
 	// CRIMSON EDIT END - Triads
 	HOS_NETWORK = GLOB.hos_network,	// CRIMSON EDIT ADD - Helios Overnight Services
-	// CRIMSON EDIT ADD - City Services: CG Edition - Start
-	MAIL_NETWORK = GLOB.mail_network,
-	// CRIMSON EDIT END - City Services: CG Edition - End
+	MAIL_NETWORK = GLOB.mail_network, // CRIMSON EDIT ADD - City Services: CG Edition
 	LAW_ENFORCEMENT_LIAISON_NETWORK = GLOB.law_enforcement_liaison_network,
 	// CRIMSON EDIT END - Triads / Liaison
 ))
