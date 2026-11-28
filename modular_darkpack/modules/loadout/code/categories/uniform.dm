@@ -84,9 +84,10 @@
 
 //CRIMSON GRID ADDITION - New Clothes to Loadout
 /datum/loadout_item/uniform/suit/toreador_suit
-	name = "Suit (White)"
+	name = "Suit (Pristine)"
 	item_path = /obj/item/clothing/under/vampire/primogen_toreador
 // ADDITION END
+
 // Skirts
 /datum/loadout_item/uniform/skirt
 	abstract_type = /datum/loadout_item/uniform/skirt
