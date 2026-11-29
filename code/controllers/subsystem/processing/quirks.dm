@@ -43,6 +43,7 @@ GLOBAL_LIST_INIT_TYPED(quirk_blacklist, /list/datum/quirk, list(
 	list(/datum/quirk/darkpack/thirst_of_ages, /datum/quirk/darkpack/organovore), // DARKPACK EDIT ADD - MERITS_FLAWS - MERITS_FLAWS
 	list(/datum/quirk/darkpack/thaumaturgical_sense, /datum/quirk/darkpack/thaumaturgically_inept), // CRIMSON GRID EDIT ADD - Add Thaumaturgical sense
 	list(/datum/quirk/darkpack/thaumaturgical_sense, /datum/quirk/darkpack/mage_blood), // CRIMSON GRID EDIT ADD - Add Thaumaturgical sense
+	list(/datum/quirk/darkpack/abyss_technology_interference), // CRIMSON GRID EDIT ADD - lasombra flaw "abyss technology interference"
 ))
 
 GLOBAL_LIST_INIT(quirk_string_blacklist, generate_quirk_string_blacklist())
