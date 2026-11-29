@@ -1912,6 +1912,7 @@
 /obj/effect/mapping_helpers/door/access/mail,
 /obj/effect/turf_decal/bordur,
 /obj/structure/vampdoor/simple,
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/mail_office)
 "aua" = (
@@ -3588,6 +3589,7 @@
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/two,
 /obj/effect/mapping_helpers/door/access/mail,
+/obj/effect/mapping_helpers/door/bash_difficulty/two,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/mail_office)
 "aKP" = (
@@ -7878,12 +7880,6 @@
 /obj/item/food/grown/cannabis,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
-"bFp" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/turf/open/floor/plating/roofwalk,
-/area/vtm/interior/hos)
 "bFt" = (
 /obj/effect/turf_decal/bordur/corner{
 	dir = 8
@@ -21995,10 +21991,6 @@
 	},
 /turf/open/floor/carpet/darkpack/redsilver,
 /area/vtm/interior/chantry)
-"eGB" = (
-/obj/effect/turf_decal/bordur,
-/turf/open/floor/plating/roofwalk,
-/area/vtm/interior/hos)
 "eGE" = (
 /obj/effect/landmark/npcwall,
 /turf/open/floor/plating/concrete,
@@ -34875,6 +34867,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/mail_office)
 "hwG" = (
@@ -36064,13 +36057,6 @@
 "hJo" = (
 /turf/closed/wall/vampwall/market,
 /area/vtm/interior/police/morgue)
-"hJu" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/effect/turf_decal/bordur,
-/turf/open/floor/plating/roofwalk,
-/area/vtm/interior/hos)
 "hJw" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 5
@@ -38039,7 +38025,7 @@
 /obj/effect/decal/shadow,
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating/sidewalk/poor,
-/area/vtm/interior/hos)
+/area/vtm)
 "iic" = (
 /obj/structure/bookcase/random/reference,
 /turf/open/floor/city/plating_mono,
@@ -40923,6 +40909,7 @@
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/two,
 /obj/effect/mapping_helpers/door/access/mail,
+/obj/effect/mapping_helpers/door/bash_difficulty/two,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/mail_office)
 "iQJ" = (
@@ -46024,6 +46011,7 @@
 /obj/effect/mapping_helpers/door/access/mail,
 /obj/structure/vampdoor/wood,
 /obj/effect/turf_decal/siding/wood/dark,
+/obj/effect/mapping_helpers/door/bash_difficulty/two,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/mail_office)
 "jTQ" = (
@@ -46833,9 +46821,6 @@
 /obj/effect/landmark/npcwall,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
-"kdT" = (
-/turf/open/floor/plating/roofwalk,
-/area/vtm/interior/hos)
 "kdV" = (
 /obj/effect/turf_decal/stripes/white/line,
 /turf/open/floor/plating/concrete,
@@ -51176,6 +51161,7 @@
 /obj/effect/mapping_helpers/door/access/mail,
 /obj/effect/turf_decal/siding/wood/dark,
 /obj/structure/vampdoor/wood,
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/mail_office)
 "laP" = (
@@ -62594,6 +62580,7 @@
 /obj/effect/mapping_helpers/door/lock_difficulty/five,
 /obj/effect/mapping_helpers/door/access/mail,
 /obj/structure/vampdoor/wood,
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/mail_office)
 "nvy" = (
@@ -77053,16 +77040,6 @@
 	},
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/glasswalker)
-"qBl" = (
-/obj/effect/turf_decal/bordur{
-	dir = 1
-	},
-/obj/effect/decal/shadow{
-	icon_state = "shadow-alt";
-	pixel_y = 32
-	},
-/turf/open/floor/plating/roofwalk,
-/area/vtm/interior/hos)
 "qBm" = (
 /obj/structure/curtain/cloth/fancy,
 /turf/open/floor/wood/smooth/old,
@@ -84609,7 +84586,7 @@
 	pixel_y = 32
 	},
 /turf/open/floor/plating/roofwalk,
-/area/vtm/interior/hos)
+/area/vtm)
 "sfb" = (
 /obj/structure/chair/sofa/city_bench/metal/right/black,
 /obj/effect/turf_decal/siding/grey,
@@ -86253,6 +86230,8 @@
 	dir = 1
 	},
 /obj/structure/vampdoor/wood,
+/obj/effect/mapping_helpers/door/bash_difficulty/four,
+/obj/effect/mapping_helpers/door/access/mail,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/mail_office)
 "swL" = (
@@ -95331,10 +95310,6 @@
 /obj/machinery/shower/directional/west,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/house/sanfran/gh_11)
-"uzf" = (
-/obj/structure/roofstuff,
-/turf/open/floor/plating/roofwalk,
-/area/vtm/interior/hos)
 "uzh" = (
 /obj/structure/chair/darkpack,
 /turf/open/floor/plating/rough,
@@ -98103,11 +98078,6 @@
 /obj/machinery/computer/security/telescreen/entertainment/directional/north,
 /turf/open/floor/carpet/darkpack/bluegold,
 /area/vtm/interior/jazzclub)
-"vdP" = (
-/obj/effect/decal/shadow,
-/obj/structure/lattice/catwalk,
-/turf/open/openspace,
-/area/vtm/interior/hos)
 "vdQ" = (
 /obj/structure/hedge,
 /obj/structure/railing{
@@ -104356,6 +104326,18 @@
 /obj/effect/mapping_helpers/door/bash_difficulty/eight,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/clinic/haven)
+"wug" = (
+/obj/effect/mapping_helpers/door/unlock,
+/obj/effect/landmark/npcwall,
+/obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/turf_decal/bordur{
+	dir = 1
+	},
+/obj/structure/vampdoor/wood,
+/obj/effect/mapping_helpers/door/bash_difficulty/four,
+/obj/effect/mapping_helpers/door/access/hos,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/mail_office)
 "wum" = (
 /obj/effect/decal/cleanable/litter,
 /obj/effect/decal/cleanable/trash,
@@ -109778,6 +109760,7 @@
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
 /obj/effect/mapping_helpers/door/access/mail,
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/mail_office)
 "xxT" = (
@@ -220483,7 +220466,7 @@ laU
 cNH
 thT
 hun
-swK
+wug
 pud
 osL
 mLj
@@ -283960,8 +283943,8 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 mlz
 mlz
 mlz
@@ -284217,8 +284200,8 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 cXi
 nku
 pIS
@@ -284474,8 +284457,8 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 cXi
 jvN
 pIS
@@ -284731,8 +284714,8 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 cXi
 xKL
 wGa
@@ -284988,8 +284971,8 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 llp
 lLl
 lLq
@@ -285245,8 +285228,8 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 llp
 dIp
 pIS
@@ -285502,8 +285485,8 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 cXi
 crt
 wOs
@@ -285759,8 +285742,8 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 cXi
 nkL
 nkL
@@ -286016,8 +285999,8 @@ jps
 qgt
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 cXi
 bQS
 nIZ
@@ -286274,7 +286257,7 @@ ctC
 ntq
 ntq
 ntq
-woj
+ntq
 cXi
 lyx
 mlz
@@ -286531,7 +286514,7 @@ ctC
 ntq
 ntq
 ntq
-woj
+ntq
 cXi
 jGB
 hdJ
@@ -286548,18 +286531,18 @@ mlz
 rvw
 rvw
 pPG
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
 ntq
 ntq
 ntq
@@ -286788,7 +286771,7 @@ ctC
 ntq
 ntq
 ntq
-woj
+ntq
 cXi
 isj
 hDM
@@ -286805,18 +286788,18 @@ mlz
 rvw
 inU
 pPG
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
-woj
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
 ntq
 ntq
 ntq
@@ -287045,7 +287028,7 @@ ctC
 ntq
 ntq
 ntq
-woj
+ntq
 cXi
 lLl
 lLq
@@ -287062,9 +287045,9 @@ mlz
 rvw
 pSa
 pPG
-woj
-woj
-woj
+ntq
+ntq
+ntq
 ntq
 ntq
 ntq
@@ -287302,7 +287285,7 @@ ctC
 ntq
 ntq
 ntq
-woj
+ntq
 cXi
 qLc
 pVp
@@ -287319,8 +287302,8 @@ mlz
 leS
 rvw
 pPG
-woj
-woj
+ntq
+ntq
 ntq
 ntq
 ntq
@@ -287817,13 +287800,13 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
+ntq
+ntq
 seU
-bFp
-bFp
-bFp
-hJu
+jps
+jps
+jps
+qgt
 iia
 rvw
 rvw
@@ -288074,14 +288057,14 @@ ntq
 ntq
 ntq
 ntq
-woj
-woj
-qBl
-uzf
-kdT
-uzf
-eGB
-vdP
+ntq
+ntq
+naS
+iQG
+lTQ
+iQG
+ctC
+lbn
 deW
 deW
 deW
@@ -288335,17 +288318,17 @@ ntq
 ntq
 naS
 lTQ
-kdT
-kdT
-eGB
-vdP
-woj
-woj
-woj
-woj
-woj
-woj
-woj
+lTQ
+lTQ
+ctC
+lbn
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
 ntq
 ntq
 ntq
@@ -288593,16 +288576,16 @@ ntq
 naS
 lTQ
 lTQ
-kdT
-eGB
-vdP
-woj
-woj
-woj
-woj
-woj
-woj
-woj
+lTQ
+ctC
+lbn
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
 ntq
 ntq
 ntq
@@ -288851,15 +288834,15 @@ naS
 lTQ
 lTQ
 lTQ
-eGB
-vdP
-woj
-woj
-woj
-woj
-woj
-woj
-woj
+ctC
+lbn
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
+ntq
 ntq
 ntq
 ntq
