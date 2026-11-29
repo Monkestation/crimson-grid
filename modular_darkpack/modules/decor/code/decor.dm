@@ -16,13 +16,13 @@
 /obj/structure/vampfence/corner/rich
 	icon = 'modular_darkpack/modules/deprecated/icons/32x48.dmi'
 
-// CRIMSON GRID EDIT ADD START: Sunnycoast
+// CRIMSON GRID EDIT ADD START: santamonica
 /obj/structure/vampfence/rich/indestructible
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 
 /obj/structure/vampfence/corner/rich/indestructible
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
-// CRIMSON GRID EDIT ADD END: Sunnycoast
+// CRIMSON GRID EDIT ADD END: santamonica
 
 /obj/structure/vampfence/Initialize(mapload)
 	.=..()

@@ -1,13 +1,13 @@
 // BASE AREAS
 
-/area/vtm/sunnycoast
+/area/vtm/santamonica
 	name = "Exterior"
 	outdoors = TRUE
 	icon_state = "sewer"
 	icon = 'modular_darkpack/modules/areas/icons/areas.dmi'
 	zone_type = ZONE_MASQUERADE
 
-/area/vtm/sunnycoast/interior
+/area/vtm/santamonica/interior
 	name = "Interior"
 	icon_state = "interior"
 	ambience_index = AMBIENCE_OFFICE
@@ -18,26 +18,26 @@
 
 // DISTRICTS
 
-/area/vtm/sunnycoast/marina
+/area/vtm/santamonica/marina
 	name = "Marina District"
 	icon_state = "marina"
-	icon = 'modular_darkpack/modules/sunnycoast/icons/areas.dmi'
+	icon = 'modular_darkpack/modules/santamonica/icons/areas.dmi'
 
-/area/vtm/sunnycoast/heritage
+/area/vtm/santamonica/heritage
 	name = "Heritage District"
 	icon_state = "heritage"
-	icon = 'modular_darkpack/modules/sunnycoast/icons/areas.dmi'
+	icon = 'modular_darkpack/modules/santamonica/icons/areas.dmi'
 
-/area/vtm/sunnycoast/heritage/italy
+/area/vtm/santamonica/heritage/italy
 	name = "Heritage District - Little Italy"
 
-/area/vtm/sunnycoast/heritage/china
+/area/vtm/santamonica/heritage/china
 	name = "Heritage District - Chinatown"
 
-/area/vtm/sunnycoast/commerce
+/area/vtm/santamonica/commerce
 	name = "Commerce District"
 	icon_state = "commerce"
-	icon = 'modular_darkpack/modules/sunnycoast/icons/areas.dmi'
+	icon = 'modular_darkpack/modules/santamonica/icons/areas.dmi'
 
 // SHOPS
 
@@ -75,23 +75,23 @@
 
 // MOTELS
 
-/area/vtm/sunnycoast/motel
+/area/vtm/santamonica/motel
 	name = "Coastside Motel - Courtyard"
 	outdoors = TRUE
 	icon_state = "hotel"
 
-/area/vtm/sunnycoast/motel/interior
+/area/vtm/santamonica/motel/interior
 	name = "Coastside Motel"
 	icon_state = "hotel"
 	ambience_index = AMBIENCE_OFFICE
 	outdoors = FALSE
 
-/area/vtm/sunnycoast/anarchmotel
+/area/vtm/santamonica/anarchmotel
 	name = "Old Marina Motel - Courtyard"
 	outdoors = TRUE
 	icon_state = "hotel"
 
-/area/vtm/sunnycoast/anarchmotel/interior
+/area/vtm/santamonica/anarchmotel/interior
 	name = "Old Marina Motel"
 	icon_state = "hotel"
 	ambience_index = AMBIENCE_OFFICE
@@ -114,118 +114,118 @@
 
 // MISC
 
-/area/vtm/sunnycoast/interior/carwash
+/area/vtm/santamonica/interior/carwash
 	name = "Car Wash"
 
-/area/vtm/sunnycoast/interior/citymaint
+/area/vtm/santamonica/interior/citymaint
 	name = "City Maintenance Office"
 
-/area/vtm/sunnycoast/interior/citymaint/yard
+/area/vtm/santamonica/interior/citymaint/yard
 	name = "City Maintenance Yard"
 	outdoors = TRUE
 
-/area/vtm/sunnycoast/interior/carwash
+/area/vtm/santamonica/interior/carwash
 	name = "Car Wash"
 
-/area/vtm/sunnycoast/interior/metro
+/area/vtm/santamonica/interior/metro
 	name = "Metro Station"
 
-/area/vtm/sunnycoast/interior/gambling
+/area/vtm/santamonica/interior/gambling
 	name = "Gambling Den"
 
-/area/vtm/sunnycoast/junkyard
+/area/vtm/santamonica/junkyard
 	name = "Junkyard"
 	outdoors = TRUE
 
-/area/vtm/sunnycoast/interior/tunnels
+/area/vtm/santamonica/interior/tunnels
 	name = "Junkyard Tunnels"
 	zone_type = ZONE_NO_MASQUERADE
 
-/area/vtm/sunnycoast/interior/arcade
+/area/vtm/santamonica/interior/arcade
 	name = "Arcade"
 
-/area/vtm/sunnycoast/interior/selfstorage
+/area/vtm/santamonica/interior/selfstorage
 	name = "Self Storage Units"
 
-/area/vtm/sunnycoast/interior/selfstorage/yard
+/area/vtm/santamonica/interior/selfstorage/yard
 	name = "Self Storage Yard"
 
-/area/vtm/sunnycoast/interior/gym
+/area/vtm/santamonica/interior/gym
 	name = "Gym"
 
-/area/vtm/sunnycoast/interior/blackmarket
+/area/vtm/santamonica/interior/blackmarket
 	name = "Chinatown Underground Market"
 
-/area/vtm/sunnycoast/interior/rednews
+/area/vtm/santamonica/interior/rednews
 	name = "Red News Office"
 
 // STREETS
 
-/area/vtm/sunnycoast/street
+/area/vtm/santamonica/street
 	name = "Street"
 	outdoors = TRUE
 	icon_state = "sewer"
 
-/area/vtm/sunnycoast/street/firstave
+/area/vtm/santamonica/street/firstave
 	name = "1st Avenue - Main"
 
-/area/vtm/sunnycoast/street/firstave/outskirts
+/area/vtm/santamonica/street/firstave/outskirts
 	name = "1st Avenue - City Outskirts"
 
-/area/vtm/sunnycoast/street/thirdave
+/area/vtm/santamonica/street/thirdave
 	name = "3rd Avenue"
 
-/area/vtm/sunnycoast/street/fifthave
+/area/vtm/santamonica/street/fifthave
 	name = "5th Avenue"
 
-/area/vtm/sunnycoast/street/seventhave
+/area/vtm/santamonica/street/seventhave
 	name = "7th Avenue - Waterfront"
 
-/area/vtm/sunnycoast/street/secondst
+/area/vtm/santamonica/street/secondst
 	name = "2nd Street"
 
-/area/vtm/sunnycoast/street/fourthst
+/area/vtm/santamonica/street/fourthst
 	name = "4th Street"
 
-/area/vtm/sunnycoast/street/sixthst
+/area/vtm/santamonica/street/sixthst
 	name = "6th Street"
 
-/area/vtm/sunnycoast/street/eighthst
+/area/vtm/santamonica/street/eighthst
 	name = "8th Street"
 
-/area/vtm/sunnycoast/street/tenthst
+/area/vtm/santamonica/street/tenthst
 	name = "10th Street"
 
 // TUNNELS
 
-/area/vtm/sunnycoast/interior/tunnel
+/area/vtm/santamonica/interior/tunnel
 	name = "Tunnel"
 	ambience_index = AMBIENCE_CITY
 
-/area/vtm/sunnycoast/interior/tunnel/firstave
+/area/vtm/santamonica/interior/tunnel/firstave
 	name = "1st Avenue - Northside Tunnel"
 
-/area/vtm/sunnycoast/interior/tunnel/firstave/south
+/area/vtm/santamonica/interior/tunnel/firstave/south
 	name = "1st Avenue - Southside Tunnel"
 
-/area/vtm/sunnycoast/interior/tunnel/firstave/outskirts
+/area/vtm/santamonica/interior/tunnel/firstave/outskirts
 	name = "1st Avenue - City Outskirts Tunnel"
 
-/area/vtm/sunnycoast/interior/tunnel/railway
+/area/vtm/santamonica/interior/tunnel/railway
 	name = "Railway Tunnel"
 
-/area/vtm/sunnycoast/interior/tunnel/sixthst
+/area/vtm/santamonica/interior/tunnel/sixthst
 	name = "6th Street Tunnel"
 
-/area/vtm/sunnycoast/interior/tunnel/eighthst
+/area/vtm/santamonica/interior/tunnel/eighthst
 	name = "8th Street Tunnel"
 
 // THE FOREST STUFF
 
-/area/vtm/planetgeneration/woodland/sunnycoast
+/area/vtm/planetgeneration/woodland/santamonica
 	name = "Pacific Heights Forest"
 
-/area/vtm/sunnycoast/forest
+/area/vtm/santamonica/forest
 	name = "Pacific Heights Forest"
 	outdoors = TRUE
 	icon_state = "park"
@@ -233,20 +233,20 @@
 	music_index = MUSIC_FOREST
 	zone_type = ZONE_NO_MASQUERADE
 
-/area/vtm/sunnycoast/interior/ranger
+/area/vtm/santamonica/interior/ranger
 	name = "NPS Ranger Station"
 	music_index = MUSIC_FOREST
 
-/area/vtm/sunnycoast/interior/cabin
+/area/vtm/santamonica/interior/cabin
 	name = "Rental Cabin"
 	music_index = MUSIC_FOREST
 
-/area/vtm/sunnycoast/interior/cave
+/area/vtm/santamonica/interior/cave
 	name = "Pacific Heights Forest - Caves"
 	music_index = MUSIC_FOREST
 	sound_environment = SOUND_ENVIRONMENT_CAVE
 
-/area/vtm/sunnycoast/interior/cave/mineshaft
+/area/vtm/santamonica/interior/cave/mineshaft
 	name = "Pacific Heights Forest - Condemned Mineshafts"
 	music_index = MUSIC_CAERN
 	ambience_index = AMBIENCE_NATURE
@@ -254,41 +254,41 @@
 
 // TZIM MANSION BUT LESS BREACHY AND WITH A COURTYARD SUBTYPE
 
-/area/vtm/sunnycoast/interior/oldmansion
+/area/vtm/santamonica/interior/oldmansion
 	name = "Heritage Listed Mansion"
 	icon_state = "old_clan_tzimisce"
 	ambience_index = AMBIENCE_OFFICE
 	music_index = MUSIC_SAFE
 
-/area/vtm/sunnycoast/interior/oldmansion/courtyard
+/area/vtm/santamonica/interior/oldmansion/courtyard
 	name = "Heritage Listed Mansion - Courtyard"
 	outdoors = TRUE
 
 // THE CLUB I HAVENT RENAMED BECAUSE I NEED TO SPRITE A NEW SIGN
 
-/area/vtm/sunnycoast/interior/nightclub
+/area/vtm/santamonica/interior/nightclub
 	name = "DORA Nightclub"
 	icon_state = "strip"
 	fire_controled = TRUE
 	domain = TRUE
 	musictracks = list('modular_darkpack/modules/ambience/sounds/music/strip_club.ogg')
 
-/area/vtm/sunnycoast/interior/nightclub/vip
+/area/vtm/santamonica/interior/nightclub/vip
 	name = "DORA Nightclub - Elysium Tier VIP Area"
 
-/area/vtm/sunnycoast/interior/nightclub/staff
+/area/vtm/santamonica/interior/nightclub/staff
 	name = "DORA Nightclub - Staff Area"
 
 // PARKING GARAGE
 
-/area/vtm/sunnycoast/interior/parking
+/area/vtm/santamonica/interior/parking
 	name = "Parking Garage - Level 0"
 
-/area/vtm/sunnycoast/interior/parking/one
+/area/vtm/santamonica/interior/parking/one
 	name = "Parking Garage - Level 1"
 
-/area/vtm/sunnycoast/interior/parking/two
+/area/vtm/santamonica/interior/parking/two
 	name = "Parking Garage - Level 2"
 
-/area/vtm/sunnycoast/interior/parking/three
+/area/vtm/santamonica/interior/parking/three
 	name = "Parking Garage - Level 3"
