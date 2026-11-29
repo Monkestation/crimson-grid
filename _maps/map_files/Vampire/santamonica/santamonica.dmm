@@ -558,17 +558,14 @@
 /turf/open/floor/plating/roofwalk,
 /area/vtm/santamonica/heritage/china)
 "ajq" = (
-/obj/effect/turf_decal/darkpack/rough{
-	dir = 8
-	},
 /obj/structure/vampfence/corner/rich{
 	dir = 1;
 	icon_state = "fence_end"
 	},
 /obj/structure/vampfence/corner/rich{
-	dir = 2;
 	icon_state = "fence_end"
 	},
+/obj/effect/turf_decal/darkpack/dirt/corner,
 /turf/open/misc/grass/nosmooth,
 /area/vtm/santamonica/interior/oldmansion/courtyard)
 "ajB" = (
@@ -1134,7 +1131,6 @@
 /area/vtm/interior/sewer)
 "aqV" = (
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /obj/structure/table/no_smooth/large/metal/desk,
@@ -2207,8 +2203,7 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters{
-	id = "storage7";
-	dir = 2
+	id = "storage7"
 	},
 /turf/open/floor/plating/grate,
 /area/vtm/santamonica/interior/selfstorage)
@@ -4327,8 +4322,7 @@
 /area/vtm/interior/sewer)
 "bjr" = (
 /obj/machinery/door/poddoor/shutters{
-	id = "SFPDGarage";
-	dir = 2
+	id = "SFPDGarage"
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/police)
@@ -4832,7 +4826,6 @@
 "bsJ" = (
 /obj/effect/turf_decal/siding/wideplating/dark,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /obj/structure/fluff/tv{
@@ -5478,7 +5471,6 @@
 "bCS" = (
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4;
 	pixel_x = -16
 	},
@@ -6143,7 +6135,6 @@
 	dir = 1
 	},
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/wood/smooth,
@@ -7795,6 +7786,19 @@
 /obj/structure/platform/lowwall/painted/window,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/shop/costume_store)
+"cnn" = (
+/obj/effect/turf_decal/darkpack/rough{
+	dir = 8
+	},
+/obj/structure/vampfence/corner/rich{
+	dir = 1;
+	icon_state = "fence_end"
+	},
+/obj/structure/vampfence/corner/rich{
+	icon_state = "fence_end"
+	},
+/turf/open/misc/grass/nosmooth,
+/area/vtm/santamonica/interior/oldmansion/courtyard)
 "cns" = (
 /obj/structure/chair/sofa/booth_seat/left,
 /obj/effect/decal/wallpaper/papers/random{
@@ -9041,7 +9045,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = 12
 	},
 /turf/open/floor/wood/smooth/old,
@@ -9293,7 +9296,6 @@
 	},
 /obj/structure/table/no_smooth/wood,
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /obj/effect/spawner/random/entertainment/cigarette_pack{
@@ -9406,8 +9408,7 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters{
-	id = "storage6";
-	dir = 2
+	id = "storage6"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/grate,
@@ -9771,8 +9772,7 @@
 /area/vtm/santamonica/interior/citymaint/yard)
 "cRH" = (
 /obj/machinery/light/floor/lamppost/sidewalk/chinese{
-	dir = 1;
-	density = 0
+	dir = 1
 	},
 /obj/structure/sign/city/chinese/alt2/directional/east,
 /obj/effect/decal/cleanable/litter,
@@ -10262,7 +10262,6 @@
 "cXy" = (
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4;
 	pixel_x = -16
 	},
@@ -10489,7 +10488,6 @@
 /obj/structure/platform/lowwall/painted,
 /obj/structure/table,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /obj/effect/decal/wallpaper/light/low,
@@ -10688,7 +10686,6 @@
 /obj/structure/platform/lowwall/bar,
 /obj/structure/table/countertop/red,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/city/plating_mono,
@@ -12115,7 +12112,6 @@
 "dzp" = (
 /obj/structure/table/wood/bar,
 /obj/machinery/microwave{
-	pixel_y = 0;
 	icon_state = "mwb";
 	broken = 1
 	},
@@ -12763,11 +12759,9 @@
 /obj/structure/platform/lowwall/market,
 /obj/structure/table/countertop/teal,
 /obj/item/stack/medical/wrap/sticky_tape/duct{
-	pixel_y = 0;
 	pixel_x = -7
 	},
 /obj/item/stack/medical/wrap/sticky_tape/duct{
-	pixel_y = 0;
 	pixel_x = 7
 	},
 /obj/item/stack/medical/wrap/sticky_tape/duct{
@@ -13753,7 +13747,6 @@
 	dir = 8
 	},
 /obj/structure/vampfence/corner/rich{
-	dir = 2;
 	icon_state = "fence_end"
 	},
 /turf/open/misc/grass/nosmooth,
@@ -14621,7 +14614,6 @@
 /obj/structure/railing/wooden_fence,
 /obj/structure/table/no_smooth/wood,
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /turf/open/floor/wood/smooth/old,
@@ -15648,7 +15640,6 @@
 /area/vtm/santamonica/heritage/italy)
 "eyP" = (
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /obj/structure/table/no_smooth/modular_desk/left,
@@ -17902,7 +17893,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = 12
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -18938,7 +18928,6 @@
 	pixel_x = 9
 	},
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /obj/effect/decal/cleanable/ash,
@@ -19946,7 +19935,6 @@
 	},
 /obj/structure/table/no_smooth/wood,
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -20302,7 +20290,6 @@
 	pixel_y = 10
 	},
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -21913,8 +21900,7 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters{
-	id = "storage6";
-	dir = 2
+	id = "storage6"
 	},
 /turf/open/floor/plating/grate,
 /area/vtm/santamonica/interior/selfstorage)
@@ -23367,7 +23353,6 @@
 /area/vtm/outside/park)
 "gLv" = (
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/city/factory,
@@ -24478,7 +24463,6 @@
 /obj/structure/table/wood,
 /obj/structure/platform/lowwall/rich,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /obj/effect/decal/wallpaper/stone/low,
@@ -26552,7 +26536,6 @@
 "hMH" = (
 /obj/structure/table/no_smooth/modular_desk,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/carpet/darkpack/blackgold,
@@ -26705,8 +26688,7 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters{
-	id = "storage8";
-	dir = 2
+	id = "storage8"
 	},
 /turf/open/floor/plating/grate,
 /area/vtm/santamonica/interior/selfstorage)
@@ -28022,7 +28004,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = 12
 	},
 /obj/effect/turf_decal/siding/wood/dark{
@@ -29499,7 +29480,6 @@
 "iHN" = (
 /obj/structure/table/countertop/yellow,
 /obj/machinery/microwave{
-	pixel_y = 0;
 	icon_state = "mwb";
 	broken = 1
 	},
@@ -29546,7 +29526,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = -12
 	},
 /obj/effect/turf_decal/siding/wood/dark{
@@ -30682,7 +30661,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = -12
 	},
 /turf/open/floor/wood/smooth/old,
@@ -33832,7 +33810,6 @@
 	},
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4;
 	pixel_x = -16
 	},
@@ -34414,7 +34391,6 @@
 	dir = 8
 	},
 /obj/structure/gargoyle{
-	dir = 2;
 	pixel_y = -12
 	},
 /obj/effect/decal/cleanable/cobweb/cobweb2,
@@ -34570,7 +34546,6 @@
 	icon_state = "fence_end"
 	},
 /obj/structure/vampfence/corner/rich{
-	dir = 2;
 	icon_state = "fence_end"
 	},
 /turf/open/misc/dirt,
@@ -35311,12 +35286,10 @@
 	pixel_y = 9
 	},
 /obj/item/reagent_containers/cup/glass/drinkingglass{
-	pixel_x = 13;
-	pixel_y = 0
+	pixel_x = 13
 	},
 /obj/item/reagent_containers/cup/glass/drinkingglass{
-	pixel_x = -12;
-	pixel_y = 0
+	pixel_x = -12
 	},
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/shop/diner)
@@ -35403,7 +35376,6 @@
 "kqY" = (
 /obj/structure/table/no_smooth/large/metal/desk,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/city/plating,
@@ -35823,7 +35795,6 @@
 	pixel_y = 6
 	},
 /obj/item/ammo_box/darkpack/c12g/silver{
-	pixel_y = 0;
 	pixel_x = 5
 	},
 /obj/item/ammo_box/darkpack/c12g/silver{
@@ -36103,7 +36074,6 @@
 	pixel_y = 13
 	},
 /obj/item/stack/medical/wrap/sticky_tape/duct{
-	pixel_y = 0;
 	pixel_x = -7
 	},
 /obj/item/gas_can/rand{
@@ -36882,7 +36852,6 @@
 	},
 /obj/effect/decal/shadow,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/wood/smooth/old,
@@ -36923,7 +36892,6 @@
 	dir = 1
 	},
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/iron/dark,
@@ -38734,7 +38702,6 @@
 	pixel_y = 7
 	},
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /turf/open/floor/carpet/darkpack,
@@ -40827,7 +40794,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = -12
 	},
 /obj/effect/turf_decal/siding/wood/dark{
@@ -43974,8 +43940,7 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters{
-	id = "storage5";
-	dir = 2
+	id = "storage5"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/grate,
@@ -44299,9 +44264,7 @@
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/santamonica/heritage)
 "mSJ" = (
-/obj/machinery/light/floor/lamppost/sidewalk/chinese{
-	density = 0
-	},
+/obj/machinery/light/floor/lamppost/sidewalk/chinese,
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/santamonica/heritage/china)
@@ -44853,7 +44816,6 @@
 "nbk" = (
 /obj/structure/platform/lowwall/rich/old,
 /obj/structure/gargoyle{
-	dir = 2;
 	pixel_y = -12
 	},
 /obj/effect/decal/wallpaper/paper/fancy/red/low,
@@ -46117,23 +46079,23 @@
 	pixel_y = 9;
 	pixel_x = -7
 	},
-/obj/item/ammo_box/darkpack/c556/incendiary{
-	pixel_y = -2;
-	pixel_x = 9
-	},
-/obj/item/ammo_box/darkpack/c556/incendiary{
-	pixel_y = -2;
-	pixel_x = 9
-	},
-/obj/item/ammo_box/darkpack/c556/silver{
-	pixel_y = -2;
-	pixel_x = -9
-	},
-/obj/item/ammo_box/darkpack/c556/silver{
-	pixel_y = -2;
-	pixel_x = -9
-	},
 /obj/structure/table,
+/obj/item/ammo_box/darkpack/c762x51mm/incendiary{
+	pixel_x = 9;
+	pixel_y = -2
+	},
+/obj/item/ammo_box/darkpack/c762x51mm/incendiary{
+	pixel_x = 9;
+	pixel_y = -2
+	},
+/obj/item/ammo_box/darkpack/c762x51mm/silver{
+	pixel_x = -9;
+	pixel_y = -2
+	},
+/obj/item/ammo_box/darkpack/c762x51mm/silver{
+	pixel_x = -9;
+	pixel_y = -2
+	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "ntb" = (
@@ -47230,7 +47192,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = 12
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -47323,8 +47284,7 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters{
-	id = "storage7";
-	dir = 2
+	id = "storage7"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/grate,
@@ -50173,9 +50133,7 @@
 /area/vtm/interior/cabdepot)
 "oxD" = (
 /obj/structure/table/countertop/bubway,
-/obj/structure/retail/gummaguts_menu{
-	dir = 2
-	},
+/obj/structure/retail/gummaguts_menu,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/shop/gummaguts)
 "oxF" = (
@@ -50443,7 +50401,6 @@
 /obj/structure/platform/lowwall/rich/old,
 /obj/structure/table/wood,
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /obj/item/binoculars{
@@ -52010,8 +51967,7 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters{
-	id = "storage5";
-	dir = 2
+	id = "storage5"
 	},
 /turf/open/floor/plating/grate,
 /area/vtm/santamonica/interior/selfstorage)
@@ -53851,7 +53807,6 @@
 	pixel_y = 24
 	},
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /obj/item/storage/fancy/cigarettes/cigpack_midori{
@@ -55486,7 +55441,6 @@
 "pZb" = (
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4;
 	pixel_x = -16
 	},
@@ -56169,7 +56123,6 @@
 	},
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4
 	},
 /turf/open/floor/plating/canalplating,
@@ -57150,7 +57103,6 @@
 /obj/structure/table/wood,
 /obj/structure/platform/lowwall/old,
 /obj/machinery/microwave{
-	pixel_y = 0;
 	icon_state = "mwb";
 	broken = 1
 	},
@@ -57225,7 +57177,6 @@
 	pixel_y = -1
 	},
 /obj/item/stack/medical/wrap/sticky_tape/duct{
-	pixel_y = 0;
 	pixel_x = -7
 	},
 /obj/machinery/light/warm/dim/directional/west{
@@ -57342,7 +57293,6 @@
 /area/vtm/santamonica/interior/oldmansion/courtyard)
 "qCh" = (
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /turf/open/floor/carpet/darkpack,
@@ -59398,9 +59348,7 @@
 /turf/open/floor/city/plating,
 /area/vtm/interior/sewer/nosferatu_warren)
 "rkm" = (
-/obj/effect/decal/cleanable/cobweb/cobweb2{
-	pixel_y = 24
-	},
+/obj/effect/decal/cleanable/cobweb/cobweb2,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/wyrm_corrupted)
 "rks" = (
@@ -61284,9 +61232,7 @@
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 8
 	},
-/obj/machinery/light/floor/lamppost/sidewalk/chinese{
-	density = 0
-	},
+/obj/machinery/light/floor/lamppost/sidewalk/chinese,
 /obj/structure/trad{
 	pixel_y = 24
 	},
@@ -61841,7 +61787,6 @@
 /obj/effect/turf_decal/siding/beige,
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4;
 	pixel_x = -16
 	},
@@ -64093,7 +64038,6 @@
 	},
 /obj/structure/table/wood,
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /turf/open/floor/plating/sidewalk/poor,
@@ -64858,13 +64802,11 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = 12
 	},
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = -12
 	},
 /turf/open/floor/stone,
@@ -65845,9 +65787,7 @@
 /turf/open/floor/city/industrial,
 /area/vtm/interior/apartment/fifthave)
 "tcv" = (
-/obj/machinery/light/floor/lamppost/sidewalk/chinese{
-	density = 0
-	},
+/obj/machinery/light/floor/lamppost/sidewalk/chinese,
 /obj/effect/decal/cleanable/trash,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/santamonica/heritage/china)
@@ -66140,8 +66080,7 @@
 /area/vtm/interior/endron_facility)
 "thd" = (
 /obj/structure/chair/sofa/left/brown{
-	color = "#3c5a82";
-	dir = 2
+	color = "#3c5a82"
 	},
 /obj/effect/turf_decal/siding/wood/light{
 	dir = 5
@@ -67433,13 +67372,11 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = 12
 	},
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = -12
 	},
 /turf/open/floor/stone,
@@ -67829,7 +67766,6 @@
 /obj/effect/turf_decal/siding/wood/dark,
 /obj/structure/table/no_smooth/modular_desk,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /obj/machinery/light/directional/north,
@@ -68385,7 +68321,6 @@
 	icon_state = "fence_end"
 	},
 /obj/structure/vampfence/corner/rich{
-	dir = 2;
 	icon_state = "fence_end"
 	},
 /turf/open/misc/grass,
@@ -68687,7 +68622,6 @@
 /obj/structure/table/wood,
 /obj/effect/decal/wallpaper/paper/low,
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /obj/item/maneki_neko{
@@ -69675,7 +69609,6 @@
 "ugd" = (
 /obj/structure/table,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/city/factory,
@@ -70163,7 +70096,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = 12
 	},
 /obj/effect/turf_decal/siding/wood/dark{
@@ -71544,7 +71476,6 @@
 	pixel_x = -3
 	},
 /obj/item/seeds/apple{
-	pixel_y = 0;
 	pixel_x = -3
 	},
 /turf/open/floor/plating/rough,
@@ -72059,7 +71990,6 @@
 "uNp" = (
 /obj/structure/sign/flag/china/directional/north,
 /obj/item/storage/ashtray{
-	pixel_y = 0;
 	pixel_x = -6
 	},
 /turf/open/floor/plating/canalplating,
@@ -73029,10 +72959,9 @@
 	pixel_x = 5
 	},
 /obj/item/clothing/suit/apron/chef{
-	pixel_y = 0;
 	pixel_x = 6;
 	name = "grillmaster's apron";
-	desc = "A gready and well worn apron, it appears to have faded text of the old graphic 'GRILL MASTER'."
+	desc = "A greasy and well worn apron, it appears to have faded text of the old graphic 'GRILL MASTER'."
 	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/santamonica/marina)
@@ -73193,10 +73122,9 @@
 	pixel_x = -8
 	},
 /obj/item/clothing/suit/apron/chef{
-	pixel_y = 0;
 	pixel_x = 6;
 	name = "grillmaster's apron";
-	desc = "A gready and well worn apron, it appears to have faded text of the old graphic 'GRILL MASTER'."
+	desc = "A greasy and well worn apron, it appears to have faded text of the old graphic 'GRILL MASTER'."
 	},
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/santamonica/motel)
@@ -75875,8 +75803,7 @@
 /area/vtm/interior/sewer/nosferatu_town)
 "vSq" = (
 /obj/structure/chair/sofa/right/brown{
-	color = "#3c5a82";
-	dir = 2
+	color = "#3c5a82"
 	},
 /obj/effect/turf_decal/siding/wood/light{
 	dir = 1
@@ -75886,7 +75813,6 @@
 "vSP" = (
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4;
 	pixel_x = -16
 	},
@@ -76199,7 +76125,6 @@
 "vXG" = (
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4
 	},
 /turf/open/floor/wood/smooth/old,
@@ -77373,7 +77298,6 @@
 /obj/effect/turf_decal/siding/wood/dark,
 /obj/structure/table/no_smooth/modular_desk,
 /obj/vampire_computer/box{
-	dir = 2;
 	pixel_y = 7
 	},
 /turf/open/floor/wood/smooth/old,
@@ -77616,8 +77540,7 @@
 /area/vtm/interior/millennium_tower/f2)
 "wsR" = (
 /obj/machinery/light/floor/lamppost/sidewalk/chinese{
-	dir = 1;
-	density = 0
+	dir = 1
 	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/santamonica/heritage/china)
@@ -79738,8 +79661,7 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters{
-	id = "storage8";
-	dir = 2
+	id = "storage8"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/grate,
@@ -80623,7 +80545,6 @@
 /obj/structure/rack/clothing/rand{
 	dir = 1;
 	density = 0;
-	pixel_y = 0;
 	pixel_x = 12
 	},
 /turf/open/floor/wood/smooth/old,
@@ -80935,7 +80856,6 @@
 "xvt" = (
 /obj/effect/decal/carpet{
 	icon_state = "rug_red";
-	pixel_y = 0;
 	dir = 4;
 	pixel_x = -16
 	},
@@ -178788,9 +178708,9 @@ sNZ
 dOZ
 dhS
 xjL
-gws
+iLI
 sNZ
-gws
+qqp
 gws
 tLr
 tLr
@@ -179094,7 +179014,7 @@ dXl
 liB
 liB
 eoG
-ajq
+cnn
 lyH
 sJQ
 liB
