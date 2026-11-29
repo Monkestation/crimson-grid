@@ -5217,7 +5217,6 @@
 /obj/effect/turf_decal/siding/dark/inner_corner{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby/club,
 /turf/open/floor/light/colour_cycle/dancefloor_a,
 /area/vtm/santamonica/interior/nightclub)
 "byU" = (
@@ -6148,6 +6147,9 @@
 	pixel_y = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/camera/autoname/directional/west{
+	network = list("bank")
+	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/santamonica/heritage/italy)
 "bNP" = (
@@ -6566,6 +6568,9 @@
 	},
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
+	},
+/obj/machinery/camera/autoname/directional/east{
+	network = list("bank")
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank)
@@ -9344,6 +9349,15 @@
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/santamonica/marina)
+"cKn" = (
+/obj/structure/hedge,
+/obj/structure/flora/bush/flowers_yw/style_random,
+/obj/machinery/camera/autoname/directional/south{
+	pixel_y = 16;
+	network = list("bank")
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/bianchiBank)
 "cKv" = (
 /turf/open/floor/iron/solarpanel,
 /area/vtm/santamonica/heritage/italy)
@@ -10289,7 +10303,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/techshop)
 "cYk" = (
-/obj/effect/decal/cleanable/blood/trail{
+/obj/effect/decal/cleanable/blood/trail_holder{
 	dir = 6
 	},
 /turf/open/misc/dirt,
@@ -11677,7 +11691,6 @@
 "dtj" = (
 /obj/effect/decal/cleanable/confetti,
 /obj/structure/chair/sofa/left/brown{
-	dir = 2;
 	color = "#6d281e"
 	},
 /obj/structure/sign/painting/library{
@@ -15796,10 +15809,6 @@
 	},
 /turf/open/misc/beach/vamp,
 /area/vtm/santamonica/marina)
-"eAT" = (
-/mob/living/carbon/human/npc/walkby/club,
-/turf/open/floor/plating/granite/black,
-/area/vtm/santamonica/interior/nightclub)
 "eAW" = (
 /obj/effect/turf_decal/darkpack/dirt{
 	dir = 5
@@ -19367,7 +19376,6 @@
 /obj/effect/turf_decal/siding/dark/inner_corner{
 	dir = 1
 	},
-/mob/living/carbon/human/npc/walkby/club,
 /turf/open/floor/light/colour_cycle/dancefloor_a,
 /area/vtm/santamonica/interior/nightclub)
 "fBo" = (
@@ -21519,7 +21527,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "giI" = (
-/obj/effect/decal/cleanable/blood/trail{
+/obj/effect/decal/cleanable/blood/trail_holder{
 	dir = 4
 	},
 /turf/open/misc/dirt,
@@ -23957,6 +23965,9 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/camera/autoname/directional/east{
+	network = list("bank")
+	},
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/santamonica/heritage/italy)
 "gVS" = (
@@ -24946,12 +24957,9 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 1
 	},
-/obj/machinery/computer/security{
-	icon_keyboard = null;
-	icon_screen = "library";
-	icon_state = "oldcomp";
-	pixel_y = 8;
-	dir = 4
+/obj/vampire_computer/box{
+	dir = 4;
+	pixel_y = 7
 	},
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f3)
@@ -26095,6 +26103,16 @@
 /obj/effect/turf_decal/bordur/corner,
 /turf/open/floor/plating/rough,
 /area/vtm/santamonica/marina)
+"hEy" = (
+/obj/effect/turf_decal/siding/wood/dark{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/camera/autoname/directional/east{
+	network = list("bank")
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/bianchiBank)
 "hEB" = (
 /obj/structure/vampipe{
 	icon_state = "piping32"
@@ -28816,6 +28834,15 @@
 /obj/structure/rack/clothing_hanger/rand,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/sewer/nosferatu_warren)
+"ivJ" = (
+/obj/structure/hedge,
+/obj/structure/flora/bush/flowers_pp/style_random,
+/obj/machinery/camera/autoname/directional/south{
+	pixel_y = 16;
+	network = list("bank")
+	},
+/turf/open/floor/plating/sidewalkalt,
+/area/vtm/santamonica/heritage/italy)
 "ivL" = (
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 4
@@ -30845,9 +30872,7 @@
 /area/vtm/santamonica/heritage/italy)
 "jcC" = (
 /obj/structure/table/countertop/bacotell,
-/obj/machinery/chem_dispenser/drinks{
-	dir = 2
-	},
+/obj/machinery/chem_dispenser/drinks,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/city/gummaguts,
@@ -32312,6 +32337,16 @@
 /obj/effect/decal/wallpaper/trim,
 /turf/closed/wall/vampwall/market,
 /area/vtm/interior/bianchiBank)
+"jwp" = (
+/obj/effect/turf_decal/bordur{
+	dir = 1
+	},
+/obj/machinery/camera/autoname/directional/north{
+	pixel_y = 24;
+	network = list("bank")
+	},
+/turf/open/floor/plating/sidewalk/old,
+/area/vtm/santamonica/heritage/italy)
 "jwq" = (
 /obj/structure/table/countertop/green,
 /obj/item/kirbyplants/darkpack/random{
@@ -34570,7 +34605,8 @@
 	icon_screen = "library";
 	icon_state = "oldcomp";
 	pixel_y = 8;
-	dir = 8
+	dir = 8;
+	network = list("bank")
 	},
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 6
@@ -36300,6 +36336,10 @@
 	dir = 5
 	},
 /obj/machinery/light/small/directional/north,
+/obj/machinery/camera/autoname/directional/north{
+	pixel_y = 24;
+	network = list("bank")
+	},
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/bianchiBank)
 "kDY" = (
@@ -36613,6 +36653,10 @@
 /obj/item/stack/dollar/thousand,
 /obj/item/stack/dollar/thousand,
 /obj/structure/safe,
+/obj/machinery/camera/autoname/directional/north{
+	pixel_y = 24;
+	network = list("bank")
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank)
 "kJI" = (
@@ -37517,13 +37561,10 @@
 /area/vtm/interior/endron_facility)
 "kWW" = (
 /obj/structure/table/no_smooth/modular_desk,
-/obj/machinery/computer/security{
-	icon_keyboard = null;
-	icon_screen = "library";
-	icon_state = "oldcomp";
-	pixel_y = 8
-	},
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/vampire_computer/box{
+	pixel_y = 7
+	},
 /turf/open/floor/concrete/slab_4,
 /area/vtm/santamonica/interior/parking/one)
 "kXa" = (
@@ -44438,9 +44479,6 @@
 /obj/structure/table/countertop/bacotell,
 /obj/item/kitchen/tongs,
 /obj/item/knife,
-/obj/item/kitchen/spoon/soup_ladle{
-	pixel_x = 7
-	},
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/shop/diner)
@@ -47916,6 +47954,10 @@
 	pixel_y = 16;
 	pixel_x = 16
 	},
+/obj/machinery/camera/autoname/directional/south{
+	pixel_y = 16;
+	network = list("bank")
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank)
 "nRg" = (
@@ -48241,6 +48283,9 @@
 /obj/structure/hedge,
 /obj/structure/flora/bush/flowers_yw/style_random,
 /obj/effect/turf_decal/siding/grey/inner_corner,
+/obj/machinery/camera/autoname/directional/west{
+	network = list("bank")
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank)
 "nVp" = (
@@ -48741,11 +48786,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/concrete/reinforced,
 /area/vtm/santamonica/interior/parking)
-"ocw" = (
-/mob/living/carbon/human/npc/walkby/club,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plating/granite/black,
-/area/vtm/santamonica/interior/nightclub)
 "ocF" = (
 /obj/structure/platform/lowwall/painted/window,
 /obj/effect/decal/wallpaper/paint/yellow/low,
@@ -52993,6 +53033,9 @@
 	pixel_x = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/camera/autoname/directional/east{
+	network = list("bank")
+	},
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/bianchiBank)
 "pnS" = (
@@ -54320,7 +54363,6 @@
 /turf/open/misc/grass/nosmooth,
 /area/vtm/santamonica/forest)
 "pHm" = (
-/mob/living/carbon/human/npc/walkby/club,
 /turf/open/floor/light/colour_cycle/dancefloor_b,
 /area/vtm/santamonica/interior/nightclub)
 "pHG" = (
@@ -56966,13 +57008,6 @@
 /obj/structure/railing/wooden_fence,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/library)
-"qwX" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 4
-	},
-/mob/living/carbon/human/npc/walkby/club,
-/turf/open/floor/light/colour_cycle/dancefloor_b,
-/area/vtm/santamonica/interior/nightclub)
 "qwZ" = (
 /obj/structure/fence{
 	dir = 4
@@ -58610,6 +58645,10 @@
 	dir = 4
 	},
 /obj/structure/flora/bush/flowers_yw/style_random,
+/obj/machinery/camera/autoname/directional/south{
+	pixel_y = 16;
+	network = list("bank")
+	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/bianchiBank)
 "qYG" = (
@@ -59990,7 +60029,7 @@
 /turf/open/floor/plating/rough,
 /area/vtm/outside/pacificheights/forest)
 "rvr" = (
-/obj/effect/decal/cleanable/blood/trail{
+/obj/effect/decal/cleanable/blood/trail_holder{
 	dir = 9
 	},
 /turf/open/misc/dirt,
@@ -60710,12 +60749,9 @@
 /area/vtm/interior/apartment)
 "rFf" = (
 /obj/structure/table,
-/obj/machinery/computer/security{
-	icon_keyboard = null;
-	icon_screen = "library";
-	icon_state = "oldcomp";
-	pixel_y = 8;
-	dir = 8
+/obj/vampire_computer/box{
+	dir = 8;
+	pixel_y = 7
 	},
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f3)
@@ -68299,6 +68335,10 @@
 /area/vtm/interior/chantry/basement)
 "tMb" = (
 /obj/machinery/light/warm/directional/south,
+/obj/machinery/camera/autoname/directional/south{
+	pixel_y = 16;
+	network = list("bank")
+	},
 /turf/open/openspace,
 /area/vtm/interior/bianchiBank)
 "tMc" = (
@@ -71172,7 +71212,6 @@
 /obj/machinery/light/red/directional/east{
 	pixel_y = 16
 	},
-/mob/living/carbon/human/npc/walkby/club,
 /turf/open/floor/plating/granite/black,
 /area/vtm/santamonica/interior/nightclub)
 "uDo" = (
@@ -73040,11 +73079,6 @@
 	},
 /turf/open/floor/plating/rough/cave,
 /area/vtm/santamonica/interior/cave/mineshaft)
-"vdT" = (
-/obj/fake_platform/stone/double,
-/mob/living/carbon/human/npc/walkby/club,
-/turf/open/floor/plating/granite/black,
-/area/vtm/santamonica/interior/nightclub)
 "vdU" = (
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f4)
@@ -73417,13 +73451,6 @@
 /obj/effect/landmark/start/darkpack/pentex/executive,
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/endron_facility)
-"viG" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 4
-	},
-/mob/living/carbon/human/npc/walkby/club,
-/turf/open/floor/light/colour_cycle/dancefloor_a,
-/area/vtm/santamonica/interior/nightclub)
 "viL" = (
 /obj/effect/turf_decal/siding/beige,
 /obj/effect/decal/pallet,
@@ -79342,7 +79369,6 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
 	},
-/mob/living/carbon/human/npc/walkby/club,
 /turf/open/floor/light/colour_cycle/dancefloor_a,
 /area/vtm/santamonica/interior/nightclub)
 "wYP" = (
@@ -97407,9 +97433,9 @@ fTD
 ilc
 vcM
 wdL
-eAT
 wdL
-ocw
+wdL
+mOY
 jkX
 wdL
 mOY
@@ -97870,8 +97896,8 @@ vPT
 cCf
 byP
 ita
-viG
-qwX
+qcr
+ita
 qcr
 vlh
 wdL
@@ -98021,9 +98047,9 @@ hAc
 pmC
 fTD
 oFQ
-vdT
+cCf
 wdL
-eAT
+wdL
 wdL
 mOY
 uDl
@@ -112794,7 +112820,7 @@ pLb
 qKc
 gWw
 yex
-dTl
+cKn
 laQ
 peS
 wPO
@@ -113094,7 +113120,7 @@ kzQ
 qNi
 qNi
 qNi
-urX
+ivJ
 lOV
 esr
 kfe
@@ -113566,7 +113592,7 @@ xzu
 bjn
 kqH
 laQ
-peS
+jwp
 wPO
 hNZ
 brr
@@ -136202,7 +136228,7 @@ peF
 lOV
 mkU
 xzu
-tBW
+hEy
 oOL
 laQ
 pBY
