@@ -643,7 +643,7 @@
 	dir = 1
 	},
 /obj/machinery/light/small/directional/north,
-/obj/structure/sign/city/police_department/directional/north,
+/obj/structure/sign/city/police_department/santamonica/directional/north,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/sunnycoast/anarchmotel)
 "aky" = (
@@ -1990,6 +1990,9 @@
 /obj/effect/turf_decal/siding/wood/dark/corner,
 /obj/machinery/camera/autoname/directional/north{
 	pixel_y = 24
+	},
+/obj/structure/sign/city/police_department/santamonica/directional/north{
+	pixel_x = -9
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
@@ -3527,6 +3530,17 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
+"aYP" = (
+/obj/effect/decal/wallpaper/stone/low{
+	pixel_y = 24
+	},
+/obj/effect/decal/shadow,
+/obj/effect/turf_decal/asphalt,
+/obj/structure/sign/city/police_department/santamonica/directional/north{
+	icon_state = "police3"
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/sunnycoast/marina)
 "aYT" = (
 /obj/effect/decal/wallpaper/stone/low{
 	pixel_y = 24
@@ -9190,7 +9204,7 @@
 /turf/open/misc/dirt,
 /area/vtm/sunnycoast/forest)
 "cIA" = (
-/obj/darkpack_car/police{
+/obj/darkpack_car/police/santamonica{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/gasoline,
@@ -16713,7 +16727,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/apartment/italy)
 "eOy" = (
-/obj/darkpack_car/police{
+/obj/darkpack_car/police/santamonica{
 	dir = 5
 	},
 /turf/open/floor/plating/asphalt,
@@ -24982,7 +24996,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/asphalt,
-/obj/darkpack_car/police{
+/obj/darkpack_car/police/santamonica{
 	dir = 1
 	},
 /turf/open/floor/plating/asphalt,
@@ -26320,6 +26334,9 @@
 	},
 /obj/effect/decal/shadow,
 /obj/effect/decal/cleanable/trash/big,
+/obj/structure/sign/city/police_department/santamonica/directional/north{
+	icon_state = "police2"
+	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/sunnycoast/marina)
 "hIe" = (
@@ -29153,7 +29170,7 @@
 /obj/effect/turf_decal/asphaltline/alt/offset{
 	dir = 4
 	},
-/obj/darkpack_car/police{
+/obj/darkpack_car/police/santamonica{
 	dir = 1
 	},
 /turf/open/floor/plating/asphalt,
@@ -33176,6 +33193,7 @@
 /obj/structure/railing/corner/end/flip{
 	dir = 8
 	},
+/obj/structure/sign/city/police_department/santamonica/directional/north,
 /turf/open/floor/plating/asphalt,
 /area/vtm/sunnycoast/marina)
 "jJD" = (
@@ -44186,6 +44204,9 @@
 "mRl" = (
 /obj/machinery/light/warm/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/sign/city/police_department/santamonica/directional/north{
+	icon_state = "police4"
+	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/police)
 "mRm" = (
@@ -55640,6 +55661,14 @@
 /obj/machinery/sprinkler,
 /turf/open/floor/city/plating_mono,
 /area/vtm/sunnycoast/interior/rednews)
+"qbK" = (
+/mob/living/carbon/human/npc/illegal,
+/obj/structure/chair/office/darkpack/green{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/mob_buckler,
+/turf/open/floor/plating/canalplating,
+/area/vtm/interior/sewer)
 "qbL" = (
 /turf/open/floor/city/factory,
 /area/vtm/interior/endron_facility)
@@ -56893,7 +56922,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/structure/sign/city/police_department/directional/north{
+/obj/structure/sign/city/police_department/santamonica/directional/north{
 	icon_state = "police2"
 	},
 /turf/open/floor/plating/sidewalk,
@@ -60576,6 +60605,12 @@
 	},
 /turf/open/floor/stone,
 /area/vtm/graveyard)
+"rCu" = (
+/obj/structure/sign/city/police_department/santamonica/directional/north{
+	icon_state = "police2"
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/interior/police)
 "rCz" = (
 /obj/effect/landmark/npcactivity,
 /turf/open/floor/plating/sidewalk/rich,
@@ -61311,7 +61346,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/structure/sign/city/police_department/directional/north{
+/obj/structure/sign/city/police_department/santamonica/directional/north{
 	icon_state = "police3"
 	},
 /turf/open/floor/plating/sidewalk,
@@ -61931,8 +61966,12 @@
 /turf/open/floor/plating/asphalt,
 /area/vtm/sunnycoast/street/thirdave)
 "rYp" = (
-/obj/vampire_computer/box{
-	dir = 2;
+/obj/machinery/computer/security{
+	desc = "Used to access the various cameras in the city.";
+	icon_state = "oldcomp";
+	icon_keyboard = null;
+	icon_screen = null;
+	density = 0;
 	pixel_y = 7
 	},
 /obj/effect/turf_decal/siding/wood/dark,
@@ -66669,6 +66708,13 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/sunnycoast/heritage/china)
+"tpa" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/sign/city/police_department/santamonica/directional/north{
+	icon_state = "police3"
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/interior/police)
 "tpe" = (
 /obj/structure/chair/stool/bar/darkpack/red,
 /turf/open/floor/plating/granite/black,
@@ -71475,7 +71521,6 @@
 	pixel_y = 29;
 	pin = null
 	},
-/obj/item/screwdriver,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/sunnycoast/interior/blackmarket)
 "uHM" = (
@@ -72011,6 +72056,14 @@
 /obj/effect/realistic_fog/dense/strong,
 /turf/open/floor/plating/rough,
 /area/vtm/sunnycoast/interior/cave/mineshaft)
+"uNp" = (
+/obj/structure/sign/flag/china/directional/north,
+/obj/item/storage/ashtray{
+	pixel_y = 0;
+	pixel_x = -6
+	},
+/turf/open/floor/plating/canalplating,
+/area/vtm/interior/sewer)
 "uNq" = (
 /obj/effect/decal/wallpaper/stone/low,
 /turf/closed/wall/vampwall/wood,
@@ -73306,6 +73359,9 @@
 /obj/machinery/camera/autoname/directional/north{
 	pixel_y = 24
 	},
+/obj/structure/sign/city/police_department/santamonica/directional/north{
+	icon_state = "police4"
+	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/sunnycoast/marina)
 "vho" = (
@@ -74561,18 +74617,10 @@
 /obj/item/clothing/head/cone,
 /obj/item/clothing/head/cone,
 /obj/item/stack/marker_beacon/thirty,
-/obj/item/clothing/suit/vampire/coat/police{
-	name = "reflective raincoat"
-	},
-/obj/item/clothing/suit/vampire/coat/police{
-	name = "reflective raincoat"
-	},
-/obj/item/clothing/suit/vampire/coat/police{
-	name = "reflective raincoat"
-	},
-/obj/item/clothing/suit/vampire/coat/police{
-	name = "reflective raincoat"
-	},
+/obj/item/clothing/suit/vampire/coat/police,
+/obj/item/clothing/suit/vampire/coat/police,
+/obj/item/clothing/suit/vampire/coat/police,
+/obj/item/clothing/suit/vampire/coat/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police)
 "vyK" = (
@@ -75118,7 +75166,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/apartment)
 "vHm" = (
-/obj/darkpack_car/police,
+/obj/darkpack_car/police/santamonica,
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/police)
 "vHt" = (
@@ -78302,6 +78350,15 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/sunnycoast/commerce)
+"wFA" = (
+/obj/structure/table/no_smooth/large/wood/desk/alt{
+	dir = 8
+	},
+/obj/structure/retail/triad{
+	dir = 4
+	},
+/turf/open/floor/plating/canalplating,
+/area/vtm/interior/sewer)
 "wFI" = (
 /obj/structure/hedge,
 /turf/open/floor/wood/smooth/old,
@@ -83117,7 +83174,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/structure/sign/city/police_department/directional/north{
+/obj/structure/sign/city/police_department/santamonica/directional/north{
 	icon_state = "police4"
 	},
 /turf/open/floor/plating/sidewalk,
@@ -84325,7 +84382,7 @@ rPH
 vwv
 mxK
 uLG
-whS
+nhY
 gtU
 mJS
 mxK
@@ -84481,7 +84538,7 @@ mxK
 kuC
 kuC
 kuC
-kuC
+clg
 mxK
 tpW
 tpW
@@ -84788,8 +84845,8 @@ fDR
 mxK
 kuC
 kuC
+kuC
 fVb
-clg
 mxK
 tpW
 tpW
@@ -84940,9 +84997,9 @@ tqM
 kuC
 kuC
 mxK
-nhY
+uNp
+wFA
 whS
-gtU
 bcX
 mxK
 tpW
@@ -85094,9 +85151,9 @@ kuC
 mpj
 mxK
 mxK
-mJS
+qbK
 whS
-gtU
+whS
 mJS
 mxK
 tpW
@@ -108515,7 +108572,7 @@ hNZ
 hCh
 nCn
 fRH
-cOx
+rCu
 cOx
 cOx
 cOx
@@ -108669,7 +108726,7 @@ hNZ
 eTg
 hZo
 fRH
-alT
+tpa
 vHm
 sQm
 vHm
@@ -108683,7 +108740,7 @@ lUN
 iLs
 nRq
 fRH
-nnM
+aYP
 top
 top
 vzN
@@ -109600,7 +109657,7 @@ nRq
 fZQ
 kWm
 hqZ
-qLv
+iiL
 rOg
 iLs
 ntJ
@@ -109754,7 +109811,7 @@ nRq
 eLI
 gcU
 kWm
-qLv
+iiL
 bDk
 iLs
 iLs
@@ -109908,7 +109965,7 @@ nRq
 pPp
 sqT
 kWm
-qLv
+iiL
 rYp
 ePu
 brk
