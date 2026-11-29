@@ -1734,6 +1734,11 @@
 	dir = 8
 	},
 /area/vtm/interior/endron_facility/restricted)
+"azo" = (
+/obj/effect/turf_decal/siding/grey/end,
+/obj/machinery/telecomms/processor/darkpack/camarilla,
+/turf/open/floor/circuit,
+/area/vtm/interior/sewer/nosferatu_warren)
 "azw" = (
 /turf/open/water/vamp_sewer,
 /area/vtm/interior/sabbat_lair)
@@ -3332,6 +3337,7 @@
 /obj/item/stock_parts/power_store/cell/high,
 /obj/item/stock_parts/power_store/cell/high,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/coclock,
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/clinic)
 "aWt" = (
@@ -5712,6 +5718,7 @@
 /obj/structure/vampipe{
 	icon_state = "piping35"
 	},
+/obj/machinery/telecomms/allinone/anarch,
 /turf/open/floor/circuit,
 /area/vtm/interior/sewer/nosferatu_warren)
 "bGH" = (
@@ -9198,6 +9205,7 @@
 /obj/effect/turf_decal/siding/grey/end{
 	dir = 1
 	},
+/obj/machinery/telecomms/bus/darkpack/clinic,
 /turf/open/floor/circuit,
 /area/vtm/interior/sewer/nosferatu_warren)
 "cIK" = (
@@ -13857,6 +13865,7 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
+/obj/machinery/telecomms/processor/darkpack/police,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/police)
 "dYZ" = (
@@ -20589,7 +20598,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/cobweb,
-/obj/machinery/telecomms/allinone/public,
+/obj/machinery/telecomms/allinone/police,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/police)
 "fSR" = (
@@ -31373,6 +31382,7 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
+/obj/machinery/telecomms/bus/darkpack/police,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/police)
 "jkH" = (
@@ -32573,6 +32583,7 @@
 /area/vtm/interior/shop/flower_shop)
 "jzU" = (
 /obj/effect/turf_decal/siding/grey/end,
+/obj/machinery/telecomms/processor/darkpack/clinic,
 /turf/open/floor/circuit,
 /area/vtm/interior/sewer/nosferatu_warren)
 "jzW" = (
@@ -37452,12 +37463,7 @@
 "kVY" = (
 /obj/effect/turf_decal/trimline/dark_green/filled/warning,
 /obj/effect/turf_decal/siding/dark,
-/obj/structure/filingcabinet{
-	pixel_x = -6
-	},
-/obj/structure/filingcabinet{
-	pixel_x = 7
-	},
+/obj/machinery/telecomms/allinone/endron,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/endron_facility/restricted)
 "kWl" = (
@@ -37802,14 +37808,6 @@
 /area/vtm/interior/millennium_tower/f3)
 "laD" = (
 /obj/structure/table,
-/obj/item/cane/crutch{
-	pixel_y = 3
-	},
-/obj/item/cane/crutch{
-	pixel_y = 3
-	},
-/obj/item/cane/white,
-/obj/item/cane/white,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/city/clinic,
 /area/vtm/interior/clinic)
@@ -43834,6 +43832,8 @@
 /obj/item/storage/medkit/darkpack/advanced,
 /obj/item/storage/medkit/darkpack/advanced,
 /obj/item/storage/medkit/darkpack/advanced,
+/obj/item/cane/white,
+/obj/item/cane/white,
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/clinic)
 "mMl" = (
@@ -52232,6 +52232,10 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/city/circled/large,
 /area/vtm/interior/shop/bubway)
+"pcH" = (
+/obj/effect/decal/wallpaper/blue,
+/turf/closed/wall/vampwall/painted,
+/area/vtm/interior/clinic)
 "pcJ" = (
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
@@ -56499,6 +56503,7 @@
 /obj/structure/vampipe{
 	icon_state = "piping35"
 	},
+/obj/machinery/telecomms/processor/darkpack/anarch,
 /turf/open/floor/circuit,
 /area/vtm/interior/sewer/nosferatu_warren)
 "qpd" = (
@@ -58638,6 +58643,7 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
+/obj/machinery/telecomms/allinone/clinic,
 /turf/open/floor/circuit,
 /area/vtm/interior/sewer/nosferatu_warren)
 "qYW" = (
@@ -59422,6 +59428,7 @@
 /obj/structure/vampipe{
 	icon_state = "piping41"
 	},
+/obj/machinery/telecomms/allinone/camarilla,
 /turf/open/floor/circuit,
 /area/vtm/interior/sewer/nosferatu_warren)
 "rlF" = (
@@ -60819,6 +60826,10 @@
 "rFL" = (
 /turf/open/floor/iron/solarpanel,
 /area/vtm/sunnycoast/marina)
+"rFN" = (
+/obj/effect/decal/wallpaper/light/low,
+/turf/closed/wall/vampwall/painted,
+/area/vtm/interior/clinic)
 "rFO" = (
 /obj/structure/chair/stool/bar/darkpack/red,
 /obj/effect/turf_decal/siding/wood/dark,
@@ -61598,6 +61609,16 @@
 /obj/effect/landmark/navigate_destination,
 /turf/open/floor/plating/concrete,
 /area/vtm/sunnycoast/interior/citymaint)
+"rTg" = (
+/obj/effect/turf_decal/siding/grey/end{
+	dir = 1
+	},
+/obj/structure/vampipe{
+	icon_state = "piping35"
+	},
+/obj/machinery/telecomms/bus/darkpack/anarch,
+/turf/open/floor/circuit,
+/area/vtm/interior/sewer/nosferatu_warren)
 "rTo" = (
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/plating/sidewalk/poor,
@@ -74903,12 +74924,10 @@
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f2)
 "vEc" = (
-/obj/structure/table,
-/obj/structure/coclock,
-/obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/radio_tranceiver/clinic{
 	pixel_y = 6
 	},
+/obj/structure/table,
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/clinic)
 "vEr" = (
@@ -77454,6 +77473,7 @@
 /obj/structure/vampipe{
 	icon_state = "piping35"
 	},
+/obj/machinery/telecomms/bus/darkpack/camarilla,
 /turf/open/floor/circuit,
 /area/vtm/interior/sewer/nosferatu_warren)
 "wqW" = (
@@ -79616,6 +79636,12 @@
 /obj/item/storage/medkit/darkpack/burn,
 /obj/item/storage/medkit/darkpack/burn,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/item/cane/crutch{
+	pixel_y = 3
+	},
+/obj/item/cane/crutch{
+	pixel_y = 3
+	},
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/clinic)
 "xdf" = (
@@ -90954,7 +90980,7 @@ bEN
 bEN
 bEN
 bEN
-hTd
+vGu
 jTl
 mtC
 imd
@@ -91743,12 +91769,12 @@ jYL
 mZb
 qXu
 hUy
-wqT
+rTg
 bGF
 qoZ
 wqT
 rlq
-jzU
+azo
 mfn
 gAd
 "}
@@ -146472,11 +146498,11 @@ skl
 skl
 omR
 omR
-dXi
+rFN
 ezq
 sCn
 sCn
-dXi
+rFN
 ezq
 sCn
 sCn
@@ -146484,7 +146510,7 @@ hwK
 hwK
 hwK
 hwK
-dXi
+pcH
 sgg
 eFD
 qPB
@@ -146626,15 +146652,15 @@ skl
 skl
 omR
 omR
-dXi
+rFN
 lfn
 sCn
 sCn
-dXi
+rFN
 lfn
 sCn
 sCn
-dXi
+pcH
 fmg
 nwp
 ycI
@@ -146780,15 +146806,15 @@ skl
 skl
 omR
 omR
-dXi
+rFN
 bli
 fBZ
 reT
-dXi
+rFN
 bli
 fBZ
 reT
-dXi
+pcH
 nOz
 mSZ
 kXY
@@ -146934,15 +146960,15 @@ skl
 skl
 omR
 omR
-dXi
+rFN
 fKC
 mXL
 lFq
-dXi
+rFN
 fKC
 mXL
 lFq
-dXi
+pcH
 dhs
 iaS
 apj
