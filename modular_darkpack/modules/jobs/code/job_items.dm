@@ -399,8 +399,6 @@
 	name = "lead park ranger lanyard"
 	desc = "These are your woods and your lands. Keep them safe."
 
-	title_if_lastname_only = "Lead Ranger"
-
 /obj/item/card/park_ranger/guide
 	name = "park guide lanyard"
 	desc = "Remember, dire wolves arent real, as far as you tell people."
