@@ -17,6 +17,7 @@
 /turf/open/floor/plating/canal/Initialize(mapload)
 	. = ..()
 	icon_state = "canal[rand(1, 3)]"
+	base_icon_state = icon_state
 
 /turf/open/floor/plating/canalplating
 	name = "plating"
@@ -38,11 +39,13 @@
 /turf/open/floor/plating/canalplating/Initialize(mapload)
 	. = ..()
 	icon_state = "canal_plating[rand(1, 4)]"
+	base_icon_state = icon_state
 
 /turf/open/water/vamp_sewer
 	name = "sewage"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "shit"
+	base_icon_state = "shit"
 	fishing_datum = /datum/fish_source/sewer
 
 /turf/open/water/vamp_sewer/Initialize(mapload)
@@ -52,3 +55,4 @@
 
 /turf/open/water/vamp_sewer/border
 	icon_state = "shit_border"
+	base_icon_state = "shit_border"

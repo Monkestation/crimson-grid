@@ -5,29 +5,35 @@
 /turf/open/floor/city/plating
 	name = "plating"
 	icon_state = "plating"
+	base_icon_state = "plating"
 	footstep = FOOTSTEP_PLATING
 
 /turf/open/floor/city/plating_mono
 	name = "plating"
 	icon_state = "plating-mono"
+	base_icon_state = "plating-mono"
 	footstep = FOOTSTEP_PLATING
 
 /turf/open/floor/city/plating_stone
 	name = "plating"
 	icon_state = "plating-stone"
+	base_icon_state = "plating-stone"
 
 /turf/open/floor/city/toilet
 	name = "plating"
 	icon_state = "toilet1"
+	base_icon_state = "toilet1"
 
 /turf/open/floor/city/toilet/Initialize(mapload)
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "toilet[rand(1, 9)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/toilet/large
 	name = "plating"
 	icon_state = "toilet_large1"
+	base_icon_state = "toilet_large1"
 
 /turf/open/floor/city/toilet/large/Initialize(mapload)
 	. = ..()
@@ -37,55 +43,67 @@
 /turf/open/floor/city/clinic
 	name = "plating"
 	icon_state = "clinic1"
+	base_icon_state = "clinic1"
 
 /turf/open/floor/city/clinic/Initialize(mapload)
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "clinic[rand(1, 9)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/factory
 	name = "plating"
 	icon_state = "factory1"
+	base_icon_state = "factory1"
 
 /turf/open/floor/city/factory/Initialize(mapload)
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "factory[rand(1, 9)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/industrial
 	name = "plating"
 	icon_state = "industrial1"
+	base_icon_state = "industrial1"
 
 /turf/open/floor/city/industrial/Initialize(mapload)
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "industrial[rand(1, 9)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/industrial/large
 	name = "plating"
 	icon_state = "industrial_large1"
+	base_icon_state = "industrial_large1"
 
 /turf/open/floor/city/industrial/large/Initialize(mapload)
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "industrial_large[rand(1, 9)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/circled
 	name = "fancy plating"
 	icon_state = "circle1"
+	base_icon_state = "circle1"
 
 /turf/open/floor/city/circled/Initialize(mapload)
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "circle[rand(1, 8)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/circled/large
 	name = "fancy plating"
 	icon_state = "circle_large"
+	base_icon_state = "circle_large"
 
 /turf/open/floor/city/church
 	name = "fancy plating"
 	icon_state = "church1"
+	base_icon_state = "church1"
 	footstep = FOOTSTEP_PARKET
 	barefootstep = FOOTSTEP_PARKET
 
@@ -93,10 +111,12 @@
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "church[rand(1, 4)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/saint
 	name = "fancy plating"
 	icon_state = "saint1"
+	base_icon_state = "saint1"
 	footstep = FOOTSTEP_PARKET
 	barefootstep = FOOTSTEP_PARKET
 
@@ -104,6 +124,7 @@
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "saint[rand(1, 2)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/bacotell
 	name = "plating"
@@ -114,6 +135,7 @@
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "[base_icon_state][rand(1, 4)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/gummaguts
 	name = "plating"
@@ -124,6 +146,7 @@
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "[base_icon_state][rand(1, 4)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/iron/stairs/black
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
