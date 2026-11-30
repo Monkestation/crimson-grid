@@ -40585,6 +40585,7 @@
 /area/vtm/interior/wyld/caern/internal)
 "iXe" = (
 /obj/structure/extinguisher_cabinet/directional/west,
+/mob/living/carbon/human/npc/bouncer/endron,
 /turf/open/floor/wood/old,
 /area/vtm/interior/endron_facility)
 "iXj" = (
@@ -43909,6 +43910,9 @@
 /obj/effect/mapping_helpers/door/lock_difficulty/seven,
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
 /obj/effect/mapping_helpers/door/lock,
+/obj/effect/vip_barrier/endron/endron_2{
+	dir = 4
+	},
 /turf/open/floor/city/plating,
 /area/vtm/interior/endron_facility)
 "jGP" = (
@@ -44365,23 +44369,6 @@
 /obj/effect/landmark/start/darkpack/citizen/citizen,
 /turf/open/floor/carpet/darkpack/hotel,
 /area/vtm/interior/hotel)
-"jLT" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
-	},
-/obj/structure/vampdoor/wood{
-	dir = 4
-	},
-/obj/effect/vip_barrier/endron{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/bash_difficulty/six,
-/obj/effect/mapping_helpers/door/lock_difficulty/seven,
-/obj/effect/mapping_helpers/door/access/pentex,
-/obj/effect/landmark/npcwall,
-/turf/open/floor/wood/old,
-/area/vtm/interior/endron_facility)
 "jLW" = (
 /obj/structure/flora/rock/pile/darkpack,
 /obj/structure/vampfence/rich,
@@ -76537,10 +76524,6 @@
 /obj/machinery/light/cold/directional/east,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/clinic/haven)
-"qJP" = (
-/mob/living/carbon/human/npc/bouncer/endron,
-/turf/open/floor/wood/smooth,
-/area/vtm/interior/endron_facility)
 "qJR" = (
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/plating/rough/cave,
@@ -83159,9 +83142,6 @@
 /obj/effect/mapping_helpers/door/lock_difficulty/seven,
 /obj/effect/mapping_helpers/door/access/pentex,
 /obj/effect/landmark/npcwall,
-/obj/effect/vip_barrier/endron/endron_2{
-	dir = 4
-	},
 /turf/open/floor/wood/old,
 /area/vtm/interior/endron_facility)
 "sel" = (
@@ -83857,7 +83837,7 @@
 	density = 0;
 	color = "#BBBBBB"
 	},
-/area/vtm/outside/forest)
+/area/vtm/interior/wyld/caern/bawn)
 "smA" = (
 /obj/effect/turf_decal/bordur{
 	dir = 5
@@ -95085,6 +95065,22 @@
 /obj/item/reagent_containers/blood/vitae,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/tzimisce_manor)
+"uLm" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/vampdoor/wood{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/door/access/pentex,
+/obj/effect/mapping_helpers/door/lock_difficulty/seven,
+/obj/effect/mapping_helpers/door/bash_difficulty/six,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/vip_barrier/endron{
+	dir = 4
+	},
+/turf/open/floor/city/plating,
+/area/vtm/interior/endron_facility)
 "uLn" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 4
@@ -98178,6 +98174,9 @@
 	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/interior/church)
+"vtN" = (
+/turf/closed/wall/vampwall/rock,
+/area/vtm/interior/wyld/caern/bawn)
 "vtQ" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 1
@@ -99957,6 +99956,10 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/house/sanfran/cn_8)
+"vPg" = (
+/mob/living/carbon/human/npc/bouncer/endron,
+/turf/open/floor/wood/old,
+/area/vtm/interior/endron_facility)
 "vPk" = (
 /obj/machinery/light/small/directional/north,
 /obj/item/kirbyplants/random,
@@ -198294,7 +198297,7 @@ eTK
 eTK
 eTK
 eTK
-jGO
+uLm
 eTK
 jGO
 eTK
@@ -198554,7 +198557,7 @@ iXe
 pbw
 pbw
 pbw
-pbw
+vPg
 pbw
 pbw
 wuQ
@@ -199319,7 +199322,7 @@ knW
 nYX
 eTK
 eTK
-jLT
+sei
 eTK
 eTK
 pTU
@@ -199577,13 +199580,13 @@ nYX
 sgs
 uFP
 vLx
-qJP
+vLx
 cHN
 mPa
 iLN
 pJN
 kxn
-qJP
+vLx
 vLx
 lkG
 eTK
@@ -419773,51 +419776,51 @@ vmg
 vmg
 vmg
 vmg
-vmg
-vmg
-vmg
-vmg
-vmg
-vmg
-vmg
-vmg
-vmg
-vmg
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-ybU
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
 cVX
 tFB
 tFB
@@ -420030,7 +420033,7 @@ vmg
 vmg
 vmg
 vmg
-vmg
+vtN
 vmg
 vmg
 vmg
@@ -420074,7 +420077,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -420287,7 +420290,7 @@ mBx
 vmg
 vmg
 vmg
-vmg
+vtN
 vmg
 vmg
 vmg
@@ -420331,7 +420334,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -420544,7 +420547,7 @@ ekv
 vmg
 vmg
 vmg
-vmg
+vtN
 vmg
 vmg
 vmg
@@ -420588,7 +420591,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -420801,7 +420804,7 @@ nom
 vmg
 vmg
 vmg
-vmg
+vtN
 vmg
 vmg
 vmg
@@ -420845,7 +420848,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -421058,7 +421061,7 @@ mBx
 vmg
 vmg
 vmg
-vmg
+vtN
 vmg
 lQn
 cuo
@@ -421102,7 +421105,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -421359,7 +421362,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -421572,7 +421575,7 @@ vWU
 mBx
 mBx
 mBx
-vmg
+vtN
 owb
 cuo
 cuo
@@ -421616,7 +421619,7 @@ jBs
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -421829,7 +421832,7 @@ vmg
 dHi
 lQn
 dKI
-vmg
+vtN
 lQn
 cuo
 cay
@@ -421873,7 +421876,7 @@ jBs
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -422130,7 +422133,7 @@ jBs
 jBs
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -422343,7 +422346,7 @@ dKI
 vfP
 vmg
 vmg
-vmg
+vtN
 hgA
 cuo
 lQn
@@ -422387,7 +422390,7 @@ jBs
 jBs
 nQb
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -422598,9 +422601,9 @@ vWU
 vmg
 vmg
 vmg
-vmg
-vmg
-vmg
+vtN
+vtN
+vtN
 cuo
 cuo
 iVf
@@ -422644,7 +422647,7 @@ jBs
 jBs
 jBs
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -422855,7 +422858,7 @@ nvG
 vmg
 vmg
 vmg
-vmg
+vtN
 vmg
 vmg
 cuo
@@ -422901,7 +422904,7 @@ jBs
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -423112,7 +423115,7 @@ vmg
 vmg
 vmg
 vmg
-vmg
+vtN
 vmg
 vmg
 wMs
@@ -423158,7 +423161,7 @@ jBs
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -423369,7 +423372,7 @@ vmg
 vmg
 vmg
 vmg
-vmg
+vtN
 vmg
 vmg
 vmg
@@ -423415,7 +423418,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -423626,7 +423629,7 @@ vmg
 vmg
 vmg
 vmg
-vmg
+vtN
 pVi
 nil
 pTL
@@ -423672,7 +423675,7 @@ jTQ
 jBs
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -423883,7 +423886,7 @@ vmg
 vmg
 vmg
 vmg
-pVi
+vtN
 dJS
 jTQ
 jTQ
@@ -423929,7 +423932,7 @@ jTQ
 jTQ
 jBs
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -424140,7 +424143,7 @@ vmg
 vmg
 vmg
 vmg
-pVi
+vtN
 nil
 jTQ
 jTQ
@@ -424186,7 +424189,7 @@ jTQ
 jTQ
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -424397,7 +424400,7 @@ vmg
 vmg
 vmg
 vmg
-pVi
+vtN
 nQb
 jBs
 jBs
@@ -424443,7 +424446,7 @@ jTQ
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -424654,7 +424657,7 @@ wcs
 wcs
 wcs
 wcs
-pVi
+vtN
 iiX
 jBs
 rSE
@@ -424700,7 +424703,7 @@ pVi
 pVi
 pVi
 lNh
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -424911,7 +424914,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 kbk
 wZo
 iiX
@@ -424957,7 +424960,7 @@ lNh
 lNh
 lNh
 lNh
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -425168,7 +425171,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 lNh
 nzk
 fUF
@@ -425214,7 +425217,7 @@ lNh
 lNh
 lNh
 lNh
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -425425,7 +425428,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 plu
 tPh
 wGV
@@ -425471,7 +425474,7 @@ lNh
 lNh
 lNh
 lNh
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -425682,7 +425685,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 vUn
 jBs
@@ -425728,7 +425731,7 @@ lNh
 lNh
 lNh
 lNh
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -425939,7 +425942,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 jBs
 xPq
@@ -425985,7 +425988,7 @@ mBL
 pVi
 pVi
 lNh
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -426196,7 +426199,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 jBs
 jBs
@@ -426242,7 +426245,7 @@ gFH
 tae
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -426453,7 +426456,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -426499,7 +426502,7 @@ jTQ
 rPg
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -426710,7 +426713,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -426756,7 +426759,7 @@ jTQ
 jTQ
 qLr
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -426967,7 +426970,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 wpo
@@ -427013,7 +427016,7 @@ hlk
 ncB
 ncB
 leT
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -427224,7 +427227,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 kRA
 jTQ
@@ -427270,7 +427273,7 @@ jTQ
 hlk
 wVe
 ncB
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -427481,7 +427484,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 kRA
 jTQ
@@ -427527,7 +427530,7 @@ jTQ
 ncB
 vkF
 ncB
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -427738,7 +427741,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 nFO
 jTQ
@@ -427784,7 +427787,7 @@ koq
 jTQ
 ncB
 vkF
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -427995,7 +427998,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 djq
 ohY
@@ -428041,7 +428044,7 @@ jTQ
 jTQ
 vkF
 ncB
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -428252,7 +428255,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 jTQ
@@ -428298,7 +428301,7 @@ jTQ
 vkF
 hlk
 wVe
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -428509,7 +428512,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -428555,7 +428558,7 @@ jTQ
 jTQ
 hlk
 leT
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -428766,7 +428769,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -428812,7 +428815,7 @@ idS
 ncB
 wVe
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -429023,7 +429026,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -429069,7 +429072,7 @@ ncB
 ncB
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -429280,7 +429283,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -429326,7 +429329,7 @@ ncB
 mUR
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -429537,7 +429540,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -429583,7 +429586,7 @@ rPg
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 cVX
 cVX
@@ -429794,7 +429797,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -429840,7 +429843,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -430051,7 +430054,7 @@ vmg
 vmg
 vmg
 wcs
-pVi
+vtN
 pVi
 pVi
 pVi
@@ -430097,7 +430100,7 @@ pVi
 pVi
 pVi
 pVi
-pVi
+vtN
 cVX
 tFB
 tFB
@@ -430308,53 +430311,53 @@ vmg
 vmg
 vmg
 wcs
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
-pVi
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
+vtN
 cVX
 tFB
 tFB
