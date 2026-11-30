@@ -84,5 +84,12 @@
 	attack_speed = 9
 	attack_difficulty = 7
 
-	pixel_w = -8
 	custom_price = 2250  // credit to Infared Baron for the sprite
+
+// TG Weapon Changes Cause i wanna use these
+
+/obj/item/vorpalscythe
+	force = 3 LETHAL_TTRPG_DAMAGE
+
+/obj/item/cursed_katana
+	force = 2 LETHAL_TTRPG_DAMAGE
