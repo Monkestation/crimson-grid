@@ -175,6 +175,20 @@
 	var/list/inhand_items = list()
 	var/list/pockets = list()
 
+	//CG EDIT START: Saves Christmas by fixing festive icon errors
+	//Festive alternatives for all rolls
+	var/list/festive_coat = list(
+		/obj/item/clothing/suit/vampire/coat/winter,
+		/obj/item/clothing/suit/vampire/coat/winter/alt
+		)
+	var/list/festive_neck = list(
+		/obj/item/clothing/neck/vampire/scarf/red,
+		/obj/item/clothing/neck/vampire/scarf,
+		/obj/item/clothing/neck/vampire/scarf/blue,
+		/obj/item/clothing/neck/vampire/scarf/green,
+		/obj/item/clothing/neck/vampire/scarf/white
+		)
+	//CG EDIT END:
 	//For workers and police
 	var/obj/item/card/id/id_type
 
@@ -347,20 +361,13 @@
 	if(length(socialrole.inhand_items))
 		O.r_hand = pick(socialrole.inhand_items)
 
+	//CG EDIT START: Saves Christmas by fixing festive icon errors
 	if (check_holidays(FESTIVE_SEASON))
 		if (!length(O.suit))
-			O.suit = list(
-				/obj/item/clothing/suit/vampire/coat/winter,
-				/obj/item/clothing/suit/vampire/coat/winter/alt
-			)
+			O.suit = pick(socialrole.festive_coat)
 		if (!length(O.neck) && prob(50))
-			O.neck = list(
-				/obj/item/clothing/neck/vampire/scarf/red,
-				/obj/item/clothing/neck/vampire/scarf,
-				/obj/item/clothing/neck/vampire/scarf/blue,
-				/obj/item/clothing/neck/vampire/scarf/green,
-				/obj/item/clothing/neck/vampire/scarf/white
-			)
+			O.neck = pick(socialrole.festive_neck)
+	//CG EDIT END
 
 	if(socialrole.id_type)
 		O.id = socialrole.id_type
