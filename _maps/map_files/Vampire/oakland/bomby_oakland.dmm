@@ -2422,6 +2422,10 @@
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/ph_3)
+"aBW" = (
+/obj/effect/decal/cleanable/blood/hitsplatter,
+/turf/open/floor/plating/canalplating,
+/area/vtm/interior/wyrm_corrupted)
 "aCf" = (
 /obj/structure/table,
 /obj/structure/platform/lowwall/brick,
@@ -15363,10 +15367,6 @@
 	},
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/jazzclub)
-"dxh" = (
-/obj/effect/landmark/bawn_entrance/wyrm,
-/turf/open/floor/city/circled,
-/area/vtm/interior/wyrm_corrupted)
 "dxj" = (
 /obj/structure/vampdoor/prison,
 /obj/effect/mapping_helpers/door/lock,
@@ -18038,16 +18038,10 @@
 /area/vtm/interior/jazzclub)
 "ebS" = (
 /obj/structure/table/wood,
-/obj/item/newspaper{
-	pixel_x = 6;
-	pixel_y = -3
-	},
-/obj/item/newspaper,
-/obj/item/newspaper{
-	pixel_y = 4;
-	pixel_x = -5
-	},
 /obj/structure/platform/lowwall/junk/alt,
+/obj/structure/retail/skate_shop{
+	dir = 4
+	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/shop/oakland/gh_smoke)
 "ebV" = (
@@ -42451,6 +42445,10 @@
 /area/vtm/outside/baywalk)
 "jwg" = (
 /obj/structure/platform/rusty,
+/obj/item/occult_artifact/werewolf/klaive/bane{
+	pixel_x = -15;
+	pixel_y = -7
+	},
 /turf/open/indestructible/necropolis/air,
 /area/vtm/interior/wyrm_corrupted)
 "jwi" = (
@@ -74303,6 +74301,10 @@
 	},
 /turf/open/floor/wood/rough,
 /area/vtm/outside/forest)
+"qxk" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/plating/canal,
+/area/vtm/interior/wyrm_corrupted)
 "qxn" = (
 /obj/effect/turf_decal/bordur{
 	dir = 1
@@ -75817,6 +75819,10 @@
 /obj/effect/decal/wallpaper/paper/stripe,
 /turf/closed/wall/vampwall/redbrick,
 /area/vtm/interior/apartment)
+"qNj" = (
+/obj/effect/decal/cleanable/blood/drip,
+/turf/open/floor/plating/canal,
+/area/vtm/interior/wyrm_corrupted)
 "qNl" = (
 /obj/machinery/light/dim/directional/south,
 /turf/open/floor/plating/asphalt,
@@ -77711,6 +77717,10 @@
 /obj/item/storage/box/ingredients/american,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/anarch)
+"riT" = (
+/obj/effect/landmark/bawn_entrance/wyrm,
+/turf/open/water/vamp_sewer,
+/area/vtm/interior/sewer)
 "riV" = (
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
@@ -87111,6 +87121,12 @@
 /obj/structure/curtain,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/apartment)
+"tqY" = (
+/obj/structure/statue/bone/rib{
+	dir = 1
+	},
+/turf/open/floor/plating/canal,
+/area/vtm/interior/wyrm_corrupted)
 "tra" = (
 /turf/open/floor/city/plating,
 /area/vtm/interior/strip)
@@ -110191,7 +110207,7 @@ glJ
 ihX
 dwq
 pYE
-dxh
+sto
 uZP
 kgJ
 iAz
@@ -112447,7 +112463,7 @@ uvs
 lax
 lax
 enQ
-cGS
+tqY
 cGS
 qno
 sqc
@@ -113266,7 +113282,7 @@ cGS
 ksP
 tjw
 cGS
-cGS
+qxk
 cGS
 tjw
 gqv
@@ -113468,7 +113484,7 @@ nWa
 xEJ
 cGS
 ksP
-cGS
+qNj
 gJG
 gJG
 gJG
@@ -113877,10 +113893,10 @@ xEJ
 xEJ
 ksP
 cGS
+aBW
 gJG
 gJG
-gJG
-cGS
+qxk
 gqv
 vrX
 xEJ
@@ -114904,7 +114920,7 @@ xEJ
 xEJ
 xEJ
 qno
-cGS
+deF
 lax
 vVU
 uvs
@@ -118721,7 +118737,7 @@ vFf
 kRM
 tuX
 vFf
-fZF
+riT
 fZF
 fZF
 fZF
