@@ -97,7 +97,7 @@
 
 	var/mob/living/victim = target
 	var/mob/living/caster = owner
-	var/datum/splat/werewolf/target_splat = get_werewolf_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED)
+	var/datum/splat/werewolf/target_splat = !HAS_TRAIT(victim, TRAIT_UNSCENTED) && get_werewolf_splat(victim) // CRIMSON EDIT CHANGE - Original: var/datum/splat/werewolf/target_splat = get_werewolf_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED)
 
 	if(istype(target_splat))
 		var/secondary_descriptor = "[pick(wyld_descriptors)]"
@@ -123,8 +123,6 @@
 			if(2 to 3)
 				if(get_kindred_splat(victim))
 					to_chat(owner, span_purple("[victim] smells of [HAS_TRAIT(victim, TRAIT_HIDDEN_WYRMTAINT) ? pick(wyld_descriptors) : pick(wyrm_descriptors)]")) // CRIMSON EDIT CHANGE - ORIGINAL: to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
-				if(get_shifter_splat(victim) && !get_garou_splat(victim))
-					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
 				if(get_shifter_splat(victim) && !get_garou_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED))
 					to_chat(owner, span_purple("They smell of kin, but not Garou."))
 //				if(ishungrydead(victim))
