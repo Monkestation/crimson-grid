@@ -18,7 +18,7 @@
 	allowed_clans = list(VAMPIRE_CLAN_TZIMISCE)
 
 	description = "Whether you are of Voivode-in-Waiting's blood or if you've been honored, you are one of the Kin of the Voivode. Protect your Family, as your Family would protect you."
-	minimum_generation = 10
+	minimal_generation = 10
 	minimum_masquerade = 2
 
 	known_contacts = list(
