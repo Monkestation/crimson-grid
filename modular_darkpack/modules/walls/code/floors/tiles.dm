@@ -39,6 +39,7 @@
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "toilet_large[rand(1, 9)]"
+		base_icon_state = icon_state
 
 /turf/open/floor/city/clinic
 	name = "plating"

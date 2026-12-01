@@ -2,6 +2,7 @@
 	name = "plating"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "canal1"
+	base_icon_state = "canal1"
 	footstep = FOOTSTEP_FLOOR
 
 /turf/open/floor/plating/canal/Enter(atom/movable/mover, atom/oldloc)
@@ -23,6 +24,7 @@
 	name = "plating"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "canal_plating1"
+	base_icon_state = "canal_plating1"
 	footstep = FOOTSTEP_PARKET
 	barefootstep = FOOTSTEP_PARKET
 
