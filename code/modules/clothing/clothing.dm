@@ -129,16 +129,7 @@
 /obj/item/clothing/item_interaction(mob/living/user, obj/item/weapon, list/modifiers)
 	. = NONE
 	if(!istype(weapon, repairable_by))
-		if(weapon.tool_behaviour != TOOL_WIRECUTTER && !weapon.get_sharpness())
-			return NONE
-
-		var/obj/item/stack/shreds = new stack_type(get_turf(src), stack_amount)
-		if(!QDELETED(shreds)) // Stacks merged
-		transfer_fingerprints_to(shreds)
-		shreds.add_fingerprint(user)
-		to_chat(user, span_notice("You tear [src] up."))
-		qdel(src)
-		return ITEM_INTERACT_SUCCESS
+		return
 
 	switch(damaged_clothes)
 		if(CLOTHING_PRISTINE)
