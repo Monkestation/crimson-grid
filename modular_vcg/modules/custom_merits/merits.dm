@@ -42,6 +42,17 @@
 /datum/quirk/darkpack/homestuck/add(client/client_source)
 	quirk_holder.AddComponent(/datum/component/speechmod, replacements = list("a"="4", "A"="4", "i"="1", "I"="1", "e"="3", "E"="3"), uppercase = TRUE)
 
+/datum/quirk/darkpack/mudane
+	name = "Mudane"
+	desc = "You are totally innoncent to the World of Darkness."
+	value = 0
+	icon = FA_ICON_EYE_LOW_VISION
+	allowed_splats = list(SPLAT_NONE)
+
+/datum/quirk/darkpack/mudane/add(client/client_source)
+	var/mob/living/carbon/human/human_holder = quirk_holder
+	human_holder.toggle_masquerade_sensitivity(TRUE)
+
 /datum/quirk/darkpack/ghoul_armblade
 	name = "Armblade"
 	desc = "Through vicissitude, one of your arms has been given a horrifyingly sharp bone blade that is concealed."
