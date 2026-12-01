@@ -20,6 +20,10 @@
 
 /datum/status_effect/mastery_of_mortal_shell/on_creation(mob/living/new_owner, success_count)
 	. = ..()
+	for(var/datum/status_effect/mastery_of_mortal_shell/old_status in new_owner.status_effects)
+		if(old_status.id != id)
+			qdel(old_status)
+
 	if(success_count)
 		// Let's not make it last forever
 		duration = min(success_count * 1 TURNS, max_duration)

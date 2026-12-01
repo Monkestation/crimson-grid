@@ -58,8 +58,6 @@
 
 	var/datum/action/seize_control/resistance = new(src)
 	resistance.Grant(observer)
-
-	caster.visible_message(span_warning("placeholder!"))
 	active = TRUE
 	log_combat(caster, controlled, "has used Marionette on")
 
