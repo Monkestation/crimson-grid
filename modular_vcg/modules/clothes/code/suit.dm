@@ -117,10 +117,16 @@
 
 /obj/item/clothing/suit/vampire/vest/police/sergeant/ranger
 	name = "\improper NPS Lead Ranger duty vest"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
 	icon_state = "sgtvest"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 	desc = "Lightweight, bulletproof vest with NPS Ranger markings, tailored for active duty. This one has Lead Ranger insignia on it."
 
 /obj/item/clothing/suit/vampire/vest/police/captain/ranger
 	name = "\improper NPS Chief Ranger duty vest"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
 	icon_state = "capvest"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 	desc = "Composite bulletproof vest with NPS Ranger markings, tailored for improved protection. This one has Chief Ranger insignia on it."
