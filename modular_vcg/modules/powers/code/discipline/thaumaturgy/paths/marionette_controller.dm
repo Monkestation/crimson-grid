@@ -12,6 +12,7 @@
 	var/active = FALSE
 	/// Stored action to swap bodies
 	var/datum/action/swap_marionette_bodies/swap_bodies
+	var/datum/action/end_marionette/end_action
 
 /datum/martionatte_controller/New(mob/living/carbon/human/caster, mob/living/carbon/human/controlled)
 	original_body = WEAKREF(caster)
@@ -56,6 +57,9 @@
 	swap_bodies = new(src)
 	swap_bodies.Grant(controlled)
 
+	end_action = new(src)
+	end_action.Grant(controlled)
+
 	var/datum/action/seize_control/resistance = new(src)
 	resistance.Grant(observer)
 	active = TRUE
@@ -94,6 +98,7 @@
 
 	active = FALSE
 	QDEL_NULL(swap_bodies)
+	QDEL_NULL(end_action)
 	UnregisterSignal(caster, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_PRE_DICE_ROLLED))
 	UnregisterSignal(controlled, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_PRE_DICE_ROLLED))
 	if(observer)
@@ -190,6 +195,7 @@
 	swapping_to.ckey = our_controller?.caster_ckey
 	swapping_to.mind = our_controller?.caster_mind
 
+	our_controller?.end_action.Grant(swapping_to)
 	our_controller?.swap_bodies.Grant(swapping_to)
 
 // Action we use to temporary be able to control our body
@@ -230,6 +236,8 @@
 	// Temporary remove actions
 	our_controller?.swap_bodies.Remove(caster)
 	our_controller?.swap_bodies.Remove(controlled)
+	// Move end action to the caster
+	our_controller?.end_action.Grant(caster)
 
 	addtimer(CALLBACK(src, PROC_REF(return_to_body)), 10 SECONDS)
 
@@ -249,3 +257,24 @@
 		observer.mind = controlled.mind
 
 	our_controller?.swap_bodies.Grant(caster)
+
+/datum/action/end_marionette
+	name = "End control"
+	/// Weakref of our controller
+	var/datum/weakref/controller
+
+/datum/action/end_marionette/New(datum/martionatte_controller/target_controller)
+	controller = WEAKREF(target_controller)
+	..()
+
+/datum/action/end_marionette/Trigger(mob/clicker, trigger_flags)
+	. = ..()
+	if(!.)
+		return
+
+	var/datum/martionatte_controller/possessor = controller?.resolve()
+	if(!possessor)
+		Remove(owner)
+		qdel(src)
+		return FALSE
+	possessor.end_ability()
