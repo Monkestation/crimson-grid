@@ -322,8 +322,6 @@
 	. = ..()
 	if(.)
 		return
-	// Use same var as dominate 5 to avoid jank
-	target.possessed = TRUE
 	var/datum/martionatte_controller/new_controller = new(owner, target, src)
 	controller = WEAKREF(new_controller)
 

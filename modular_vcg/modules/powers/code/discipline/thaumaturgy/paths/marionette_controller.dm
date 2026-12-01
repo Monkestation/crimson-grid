@@ -62,6 +62,8 @@
 
 	caster.visible_message(span_warning("placeholder!"))
 	active = TRUE
+	// Use same var as dominate 5 to avoid jank
+	controlled.possessed = TRUE
 	log_combat(caster, controlled, "has used Marionette on")
 
 	RegisterSignal(controlled, COMSIG_LIVING_DEATH, PROC_REF(handle_death))
