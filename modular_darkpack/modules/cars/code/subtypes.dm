@@ -61,7 +61,7 @@
 	access = LOCKACCESS_CAMARILLA
 
 /obj/darkpack_car/limousine/voivodate
-	access = "seer_voivodate"
+	access = LOCKACCESS_OLD_CLAN_TZI
 
 /obj/darkpack_car/police
 	icon_state = "police"
