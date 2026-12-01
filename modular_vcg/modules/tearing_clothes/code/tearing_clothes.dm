@@ -18,8 +18,8 @@
 
 		var/obj/item/stack/shreds = new stack_type(get_turf(src), stack_amount)
 		if(!QDELETED(shreds)) // Stacks merged
-		transfer_fingerprints_to(shreds)
-		shreds.add_fingerprint(user)
+			transfer_fingerprints_to(shreds)
+			shreds.add_fingerprint(user)
 		to_chat(user, span_notice("You tear [src] up."))
 		qdel(src)
 		return ITEM_INTERACT_SUCCESS
