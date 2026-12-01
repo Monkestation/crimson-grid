@@ -129,7 +129,7 @@
 	if(mapload)
 		find_and_mount_on_atom(mark_for_late_init = TRUE)
 
-	//CG EDIT START: Light coloring
+	//CG EDIT START: Makes the spray paint cans affect light color
 	flags_1 |= ALLOW_DARK_PAINTS_1
 	RegisterSignal(src, COMSIG_OBJ_PAINTED, PROC_REF(on_painted))
 
