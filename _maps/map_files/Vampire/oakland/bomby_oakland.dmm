@@ -5524,7 +5524,9 @@
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f3)
 "bmu" = (
-/obj/machinery/light/small/red/directional/east,
+/obj/machinery/light/small{
+	dir = 4
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "bmx" = (
@@ -18931,7 +18933,9 @@
 /area/vtm/outside/forest)
 "eit" = (
 /obj/machinery/shower/directional/south,
-/obj/machinery/light/small/red/directional/east,
+/obj/machinery/light/small{
+	dir = 8
+	},
 /turf/open/floor/plating/grate,
 /area/vtm/interior/millennium_tower)
 "eiw" = (
@@ -38489,6 +38493,10 @@
 	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/park)
+"iAW" = (
+/obj/machinery/light/dim/directional/west,
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/millennium_tower)
 "iAX" = (
 /obj/effect/turf_decal/siding/grey{
 	dir = 1
@@ -45823,8 +45831,7 @@
 /area/vtm/interior/shop/oakland/fd_bakery)
 "kgv" = (
 /obj/keypad/panic_room{
-	pixel_y = 30;
-	id = s
+	pixel_y = 30
 	},
 /obj/structure/table,
 /obj/effect/decal/cleanable/cobweb,
@@ -55589,8 +55596,7 @@
 /area/vtm)
 "mon" = (
 /obj/keypad/panic_room{
-	pixel_y = 30;
-	id = s
+	pixel_y = 30
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
@@ -65533,11 +65539,13 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church)
 "owL" = (
-/obj/machinery/light/small/red/directional/west,
 /obj/structure/vampipe{
 	icon_state = "piping38"
 	},
 /obj/effect/decal/dirt_pile,
+/obj/machinery/light/small{
+	dir = 8
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "owP" = (
@@ -69271,7 +69279,10 @@
 /obj/structure/closet/crate/large{
 	anchored = 1
 	},
-/obj/machinery/light/small/red/directional/west,
+/obj/machinery/light/small{
+	dir = 1;
+	pixel_y = 23
+	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower)
 "plr" = (
@@ -72925,6 +72936,10 @@
 /obj/structure/platform/lowwall/junk,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/apartment)
+"qbt" = (
+/obj/machinery/light/small,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/millennium_tower)
 "qbx" = (
 /obj/effect/turf_decal/loading_area/white{
 	dir = 1
@@ -90082,7 +90097,9 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/vjanitor)
 "tTb" = (
-/obj/machinery/light/small/red/directional/west,
+/obj/machinery/light/small{
+	dir = 8
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "tTi" = (
@@ -96504,8 +96521,10 @@
 /turf/closed/wall/vampwall/rich/old,
 /area/vtm/interior/giovanni/basement)
 "vqB" = (
-/obj/machinery/light/small/red/directional/east,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/light/small{
+	dir = 4
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "vqG" = (
@@ -100406,7 +100425,10 @@
 	id = ivory_tower_basement;
 	id_target = ivory_tower
 	},
-/obj/machinery/light/small/red/directional/east,
+/obj/machinery/light/small{
+	dir = 1;
+	pixel_y = 23
+	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower)
 "wjv" = (
@@ -134103,8 +134125,8 @@ bXd
 bXd
 bXd
 ghg
-lSi
 ghg
+lSi
 mos
 vwM
 dnp
@@ -134311,7 +134333,7 @@ wju
 xBn
 kSY
 sXw
-dnp
+qbt
 kSY
 kSY
 kSY
@@ -134706,7 +134728,7 @@ iXN
 uvs
 lCv
 kgv
-iOh
+iAW
 mdq
 qQa
 kSY
