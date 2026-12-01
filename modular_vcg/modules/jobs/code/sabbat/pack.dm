@@ -17,6 +17,8 @@
 
 	tgui_icon = FA_ICON_CROSS
 
+	display_order = JOB_DISPLAY_ORDER_SABBATGAROU
+
 	description = "You are a garou-member of the Sabbat, sent to help spread the Wyrm. You are assisting your fellow Sabbat pack with the rebellion against the Elders and the Camarilla, against the Jyhad, against the Masquerade and the Traditions, and the recognition of Caine as the true Dark Father of all Kindred kind. NOTE: BY PLAYING THIS ROLE YOU AGREE TO AND HAVE READ THE SERVER'S RULES ON ESCALATION FOR ANTAGS. KEEP THINGS INTERESTING AND ENGAGING FOR BOTH SIDES. KILLING PLAYERS JUST BECAUSE YOU CAN MAY RESULT IN A ROLEBAN."
 
 	known_contacts = list(
