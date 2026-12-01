@@ -6,7 +6,7 @@
 	var/stack_type = /obj/item/stack/sheet/cloth
 
 // All that code stolen from /obj/item/bedsheet/item_interaction(...)
-/obj/item/clothing/suit/item_interaction(mob/living/user, obj/item/weapon, list/modifiers)
+/obj/item/clothing/suit/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	. = ..()
 
 	// Checking, if we can like, sharp or some kinda like knife item, its stolen from bedsheets code
