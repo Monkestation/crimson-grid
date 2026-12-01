@@ -13,12 +13,12 @@
 	/// Stored action to swap bodies
 	var/datum/action/swap_marionette_bodies/swap_bodies
 
-/datum/martionatte_controller/New(mob/living/carbon/human/controlling, mob/living/carbon/human/controlled)
-	original_body = WEAKREF(controlling)
+/datum/martionatte_controller/New(mob/living/carbon/human/caster, mob/living/carbon/human/controlled)
+	original_body = WEAKREF(caster)
 	controlled_body = WEAKREF(controlled)
 
-	caster_ckey = controlling.ckey
-	caster_mind = controlling.mind
+	caster_ckey = caster.ckey
+	caster_mind = caster.mind
 
 	// Timer serves purpose of actually letting the discipline deactivate
 	// But also let the target attempt to move out of it's range
@@ -26,14 +26,14 @@
 	addtimer(CALLBACK(src, PROC_REF(start_ability)), 3 SECONDS)
 
 /datum/martionatte_controller/proc/start_ability()
-	var/mob/living/carbon/human/controlling = original_body?.resolve()
+	var/mob/living/carbon/human/caster = original_body?.resolve()
 	var/mob/living/carbon/human/controlled = controlled_body?.resolve()
 
-	if(!check_can_see(controlling, controlled))
+	if(!check_can_see(caster, controlled))
 		qdel(src)
 		return FALSE
 	// If by the time we start we or our targets died, return
-	if(controlling.stat == DEAD || controlled.stat == DEAD)
+	if(caster.stat == DEAD || controlled.stat == DEAD)
 		qdel(src)
 		return FALSE
 
@@ -56,24 +56,24 @@
 	var/datum/action/seize_control/resistance = new(src)
 	resistance.Grant(observer)
 
-	controlling.visible_message(span_warning("placeholder!"))
+	caster.visible_message(span_warning("placeholder!"))
 	active = TRUE
-	log_combat(controlling, controlled, "has used Marionette on")
+	log_combat(caster, controlled, "has used Marionette on")
 
 	RegisterSignal(controlled, COMSIG_LIVING_DEATH, PROC_REF(handle_death))
-	RegisterSignal(controlling, COMSIG_LIVING_DEATH, PROC_REF(handle_death))
+	RegisterSignal(caster, COMSIG_LIVING_DEATH, PROC_REF(handle_death))
 
 	RegisterSignal(controlled, COMSIG_LIVING_PRE_DICE_ROLLED, PROC_REF(on_controlled_dice_rolled))
-	RegisterSignal(controlling, COMSIG_LIVING_PRE_DICE_ROLLED, PROC_REF(on_controller_dice_rolled))
+	RegisterSignal(caster, COMSIG_LIVING_PRE_DICE_ROLLED, PROC_REF(on_controller_dice_rolled))
 
 /datum/martionatte_controller/proc/end_ability()
-	var/mob/living/carbon/human/controlling = original_body?.resolve()
+	var/mob/living/carbon/human/caster = original_body?.resolve()
 	var/mob/living/carbon/human/controlled = controlled_body?.resolve()
 
-	to_chat(controlling, span_warning("You withdraw from [controlled.real_name]'s mind and return to your own body."))
+	to_chat(caster, span_warning("You withdraw from [controlled.real_name]'s mind and return to your own body."))
 
-	controlling.ckey = caster_ckey
-	controlling.mind = caster_mind
+	caster.ckey = caster_ckey
+	caster.mind = caster_mind
 
 	var/mob/living/martionatte_observer/observer = the_observer?.resolve()
 	if(observer?.ckey)
@@ -82,21 +82,19 @@
 			controlled.mind = observer.mind
 		to_chat(controlled, span_notice("Your consciousness returns to your own body as the foreign presence withdraws."))
 
-	log_combat(controlling, controlled, "Has ended Marionette ")
+	log_combat(caster, controlled, "Has ended Marionette ")
 	controlled.possessed = FALSE
 	cleanup()
 
 /datum/martionatte_controller/proc/cleanup()
 	var/mob/living/martionatte_observer/observer = the_observer?.resolve()
-	var/mob/living/carbon/human/controlling = original_body?.resolve()
+	var/mob/living/carbon/human/caster = original_body?.resolve()
 	var/mob/living/carbon/human/controlled = controlled_body?.resolve()
 
 	active = FALSE
 	QDEL_NULL(swap_bodies)
-	if(controlling)
-		UnregisterSignal(controlling, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_PRE_DICE_ROLLED))
-	if(controlled)
-		UnregisterSignal(controlled, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_PRE_DICE_ROLLED))
+	UnregisterSignal(caster, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_PRE_DICE_ROLLED))
+	UnregisterSignal(controlled, list(COMSIG_LIVING_DEATH, COMSIG_LIVING_PRE_DICE_ROLLED))
 	if(observer)
 		for(var/datum/action/seize_control/action in observer.actions)
 			action.Remove(action.owner)
@@ -123,12 +121,12 @@
 	end_ability()
 
 /// This proc checks if we can still see our target
-/datum/martionatte_controller/proc/check_can_see(mob/living/carbon/human/controlling, mob/living/carbon/human/controlled)
-	if(QDELETED(controlling) | QDELETED(controlled))
+/datum/martionatte_controller/proc/check_can_see(mob/living/carbon/human/caster, mob/living/carbon/human/controlled)
+	if(QDELETED(caster) | QDELETED(controlled))
 		return FALSE
-	if(controlling.is_blind() || IS_UNCONSCIOUS(controlling))
+	if(caster.is_blind() || IS_UNCONSCIOUS(caster))
 		return FALSE
-	if(!can_see(controlling, controlled, 8))
+	if(!can_see(caster, controlled, 8))
 		return FALSE
 	return TRUE
 
@@ -177,16 +175,16 @@
 
 	var/datum/martionatte_controller/our_controller = controller?.resolve()
 
-	var/mob/living/carbon/human/controlling = our_controller?.original_body?.resolve()
+	var/mob/living/carbon/human/caster = our_controller?.original_body?.resolve()
 	var/mob/living/carbon/human/controlled = our_controller?.controlled_body?.resolve()
 
-	if(!controlled || !controlling)
+	if(!controlled || !caster)
 		return
 	var/mob/living/carbon/human/swapping_to
-	if(owner == controlling)
+	if(owner == caster)
 		swapping_to = controlled
 	else
-		swapping_to = controlling
+		swapping_to = caster
 
 	swapping_to.ckey = our_controller?.caster_ckey
 	swapping_to.mind = our_controller?.caster_mind
@@ -215,21 +213,21 @@
 	if(owner != observer)
 		return
 
-	var/mob/living/carbon/human/controlling = our_controller?.original_body?.resolve()
+	var/mob/living/carbon/human/caster = our_controller?.original_body?.resolve()
 	var/mob/living/carbon/human/controlled = our_controller?.controlled_body?.resolve()
 
-	if(!controlled || !controlling)
+	if(!controlled || !caster)
 		return
 	// Force the caster back into their original body
-	controlling.ckey = our_controller?.caster_ckey
+	caster.ckey = our_controller?.caster_ckey
 	if(controlled.mind)
-		controlling.mind = our_controller?.caster_mind
+		caster.mind = our_controller?.caster_mind
 	// And put the owner into the controlled body
 	controlled.ckey = owner.ckey
 	controlled.mind = owner.mind
 
 	// Temporary remove actions
-	our_controller?.swap_bodies.Remove(controlling)
+	our_controller?.swap_bodies.Remove(caster)
 	our_controller?.swap_bodies.Remove(controlled)
 
 	addtimer(CALLBACK(src, PROC_REF(return_to_body)), 10 SECONDS)
@@ -242,11 +240,11 @@
 		return
 
 	var/mob/living/martionatte_observer/observer = our_controller?.the_observer?.resolve()
-	var/mob/living/carbon/human/controlling = our_controller?.original_body?.resolve()
+	var/mob/living/carbon/human/caster = our_controller?.original_body?.resolve()
 	var/mob/living/carbon/human/controlled = our_controller?.controlled_body?.resolve()
 
 	observer.ckey = controlled.ckey
 	if(controlled.mind)
 		observer.mind = controlled.mind
 
-	our_controller?.swap_bodies.Grant(controlling)
+	our_controller?.swap_bodies.Grant(caster)
