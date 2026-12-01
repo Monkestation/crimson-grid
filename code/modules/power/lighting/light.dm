@@ -129,6 +129,17 @@
 	if(mapload)
 		find_and_mount_on_atom(mark_for_late_init = TRUE)
 
+	//CG EDIT START: Light coloring
+	flags_1 |= ALLOW_DARK_PAINTS_1
+	RegisterSignal(src, COMSIG_OBJ_PAINTED, PROC_REF(on_painted))
+
+/obj/machinery/light/proc/on_painted(obj/machinery/light/source, mob/user, obj/item/toy/crayon/spraycan/spraycan, is_dark_color)
+	SIGNAL_HANDLER
+	if(!spraycan.actually_paints)
+		return
+	source.set_light_color(spraycan.paint_color)
+	//CG EDIT END
+
 /obj/machinery/light/get_turfs_to_mount_on()
 	return list(get_step(src, dir))
 
