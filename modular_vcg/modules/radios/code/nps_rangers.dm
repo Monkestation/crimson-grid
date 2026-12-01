@@ -1,5 +1,5 @@
 /obj/item/radio/headset/darkpack/nps_rangers
-	name = "\improper Ranger radio"
+	name = "\improper P25 radio"
 	icon_state = "pp25"
 	radio_network = NETWORK_NPS_RANGERS
 
