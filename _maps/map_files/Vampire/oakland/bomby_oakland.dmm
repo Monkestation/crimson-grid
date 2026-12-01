@@ -92890,7 +92890,9 @@
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/house/oakland/fd_2)
 "uEk" = (
-/obj/effect/decal/carpet,
+/obj/effect/decal/carpet{
+	pixel_y = 12
+	},
 /obj/structure/table/wood,
 /turf/open/floor/wood/smooth/old,
 /area/vtm)
@@ -100348,6 +100350,12 @@
 	},
 /turf/open/floor/iron/stairs,
 /area/vtm/outside/pacificheights/industrial)
+"woU" = (
+/obj/item/bouquet/poppy{
+	pixel_y = -34
+	},
+/turf/open/floor/city/church,
+/area/vtm)
 "woX" = (
 /obj/structure/table/wood,
 /obj/vampire_computer{
@@ -107140,12 +107148,9 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/ph_4)
 "xMy" = (
-/obj/item/ammo_box/darkpack/c50,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
-/obj/item/ammo_box/darkpack/c9mm/silver,
-/obj/item/ammo_box/darkpack/c45acp/silver,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f2)
 "xMH" = (
@@ -135729,7 +135734,7 @@ egL
 oRX
 ejd
 egL
-egL
+woU
 jlm
 pDE
 uvs
