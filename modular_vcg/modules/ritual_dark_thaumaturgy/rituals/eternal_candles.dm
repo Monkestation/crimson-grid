@@ -5,14 +5,15 @@
 	word = "FE'LIS"
 	cost = 1
 	level = 3
-	sacrifices = list(/obj/item/flashlight/flare/candle)
+	sacrifices = list(/obj/item/organ/heart)
 
 /obj/ritual_rune/dark/eternal_candles/complete()
 	. = ..()
-	var/our_turf = src.get_turf()
+	var/turf/our_turf = get_turf(src)
 	var/our_candles_on_turf = list()
 	our_candles_on_turf = our_turf.get_all_contents_type(/obj/item/flashlight/flare/candle)
 
 	for(var/initial_candle in our_candles_on_turf)
-		qdel(initial_candle)
-		new /obj/item/flashlight/flare/candle/infinite
+		if(!istype(initial_candle,/obj/item/flashlight/flare/candle/infinite))
+			qdel(initial_candle)
+		new /obj/item/flashlight/flare/candle/infinite(get_turf(src))
