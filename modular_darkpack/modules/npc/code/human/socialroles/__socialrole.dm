@@ -175,7 +175,7 @@
 	var/list/inhand_items = list()
 	var/list/pockets = list()
 
-	//CG EDIT START: Saves Christmas by fixing festive icon errors
+	//CG EDIT START: Fixes Festive Runtimes
 	//Festive alternatives for all rolls
 	var/list/festive_coat = list(
 		/obj/item/clothing/suit/vampire/coat/winter,
@@ -361,7 +361,7 @@
 	if(length(socialrole.inhand_items))
 		O.r_hand = pick(socialrole.inhand_items)
 
-	//CG EDIT START: Saves Christmas by fixing festive icon errors
+	//CG EDIT START: Fixes Festive Runtimes
 	if (check_holidays(FESTIVE_SEASON))
 		if (!length(O.suit))
 			O.suit = pick(socialrole.festive_coat)
