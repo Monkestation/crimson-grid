@@ -1,5 +1,4 @@
 // Modification of existing martial arts to make them work with claw attacks and still trigger combos. Combo damage and effects are not changed.
-//This is unfortunately too cracked for normal acccess for obvious reasons
 /datum/martial_art/cqc/kailindo
 	name = "Kailindo"
 	id = "Kailindo"

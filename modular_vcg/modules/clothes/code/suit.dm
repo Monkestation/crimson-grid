@@ -111,7 +111,7 @@
 	name = "\improper NPS Ranger duty vest"
 	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
 	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
-	icon_state = "fbivest"
+	icon_state = "npsvest"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 	desc = "Lightweight, bulletproof vest with NPS Ranger markings, tailored for active duty."
 
