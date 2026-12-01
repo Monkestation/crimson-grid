@@ -46,7 +46,7 @@
 
 /datum/action/cooldown/power/gift/scent_of_the_true_form
 	name = "Scent Of The True Form"
-	desc = "This Gift allows the Garou to determine the true nature of a person."
+	desc = "This Gift allows the Fera to determine the true nature of a person."
 	button_icon_state = "scent_of_the_true_form"
 	click_to_activate = TRUE
 	rank = 1
@@ -97,7 +97,7 @@
 
 	var/mob/living/victim = target
 	var/mob/living/caster = owner
-	var/datum/splat/werewolf/target_splat = get_werewolf_splat(victim)
+	var/datum/splat/werewolf/target_splat = !HAS_TRAIT(victim, TRAIT_UNSCENTED) && get_werewolf_splat(victim) // CRIMSON EDIT CHANGE - Original: var/datum/splat/werewolf/target_splat = get_werewolf_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED)
 
 	if(istype(target_splat))
 		var/secondary_descriptor = "[pick(wyld_descriptors)]"
@@ -123,7 +123,7 @@
 			if(2 to 3)
 				if(get_kindred_splat(victim))
 					to_chat(owner, span_purple("[victim] smells of [HAS_TRAIT(victim, TRAIT_HIDDEN_WYRMTAINT) ? pick(wyld_descriptors) : pick(wyrm_descriptors)]")) // CRIMSON EDIT CHANGE - ORIGINAL: to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
-				if(get_shifter_splat(victim) && !get_garou_splat(victim))
+				if(get_shifter_splat(victim) && !get_garou_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED))
 					to_chat(owner, span_purple("They smell of kin, but not Garou."))
 //				if(ishungrydead(victim))
 //					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
@@ -140,7 +140,7 @@
 					to_chat(owner, span_purple("[victim] smells of [HAS_TRAIT(victim, TRAIT_HIDDEN_WYRMTAINT) ? pick(wyld_descriptors) : pick(wyrm_descriptors)]")) // CRIMSON EDIT CHANGE - ORIGINAL: to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
 				if(get_ghoul_splat(victim))
 					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
-				if(get_shifter_splat(victim) && !get_garou_splat(victim))
+				if(get_shifter_splat(victim) && !get_garou_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED))
 					to_chat(owner, span_purple("They smell of kin, but not Garou."))
 //				if(isfomor(victim))
 //					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
@@ -163,7 +163,7 @@
 
 /datum/action/cooldown/power/gift/truth_of_gaia
 	name = "Truth Of Gaia"
-	desc = "As judges of the Litany, Philodox have the ability to sense whether others have spoken truth or falsehood."
+	desc = "As judges of the Litany, Philodox, and those of similar nature, have the ability to sense whether others have spoken truth or falsehood."
 	button_icon_state = "truth_of_gaia"
 	click_to_activate = TRUE
 	rank = 1
