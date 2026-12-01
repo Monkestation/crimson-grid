@@ -61,7 +61,7 @@
 	access = LOCKACCESS_CAMARILLA
 
 /obj/darkpack_car/limousine/voivodate
-	access = LOCKACCESS_OLD_CLAN_TZI
+	access = LOCKACCESS_OLD_CLAN_TZI // Crimson Grid Addition: #PR 663 - Why did this not have the correct keys before???
 
 /obj/darkpack_car/police
 	icon_state = "police"

@@ -2,8 +2,8 @@
 /datum/job/vampire/bogatyr
 	title = JOB_BOGATYR
 	faction = FACTION_SABBAT
-	total_positions = 5
-	spawn_positions = 5
+	total_positions = 4
+	spawn_positions = 4
 	supervisors = " the Laws of Hospitality"
 	config_tag = "BOGATYR"
 	outfit = /datum/outfit/job/vampire/bogatyr
@@ -18,6 +18,7 @@
 	allowed_clans = list(VAMPIRE_CLAN_TZIMISCE)
 
 	description = "Whether you are of Voivode-in-Waiting's blood or if you've been honored, you are one of the Kin of the Voivode. Protect your Family, as your Family would protect you."
+	minimum_generation = 10
 	minimum_masquerade = 2
 
 	known_contacts = list(
