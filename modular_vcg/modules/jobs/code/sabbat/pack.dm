@@ -10,6 +10,7 @@
 	outfit = /datum/outfit/job/vampire/sabbatpack
 	job_flags = CITY_JOB_FLAGS
 	allowed_splats = list(SPLAT_GAROU)
+	allowed_tribes = list(TRIBE_BLACK_SPIRAL_DANCERS)
 	departments_list = list(
 		/datum/job_department/sabbat,
 	)
