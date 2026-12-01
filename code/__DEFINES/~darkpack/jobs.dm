@@ -77,6 +77,7 @@
 #define JOB_SABBAT_DUCTUS "Sabbat Ductus"
 #define JOB_SABBAT_PRIEST "Sabbat Priest"
 #define JOB_SABBAT_PACK "Sabbat Pack"
+#define JOB_SABBAT_GAROU "Sabbat Insane Dog"
 
 // Supply
 #define JOB_DEALER "Dealer"
