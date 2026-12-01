@@ -323,6 +323,8 @@
 	if(.)
 		return
 	var/datum/martionatte_controller/new_controller = new(owner, target, src)
+	// Use same var as dominate 5 to avoid jank
+	target.possessed = TRUE
 	controller = WEAKREF(new_controller)
 
 /obj/item/path_spellbook/mastery_of_mortal_shell

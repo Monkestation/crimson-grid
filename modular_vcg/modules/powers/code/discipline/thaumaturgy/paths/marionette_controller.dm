@@ -30,14 +30,13 @@
 	var/mob/living/carbon/human/controlled = controlled_body?.resolve()
 
 	if(!check_can_see(caster, controlled))
+		controlled.possessed = FALSE
 		qdel(src)
 		return FALSE
 
-	if(controlled.possessed)
-		qdel(src)
-		return FALSE
 	// If by the time we start we or our targets died, return
 	if(caster.stat == DEAD || controlled.stat == DEAD)
+		controlled.possessed = FALSE
 		qdel(src)
 		return FALSE
 
@@ -62,8 +61,6 @@
 
 	caster.visible_message(span_warning("placeholder!"))
 	active = TRUE
-	// Use same var as dominate 5 to avoid jank
-	controlled.possessed = TRUE
 	log_combat(caster, controlled, "has used Marionette on")
 
 	RegisterSignal(controlled, COMSIG_LIVING_DEATH, PROC_REF(handle_death))
