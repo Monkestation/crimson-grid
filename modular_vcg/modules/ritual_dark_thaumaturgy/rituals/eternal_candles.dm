@@ -1,8 +1,8 @@
 /obj/ritual_rune/dark/eternal_candles
-	name = "eternal candles"
-	desc = "makes your candles eternal"
+	name = "burn at his will"
+	desc = "Absorbing the life force from the heart of the living, fullfil your candles with soul and make them eternal"
 	icon_state = "rune7"
-	word = "FE'LIS"
+	word = "IN'FERN'ALO'LA'FIRO'LIS"
 	cost = 1
 	level = 3
 	sacrifices = list(/obj/item/organ/heart)
