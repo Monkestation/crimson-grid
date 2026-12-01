@@ -1,5 +1,5 @@
 // CRIMSON EDIT ADD: You can tear clothes to get sheets
-/obj/item/clothing/suit
+/obj/item/clothing
 	/// The number of sheets dropped by this suit OR CLOTHING when cut, its 3 by default for bedsheet, but lets it be 1 for suits
 	var/stack_amount = 1
 	/// Cutting it up will yield this.
