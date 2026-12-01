@@ -180,6 +180,7 @@
 		to_chat(owner, span_warning("You are rendered unable to transform!"))
 		return FALSE
 
+//CG Edit - Block Non-Protean Powers During Shapeshift
 /datum/discipline_power/protean/shape_of_the_beast/activate()
 	. = ..()
 	if(gangy_form)
@@ -188,15 +189,27 @@
 	gangy_form = new(owner.mind)
 	gangy_form.Grant(owner)
 	gangy_form.Activate(owner)
+	RegisterSignal(owner, COMSIG_POWER_TRY_ACTIVATE, PROC_REF(block_non_protean_powers))
 	RegisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT, PROC_REF(deactivate))
 
+/datum/discipline_power/protean/shape_of_the_beast/proc/block_non_protean_powers(mob/living/source, datum/discipline_power/power, atom/target)
+    SIGNAL_HANDLER
+
+    if(power.discipline?.id == DISCIPLINE_PROTEAN)
+        return
+
+    to_chat(source, span_warning("Only Protean powers can be used in this form."))
+    return POWER_PREVENT_ACTIVATE
+
 /datum/discipline_power/protean/shape_of_the_beast/deactivate()
-	UnregisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT)
-	gangy_form.Remove(owner)
-	. = ..()
-	QDEL_NULL(gangy_form)
-	owner.Stun(1 TURNS)
-	owner.do_jitter_animation(15)
+    UnregisterSignal(owner, COMSIG_POWER_TRY_ACTIVATE)
+    UnregisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT)
+    gangy_form.Remove(owner)
+    . = ..()
+    QDEL_NULL(gangy_form)
+    owner.Stun(1 TURNS)
+    owner.do_jitter_animation(15)
+//End of CG Edit
 
 //MIST FORM
 /datum/discipline_power/protean/mist_form
