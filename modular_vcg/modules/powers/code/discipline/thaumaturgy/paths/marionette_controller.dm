@@ -32,6 +32,10 @@
 	if(!check_can_see(caster, controlled))
 		qdel(src)
 		return FALSE
+
+	if(controlled.possessed)
+		qdel(src)
+		return FALSE
 	// If by the time we start we or our targets died, return
 	if(caster.stat == DEAD || controlled.stat == DEAD)
 		qdel(src)
