@@ -11,6 +11,10 @@
 	if(!istype(weapon, repairable_by))
 		if(weapon.tool_behaviour != TOOL_WIRECUTTER && !weapon.get_sharpness())
 			return NONE
+		user.balloon_alert(user, "tearing up...")
+		user.playsound_local(get_turf(user), 'sound/effects/cloth_rip.ogg', 20, TRUE)
+		if(!do_after(user, 3 SECONDS))
+			return ITEM_INTERACT_BLOCKING
 
 		var/obj/item/stack/shreds = new stack_type(get_turf(src), stack_amount)
 		if(!QDELETED(shreds)) // Stacks merged
