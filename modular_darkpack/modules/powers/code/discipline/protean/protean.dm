@@ -195,7 +195,7 @@
 /datum/discipline_power/protean/shape_of_the_beast/proc/block_non_protean_powers(mob/living/source, datum/discipline_power/power, atom/target)
     SIGNAL_HANDLER
 
-    if(power.discipline?.id == DISCIPLINE_PROTEAN)
+    if(power.discipline?.id == DISCIPLINE_PROTEAN || power.discipline?.id == DISCIPLINE_BLOODHEAL)
         return
 
     to_chat(source, span_warning("Only Protean powers can be used in this form."))
