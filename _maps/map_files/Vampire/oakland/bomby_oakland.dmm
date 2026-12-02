@@ -532,6 +532,12 @@
 	},
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sabbat_lair)
+"afZ" = (
+/obj/structure/tank_holder/extinguisher{
+	pixel_x = -7
+	},
+/turf/open/floor/iron/dark,
+/area/vtm/interior/millennium_tower/f3)
 "agj" = (
 /turf/open/floor/city/factory,
 /area/vtm/interior/house/oakland/gh_1)
@@ -1572,8 +1578,11 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop/oakland/ph_clothing)
 "arw" = (
-/obj/structure/table,
-/turf/open/floor/mineral/plastitanium,
+/obj/structure/chair/office/darkpack/red{
+	dir = 8
+	},
+/obj/effect/landmark/start/darkpack/camarilla/clerk,
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "arx" = (
 /turf/closed/wall/vampwall/market,
@@ -6267,6 +6276,7 @@
 	pixel_y = -8
 	},
 /obj/item/gun/ballistic/automatic/darkpack/aug,
+/obj/item/clothing/head/vampire/helmet/egorium,
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f3)
 "buJ" = (
@@ -8085,9 +8095,11 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/giovanni)
 "bOY" = (
-/obj/effect/turf_decal/siding/grey/corner{
-	dir = 1
-	},
+/obj/structure/closet/secure_closet/freezer/fridge/all_access,
+/obj/item/reagent_containers/blood/o_minus,
+/obj/item/reagent_containers/blood/b_minus,
+/obj/item/reagent_containers/blood/a_plus,
+/obj/item/reagent_containers/blood/a_minus,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f2)
 "bPc" = (
@@ -9463,6 +9475,13 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
+"cfn" = (
+/obj/effect/decal/cleanable/trash/books{
+	pixel_x = 9;
+	pixel_y = 8
+	},
+/turf/open/floor/wood/smooth,
+/area/vtm/interior/millennium_tower)
 "cfp" = (
 /obj/structure/table/wood,
 /obj/item/storage/ashtray{
@@ -10009,6 +10028,18 @@
 /obj/item/storage/fancy/cigarettes/cigars,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop/oakland/li_smoke)
+"ckc" = (
+/obj/structure/vampdoor/wood{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/door/access/camarilla,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/turf_decal/siding/grey{
+	dir = 4
+	},
+/turf/open/floor/wood/smooth,
+/area/vtm/interior/millennium_tower/f2)
 "cki" = (
 /obj/machinery/light/blacklight/directional/east,
 /turf/open/floor/city/plating,
@@ -10868,6 +10899,13 @@
 	},
 /obj/effect/decal/painting/third{
 	pixel_y = 32
+	},
+/obj/effect/bump_teleporter{
+	id = ivory_tower;
+	id_target = ivory_tower_basement
+	},
+/obj/structure/ladder{
+	pixel_y = -5
 	},
 /turf/open/floor/iron/dark,
 /area/vtm/interior/millennium_tower/f3)
@@ -11940,6 +11978,13 @@
 /obj/structure/lattice/catwalk,
 /turf/open/openspace,
 /area/vtm/interior/supply)
+"cFv" = (
+/obj/structure/table,
+/obj/item/surgery_tray/full{
+	pixel_y = 5
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/millennium_tower)
 "cFy" = (
 /obj/effect/turf_decal/siding/wideplating/dark/corner{
 	dir = 1
@@ -12601,9 +12646,6 @@
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/setite)
 "cNd" = (
-/obj/effect/turf_decal/siding/grey{
-	dir = 1
-	},
 /obj/machinery/light/red/directional/south,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f2)
@@ -14206,6 +14248,20 @@
 /obj/structure/dresser,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/tzimisce_manor)
+"dhN" = (
+/obj/structure/chair/stool/bar,
+/obj/effect/turf_decal/siding/beige,
+/obj/machinery/door/poddoor/shutters/armory{
+	damage_deflection = 60;
+	max_integrity = 300;
+	name = "Panic Room Shutter";
+	id = 12;
+	icon_state = "open";
+	density = 0;
+	opacity = 0
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/millennium_tower)
 "dhQ" = (
 /obj/structure/bookcase/random/religion{
 	pixel_y = 22;
@@ -17131,6 +17187,10 @@
 /obj/structure/platform/lowwall/painted/window,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/shop/oakland/fd_grocery)
+"dPt" = (
+/obj/machinery/sprinkler/area_managed,
+/turf/open/floor/plating/granite/black,
+/area/vtm/interior/millennium_tower/f2)
 "dPz" = (
 /obj/structure/railing,
 /obj/structure/railing{
@@ -18050,41 +18110,8 @@
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/tzimisce_sanctum)
 "dYX" = (
-/obj/structure/closet/cabinet,
-/obj/item/clothing/shoes/vampire/heels,
-/obj/item/clothing/suit/vampire/vest/army{
-	masquerade_violating = 0;
-	name = "sheriff's vest"
-	},
-/obj/item/clothing/under/vampire/sheriff,
-/obj/item/clothing/under/vampire/sheriff/female,
-/obj/item/clothing/shoes/vampire,
-/obj/item/clothing/glasses/vampire/sun,
-/obj/item/clothing/head/vampire/army{
-	desc = "Looks dangerous. Provides great protection against blunt force. Doesn't break the masquerade";
-	masquerade_violating = 0;
-	name = "sheriff's tactical helmet"
-	},
-/obj/item/stack/dollar/hundred{
-	pixel_y = 4;
-	pixel_x = -3
-	},
-/obj/item/stack/dollar/hundred{
-	pixel_y = 4;
-	pixel_x = 5
-	},
-/obj/item/stack/dollar/hundred{
-	pixel_x = 7;
-	pixel_y = -7
-	},
-/obj/item/clothing/head/hats/hos/beret,
 /obj/machinery/light/prince/directional/north,
-/obj/item/masquerade_contract,
-/obj/item/masquerade_contract,
-/obj/item/masquerade_contract,
-/obj/item/masquerade_contract,
-/obj/item/masquerade_contract,
-/obj/item/sheriffblade/vamp,
+/obj/structure/table/wood/fancy/red,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower/f2)
 "dZm" = (
@@ -21045,8 +21072,11 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/sewer/police)
 "eJN" = (
-/obj/item/kirbyplants/darkpack/random,
-/turf/open/floor/wood/smooth,
+/obj/effect/decal/cleanable/litter{
+	pixel_x = 5;
+	pixel_y = 3
+	},
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "eJR" = (
 /obj/effect/turf_decal/siding/wideplating/dark,
@@ -21511,11 +21541,8 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/museum)
 "ePS" = (
-/obj/structure/rack/clothing_hanger{
-	pixel_x = -10;
-	density = 0
-	},
-/turf/open/floor/mineral/plastitanium,
+/obj/effect/decal/wallpaper/paper/darkgreen,
+/turf/closed/wall/vampwall/rich,
 /area/vtm/interior/millennium_tower)
 "ePT" = (
 /obj/structure/table/wood/fancy/black,
@@ -22128,6 +22155,7 @@
 /obj/effect/turf_decal/siding/grey/inner_corner{
 	dir = 4
 	},
+/obj/effect/landmark/start/darkpack/camarilla/towerwork,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/millennium_tower)
 "eXh" = (
@@ -22850,12 +22878,13 @@
 /turf/open/floor/wood/herring,
 /area/vtm/outside/giovanni/courtyard)
 "fep" = (
-/obj/structure/railing{
-	dir = 9
+/obj/structure/closet/crate/coffin{
+	pixel_y = 10
 	},
-/obj/structure/hedge,
-/turf/open/floor/iron/dark,
-/area/vtm/interior/millennium_tower/f3)
+/obj/machinery/light/prince/directional/north,
+/obj/effect/turf_decal/siding/dark_brown,
+/turf/open/floor/carpet/red,
+/area/vtm/interior/millennium_tower/f2)
 "fes" = (
 /obj/machinery/atm{
 	dir = 4;
@@ -25605,6 +25634,19 @@
 /obj/structure/flora/rock/darkpack,
 /turf/open/floor/plating/stone,
 /area/vtm)
+"fJn" = (
+/obj/structure/closet,
+/obj/item/radio/headset/darkpack,
+/obj/item/radio/headset/darkpack,
+/obj/item/radio/headset/darkpack,
+/obj/item/radio/headset/darkpack,
+/obj/item/storage/box/handcuffs,
+/obj/item/vamp/keys/camarilla,
+/obj/item/vamp/keys/camarilla,
+/obj/item/vamp/keys/camarilla,
+/obj/item/vamp/keys/camarilla,
+/turf/open/floor/plating/granite/black,
+/area/vtm/interior/millennium_tower/f2)
 "fJo" = (
 /obj/effect/decal/wallpaper/light/low,
 /obj/structure/platform/lowwall/brick_old/window,
@@ -28136,7 +28178,6 @@
 "gnX" = (
 /obj/structure/safe/open,
 /obj/item/wrench,
-/obj/item/stack/sheet/mineral/diamond/crown,
 /turf/open/floor/city/church,
 /area/vtm/interior/millennium_tower)
 "gnZ" = (
@@ -29734,7 +29775,7 @@
 /area/vtm/interior/clinic)
 "gGZ" = (
 /obj/machinery/light/directional/west,
-/turf/open/floor/mineral/plastitanium,
+/turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower)
 "gHa" = (
 /obj/effect/turf_decal/bordur{
@@ -34236,6 +34277,21 @@
 /obj/machinery/light/red/directional/north,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower/f2)
+"hGI" = (
+/obj/structure/table/wood,
+/obj/item/flashlight/lamp/green{
+	pixel_x = 9
+	},
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 10
+	},
+/obj/item/paper_bin{
+	pixel_y = 6;
+	pixel_x = -5
+	},
+/obj/item/pen/fountain,
+/turf/open/floor/carpet/royalblack,
+/area/vtm/interior/millennium_tower)
 "hGM" = (
 /obj/structure/railing,
 /obj/effect/turf_decal/siding/wood/rough{
@@ -35012,6 +35068,10 @@
 /area/vtm)
 "hPJ" = (
 /obj/structure/lattice/pentex,
+/obj/structure/mirror{
+	pixel_y = 32
+	},
+/obj/structure/sink/directional/south,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/millennium_tower/f3)
 "hPO" = (
@@ -35378,12 +35438,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop/oakland/cd_antique)
 "hUY" = (
-/obj/structure/table/wood,
-/obj/item/stack/dollar/hundred,
-/obj/item/stack/dollar/hundred,
-/obj/item/folder/red,
-/obj/machinery/light/directional/north,
-/turf/open/floor/wood/smooth,
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "hVa" = (
 /obj/structure/table/wood,
@@ -38407,6 +38462,13 @@
 	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm)
+"izZ" = (
+/obj/machinery/sprinkler/area_managed,
+/obj/structure/chair/darkpack/red{
+	dir = 4
+	},
+/turf/open/floor/wood/smooth,
+/area/vtm/interior/millennium_tower)
 "iAe" = (
 /obj/machinery/light/prince/directional/west,
 /turf/open/openspace,
@@ -40016,7 +40078,6 @@
 	pixel_x = 6;
 	pixel_y = -12
 	},
-/obj/structure/sink/directional/west,
 /obj/item/rag,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
@@ -53435,11 +53496,9 @@
 /turf/open/floor/carpet/black,
 /area/vtm/interior/strip)
 "lSi" = (
-/turf/closed/wall/vampwall/rich/old{
-	density = 0;
-	desc = "A wall with a crack in it";
-	color = "#BBBBBB"
-	},
+/obj/structure/closet/crate/coffin,
+/obj/item/reagent_containers/cup/glass/trophy/silver_cup,
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "lSj" = (
 /obj/structure/vampfence/rich{
@@ -54075,6 +54134,10 @@
 /obj/item/pushbroom,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/clinic)
+"lZG" = (
+/obj/machinery/sprinkler/area_managed,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/millennium_tower/f3)
 "lZH" = (
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
@@ -54866,12 +54929,11 @@
 /turf/open/floor/mineral/plastitanium,
 /area/vtm/interior/millennium_tower)
 "mhY" = (
-/obj/structure/closet,
-/obj/item/clothing/under/vampire/turtleneck_red,
-/obj/item/clothing/under/vampire/turtleneck_red,
-/obj/item/clothing/shoes/vampire/jackboots,
-/obj/item/clothing/shoes/vampire/jackboots,
-/turf/open/floor/mineral/plastitanium,
+/obj/structure/rack/clothing_hanger{
+	pixel_x = -10;
+	density = 0
+	},
+/turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower)
 "mib" = (
 /obj/structure/chair/plastic/darkpack,
@@ -60888,13 +60950,6 @@
 "nyb" = (
 /obj/structure/lattice/pentex,
 /obj/machinery/sprinkler/area_managed,
-/obj/effect/bump_teleporter{
-	id = ivory_tower;
-	id_target = ivory_tower_basement
-	},
-/obj/structure/ladder{
-	pixel_y = -5
-	},
 /turf/open/floor/iron/dark,
 /area/vtm/interior/millennium_tower/f3)
 "nyc" = (
@@ -62468,14 +62523,12 @@
 /turf/open/floor/city/toilet,
 /area/vtm/interior/clinic/haven)
 "nPp" = (
-/obj/structure/filingcabinet{
-	pixel_x = 7
+/obj/effect/turf_decal/plaque{
+	name = "Safe Haven Construction Branding";
+	desc = "This Panic Room is brought to you by Safe Haven Construction. Choose Peace of Mind, Choose Safe Haven."
 	},
-/obj/structure/filingcabinet{
-	pixel_x = -6
-	},
-/turf/open/floor/mineral/plastitanium,
-/area/vtm/interior/millennium_tower)
+/turf/open/floor/iron/dark,
+/area/vtm/interior/millennium_tower/f3)
 "nPv" = (
 /obj/effect/turf_decal/asphaltline/alt{
 	pixel_x = -14
@@ -65003,7 +65056,7 @@
 "oqi" = (
 /obj/item/kirbyplants/darkpack/random,
 /obj/structure/extinguisher_cabinet/directional/north,
-/turf/open/floor/mineral/plastitanium,
+/turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower)
 "oqk" = (
 /obj/effect/turf_decal/siding/wood/dark{
@@ -65799,12 +65852,14 @@
 	},
 /area/vtm/interior/sewer/police)
 "ozt" = (
+/obj/structure/vampdoor/wood,
+/obj/effect/mapping_helpers/door/access/prince,
 /obj/effect/turf_decal/siding/grey{
 	dir = 1
 	},
-/obj/effect/turf_decal/siding/grey,
-/obj/effect/decal/wallpaper/gold/alt,
-/turf/closed/wall/vampwall/rich,
+/obj/effect/mapping_helpers/door/lock_difficulty/two,
+/obj/effect/mapping_helpers/door/unlock,
+/turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f3)
 "ozA" = (
 /obj/structure/table,
@@ -65914,13 +65969,17 @@
 /turf/open/floor/city/plating,
 /area/vtm/interior/endron_facility)
 "oAC" = (
-/obj/structure/table,
-/obj/structure/fluff/tv{
-	icon_state = "tv_off";
-	pixel_y = 13;
-	pixel_x = -5
+/obj/structure/filingcabinet{
+	pixel_x = 7
 	},
-/turf/open/floor/mineral/plastitanium,
+/obj/structure/filingcabinet{
+	pixel_x = -6
+	},
+/obj/item/kirbyplants/darkpack/plant3{
+	pixel_x = 6;
+	pixel_y = 20
+	},
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "oAD" = (
 /turf/closed/wall/vampwall/painted,
@@ -67371,11 +67430,12 @@
 /turf/closed/wall/vampwall/junk,
 /area/vtm/interior/shop/oakland/ph_pawn)
 "oQQ" = (
-/obj/structure/chair/office/darkpack/red{
-	dir = 4
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 8
 	},
-/obj/effect/landmark/start/darkpack/camarilla/towerwork,
-/turf/open/floor/mineral/plastitanium,
+/obj/vampire_computer,
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "oQX" = (
 /obj/effect/turf_decal/bordur,
@@ -69735,6 +69795,7 @@
 "ppU" = (
 /obj/structure/lattice/pentex,
 /obj/effect/turf_decal/siding/grey,
+/obj/machinery/sprinkler/area_managed,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/millennium_tower/f3)
 "ppX" = (
@@ -71318,6 +71379,12 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/banu/haven)
+"pIR" = (
+/turf/closed/wall/vampwall/rich{
+	density = 0;
+	color = "#BBBBBB"
+	},
+/area/vtm/interior/millennium_tower/f3)
 "pIV" = (
 /obj/effect/landmark/npcactivity,
 /turf/open/floor/plating/sidewalk,
@@ -75516,8 +75583,24 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/museum)
 "qFh" = (
-/obj/effect/landmark/start/darkpack/camarilla/clerk,
-/turf/open/floor/wood/smooth,
+/obj/structure/table/wood,
+/obj/item/gun/ballistic/automatic/pistol/darkpack/deagle/c50{
+	name = "Jackal";
+	pixel_x = -6
+	},
+/obj/item/ammo_box/darkpack/c50{
+	pixel_x = 2;
+	pixel_y = 11
+	},
+/obj/item/ammo_box/magazine/m50{
+	pixel_x = -10;
+	pixel_y = 11
+	},
+/obj/item/ammo_box/magazine/m50{
+	pixel_x = -7;
+	pixel_y = 11
+	},
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "qFo" = (
 /obj/structure/chair/office/darkpack/red,
@@ -76124,7 +76207,9 @@
 /obj/item/clothing/shoes/vampire,
 /obj/item/clothing/glasses/vampire/sun,
 /obj/structure/closet/cabinet,
-/turf/open/floor/wood/smooth,
+/obj/item/vamp/keys/clerk,
+/obj/item/clothing/suit/vampire/trench/armored,
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "qLW" = (
 /obj/effect/turf_decal/siding/dark_brown{
@@ -77020,18 +77105,12 @@
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm)
 "qWh" = (
-/obj/structure/table,
-/obj/structure/fluff/tv{
-	icon_state = "tv_off";
-	pixel_y = 13;
-	pixel_x = 6
+/obj/structure/table/wood,
+/obj/item/folder/red,
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 8
 	},
-/obj/structure/fluff/tv{
-	icon_state = "tv_off";
-	pixel_y = 29;
-	pixel_x = 16
-	},
-/turf/open/floor/mineral/plastitanium,
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "qWi" = (
 /obj/effect/turf_decal/siding/wood/rough{
@@ -78091,13 +78170,8 @@
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
 "rju" = (
-/obj/structure/vampdoor/wood{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/door/access/clerk,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/lock_difficulty/six,
-/turf/open/floor/wood/smooth,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/open/floor/carpet/darkpack,
 /area/vtm/interior/millennium_tower)
 "rjw" = (
 /obj/effect/decal/pallet,
@@ -82168,8 +82242,19 @@
 /turf/open/floor/wood/tile,
 /area/vtm/interior/millennium_tower)
 "sgJ" = (
-/obj/effect/turf_decal/siding/grey/inner_corner,
-/turf/open/floor/plating/granite/black,
+/obj/effect/turf_decal/siding/dark_brown,
+/obj/item/shield/kite{
+	pixel_x = 3;
+	pixel_y = 19
+	},
+/obj/structure/rack/clothing_hanger{
+	pixel_y = 19
+	},
+/obj/item/sheriffblade/vamp{
+	pixel_y = 20;
+	pixel_x = 7
+	},
+/turf/open/floor/carpet/red,
 /area/vtm/interior/millennium_tower/f2)
 "sgL" = (
 /obj/structure/chair/office/darkpack/green{
@@ -82403,6 +82488,12 @@
 	pixel_y = 7
 	},
 /obj/structure/table,
+/obj/machinery/door/poddoor/shutters/armory{
+	damage_deflection = 60;
+	max_integrity = 300;
+	name = "Panic Room Shutter";
+	id = 12
+	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/millennium_tower)
 "sjW" = (
@@ -84324,11 +84415,15 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hotel)
 "sFl" = (
-/obj/machinery/sprinkler/area_managed,
-/turf/open/floor/iron/stairs/black{
+/obj/structure/vampdoor/wood{
 	dir = 1
 	},
-/area/vtm/interior/millennium_tower/f3)
+/obj/effect/mapping_helpers/door/access/prince,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/turf_decal/siding/wideplating/dark,
+/turf/open/floor/wood/smooth,
+/area/vtm/interior/millennium_tower)
 "sFn" = (
 /obj/structure/table/wood,
 /obj/item/toy/cards/deck,
@@ -89899,16 +89994,10 @@
 	},
 /area/vtm/interior/tzimisce_manor)
 "tRb" = (
-/obj/effect/turf_decal/siding/grey{
-	dir = 4
+/obj/structure/lattice/pentex,
+/obj/structure/toilet{
+	pixel_y = 16
 	},
-/obj/effect/turf_decal/siding/grey{
-	dir = 8
-	},
-/obj/structure/tank_holder/extinguisher{
-	pixel_x = -7
-	},
-/obj/machinery/light/red/directional/west,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/millennium_tower/f3)
 "tRd" = (
@@ -90295,16 +90384,10 @@
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/jazzclub)
 "tUO" = (
-/obj/effect/turf_decal/plaque{
-	name = "Safe Haven Construction Branding";
-	desc = "This Panic Room is brought to you by Safe Haven Construction. Choose Peace of Mind, Choose Safe Haven."
-	},
-/obj/effect/turf_decal/siding/grey{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/grey{
-	dir = 8
-	},
+/obj/structure/lattice/pentex,
+/obj/machinery/shower/directional/east,
+/obj/structure/fluff/shower_drain,
+/obj/structure/curtain/cloth/fancy/mechanical,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/millennium_tower/f3)
 "tUT" = (
@@ -96181,17 +96264,9 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/salubri)
 "vlT" = (
-/obj/structure/table,
-/obj/item/paper_bin{
-	pixel_y = 5;
-	pixel_x = 5
-	},
-/obj/item/pen{
-	pixel_y = 9;
-	pixel_x = -5
-	},
 /obj/machinery/light/directional/east,
-/turf/open/floor/mineral/plastitanium,
+/obj/effect/turf_decal/siding/wideplating/dark,
+/turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "vlV" = (
 /obj/structure/vampipe{
@@ -98503,12 +98578,10 @@
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/endron_facility)
 "vPv" = (
-/obj/structure/railing{
-	dir = 5
-	},
-/obj/structure/hedge,
-/turf/open/floor/iron/dark,
-/area/vtm/interior/millennium_tower/f3)
+/obj/effect/landmark/start/darkpack/camarilla/clerk,
+/obj/machinery/sprinkler/area_managed,
+/turf/open/floor/carpet/royalblack,
+/area/vtm/interior/millennium_tower)
 "vPw" = (
 /obj/item/kirbyplants/darkpack/random,
 /turf/open/floor/plating/sidewalk/poor,
@@ -98880,6 +98953,7 @@
 /area/vtm/interior/anarch/basement)
 "vSU" = (
 /obj/machinery/light/dim/directional/south,
+/obj/structure/sink/directional/north,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "vSW" = (
@@ -100398,10 +100472,6 @@
 /obj/effect/bump_teleporter{
 	id = ivory_tower_basement;
 	id_target = ivory_tower
-	},
-/obj/machinery/light/small{
-	dir = 1;
-	pixel_y = 23
 	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower)
@@ -104656,15 +104726,7 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
-/obj/effect/mapping_helpers/door/access/prince,
-/obj/structure/vampdoor/reinf{
-	dir = 8;
-	id_tag = tower_panic_room
-	},
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/bash_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock_difficulty/ten,
-/turf/open/floor/mineral/plastitanium,
+/turf/closed/wall/vampwall/rich,
 /area/vtm/interior/millennium_tower/f3)
 "xds" = (
 /obj/effect/turf_decal/bordur{
@@ -107729,10 +107791,42 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/ph_4)
 "xMy" = (
-/obj/effect/turf_decal/siding/grey{
-	dir = 8
+/obj/structure/closet/cabinet,
+/obj/item/clothing/shoes/vampire/heels,
+/obj/item/clothing/suit/vampire/vest/army{
+	masquerade_violating = 0;
+	name = "sheriff's vest"
 	},
-/turf/open/floor/plating/granite/black,
+/obj/item/clothing/under/vampire/sheriff,
+/obj/item/clothing/under/vampire/sheriff/female,
+/obj/item/clothing/shoes/vampire,
+/obj/item/clothing/glasses/vampire/sun,
+/obj/item/clothing/head/vampire/army{
+	desc = "Looks dangerous. Provides great protection against blunt force. Doesn't break the masquerade";
+	masquerade_violating = 0;
+	name = "sheriff's tactical helmet"
+	},
+/obj/item/stack/dollar/hundred{
+	pixel_y = 4;
+	pixel_x = -3
+	},
+/obj/item/stack/dollar/hundred{
+	pixel_y = 4;
+	pixel_x = 5
+	},
+/obj/item/stack/dollar/hundred{
+	pixel_x = 7;
+	pixel_y = -7
+	},
+/obj/item/clothing/head/hats/hos/beret,
+/obj/item/masquerade_contract,
+/obj/item/masquerade_contract,
+/obj/item/masquerade_contract,
+/obj/item/masquerade_contract,
+/obj/item/masquerade_contract,
+/obj/item/vamp/keys/sheriff,
+/obj/effect/turf_decal/siding/dark_brown,
+/turf/open/floor/carpet/red,
 /area/vtm/interior/millennium_tower/f2)
 "xMH" = (
 /obj/machinery/light/small/red/directional/south,
@@ -109122,10 +109216,7 @@
 	damage_deflection = 60;
 	max_integrity = 300;
 	name = "Panic Room Shutter";
-	id = 12;
-	icon_state = "open";
-	density = 0;
-	opacity = 0
+	id = 12
 	},
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/access/camarilla,
@@ -133889,7 +133980,7 @@ bXd
 bXd
 mLP
 xbN
-pln
+xBn
 daf
 dnp
 dnp
@@ -134092,8 +134183,8 @@ bXd
 bXd
 bXd
 bXd
-ghg
-lSi
+xbN
+pln
 kSY
 mos
 vwM
@@ -134296,7 +134387,7 @@ bXd
 bXd
 bXd
 bXd
-ghg
+xbN
 wju
 kSY
 kSY
@@ -135307,7 +135398,7 @@ vaO
 vPW
 vaO
 lCv
-iOh
+rju
 buO
 nmt
 jtn
@@ -135735,7 +135826,7 @@ kSY
 kSY
 kSY
 kSY
-kSY
+cFv
 gAo
 rcB
 kSY
@@ -135938,7 +136029,7 @@ qAP
 iWz
 kSY
 uvs
-uvs
+kSY
 kSY
 kSY
 kSY
@@ -136125,7 +136216,7 @@ vaO
 lCv
 hrZ
 iOh
-gId
+dhN
 uWk
 jtn
 sru
@@ -178157,9 +178248,9 @@ dda
 sdM
 ijJ
 ijJ
-dda
+ePS
 oqi
-ijJ
+vPV
 gGZ
 mhY
 dda
@@ -178361,14 +178452,14 @@ eVn
 fQB
 waj
 ijJ
-kMs
-ijJ
-waj
-ijJ
 ePS
+cfn
+izZ
+vPV
+vPV
 git
-dda
-rju
+git
+git
 git
 git
 mUD
@@ -178565,14 +178656,14 @@ qqt
 wea
 ijJ
 mcG
-dda
+ePS
 qWh
 oQQ
-ijJ
-ijJ
-dda
-hUY
+hGI
 vPV
+sFl
+hUY
+vPv
 eJN
 git
 dUF
@@ -178769,15 +178860,15 @@ eVn
 ako
 ijJ
 ijJ
-dda
+ePS
 oAC
 arw
 vlT
-nPp
-dda
+vPV
+ePS
 qLV
 qFh
-vPV
+lSi
 git
 efx
 kAS
@@ -219373,7 +219464,7 @@ mng
 sCA
 sCA
 sCA
-sCA
+ckc
 sCA
 sCA
 wvV
@@ -219575,10 +219666,10 @@ qYf
 oLX
 oLX
 fOz
-sCA
+qeA
 sgJ
-oLX
-lJo
+lvw
+fJn
 sCA
 tph
 tph
@@ -219779,9 +219870,9 @@ hHe
 oLX
 oLX
 oLX
-sCA
-oLX
-wcD
+qeA
+fep
+dPt
 cNd
 sCA
 sCA
@@ -219983,9 +220074,9 @@ ozA
 qrK
 gcZ
 rIv
-sCA
+qeA
 xMy
-xMy
+lvw
 bOY
 sCA
 gBd
@@ -257518,10 +257609,10 @@ mjT
 iMS
 sAo
 pqt
-vPv
-qJP
-aUb
 iMS
+qJP
+afZ
+uMZ
 tRb
 tUO
 uMZ
@@ -257722,10 +257813,10 @@ mjT
 iMS
 ctj
 ppU
-sFl
-aUb
-aUb
 duQ
+nPp
+lZG
+uMZ
 hPJ
 nyb
 ozt
@@ -257926,7 +258017,7 @@ mjT
 iMS
 ovi
 vpo
-fep
+iMS
 aUb
 aUb
 iMS
@@ -258132,7 +258223,7 @@ iMS
 iMS
 iMS
 xdh
-iMS
+pIR
 iMS
 eFK
 eFK
