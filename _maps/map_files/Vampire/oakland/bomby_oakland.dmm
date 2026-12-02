@@ -5527,11 +5527,9 @@
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f3)
 "bmu" = (
-/obj/structure/vampipe{
-	icon_state = "piping33"
-	},
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/millennium_tower)
+/obj/machinery/light/red/directional/east,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/millennium_tower/f3)
 "bmx" = (
 /obj/machinery/light/directional/north,
 /turf/open/floor/plating/concrete{
@@ -38839,9 +38837,7 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/supply)
 "iEy" = (
-/obj/structure/vampipe{
-	icon_state = "piping38"
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "iEI" = (
@@ -51886,6 +51882,12 @@
 /obj/structure/lattice/grate,
 /turf/open/water/vamp_sewer,
 /area/vtm/interior/sewer)
+"lzV" = (
+/obj/structure/vampipe{
+	icon_state = "piping38"
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/millennium_tower)
 "lAi" = (
 /obj/structure/vampdoor/wood,
 /obj/effect/turf_decal/siding/white{
@@ -65563,9 +65565,9 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church)
 "owL" = (
-/obj/machinery/light/red/directional/east,
-/turf/open/floor/iron/dark,
-/area/vtm/interior/millennium_tower/f3)
+/obj/structure/noticeboard,
+/turf/closed/wall/vampwall/rich/old,
+/area/vtm/interior/millennium_tower)
 "owP" = (
 /obj/effect/decal/cleanable/blood/old{
 	icon_state = "floor6-old"
@@ -66922,6 +66924,11 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/anarch/basement)
+"oLS" = (
+/obj/effect/decal/wallpaper/light,
+/obj/machinery/light/directional/east,
+/turf/closed/wall/vampwall/brick_old,
+/area/vtm/interior/millennium_tower)
 "oLW" = (
 /obj/effect/turf_decal/darkpack/cave/corner,
 /turf/open/floor/plating/sidewalk/old,
@@ -70385,7 +70392,6 @@
 	pixel_x = 6;
 	pixel_y = 10
 	},
-/obj/structure/table/wood/poker,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/littleitaly)
 "pwJ" = (
@@ -73222,11 +73228,6 @@
 	color = "#bfbfbf"
 	},
 /area/vtm/interior/police)
-"qfm" = (
-/obj/effect/decal/wallpaper/light,
-/obj/machinery/light/directional/east,
-/turf/closed/wall/vampwall/brick_old,
-/area/vtm/interior/millennium_tower)
 "qfu" = (
 /obj/machinery/light/directional/north,
 /turf/open/floor/wood/smooth/old,
@@ -88493,7 +88494,9 @@
 /turf/open/floor/carpet/blue,
 /area/vtm/interior/shop/oakland/bw_clothes_s)
 "tAM" = (
-/obj/machinery/light/small/directional/east,
+/obj/structure/vampipe{
+	icon_state = "piping33"
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "tAW" = (
@@ -90125,8 +90128,8 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/vjanitor)
 "tTb" = (
-/obj/structure/noticeboard,
-/turf/closed/wall/vampwall/rich/old,
+/obj/machinery/light/small/directional/west,
+/turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "tTi" = (
 /obj/effect/turf_decal/siding/wood/dark,
@@ -94298,11 +94301,6 @@
 /obj/effect/decal/wallpaper/gold/alt,
 /turf/closed/wall/vampwall/rich,
 /area/vtm/interior/millennium_tower/f3)
-"uNf" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light/small/directional/north,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/millennium_tower)
 "uNh" = (
 /obj/structure/hedge,
 /obj/structure/railing{
@@ -96545,7 +96543,8 @@
 /turf/closed/wall/vampwall/rich/old,
 /area/vtm/interior/giovanni/basement)
 "vqB" = (
-/obj/machinery/light/small/directional/west,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "vqG" = (
@@ -133940,7 +133939,7 @@ mAY
 bXd
 bXd
 mLP
-qfm
+oLS
 pln
 daf
 dnp
@@ -134148,7 +134147,7 @@ xbN
 xBn
 kSY
 mos
-uNf
+vqB
 dnp
 kSY
 hDX
@@ -134753,15 +134752,15 @@ mdq
 qQa
 kSY
 mon
-vqB
+tTb
 dnp
 hdo
-bmu
-iEy
-vqB
-dnp
-dnp
 tAM
+lzV
+tTb
+dnp
+dnp
+iEy
 kSY
 ezq
 fTS
@@ -135166,7 +135165,7 @@ vwM
 dnp
 eLh
 dnp
-tAM
+iEy
 dnp
 kSY
 kSY
@@ -135569,7 +135568,7 @@ wiw
 jtn
 pnp
 sjV
-tTb
+owL
 djQ
 lxI
 arA
@@ -136385,7 +136384,7 @@ eMY
 uWk
 jtn
 fgh
-tTb
+owL
 xBl
 qwk
 nGU
@@ -257979,7 +257978,7 @@ iMS
 ovi
 vpo
 iMS
-owL
+bmu
 aUb
 iMS
 iMS
