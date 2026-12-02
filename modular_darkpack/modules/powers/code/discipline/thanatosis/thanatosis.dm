@@ -142,7 +142,7 @@
 	possible_shapes = list(/mob/living/basic/samedi_ash_pile)
 	convert_damage = TRUE
 	convert_damage_type = BRUTE
-	owner_has_control = FALSE
+	owner_has_control = FALSE //CG Add - No Disc Usage While Ash
 
 /datum/discipline_power/thanatosis/ashes_to_ashes
 	name = "Ashes to Ashes"
