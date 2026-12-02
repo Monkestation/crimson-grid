@@ -24,6 +24,11 @@
 	if (wounding_type)
 		LAZYSET(limb_owner.body_zone_dismembered_by, body_zone, wounding_type)
 
+	// CRIMSON ADD
+	if(limb_owner?.get_discipline(/datum/discipline/vicissitude))
+		affecting.bodypart_flags += BODYPART_INFERNAL_IMMORTALITY
+	// CRIMSON ADD END
+
 	drop_limb(dismembered = TRUE)
 	limb_owner.update_equipment_speed_mods() // Update in case speed affecting item unequipped by dismemberment
 
