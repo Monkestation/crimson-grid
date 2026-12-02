@@ -8177,7 +8177,9 @@
 /obj/effect/turf_decal/siding/beige{
 	dir = 4
 	},
-/obj/structure/sign/calendar/directional/north,
+/obj/structure/sign/calendar/directional/north{
+	pixel_x = 2
+	},
 /obj/structure/table/wood/billiard,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/millennium_tower)
@@ -17051,13 +17053,6 @@
 	},
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/setite)
-"dOx" = (
-/obj/structure/vampipe{
-	icon_state = "piping9";
-	pixel_y = 32
-	},
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/millennium_tower)
 "dOB" = (
 /obj/structure/flora/bush/sparsegrass/style_random{
 	icon_state = "lavendergrass_3"
@@ -17136,11 +17131,6 @@
 /obj/structure/platform/lowwall/painted/window,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/shop/oakland/fd_grocery)
-"dPu" = (
-/obj/effect/decal/wallpaper/paint/green,
-/obj/structure/sign/painting/large,
-/turf/closed/wall/vampwall/rich/old,
-/area/vtm/interior/millennium_tower)
 "dPz" = (
 /obj/structure/railing,
 /obj/structure/railing{
@@ -18962,6 +18952,7 @@
 "eiL" = (
 /obj/structure/sign/fallout_shelter/round/directional/north,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/pallets,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "ejd" = (
@@ -21154,10 +21145,7 @@
 /turf/open/floor/city/industrial,
 /area/vtm/interior/house/oakland/bw_7)
 "eLh" = (
-/obj/effect/decal/cleanable/trash,
-/obj/structure/vampipe{
-	icon_state = "piping32"
-	},
+/obj/effect/decal/dirt_pile,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "eLp" = (
@@ -25522,14 +25510,13 @@
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "fIg" = (
-/obj/effect/turf_decal/siding/grey{
-	dir = 8
+/obj/effect/decal/wallpaper/paint/green,
+/obj/effect/decal/wallpaper/papers/four{
+	pixel_y = -4;
+	pixel_x = 13
 	},
-/obj/keypad/armory{
-	pixel_y = 30
-	},
-/turf/open/floor/plating/granite/black,
-/area/vtm/interior/millennium_tower/f2)
+/turf/closed/wall/vampwall/rich/old,
+/area/vtm/interior/millennium_tower)
 "fIh" = (
 /obj/structure/table/wood/fancy/red,
 /turf/open/floor/wood/ornate,
@@ -25996,9 +25983,6 @@
 /area/vtm/graveyard)
 "fOz" = (
 /obj/structure/table,
-/obj/keypad/armory{
-	pixel_y = 7
-	},
 /turf/open/floor/mineral/plastitanium,
 /area/vtm/interior/millennium_tower/f2)
 "fOC" = (
@@ -26304,9 +26288,12 @@
 /turf/open/water/vamp_sewer,
 /area/vtm/interior/setite)
 "fSq" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/pallets,
-/turf/open/floor/plating/concrete,
+/obj/effect/turf_decal/siding/grey,
+/obj/effect/turf_decal/siding/grey{
+	dir = 1
+	},
+/obj/machinery/light/dim/directional/east,
+/turf/open/floor/mineral/plastitanium,
 /area/vtm/interior/millennium_tower)
 "fSt" = (
 /obj/effect/landmark/start/darkpack/chantry/gargoyle,
@@ -31672,7 +31659,6 @@
 	},
 /area/vtm)
 "hdo" = (
-/obj/effect/decal/cleanable/vomit/old/black_bile,
 /obj/structure/vampipe{
 	icon_state = "piping40"
 	},
@@ -38493,10 +38479,6 @@
 	},
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/park)
-"iAW" = (
-/obj/machinery/light/dim/directional/west,
-/turf/open/floor/carpet/darkpack,
-/area/vtm/interior/millennium_tower)
 "iAX" = (
 /obj/effect/turf_decal/siding/grey{
 	dir = 1
@@ -38838,13 +38820,9 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/supply)
 "iEy" = (
-/obj/machinery/door/poddoor/shutters/armory{
-	damage_deflection = 60;
-	max_integrity = 300;
-	name = "Armory Shutter"
-	},
-/turf/open/floor/mineral/plastitanium,
-/area/vtm/interior/millennium_tower/f2)
+/obj/machinery/light/small,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/millennium_tower)
 "iEI" = (
 /obj/structure/barricade/sandbags,
 /turf/open/floor/plating/rough,
@@ -41999,9 +41977,13 @@
 /turf/open/floor/carpet/royalblue,
 /area/vtm/interior/strip)
 "jod" = (
-/obj/structure/vampipe{
-	icon_state = "piping33"
+/obj/effect/decal/cleanable/trash/big{
+	pixel_y = 11
 	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "jof" = (
@@ -47367,6 +47349,8 @@
 "kxu" = (
 /obj/effect/turf_decal/siding/dark_brown,
 /obj/machinery/light/prince/directional/east,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/closet/crate/bin,
 /turf/open/floor/wood/tile,
 /area/vtm/interior/millennium_tower)
 "kxv" = (
@@ -51693,6 +51677,7 @@
 	pixel_x = 2;
 	pixel_y = 10
 	},
+/obj/machinery/light/dim/directional/west,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower)
 "lxS" = (
@@ -53450,8 +53435,9 @@
 /turf/open/floor/carpet/black,
 /area/vtm/interior/strip)
 "lSi" = (
-/turf/closed/wall/vampwall/brick_old{
+/turf/closed/wall/vampwall/rich/old{
 	density = 0;
+	desc = "A wall with a crack in it";
 	color = "#BBBBBB"
 	},
 /area/vtm/interior/millennium_tower)
@@ -55598,6 +55584,7 @@
 /obj/keypad/panic_room{
 	pixel_y = 30
 	},
+/obj/effect/decal/cleanable/trash,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "moq" = (
@@ -61700,11 +61687,10 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/anarch/basement)
 "nGF" = (
-/obj/structure/closet/crate/coffin,
 /obj/machinery/light/small{
 	dir = 4
 	},
-/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/closet/crate/coffin,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "nGH" = (
@@ -65150,7 +65136,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church/staff)
 "orF" = (
-/obj/structure/curtain/cloth/fancy/mechanical/start_closed,
+/obj/structure/curtain/cloth/fancy/mechanical,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/millennium_tower)
 "orJ" = (
@@ -65539,10 +65525,20 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church)
 "owL" = (
-/obj/structure/vampipe{
-	icon_state = "piping38"
-	},
-/obj/effect/decal/dirt_pile,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/item/reagent_containers/blood/vitae,
+/obj/structure/closet/crate/freezer,
+/obj/effect/turf_decal/siding/wood/light/corner,
 /obj/machinery/light/small{
 	dir = 8
 	},
@@ -69275,10 +69271,6 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church/staff)
 "pln" = (
-/obj/effect/decal/pallet,
-/obj/structure/closet/crate/large{
-	anchored = 1
-	},
 /obj/machinery/light/small{
 	dir = 1;
 	pixel_y = 23
@@ -72936,10 +72928,6 @@
 /obj/structure/platform/lowwall/junk,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/apartment)
-"qbt" = (
-/obj/machinery/light/small,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/millennium_tower)
 "qbx" = (
 /obj/effect/turf_decal/loading_area/white{
 	dir = 1
@@ -83092,7 +83080,7 @@
 	pixel_y = -3;
 	dir = 1
 	},
-/turf/open/floor/wood/smooth/old,
+/turf/closed/wall/vampwall/rich/old,
 /area/vtm/interior/millennium_tower)
 "srw" = (
 /obj/effect/decal/carpet{
@@ -85878,13 +85866,6 @@
 	},
 /turf/open/floor/plating/stone,
 /area/vtm/interior/wyld/caern)
-"sXw" = (
-/obj/structure/vampipe{
-	icon_state = "piping5";
-	pixel_y = 32
-	},
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/millennium_tower)
 "sXz" = (
 /obj/structure/extinguisher_cabinet/directional/north,
 /obj/item/kirbyplants/organic/plant18{
@@ -86255,6 +86236,7 @@
 	pixel_y = 11;
 	pixel_x = 9
 	},
+/obj/machinery/light/dim/directional/west,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower)
 "tbb" = (
@@ -86864,7 +86846,7 @@
 	density = 0
 	},
 /obj/effect/decal/cleanable/litter,
-/turf/open/floor/wood/smooth/old,
+/turf/closed/wall/vampwall/rich/old,
 /area/vtm/interior/millennium_tower)
 "thu" = (
 /obj/effect/turf_decal/siding/wood/dark,
@@ -88461,6 +88443,9 @@
 /area/vtm/interior/shop/oakland/bw_clothes_s)
 "tAM" = (
 /obj/structure/closet/crate/coffin,
+/obj/machinery/light/small{
+	dir = 4
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "tAW" = (
@@ -88885,12 +88870,11 @@
 /turf/open/floor/carpet/green,
 /area/vtm/interior/house/oakland/us_3)
 "tFo" = (
-/obj/effect/decal/cleanable/wrapping,
-/obj/structure/flatpack_cart,
-/obj/structure/flatpack_cart,
-/obj/structure/closet/crate/cardboard{
-	pixel_x = 7
+/obj/effect/decal/cleanable/garbage{
+	pixel_y = 4;
+	pixel_x = 8
 	},
+/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "tFr" = (
@@ -95004,6 +94988,7 @@
 	icon_state = "piping7";
 	pixel_y = 32
 	},
+/obj/machinery/jukebox,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/millennium_tower)
 "uWk" = (
@@ -97005,14 +96990,7 @@
 /turf/open/floor/city/plating,
 /area/vtm/interior/house/oakland/fd_2)
 "vwM" = (
-/obj/structure/vampipe{
-	icon_state = "piping24";
-	pixel_y = 32
-	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/trash/big{
-	pixel_y = 11
-	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "vwP" = (
@@ -99766,12 +99744,8 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/li_5)
 "wbF" = (
-/obj/structure/closet/crate/bin{
-	pixel_y = 9;
-	pixel_x = 15
-	},
 /obj/effect/decal/cleanable/trash/books{
-	pixel_y = -15;
+	pixel_y = -7;
 	pixel_x = 14
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -106867,8 +106841,8 @@
 /turf/open/floor/carpet/blue,
 /area/vtm/interior/house/oakland/us_2)
 "xCq" = (
-/obj/effect/decal/cleanable/cardboard,
-/turf/open/floor/city/toilet,
+/obj/machinery/light/dim/directional/west,
+/turf/open/floor/carpet/darkpack,
 /area/vtm/interior/millennium_tower)
 "xCr" = (
 /obj/effect/turf_decal/bordur{
@@ -109216,12 +109190,6 @@
 /obj/effect/mapping_helpers/door/access/anarch,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
-"yeO" = (
-/obj/structure/vampipe{
-	icon_state = "piping32"
-	},
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/millennium_tower)
 "yeS" = (
 /obj/effect/realistic_fog/dense/strong,
 /turf/open/floor/plating/concrete,
@@ -133922,8 +133890,8 @@ bXd
 mLP
 xbN
 pln
-xCq
 daf
+dnp
 dnp
 dnp
 xzm
@@ -134125,11 +134093,11 @@ bXd
 bXd
 bXd
 ghg
-ghg
 lSi
+kSY
 mos
 vwM
-dnp
+iEy
 kSY
 hDX
 nzS
@@ -134330,10 +134298,10 @@ bXd
 bXd
 ghg
 wju
-xBn
 kSY
-sXw
-qbt
+kSY
+kSY
+dnp
 kSY
 kSY
 kSY
@@ -134535,8 +134503,8 @@ ghg
 ghg
 kSY
 kSY
-kSY
-dOx
+jod
+dnp
 dnp
 kSY
 oKt
@@ -134728,7 +134696,7 @@ iXN
 uvs
 lCv
 kgv
-iAW
+xCq
 mdq
 qQa
 kSY
@@ -134736,10 +134704,10 @@ mon
 dnp
 tTb
 hdo
-jod
-yeO
-eLh
-owL
+dnp
+dnp
+dnp
+dnp
 dnp
 dnp
 kSY
@@ -134945,7 +134913,7 @@ dnp
 dnp
 dnp
 dnp
-dnp
+kSY
 kSY
 kSY
 kSY
@@ -135141,15 +135109,15 @@ wiw
 jtn
 kSY
 eiL
-dnp
+tFo
 vqB
 dnp
-dnp
+eLh
 dnp
 dnp
 bmu
-tFo
-fSq
+kSY
+kSY
 kSY
 blz
 aLG
@@ -135338,7 +135306,7 @@ fni
 vaO
 vPW
 vaO
-dPu
+lCv
 iOh
 buO
 nmt
@@ -135353,7 +135321,7 @@ kSY
 kSY
 kSY
 kSY
-kSY
+cjG
 kSY
 hed
 ntC
@@ -136562,7 +136530,7 @@ jas
 mmF
 fnB
 vaO
-lCv
+fIg
 frm
 iOh
 mdq
@@ -136571,9 +136539,9 @@ sLN
 thk
 kSY
 gYc
-qwk
+fSq
 tye
-qwk
+fSq
 jlu
 jdb
 wcX
@@ -136772,7 +136740,7 @@ hpY
 sml
 jtn
 jtn
-jtn
+kSY
 kSY
 kSY
 kSY
@@ -137586,7 +137554,7 @@ kSY
 pAY
 hYK
 wkg
-dXz
+owL
 kSY
 cjG
 nPS
@@ -219811,7 +219779,7 @@ hHe
 oLX
 oLX
 oLX
-iEy
+sCA
 oLX
 wcD
 cNd
@@ -220016,7 +219984,7 @@ qrK
 gcZ
 rIv
 sCA
-fIg
+xMy
 xMy
 bOY
 sCA
