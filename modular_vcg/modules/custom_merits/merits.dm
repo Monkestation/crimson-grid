@@ -69,7 +69,7 @@
 	mob_trait = TRAIT_WYRMTAINTED
 	gain_text = span_notice("You feel tainted.")
 	lose_text = span_notice("You don't feel tainted anymore.")
-	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL, SPLAT_KINFOLK)
+	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL)
 	icon = FA_ICON_WORM
 	failure_message = "You don't feel tainted anymore."
 
