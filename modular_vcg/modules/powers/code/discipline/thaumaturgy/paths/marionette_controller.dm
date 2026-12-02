@@ -4,6 +4,10 @@
 	/// We save caster ckey and mind to avoid confusion when handling ending the ability
 	var/caster_ckey
 	var/caster_mind
+
+	var/target_ckey
+	var/target_mind
+
 	/// Weakref of the body caster is controlling
 	var/datum/weakref/controlled_body
 	/// Weakref of observer mob
@@ -20,6 +24,9 @@
 
 	caster_ckey = caster.ckey
 	caster_mind = caster.mind
+
+	target_ckey = controlled.ckey
+	target_mind = controlled.mind
 
 	// Timer serves purpose of actually letting the discipline deactivate
 	// But also let the target attempt to move out of it's range
@@ -43,12 +50,12 @@
 
 	var/mob/living/martionatte_observer/observer = new(controlled, src)
 	the_observer = WEAKREF(observer)
-	observer.ckey = controlled.ckey
+	observer.ckey = target_ckey
 	observer.name = controlled.real_name
 	observer.real_name = controlled.real_name
 
 	if(controlled.mind)
-		observer.mind = controlled.mind
+		observer.mind = target_mind
 
 	controlled.ckey = caster_ckey
 	controlled.mind = caster_mind
@@ -80,12 +87,9 @@
 	caster.ckey = caster_ckey
 	caster.mind = caster_mind
 
-	var/mob/living/martionatte_observer/observer = the_observer?.resolve()
-	if(observer?.ckey)
-		controlled.ckey = observer.ckey
-		if(observer.mind)
-			controlled.mind = observer.mind
-		to_chat(controlled, span_notice("Your consciousness returns to your own body as the foreign presence withdraws."))
+	controlled.ckey = target_ckey
+	controlled.mind = target_mind
+	to_chat(controlled, span_notice("Your consciousness returns to your own body as the foreign presence withdraws."))
 
 	log_combat(caster, controlled, "Has ended Marionette ")
 	controlled.possessed = FALSE
@@ -229,8 +233,8 @@
 	if(controlled.mind)
 		caster.mind = our_controller?.caster_mind
 	// And put the owner into the controlled body
-	controlled.ckey = owner.ckey
-	controlled.mind = owner.mind
+	controlled.ckey = target_ckey
+	controlled.mind = target_mind
 
 	// Temporary remove actions
 	our_controller?.swap_bodies.Remove(caster)
@@ -251,9 +255,9 @@
 	var/mob/living/carbon/human/caster = our_controller?.original_body?.resolve()
 	var/mob/living/carbon/human/controlled = our_controller?.controlled_body?.resolve()
 
-	observer.ckey = controlled.ckey
+	observer.ckey = target_ckey
 	if(controlled.mind)
-		observer.mind = controlled.mind
+		observer.mind = target_mind
 
 	our_controller?.swap_bodies.Grant(caster)
 
