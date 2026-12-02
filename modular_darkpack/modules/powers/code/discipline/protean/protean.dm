@@ -270,7 +270,7 @@
 	cooldown_time = 5 SECONDS
 	revert_on_death = TRUE
 	die_with_shapeshifted_form = FALSE
-	owner_has_control = TRUE
+	owner_has_control = FALSE //CG Edit - Origional: TRUE
 
 /* CRIMSON GRID REMOVAL START - this is stupid and also stops me from meowing
 // Prevent Gangrel from speaking while shapeshifted
