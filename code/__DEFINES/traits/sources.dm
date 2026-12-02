@@ -348,3 +348,6 @@
 
 /// Trait from a MODsuit theme
 #define MOD_THEME_TRAIT "mod_theme_trait"
+
+/// Source of... Infernal immortality for Baali limbs\organs
+#define INFERNAL_IMMORTALITY_TRAIT_SOURCE "infernal_immortality"
