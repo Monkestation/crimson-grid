@@ -7,7 +7,7 @@
 		removed_bodypart.AddComponent(/datum/component/haunted_item, \
 			haunt_color = "#2ac603", \
 			haunt_duration = rand(1 MINUTES, 3 MINUTES), \
-			aggro_radius = aoe_radius - 1, \
-			spawn_message = span_revenwarning("[victim] begins to float and twirl into the air as it glows a ghastly purple!"), \
-			despawn_message = span_revenwarning("[victim] falls back to the ground, stationary once more."), \
+			aggro_radius = 3, \
+			spawn_message = span_revenwarning("[removed_bodypart] begins to float and twirl into the air as it glows a ghastly purple!"), \
+			despawn_message = span_revenwarning("[removed_bodypart] falls back to the ground, stationary once more."), \
 		)
