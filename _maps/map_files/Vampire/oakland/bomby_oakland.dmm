@@ -5527,8 +5527,8 @@
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f3)
 "bmu" = (
-/obj/machinery/light/small{
-	dir = 4
+/obj/structure/vampipe{
+	icon_state = "piping33"
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
@@ -14398,9 +14398,6 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
-/obj/structure/noticeboard{
-	pixel_y = 32
-	},
 /obj/item/katana/vamp{
 	pixel_y = 33;
 	pixel_x = 6
@@ -18914,9 +18911,7 @@
 /area/vtm/outside/forest)
 "eit" = (
 /obj/machinery/shower/directional/south,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating/grate,
 /area/vtm/interior/millennium_tower)
 "eiw" = (
@@ -35682,9 +35677,6 @@
 	pixel_y = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8
-	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "hYR" = (
@@ -38847,7 +38839,9 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/supply)
 "iEy" = (
-/obj/machinery/light/small,
+/obj/structure/vampipe{
+	icon_state = "piping38"
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "iEI" = (
@@ -42005,9 +41999,6 @@
 "jod" = (
 /obj/effect/decal/cleanable/trash/big{
 	pixel_y = 11
-	},
-/obj/machinery/light/small{
-	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/concrete,
@@ -65183,7 +65174,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church/staff)
 "orF" = (
-/obj/structure/curtain/cloth/fancy/mechanical/start_closed,
+/obj/structure/curtain/cloth/fancy,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/millennium_tower)
 "orJ" = (
@@ -65572,25 +65563,9 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church)
 "owL" = (
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/item/reagent_containers/blood/vitae,
-/obj/structure/closet/crate/freezer,
-/obj/effect/turf_decal/siding/wood/light/corner,
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/millennium_tower)
+/obj/machinery/light/red/directional/east,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/millennium_tower/f3)
 "owP" = (
 /obj/effect/decal/cleanable/blood/old{
 	icon_state = "floor6-old"
@@ -66994,6 +66969,7 @@
 	pixel_y = 42;
 	pixel_x = 10
 	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "oMq" = (
@@ -69325,7 +69301,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church/staff)
 "pln" = (
-/obj/machinery/light/small/directional/west,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/millennium_tower)
 "plr" = (
@@ -73246,6 +73222,11 @@
 	color = "#bfbfbf"
 	},
 /area/vtm/interior/police)
+"qfm" = (
+/obj/effect/decal/wallpaper/light,
+/obj/machinery/light/directional/east,
+/turf/closed/wall/vampwall/brick_old,
+/area/vtm/interior/millennium_tower)
 "qfu" = (
 /obj/machinery/light/directional/north,
 /turf/open/floor/wood/smooth/old,
@@ -75585,6 +75566,7 @@
 	pixel_x = -7;
 	pixel_y = 11
 	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "qFo" = (
@@ -79012,9 +78994,6 @@
 /area/vtm/outside/forest)
 "rtx" = (
 /obj/structure/table,
-/obj/machinery/fax/camarilla{
-	pixel_y = 7
-	},
 /turf/open/floor/wood/tile,
 /area/vtm/interior/millennium_tower)
 "rtB" = (
@@ -84399,7 +84378,6 @@
 "sFl" = (
 /obj/effect/landmark/start/darkpack/camarilla/clerk,
 /obj/machinery/sprinkler/area_managed,
-/obj/machinery/light/directional/west,
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower)
 "sFn" = (
@@ -88515,10 +88493,7 @@
 /turf/open/floor/carpet/blue,
 /area/vtm/interior/shop/oakland/bw_clothes_s)
 "tAM" = (
-/obj/structure/closet/crate/coffin,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "tAW" = (
@@ -88948,6 +88923,7 @@
 	pixel_x = 8
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "tFr" = (
@@ -89976,10 +89952,7 @@
 /obj/structure/toilet{
 	pixel_y = 16
 	},
-/obj/machinery/light/small{
-	dir = 1;
-	pixel_y = 23
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/millennium_tower/f3)
 "tRd" = (
@@ -90152,10 +90125,8 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/vjanitor)
 "tTb" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/plating/concrete,
+/obj/structure/noticeboard,
+/turf/closed/wall/vampwall/rich/old,
 /area/vtm/interior/millennium_tower)
 "tTi" = (
 /obj/effect/turf_decal/siding/wood/dark,
@@ -90369,7 +90340,7 @@
 /obj/structure/lattice/pentex,
 /obj/machinery/shower/directional/east,
 /obj/structure/fluff/shower_drain,
-/obj/structure/curtain/cloth/fancy/mechanical,
+/obj/structure/curtain/cloth/fancy,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/millennium_tower/f3)
 "tUT" = (
@@ -94327,6 +94298,11 @@
 /obj/effect/decal/wallpaper/gold/alt,
 /turf/closed/wall/vampwall/rich,
 /area/vtm/interior/millennium_tower/f3)
+"uNf" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/millennium_tower)
 "uNh" = (
 /obj/structure/hedge,
 /obj/structure/railing{
@@ -96569,10 +96545,7 @@
 /turf/closed/wall/vampwall/rich/old,
 /area/vtm/interior/giovanni/basement)
 "vqB" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "vqG" = (
@@ -106601,13 +106574,11 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/gh_10)
 "xzm" = (
-/obj/structure/vampdoor/reinf{
-	id_tag = tower_bunker
-	},
 /obj/effect/mapping_helpers/door/access/camarilla,
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/six,
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
+/obj/structure/vampdoor/reinf,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "xzp" = (
@@ -106744,9 +106715,6 @@
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower/f2)
 "xBl" = (
-/obj/structure/noticeboard{
-	pixel_y = 32
-	},
 /obj/item/gun/ballistic/automatic/darkpack/sniper{
 	pixel_y = 29
 	},
@@ -109204,9 +109172,6 @@
 /turf/open/floor/city/factory,
 /area/vtm/interior/church/staff)
 "yeb" = (
-/obj/structure/vampdoor/reinf{
-	id_tag = tower_bunker
-	},
 /obj/machinery/door/poddoor/shutters/armory{
 	damage_deflection = 60;
 	max_integrity = 300;
@@ -109221,6 +109186,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
 	},
+/obj/structure/vampdoor/reinf,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/millennium_tower)
 "yed" = (
@@ -133974,7 +133940,7 @@ mAY
 bXd
 bXd
 mLP
-xbN
+qfm
 pln
 daf
 dnp
@@ -134182,8 +134148,8 @@ xbN
 xBn
 kSY
 mos
-vwM
-iEy
+uNf
+dnp
 kSY
 hDX
 nzS
@@ -134787,15 +134753,15 @@ mdq
 qQa
 kSY
 mon
+vqB
 dnp
-tTb
 hdo
+bmu
+iEy
+vqB
 dnp
 dnp
-dnp
-dnp
-dnp
-dnp
+tAM
 kSY
 ezq
 fTS
@@ -135196,12 +135162,12 @@ jtn
 kSY
 eiL
 tFo
-vqB
+vwM
 dnp
 eLh
 dnp
+tAM
 dnp
-bmu
 kSY
 kSY
 kSY
@@ -135603,7 +135569,7 @@ wiw
 jtn
 pnp
 sjV
-kSY
+tTb
 djQ
 lxI
 arA
@@ -136419,7 +136385,7 @@ eMY
 uWk
 jtn
 fgh
-kSY
+tTb
 xBl
 qwk
 nGU
@@ -137640,7 +137606,7 @@ kSY
 pAY
 hYK
 wkg
-owL
+dXz
 kSY
 cjG
 nPS
@@ -138252,7 +138218,7 @@ kSY
 kDz
 oMn
 nGF
-tAM
+nGF
 kSY
 tuX
 ueY
@@ -258013,7 +257979,7 @@ iMS
 ovi
 vpo
 iMS
-aUb
+owL
 aUb
 iMS
 iMS
