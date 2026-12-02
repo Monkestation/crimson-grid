@@ -22,52 +22,74 @@
 	name = "Marina District"
 	icon_state = "marina"
 	icon = 'modular_darkpack/modules/santamonica/icons/areas.dmi'
+	music_index = MUSIC_SANTAMONICA
+	ambience_index = AMBIENCE_BEACH
+	ambient_buzz = 'modular_darkpack/modules/ambience/sounds/city_01.ogg'
+
+/area/vtm/santamonica/marina/west
+	name = "Marina District - West End"
+	ambience_index = AMBIENCE_CITY
+
+/area/vtm/santamonica/marina/beach
+	name = "Marina District - Beachside"
+
+/area/vtm/santamonica/marina/fishers
+	name = "Marina District - Fisherman's Wharf"
+
+/area/vtm/santamonica/marina/pier
+	name = "Marina District - Pier"
+
+/area/vtm/santamonica/marina/pier/below
+	name = "Marina District - Below Pier"
+	outdoors = FALSE
 
 /area/vtm/santamonica/heritage
 	name = "Heritage District"
 	icon_state = "heritage"
 	icon = 'modular_darkpack/modules/santamonica/icons/areas.dmi'
+	ambient_buzz = 'modular_darkpack/modules/ambience/sounds/city_01.ogg'
 
 /area/vtm/santamonica/heritage/italy
 	name = "Heritage District - Little Italy"
 
 /area/vtm/santamonica/heritage/china
 	name = "Heritage District - Chinatown"
+	musictracks = list('modular_darkpack/modules/ambience/sounds/music/chinatown.ogg')
 
 /area/vtm/santamonica/commerce
 	name = "Commerce District"
 	icon_state = "commerce"
 	icon = 'modular_darkpack/modules/santamonica/icons/areas.dmi'
+	ambient_buzz = 'modular_darkpack/modules/ambience/sounds/city_01.ogg'
 
 // SHOPS
 
 /area/vtm/interior/shop/diner
 	name = "Sunset Diner"
-	icon_state = "shop"
 
 /area/vtm/interior/shop/icecream
 	name = "Icecream Parlor"
-	icon_state = "shop"
 
 /area/vtm/interior/shop/tattoo
 	name = "Tattoo Studio"
-	icon_state = "shop"
 
 /area/vtm/interior/shop/antique
 	name = "Antique Store"
-	icon_state = "shop"
 
 /area/vtm/interior/shop/fancyclothes
 	name = "Upscale Boutique"
-	icon_state = "shop"
 
 /area/vtm/interior/shop/pizza
 	name = "Papa's Pizzaria"
-	icon_state = "shop"
 
 /area/vtm/interior/shop/deli
 	name = "Italian Deli"
-	icon_state = "shop"
+
+/area/vtm/interior/shop/carnivalgames
+	name = "Carnival Game Shack"
+
+/area/vtm/interior/shop/carnivalgames/construction
+	name = "Carnival Game Shack - In Construction"
 
 /area/vtm/interior/shop/gasstation/endron
 	name = "Endroil Gas Station"
@@ -82,7 +104,6 @@
 
 /area/vtm/santamonica/motel/interior
 	name = "Coastside Motel"
-	icon_state = "hotel"
 	ambience_index = AMBIENCE_OFFICE
 	outdoors = FALSE
 
@@ -93,7 +114,6 @@
 
 /area/vtm/santamonica/anarchmotel/interior
 	name = "Old Marina Motel"
-	icon_state = "hotel"
 	ambience_index = AMBIENCE_OFFICE
 	music_index = MUSIC_BAR
 	outdoors = FALSE
