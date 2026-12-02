@@ -152,8 +152,7 @@
 	. = ..()
 	if(!. || !client)
 		return FALSE
-	to_chat(src, span_warning("Your consciousness has been displaced from your body by a supernatural force. You can only observe as another mind controls your physical form."))
-	to_chat(src, span_notice("You are helpless to act, but can still observe and think. Pray that the intruder releases control soon..."))
+	to_chat(src, span_warning("You can feel that your actions are not your own! You can try and temporary resist the influence."))
 
 /mob/living/martionatte_observer/say(message,bubble_type,list/spans = list(),sanitize = TRUE,datum/language/language,ignore_spam = FALSE,forced,filterproof = FALSE,message_range = 7,datum/saymode/saymode,list/message_mods = list())
 	return ..()
