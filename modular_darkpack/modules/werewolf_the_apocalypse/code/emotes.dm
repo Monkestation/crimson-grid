@@ -84,6 +84,7 @@
 	if(get_corax_splat(human))
 		return 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/cawcrinos.ogg'
 
+// CRIMSON GRID ADDITION START - Gives garou on war form an unique roar sound. - #607
 /datum/emote/living/carbon/human/screech/roar/get_sound(mob/living/carbon/human/user) //uses previous roar emote for humans
 	if(istype(user))
 		var/roar_sound = user.dna.species.get_roar_sound(user)
@@ -97,3 +98,4 @@
 /datum/species/human/shifter/war/get_roar_sound(mob/living/carbon/human/human)
 	if(get_garou_splat(human))
 		return 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/crinos_roar.ogg'
+//CRIMSON GRID ADDITION END
