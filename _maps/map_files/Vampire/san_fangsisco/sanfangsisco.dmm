@@ -5772,6 +5772,10 @@
 /obj/structure/platform/lowwall/wood/window,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/house/sanfran/ph_7)
+"bju" = (
+/obj/structure/sink/directional/south,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/shop/sanfran/fn_pizza)
 "bjv" = (
 /obj/structure/stone_tile/slab,
 /obj/item/food/grown/pumpkin,
@@ -20043,9 +20047,6 @@
 /area/vtm/interior/clinic/haven)
 "ejO" = (
 /obj/machinery/sprinkler,
-/obj/effect/turf_decal/siding/wood/light{
-	dir = 8
-	},
 /turf/closed/wall/vampwall/redbrick,
 /area/vtm/interior/shop/sanfran/fn_pizza)
 "ejT" = (
@@ -28696,6 +28697,16 @@
 /obj/effect/decal/wallpaper/red,
 /turf/closed/wall/vampwall/market,
 /area/vtm/interior/shop/sanfran/fn_baco_s)
+"gfP" = (
+/obj/effect/turf_decal/siding/wood/light/corner{
+	dir = 1
+	},
+/obj/structure/table/countertop/bacotell,
+/obj/effect/turf_decal/siding/wood/light/corner{
+	dir = 8
+	},
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/shop/sanfran/fn_pizza)
 "gfV" = (
 /obj/effect/turf_decal/bordur{
 	dir = 9
@@ -75011,7 +75022,7 @@
 /area/vtm/interior/shop/sanfran/fh_pizza)
 "qtp" = (
 /obj/structure/table/countertop/bacotell,
-/obj/effect/turf_decal/siding/wood/light/corner{
+/obj/effect/turf_decal/siding/wood/light{
 	dir = 8
 	},
 /turf/open/floor/city/bacotell,
@@ -87488,12 +87499,12 @@
 /area/vtm/interior/clinic/haven)
 "tdo" = (
 /obj/structure/table/countertop/bacotell,
-/obj/effect/turf_decal/siding/wood/light{
-	dir = 8
-	},
 /obj/structure/fluff/tv/order/two{
 	pixel_y = 9;
 	pixel_x = 4
+	},
+/obj/effect/turf_decal/siding/wood/light{
+	dir = 10
 	},
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/shop/sanfran/fn_pizza)
@@ -89059,6 +89070,7 @@
 /area/vtm/interior/endron_facility/restricted)
 "tuA" = (
 /obj/machinery/light/prince/directional/east,
+/obj/machinery/oven/range,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/shop/sanfran/fn_pizza)
 "tuD" = (
@@ -97756,8 +97768,12 @@
 /turf/open/floor/carpet/lone,
 /area/vtm/interior/house/sanfran/ph_15)
 "vsv" = (
-/obj/structure/sink/directional/south,
 /obj/machinery/light/prince/directional/north,
+/obj/structure/table,
+/obj/machinery/reagentgrinder/kitchen{
+	pixel_y = 10;
+	pixel_x = 6
+	},
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/shop/sanfran/fn_pizza)
 "vsz" = (
@@ -103665,13 +103681,6 @@
 	},
 /turf/open/floor/city/clinic,
 /area/vtm/interior/salubri)
-"wHP" = (
-/obj/structure/table/countertop/bacotell,
-/obj/effect/turf_decal/siding/wood/light{
-	dir = 10
-	},
-/turf/open/floor/city/bacotell,
-/area/vtm/interior/shop/sanfran/fn_pizza)
 "wHV" = (
 /obj/structure/railing/darkpack/metal/industrial/solo,
 /obj/structure/vampipe{
@@ -107412,6 +107421,9 @@
 	},
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/turf_decal/siding/wood/light{
+	dir = 8
+	},
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/shop/sanfran/fn_pizza)
 "xvX" = (
@@ -202412,7 +202424,7 @@ wCQ
 xvV
 ejO
 tdo
-wHP
+oHG
 oHG
 suD
 nYX
@@ -202666,9 +202678,9 @@ kDd
 oWV
 oWV
 wCQ
-nKm
-nKm
-nKm
+bju
+rtA
+gfP
 qtp
 cCW
 wCQ
@@ -202923,7 +202935,7 @@ jxb
 jjL
 oWV
 wCQ
-rtA
+nKm
 nKm
 nKm
 nKm
@@ -203184,7 +203196,7 @@ vsv
 nKm
 nKm
 nKm
-aYr
+nKm
 wCQ
 nYX
 tYY
@@ -203440,7 +203452,7 @@ wCQ
 iKN
 bVl
 tuA
-nKm
+aYr
 jxn
 wCQ
 nYX
