@@ -312,3 +312,23 @@
 
 /area/vtm/santamonica/interior/parking/three
 	name = "Parking Garage - Level 3"
+
+// EVIL AS FUCK SECRET LAIRS
+
+/area/vtm/santamonica/interior/lair
+	name = "Sewer"
+	zone_type = ZONE_NO_MASQUERADE
+	sound_environment = SOUND_ENVIRONMENT_SEWER_PIPE
+	ambient_buzz = 'modular_darkpack/modules/ambience/sounds/canalization.ogg'
+	ambience_index = AMBIENCE_SEWER
+	musictracks = list('modular_darkpack/modules/ambience/sounds/music/nosferatu.ogg', 'modular_darkpack/modules/ambience/sounds/music/enterlair.ogg')
+	forced_music = TRUE
+
+/area/vtm/santamonica/interior/lair/sabbat
+	domain = TRUE
+
+/area/vtm/santamonica/interior/lair/leopold
+	domain = TRUE
+
+/area/vtm/santamonica/interior/lair/baali
+	domain = TRUE
