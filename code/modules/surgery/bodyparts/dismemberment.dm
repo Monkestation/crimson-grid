@@ -26,7 +26,7 @@
 
 	// CRIMSON ADD
 	if(limb_owner?.get_discipline(/datum/discipline/vicissitude))
-		affecting.bodypart_flags += BODYPART_INFERNAL_IMMORTALITY
+		affecting.bodypart_flags |= BODYPART_INFERNAL_IMMORTALITY
 	// CRIMSON ADD END
 
 	drop_limb(dismembered = TRUE)

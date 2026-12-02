@@ -82,6 +82,8 @@
 /// Bodypart is considered abstract and doesn't need to do certain things (like be visible)
 #define BODYPART_ABSTRACT (1<<6)
 
+#define BODYPART_INFERNAL_IMMORTALITY (1<<7) // CRIMSON GRID ADD
+
 // Bodypart change blocking flags
 ///Bodypart does not get replaced during set_species()
 #define BP_BLOCK_CHANGE_SPECIES (1<<0)
