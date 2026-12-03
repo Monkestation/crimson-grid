@@ -10,7 +10,7 @@
 
 /obj/item/flatpack/methlab
 	name = "methlab"
-	machine_path = /obj/machinery/methlab
+	machine_path = /obj/structure/methlab
 
 /obj/structure/methlab
 	/// One of METHLAB_*
