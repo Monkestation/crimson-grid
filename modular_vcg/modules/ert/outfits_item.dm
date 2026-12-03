@@ -43,13 +43,12 @@
 	id = /obj/item/card/swat
 	r_hand = /obj/item/gun/ballistic/automatic/darkpack/mp7
 	backpack_contents = list(
-		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext/silver_api = 3,
+		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext/silver_api = 4,
 		/obj/item/gun/ballistic/automatic/pistol/darkpack/glock21 = 1,
 		/obj/item/ammo_box/magazine/glock45acp/silver = 1,
 		/obj/item/ammo_box/magazine/glock45acp/wp = 2,
-		/obj/item/grenade/frag = 3,
+		/obj/item/grenade/frag = 2,
 		/obj/item/storage/medkit/darkpack/ifak = 1,
-		/obj/item/restraints/handcuffs = 1,
 		)
 
 /datum/outfit/job/vampire/sad/medic
@@ -74,7 +73,6 @@
 		/obj/item/ammo_box/magazine/glock45acp/silver = 1,
 		/obj/item/ammo_box/magazine/glock45acp/wp = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 1,
-		/obj/item/grenade/c4/x4 = 1,
 		/obj/item/ammo_box/darkpack/c46pdw/silver_api = 2,
 		/obj/item/ammo_box/darkpack/c45acp/wp = 1,
 		/obj/item/ammo_box/darkpack/c45acp/silver = 1,
