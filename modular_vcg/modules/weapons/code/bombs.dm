@@ -154,6 +154,7 @@
 /obj/item/reagent_containers/spray/pestspray
 	icon = 'modular_vcg/modules/weapons/icons/bombs.dmi'
 	icon_state = "bugspray"
+	inhand_icon_state = "bugspray"
 	lefthand_file = 'modular_vcg/modules/weapons/icons/bombs_lefthand.dmi'
 	righthand_file = 'modular_vcg/modules/weapons/icons/bombs_righthand.dmi'
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/bomb_onfloor.dmi')
