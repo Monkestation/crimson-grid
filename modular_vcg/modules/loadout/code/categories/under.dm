@@ -83,15 +83,15 @@
 	item_path = /obj/item/clothing/under/vampire/voivode
 
 /datum/loadout_item/uniform/uniform_bubway
-	name = "Bubway uniform"
+	name = "Bubway Uniform"
 	item_path = /obj/item/clothing/under/vampire/bubway
 
 /datum/loadout_item/uniform/uniform_gummaguts
-	name = "Gummaguts uniform"
+	name = "Gummaguts Uniform"
 	item_path = /obj/item/clothing/under/vampire/gummaguts
 
 /datum/loadout_item/uniform/uniform_bacotell
-	name = "Bacotell uniform"
+	name = "Bacotell Uniform"
 	item_path = /obj/item/clothing/under/vampire/bacotell
 
 /datum/loadout_item/uniform/salubri_male
