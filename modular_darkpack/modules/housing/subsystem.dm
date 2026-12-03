@@ -104,7 +104,7 @@ SUBSYSTEM_DEF(home_plots)
 	decor_by_type = list()
 	for(var/entry_type in subtypesof(/datum/home_decor_entry))
 		var/datum/home_decor_entry/entry = new entry_type
-		if(!entry.id || !ispath(entry.item_path, /obj))
+		if(!entry.id || !isobj(entry.item_path))
 			stack_trace("home decor entry [entry_type] needs an id and an item_path that is an /obj.")
 			qdel(entry)
 			continue

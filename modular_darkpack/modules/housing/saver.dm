@@ -28,6 +28,8 @@
 
 /obj/machinery/home_plot_console/ui_interact(mob/user, datum/tgui/ui)
 	. = ..()
+	if(!CONFIG_GET(flag/home_plots_enabled))
+		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "HomePlot")
@@ -92,11 +94,11 @@
 	placer.mode = mode
 	if(mode == "place")
 		placer.decor_id = entry.id
-	to_chat(user, span_notice(mode == "place" ? "The placer is set to [entry.name]." : "The placer is set to put pieces away."))
+	balloon_alert(user, mode == "place" ? "The placer is set to [entry.name]." : "The placer is set to put pieces away.")
 
 /obj/machinery/home_plot_console/ui_data(mob/user)
 	var/list/data = list()
-	data["enabled"] = CONFIG_GET(flag/home_plots_enabled) && SShome_plots?.initialized
+	data["enabled"] = SShome_plots?.initialized
 	var/datum/home_plot/plot = bound_plot()
 	data["bound"] = !!plot
 	if(!plot)
