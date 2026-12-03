@@ -2,3 +2,211 @@
   Wunderwaffle11:
   - bugfix: Updated recalculate_max_health.dm to factor in Huge Size trait's flat
       max HP bonus.
+2026-11-06:
+  JohnFulpWillard:
+  - balance: Malkavians now see people as Zombies as a rare chance. Your mother has
+      also been made rarer.
+  - rscadd: Added a reflex hammer to the pharmacy.
+  Rhys Mori / Twox:
+  - bugfix: Necromancy 1 'Shroudsight' no longer claims it gives non-existent nightvision
+  - qol: ' Unidentified description of "Silver Bracelet / Nyx''s Bangle" slightly
+      hints at the item''s supernatural nature.'
+  breadcrombs:
+  - balance: perfect gargs are now more deadly
+2026-11-08:
+  JohnFulpWillard:
+  - qol: Cars have had their sound lowered by 40%
+2026-11-10:
+  JohnFulpWillard:
+  - bugfix: All Primogens now have similar Tower-related access.
+  - rscadd: You can now take a -4 pacifism quirk.
+  - bugfix: Confidence has readable aura to Auspex users and whatnot.
+  - qol: Wearing a watch now lets you see the time in the stat panel.
+  - bugfix: Pentex's turrets now doesn't shoot at pentex employees.
+  - bugfix: Transformation spells should now properly add & remove your spells.
+  - bugfix: Gangrel no longer gets 2 transformation spells when transformed.
+  bomby:
+  - rscadd: Adds two new Endron decals
+  - rscadd: Adds blue light subtypes
+  - rscadd: Adds coloured line on white paint wallpaper subtypes
+  - code_imp: Lampposts are now density 0
+  - code_imp: Endron Sec Chief now gets leadership keys
+2026-11-11:
+  breadcrombs:
+  - rscadd: The baton and tire iron can now kneecap
+2026-11-12:
+  Marshmellow105:
+  - rscadd: Added Red News locks/keys to go with the job
+2026-11-14:
+  Rhys Mori / Twox:
+  - bugfix: Qdeleted masquerade Breachers/Reporters will properly be reinforced.
+  - bugfix: Ghoulification reinforces masquerade breaches reported by new ghoul.
+  - bugfix: NPCs will no longer autobreach some cases where they really shouldn't
+  - spellcheck: Minor spelling fix in phone.dm
+  - spellcheck: Minor text formatting fix in npc.dm (ghoulification message improperly
+      spaced)
+  chazzyjazzy:
+  - bugfix: fixes a crash related to diablerie
+  - bugfix: diablerie ghosts now look like the victims
+  - bugfix: diablerie ghosts are now always played by the victim and the ghost poll
+      is removed
+  - bugfix: you can now have multiple diablerie ghosts
+2026-11-15:
+  chazzyjazzy:
+  - admin: admins can bypass all job slot requirements while adminned
+2026-11-16:
+  Dusk-a:
+  - image: Changed the alternate gargoyle legs
+  JohnFulpWillard:
+  - bugfix: mundanes can now report masquerade breaches.
+  - rscadd: Humans can now opt-in to letting their knowledge of the supernatural being
+      known by said supernatural.
+  Rhys Mori / Twox:
+  - rscadd: Crafted szlachta now utilize Beastmaster and will be assigned to their
+      crafter.
+  - rscadd: Added new crafting flag "CRAFT_CHECK_MINION", is something under this
+      tag is crafted it will be prevented if the Crafter cannot handle any more Beastmaster
+      minions. (Darkpack Edit)
+  - spellcheck: Typo fix in the commenting of _recipes.dm
+  TheColorCyan:
+  - bugfix: bloodheal can now heal eye scars of people with one eye merit as long
+      as it's not the scar you got from it
+  chazzyjazzy:
+  - bugfix: npcs will no longer report being bitten when they have the kiss effect
+  - bugfix: sunglasses will now protect you from breaching
+2026-11-17:
+  FalloutFalcon:
+  - bugfix: fixes poor offset on fera warforms for holding items
+  JohnFulpWillard:
+  - bugfix: Fixed ash trays so it can't be used as a pretty good and cheap inventory
+      item. It also uses TGUI color picker too.
+  Wunderwaffle11:
+  - rscadd: Adds the ability for Garou to speak High Tongue in all forms
+  - rscdel: Kinfolk can no longer speak High Tongue (they can still understand it)
+  - bugfix: Garou can no longer speak non-English human languages in lupus and hispo
+  - bugfix: Shapeshifted Gangrel can no longer speak
+  - code_imp: Changed lupus and hispo to have beast tongues to limit their language
+      types
+  cam_dev:
+  - rscadd: Added Spirit Speech for corvid-born and Truth of Gaia for homid-born Corax
+2026-11-18:
+  SELFHELL:
+  - bugfix: Gun suppressor oversights
+  Wunderwaffle11:
+  - bugfix: Makes Glabro not permanently increase your Runechat height
+  - bugfix: Makes Huge Size sprite scaling actually work after shifting
+  - bugfix: Corrects rotation behaviour to stop sprites getting stuck in wrong orientation
+      after shifting while horizontal
+  chazzyjazzy:
+  - rscadd: tremeres who do the vaulderie now always get the 'mark of the betrayer'
+      flaw.
+2026-11-20:
+  JohnFulpWillard:
+  - bugfix: You can't spam the battering ram anymore.
+  - bugfix: Matrix'ing now unpublishes your phone number.
+  chazzyjazzy:
+  - bugfix: exit_frenzy_mode will now remove all types of frenzying not just the main
+      general type
+2026-11-21:
+  breadcrombs:
+  - rscadd: Survival stat increases self tend speed with medical items
+  chazzyjazzy:
+  - rscadd: humans (characters without a splat) will now always convert aggravated
+      damage to brute upon receiving it
+2026-11-22:
+  FalloutFalcon:
+  - bugfix: You cant stack multiple casts of the same discipline using inputs and
+      doafters
+  Magisterium2022:
+  - rscadd: Allowed Ghouls to spawn in without Dormitor clan disciplines as needed,
+      and spawn in with Discipline Dots above 1 if it's set by an Admin.
+  Rhys Mori / Twox:
+  - balance: Quirks which should conflict now actually do.
+  - bugfix: Disciplines missing their rare tag now have it.
+  - qol: Breach words that have English usage have been removed from the list.
+  breadcrombs:
+  - rscadd: Added deadened nerves, tough flesh, and blood magic prodigy as merits
+  - bugfix: shapeshifted werewolves now properly will not get stunned from necro 4
+  - bugfix: fixed being able to take weak willed and non vampire iron will at the
+      same time
+2026-11-23:
+  JohnFulpWillard:
+  - rscadd: The watch now shows time when you hover over it.
+2026-11-24:
+  Absolucy:
+  - qol: You can now properly add people to your guestbook while shapeshifted into
+      a nonhuman (i.e Shape of the Beast)
+  - qol: You can add people right next to you to your guestbook if you have an empty
+      hand, instead of having to step one tile away.
+  - bugfix: phone ringing particles show up again
+  - bugfix: NPCs respawn gradually instead of in a big lag spike, and wander a bit
+      better near map edges
+  Rhys Mori / Twox:
+  - rscadd: "-Promethean Clay now applies as expected to Vicissitude 1 & 2 (self)\
+      \ in addition to 5 \u2014 RP tag removed.\n-Zulo form preferences are now tied\
+      \ to Vicissitude instead of Tzimisce."
+  - qol: 'Vicissitude 1 & 2 usage should be far more smooth now.
+
+      -Vicissitude 1 & 2 no longer have a timer as they were just a radial opener
+      prior.
+
+      -Vicissitude TGUI menus will no longer take screen priority.'
+  - balance: '-Vicissitude 1 & 2 costs are now handled in radial rather than tied
+      to the discipline button.
+
+      -Non-self Vicissitude casting still has a flat 1 BP cost.'
+  - bugfix: '-Vicissitude 2 will no longer incur BP cost on non-applicable targets.
+
+      -Vicissitude radials will now delete themselves when out of range.
+
+      -Vicissitude options now use TGUI colour.'
+  - code_imp: '-All references to Vicissitude Shapeshifting have been converted to
+      Bodycrafting.
+
+      -''get_active_disciplines()'' now exists in vampire_splat.dm and will return
+      a list of the target''s currently active disciplines in a round.
+
+      -IDs & global file for disciplines.'
+  - refactor: '-Framework additions for better functionality regarding Disciplines
+      and Quirks.
+
+      -Autofocus arguments to List and Text TGUI menus.
+
+      -Quirks can now reference the presence of active disciplines.'
+  chazzyjazzy:
+  - bugfix: the sarcophagus cant be opened infinity times with one key
+  - bugfix: the localhost 'start now' button now has paynt again
+2026-11-25:
+  FalloutFalcon:
+  - bugfix: Fix beast mark overlay
+2026-11-28:
+  AberrantQuerist:
+  - image: old sidewalks now tile correctly
+  JohnFulpWillard:
+  - qol: Bats now cost $50 everywhere instead of only at the general store.
+2026-11-29:
+  KittyNoodle:
+  - rscadd: Vampire organs now appropriately shrivel up into rotten little raisins
+      after final death.
+  - bugfix: Final death is now completely, undisputably, Final.
+  - bugfix: Head transplants can no longer cure vampirism.
+  Rhys Mori / Twox:
+  - rscadd: New Kinfolk quirks (Unscented, Recognize Werewolves, Outsider, Veiled,
+      Good Old Kin, Wyrmtainted and Primal Perception).
+  - image: Ability sprite for 'Detect Werewolves'.
+  - code_imp: New file Mood_And_Resources and mood and proximity mood content.
+  - spellcheck: Some gifts referred to specific types of Fera despite being available
+      outside of said type - corrected.
+  Uristthedorf:
+  - rscadd: Security and broadcast cameras now breach the masquerade.
+  - rscadd: You can now buy camera assemblies from the hardware store.
+  Wunderwaffle11:
+  - bugfix: Makes Autonomic Mastery roll dice
+  - bugfix: Tidied up some text
+  chazzyjazzy:
+  - admin: admins can now enforce all members of an ERT to be of the same splat
+  - bugfix: saving someones name to your guestbook as an ERT doesnt break your slot's
+      guestbook entries anymore
+  - bugfix: splat slots (such as one ghoul police officer out of 6) now properly decrement
+      when a player of the appropriate splat joins that role, and when matrixing,
+      this slot is incremented so another player of that splat may take it
