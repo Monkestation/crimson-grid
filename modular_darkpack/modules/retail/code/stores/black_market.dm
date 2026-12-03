@@ -5,10 +5,13 @@
 		new /datum/data/vending_product("rolling paper", /obj/item/rollingpaper, 10), // CRIMSON EDIT ADD - Shop Inventories Additions
 		new /datum/data/vending_product("zippo lighter", /obj/item/lighter, 20),
 		new /datum/data/vending_product("Bailer", /obj/item/reagent_containers/cup/watering_can/metal, 20),
+		//CRIMSON EDIT - DRUGS
 		new /datum/data/vending_product("OG Kush Seed", /obj/item/seeds/cannabis/og_kush, 20),
 		new /datum/data/vending_product("Sour Diesel Seed", /obj/item/seeds/cannabis/sour_diesel, 20),
 		new /datum/data/vending_product("Granddaddy Purple Seed", /obj/item/seeds/cannabis/granddaddy_purple, 20),
 		new /datum/data/vending_product("Girl Scout Cookies Seed", /obj/item/seeds/cannabis/girl_scout_cookies, 20),
+		new /datum/data/vending_product("methlab", /obj/item/flatpack/methlab, 500),
+		//CRIMSON EDIT - DRUGS
 		new /datum/data/vending_product("cannabis joint", /obj/item/cigarette/rollie/cannabis, 40), // CRIMSON EDIT - Shop Inventories Additions - Original: "cannabis puff"
 		new /datum/data/vending_product("bong", /obj/item/bong, 50),
 		new /datum/data/vending_product("lockpick", /obj/item/vamp/keys/hack, 50),

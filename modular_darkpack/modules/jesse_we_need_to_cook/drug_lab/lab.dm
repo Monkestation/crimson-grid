@@ -8,6 +8,10 @@
 /// How long between a batch being ruined and the lab going off, so people can get clear.
 #define METHLAB_FUSE_TIME (3 SECONDS)
 
+/obj/item/flatpack/methlab
+	name = "methlab"
+	machine_path = /obj/machinery/methlab
+
 /obj/structure/methlab
 	/// One of METHLAB_*
 	var/state = METHLAB_IDLE
