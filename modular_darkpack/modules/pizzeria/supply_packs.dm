@@ -82,3 +82,11 @@
 	group = "Fast Food"
 	contains = list(/obj/item/food/grown/tomato = 15)
 
+/datum/supply_pack/service_bell
+	name = "Box of service bells"
+	desc = "Has 2 service bells inside."
+	cost = 50
+	group = "Fast Food"
+	contains = list(/obj/item/service_bell = 2)
+
+
