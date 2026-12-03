@@ -191,3 +191,16 @@
 	// reroll_cooldown = 1 TURNS
 	difficulty = 8
 // CRIMSON EDIT ADDITION END
+// CG EDIT START - lore checks rolls
+/datum/storyteller_roll/generic_roll //A generic roll is a roll that calls the stat/skill combination from itself, instead of calling a predefined roll as the ones above. This is for highly variable rolls, like say lore checks where the stat/skill combination may vary greatly.
+	bumper_text = "generic roll"
+	applicable_stats = list() //Set by the call itself
+
+/datum/storyteller_roll/generic_roll/New(list/stat_list,difficulty_number = 5,no_reroll = TRUE,reroll_delay = 1 SCENES)
+	applicable_stats = stat_list
+	difficulty = difficulty_number
+	roll_use_last_result = no_reroll
+	reroll_cooldown = reroll_delay
+	. = ..()
+
+// CG EDIT END - lore checks rolls
