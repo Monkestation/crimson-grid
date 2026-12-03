@@ -1,9 +1,7 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/obj/effect/turf_decal/asphaltline{
-	dir = 8;
-	pixel_y = 12
-	},
+/obj/effect/turf_decal/asphaltline,
+/obj/effect/landmark/ert_shuttle_spawn,
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
 "ad" = (
@@ -714,6 +712,10 @@
 /obj/structure/lattice/grate,
 /turf/open/openspace,
 /area/vtm/interior/techshop)
+"lD" = (
+/obj/effect/landmark/ert_spawn,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "lM" = (
 /obj/effect/decal/cleanable/trash,
 /turf/open/floor/wood/smooth/old,
@@ -990,6 +992,13 @@
 /area/vtm/outside/ghetto)
 "qc" = (
 /turf/open/floor/iron/smooth_large,
+/area/vtm/outside/pacificheights)
+"qk" = (
+/obj/effect/turf_decal/asphaltline{
+	dir = 8;
+	pixel_y = 12
+	},
+/turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
 "qn" = (
 /obj/effect/turf_decal/bordur{
@@ -1306,10 +1315,6 @@
 "uQ" = (
 /turf/open/floor/city/toilet,
 /area/vtm/interior/shop/gummaguts)
-"uR" = (
-/obj/effect/landmark/ert_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "uX" = (
 /obj/effect/landmark/navigate_destination,
 /turf/open/floor/plating/rough,
@@ -1436,11 +1441,6 @@
 /obj/structure/table/countertop/green,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
-"wK" = (
-/obj/effect/turf_decal/asphaltline,
-/obj/effect/landmark/ert_shuttle_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "wO" = (
 /obj/effect/decal/cleanable/trash,
 /turf/open/misc/beach/vamp,
@@ -1629,6 +1629,10 @@
 /obj/structure/bookcase/random/adult,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop)
+"Ba" = (
+/obj/effect/landmark/ert_shuttle_brief_spawn,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "Be" = (
 /obj/structure/vampdoor/simple,
 /obj/effect/mapping_helpers/door/access/supply,
@@ -2854,10 +2858,6 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
-"RI" = (
-/obj/effect/landmark/ert_shuttle_brief_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "RP" = (
 /obj/effect/decal/cleanable/trash{
 	icon_state = "trash7"
@@ -4026,7 +4026,7 @@ ik
 ik
 ik
 ik
-uR
+lD
 cD
 NR
 Rj
@@ -4094,7 +4094,7 @@ hi
 hi
 hi
 hi
-wK
+aa
 vA
 NR
 Rj
@@ -4162,7 +4162,7 @@ ik
 ik
 ik
 ik
-RI
+Ba
 Cg
 NR
 Rj
@@ -4561,7 +4561,7 @@ kb
 NR
 cj
 ik
-aa
+qk
 tW
 VD
 NR
