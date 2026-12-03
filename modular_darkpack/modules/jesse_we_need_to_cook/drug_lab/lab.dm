@@ -79,10 +79,7 @@
 			return FALSE
 	return TRUE
 
-// ---------------------------------------------------------------------------------------------
-// Loading ingredients (by hand)
-// ---------------------------------------------------------------------------------------------
-
+//we check here for items that fit our recipe.
 /obj/structure/methlab/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	var/datum/lab_slot/slot = recipe.find_slot(tool)
 	if(!slot)

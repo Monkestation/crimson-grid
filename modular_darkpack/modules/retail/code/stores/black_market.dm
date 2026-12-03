@@ -11,6 +11,14 @@
 		new /datum/data/vending_product("Granddaddy Purple Seed", /obj/item/seeds/cannabis/granddaddy_purple, 20),
 		new /datum/data/vending_product("Girl Scout Cookies Seed", /obj/item/seeds/cannabis/girl_scout_cookies, 20),
 		new /datum/data/vending_product("methlab", /obj/item/flatpack/methlab, 500),
+		new /datum/data/vending_product("Dried leaf bundle", /obj/item/lab_supply/leaf, 100),
+		new /datum/data/vending_product("Precursor flask", /obj/item/lab_supply/precursor, 100),
+		new /datum/data/vending_product("Raw poppy bundle", /obj/item/lab_supply/poppy, 100),
+		new /datum/data/vending_product("Catalyst vial", /obj/item/lab_supply/catalyst, 100),
+		new /datum/data/vending_product("Bulk stock", /obj/item/lab_supply/stock, 100),
+		new /datum/data/vending_product("Pressing binder", /obj/item/lab_supply/binder, 100),
+		new /datum/data/vending_product("Refining agent", /obj/item/lab_supply/refiner, 100),
+		new /datum/data/vending_product("Base solvent", /obj/item/lab_supply/solvent, 100),
 		//CRIMSON EDIT - DRUGS
 		new /datum/data/vending_product("cannabis joint", /obj/item/cigarette/rollie/cannabis, 40), // CRIMSON EDIT - Shop Inventories Additions - Original: "cannabis puff"
 		new /datum/data/vending_product("bong", /obj/item/bong, 50),
