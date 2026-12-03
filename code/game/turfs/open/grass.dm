@@ -39,7 +39,7 @@
 
 /turf/open/misc/grass/Initialize(mapload)
 	. = ..()
-	if(smoothing_flags && !check_holidays(FESTIVE_SEASON)) // DARKPACK EDIT CHANGE: Fixes holiday snow ORIGINAL: if(smoothing_flags)
+	if(smoothing_flags)
 		var/matrix/translation = new
 		translation.Translate(LARGE_TURF_SMOOTHING_X_OFFSET, LARGE_TURF_SMOOTHING_Y_OFFSET)
 		transform = translation
