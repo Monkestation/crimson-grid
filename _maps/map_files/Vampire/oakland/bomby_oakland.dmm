@@ -8669,6 +8669,24 @@
 	},
 /turf/open/floor/carpet,
 /area/vtm/interior/library)
+"bVF" = (
+/obj/structure/table/no_smooth/large/metal{
+	dir = 8
+	},
+/obj/item/shield/kite{
+	pixel_x = 0;
+	pixel_y = 6
+	},
+/obj/item/shield/kite{
+	pixel_x = 7;
+	pixel_y = 10
+	},
+/obj/item/shield/kite{
+	pixel_x = -7;
+	pixel_y = 9
+	},
+/turf/open/floor/city/plating,
+/area/vtm/interior/tzimisce_sanctum)
 "bVI" = (
 /obj/structure/chair/plastic/darkpack{
 	dir = 4
@@ -11462,31 +11480,15 @@
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/financialdistrict)
 "cxJ" = (
-/obj/item/clothing/suit/vampire/bogatyr{
-	pixel_x = 6;
-	pixel_y = 8
-	},
-/obj/item/clothing/suit/vampire/bogatyr{
-	pixel_x = -7;
-	pixel_y = 8
-	},
-/obj/item/clothing/suit/vampire/bogatyr{
-	pixel_x = -1;
-	pixel_y = 2
-	},
-/obj/item/clothing/suit/vampire/bogatyr{
-	pixel_x = 7;
-	pixel_y = -4
-	},
-/obj/item/clothing/suit/vampire/bogatyr{
-	pixel_x = -7;
-	pixel_y = -4
-	},
 /obj/structure/table/no_smooth/large/metal{
 	pixel_x = 0;
 	pixel_y = 0
 	},
 /obj/machinery/sprinkler,
+/obj/item/gun/ballistic/shotgun/vampire,
+/obj/item/gun/ballistic/shotgun/vampire{
+	pixel_y = 10
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/tzimisce_sanctum)
 "cxK" = (
@@ -43966,6 +43968,10 @@
 /obj/machinery/sprinkler,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/shop/oakland/cd_bubway)
+"jHB" = (
+/obj/effect/landmark/start/darkpack/voivode/zadruga,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/tzimisce_manor)
 "jHC" = (
 /obj/structure/flora/tree/vamp/pine,
 /turf/open/misc/grass,
@@ -55201,9 +55207,8 @@
 /area/vtm/interior/salubri)
 "mjj" = (
 /obj/structure/table/no_smooth/large/metal,
-/obj/item/storage/belt/sheath/vamp/sword{
-	pixel_x = 0;
-	pixel_y = 10
+/obj/item/storage/belt/sheath/vamp/rapier{
+	pixel_y = 9
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/tzimisce_sanctum)
@@ -62724,6 +62729,10 @@
 /obj/machinery/light/prince/directional/east{
 	pixel_y = 14
 	},
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
+	},
 /turf/open/floor/city/plating,
 /area/vtm/interior/tzimisce_sanctum)
 "nOZ" = (
@@ -64193,19 +64202,11 @@
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/hos)
 "ofb" = (
-/obj/item/shield/kite{
-	pixel_x = -7;
-	pixel_y = 9
-	},
-/obj/item/shield/kite{
-	pixel_x = 7;
-	pixel_y = 10
-	},
-/obj/item/shield/kite{
-	pixel_x = 0;
-	pixel_y = 6
-	},
 /obj/machinery/sprinkler,
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/tzimisce_sanctum)
 "ofe" = (
@@ -65595,9 +65596,7 @@
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "otI" = (
-/obj/darkpack_car/rand{
-	access = "seer_voivodate"
-	},
+/obj/darkpack_car/retro/rand/voivodate,
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights/community)
 "otK" = (
@@ -71025,23 +71024,6 @@
 /obj/structure/methlab,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/hotel)
-"pAU" = (
-/obj/structure/table/no_smooth/large/metal,
-/obj/item/vampire_stake,
-/obj/item/vampire_stake{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/item/vampire_stake{
-	pixel_x = 4;
-	pixel_y = 10
-	},
-/obj/item/vampire_stake{
-	pixel_x = -2;
-	pixel_y = 7
-	},
-/turf/open/floor/city/plating_mono,
-/area/vtm/interior/tzimisce_sanctum)
 "pAV" = (
 /obj/effect/turf_decal/siding/wideplating/dark{
 	dir = 4
@@ -72197,12 +72179,7 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
 "pOo" = (
-/obj/item/storage/belt/sheath/vamp/sword{
-	pixel_x = 0;
-	pixel_y = 10
-	},
-/obj/item/storage/belt/sheath/vamp/sword{
-	pixel_x = -16;
+/obj/item/storage/belt/sheath/vamp/rapier{
 	pixel_y = 9
 	},
 /turf/open/floor/city/plating_mono,
@@ -79216,8 +79193,11 @@
 /turf/closed/wall/vampwall/brick,
 /area/vtm/interior/house/oakland/us_1)
 "rrM" = (
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
+	},
 /obj/structure/table/no_smooth/large/metal,
-/obj/item/gun/ballistic/shotgun/vampire,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/tzimisce_sanctum)
 "rrP" = (
@@ -91300,15 +91280,10 @@
 /turf/open/floor/carpet/green,
 /area/vtm/interior/house/oakland/cd_1)
 "ubK" = (
-/obj/item/ammo_box/darkpack/c12g/buck{
-	pixel_y = 16;
-	pixel_x = -7
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
 	},
-/obj/item/ammo_box/darkpack/c12g/buck{
-	pixel_y = 16;
-	pixel_x = 6
-	},
-/obj/item/gun/ballistic/shotgun/vampire,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/tzimisce_sanctum)
 "ubM" = (
@@ -97148,25 +97123,26 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/interior/house/oakland/us_6)
 "vti" = (
-/obj/item/clothing/head/vampire/bogatyr{
-	pixel_x = -3;
-	pixel_y = 8
+/obj/item/ammo_box/darkpack/c12g/buck{
+	pixel_y = 16;
+	pixel_x = 6
 	},
-/obj/item/clothing/head/vampire/bogatyr{
+/obj/item/ammo_box/darkpack/c12g/buck{
+	pixel_y = 16;
+	pixel_x = -7
+	},
+/obj/item/vampire_stake,
+/obj/item/vampire_stake{
 	pixel_x = 4;
 	pixel_y = 4
 	},
-/obj/item/clothing/head/vampire/bogatyr{
-	pixel_x = -7;
-	pixel_y = 3
+/obj/item/vampire_stake{
+	pixel_x = -2;
+	pixel_y = 7
 	},
-/obj/item/clothing/head/vampire/bogatyr{
-	pixel_x = 7;
-	pixel_y = 15
-	},
-/obj/item/clothing/head/vampire/bogatyr{
-	pixel_x = -7;
-	pixel_y = 15
+/obj/item/vampire_stake{
+	pixel_x = 4;
+	pixel_y = 10
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/tzimisce_sanctum)
@@ -116440,7 +116416,7 @@ eWz
 vYV
 ivj
 iiT
-pAU
+rrM
 iUK
 vti
 iUK
@@ -116851,7 +116827,7 @@ iiT
 iiT
 iUK
 nOY
-iUK
+bVF
 iiT
 iiT
 xyw
@@ -157028,7 +157004,7 @@ bhB
 lfj
 lfj
 mVR
-rta
+jHB
 sst
 uxY
 aut

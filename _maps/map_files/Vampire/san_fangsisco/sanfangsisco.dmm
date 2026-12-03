@@ -21196,8 +21196,12 @@
 /obj/item/storage/belt/sheath/vamp/sword,
 /obj/item/storage/belt/sheath/vamp/sword,
 /obj/item/storage/belt/sheath/vamp/sword,
-/obj/item/storage/belt/sheath/vamp/sword,
-/obj/item/storage/belt/sheath/vamp/sword,
+/obj/item/storage/belt/sheath/vamp/rapier{
+	pixel_y = 9
+	},
+/obj/item/storage/belt/sheath/vamp/rapier{
+	pixel_y = 9
+	},
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/tzimisce_manor)
 "eqY" = (
@@ -22815,7 +22819,7 @@
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/fishermanswharf/lower)
 "eIF" = (
-/obj/darkpack_car/retro/rand,
+/obj/darkpack_car/retro/rand/voivodate,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights/old)
 "eIJ" = (
@@ -29274,7 +29278,7 @@
 /area/vtm/interior/endron_facility/restricted)
 "gdQ" = (
 /obj/machinery/light/prince/directional/east,
-/turf/open/water,
+/turf/open/water/hot_spring,
 /area/vtm/interior/tzimisce_manor)
 "gdT" = (
 /mob/living/carbon/human/npc/bouncer/elysium/stripclub,
@@ -34392,6 +34396,9 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm)
+"hjX" = (
+/turf/open/water/hot_spring,
+/area/vtm/interior/tzimisce_manor)
 "hkc" = (
 /obj/effect/turf_decal/bordur,
 /obj/structure/flora/bush/fullgrass/style_random,
@@ -35332,16 +35339,23 @@
 /area/vtm/outside/pacificheights/forest)
 "huh" = (
 /obj/structure/table/reinforced,
-/obj/item/clothing/suit/vampire/bogatyr,
-/obj/item/clothing/suit/vampire/bogatyr,
-/obj/item/clothing/suit/vampire/bogatyr,
-/obj/item/clothing/suit/vampire/bogatyr,
-/obj/item/clothing/suit/vampire/bogatyr,
-/obj/item/clothing/head/vampire/bogatyr,
-/obj/item/clothing/head/vampire/bogatyr,
-/obj/item/clothing/head/vampire/bogatyr,
-/obj/item/clothing/head/vampire/bogatyr,
-/obj/item/clothing/head/vampire/bogatyr,
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
+	},
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
+	},
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
+	},
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
+	},
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/tzimisce_manor)
 "hun" = (
@@ -54191,8 +54205,10 @@
 /area/vtm/interior/jazzclub)
 "lAH" = (
 /obj/structure/closet/cabinet,
-/obj/item/clothing/head/vampire/bogatyr,
-/obj/item/clothing/suit/vampire/bogatyr,
+/obj/item/clothing/suit/armor/riot/knight/greyscale,
+/obj/item/clothing/head/helmet/knight/greyscale{
+	pixel_y = 13
+	},
 /turf/open/floor/carpet/red,
 /area/vtm/interior/tzimisce_manor)
 "lAM" = (
@@ -59396,7 +59412,7 @@
 /area/vtm/interior/giovanni/basement)
 "mHm" = (
 /obj/machinery/light/prince/directional/west,
-/turf/open/water,
+/turf/open/water/hot_spring,
 /area/vtm/interior/tzimisce_manor)
 "mHp" = (
 /obj/effect/decal/support,
@@ -70084,7 +70100,7 @@
 /area/vtm/interior/museum)
 "oVA" = (
 /obj/effect/turf_decal/bordur,
-/obj/darkpack_car/retro/rand,
+/obj/darkpack_car/retro/rand/voivodate,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights/old)
 "oVF" = (
@@ -86299,6 +86315,10 @@
 /obj/item/cigarette/rollie/nicotine,
 /turf/open/misc/grass,
 /area/vtm/outside/pacificheights/forest)
+"sqN" = (
+/obj/darkpack_car/limousine/voivodate,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/pacificheights/old)
 "sqT" = (
 /obj/effect/turf_decal/bordur{
 	dir = 8
@@ -89771,7 +89791,7 @@
 /obj/structure/railing{
 	pixel_y = -2
 	},
-/turf/open/water,
+/turf/open/water/hot_spring,
 /area/vtm/interior/tzimisce_manor)
 "tfG" = (
 /obj/structure/coclock,
@@ -99518,12 +99538,6 @@
 /obj/effect/landmark/latejoin_masquerade,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/sewer/nosferatu_town)
-"vnX" = (
-/obj/darkpack_car/track{
-	access = "tzimisce"
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/pacificheights/old)
 "vol" = (
 /obj/structure/flora/bush/style_random,
 /turf/open/misc/grass,
@@ -113529,6 +113543,7 @@
 /obj/structure/chair/comfy/darkpack{
 	dir = 8
 	},
+/obj/effect/landmark/start/darkpack/voivode/zadruga,
 /turf/open/floor/mineral/plastitanium,
 /area/vtm/interior/tzimisce_manor)
 "ykV" = (
@@ -238772,7 +238787,7 @@ vWe
 flB
 gNh
 hun
-vnX
+laU
 cNH
 thT
 thT
@@ -239029,7 +239044,7 @@ jbd
 lVw
 dhb
 hun
-laU
+sqN
 cNH
 thT
 thT
@@ -300430,7 +300445,7 @@ ntq
 ntq
 mtu
 mHm
-vwt
+hjX
 gvt
 xFz
 rOo
@@ -300686,7 +300701,7 @@ ntq
 ntq
 ntq
 mtu
-vwt
+hjX
 tfF
 myA
 xFz
@@ -300943,7 +300958,7 @@ ntq
 ntq
 ntq
 mtu
-vwt
+hjX
 tfF
 myA
 xFz
@@ -301201,7 +301216,7 @@ ntq
 ntq
 mtu
 gdQ
-vwt
+hjX
 gvt
 xFz
 rOo
@@ -370081,10 +370096,10 @@ rOo
 lXB
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 xFz
@@ -370338,10 +370353,10 @@ rOo
 nLz
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 nQy
@@ -370595,10 +370610,10 @@ rOo
 myA
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 poU
@@ -370852,10 +370867,10 @@ rOo
 kcn
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 rvk
@@ -371109,10 +371124,10 @@ rOo
 kcn
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 rvk
@@ -371366,10 +371381,10 @@ rOo
 myA
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 poU
@@ -371623,10 +371638,10 @@ rOo
 xfb
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 nQy
@@ -371880,10 +371895,10 @@ rOo
 xFz
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 xFz
@@ -372137,10 +372152,10 @@ rOo
 wRY
 xFz
 mwJ
-vwt
-vwt
-vwt
-vwt
+hjX
+hjX
+hjX
+hjX
 oAx
 xFz
 tVx
