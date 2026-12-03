@@ -197,7 +197,7 @@
 
 /obj/item/claymore/longsword/keeper/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
 	. = ..()
-	fera_silver_damage(target, 5, 1)
+	fera_silver_damage(target, 5, 1, attack_modifiers) // CRIMSON EDIT CHANGE - Original: fera_silver_damage(target, 5, 1)
 
 /obj/item/melee/baseball_bat/vamp
 	name = "baseball bat"
@@ -416,6 +416,12 @@
 	grid_width = 1 GRID_BOXES
 	grid_height = 2 GRID_BOXES
 	custom_price = 20
+	// CRIMSON EDIT ADD - Buffs Police Baton
+	cooldown = (0.7 SECONDS)
+	stamina_damage = 1.5 LETHAL_TTRPG_DAMAGE
+	knockdown_time = (0.3 SECONDS)
+	stun_armour_penetration = 25
+	// CRIMSON EDIT ADD END - Buffs Police Baton
 
 /obj/item/melee/baton/vamp/Initialize(mapload)
 	. = ..()

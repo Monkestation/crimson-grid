@@ -35,6 +35,7 @@
 	var/obj/machinery/camera/internal_camera
 	/// The "virtual" radio inside of the the physical camera, a la microphone
 	var/obj/item/radio/entertainment/microphone/internal_radio
+	var/mob/living/carbon/wielding_carbon	/// DARKPACK EDIT ADD - Variable for knowing who to add/remove masquerade violating component from
 
 /obj/item/broadcast_camera/Initialize(mapload)
 	. = ..()
@@ -48,6 +49,7 @@
 
 /obj/item/broadcast_camera/update_icon_state()
 	icon_state = "[base_icon_state][active]"
+	inhand_icon_state = "[base_icon_state][HAS_TRAIT(src, TRAIT_WIELDED)]"
 	return ..()
 
 /obj/item/broadcast_camera/attack_self(mob/user, modifiers)
@@ -83,8 +85,10 @@
 		return
 	active = TRUE
 	update_icon_state()
+
 	/// The carbon who wielded the camera, allegedly
-	var/mob/living/carbon/wielding_carbon = loc
+	wielding_carbon = loc // DARKPACK EDIT CHANGE - Broadcast cameras masquerade breach - ORIGINAL: var/mob/living/carbon/wielding_carbon = loc
+	wielding_carbon.toggle_masquerade_sensitivity(TRUE) // DARKPACK EDIT ADD - Broadcast cameras masquerade breach
 
 	// INTERNAL CAMERA
 	internal_camera = new(wielding_carbon) // Cameras for some reason do not work inside of obj's
@@ -111,6 +115,11 @@
 	QDEL_NULL(internal_radio)
 
 	stop_broadcasting_network(camera_networks)
+
+	// DARKPACK EDIT ADD START - Broadcast cameras masquerade breach
+	wielding_carbon?.toggle_masquerade_sensitivity(FALSE)
+	wielding_carbon = null
+	// DARKPACK EDIT ADD END - Broadcast cameras masquerade breach
 
 	set_light_on(FALSE)
 	playsound(source = src, soundin = 'sound/machines/terminal/terminal_prompt_deny.ogg', vol = 20, vary = FALSE, ignore_walls = FALSE)
@@ -143,3 +152,8 @@
 	// Gives each cargo camera a unique network id
 	var/static/cargo_camera_network_id = 0
 	camera_networks = list("cargo_camera_id_[cargo_camera_network_id++]")
+
+/obj/item/broadcast_camera/siren_pirates
+	name = "Livestreaming Camera"
+	broadcast_name = "Siren Shimai!"
+	camera_networks = list(CAMERA_NETWORK_PIRATE)
