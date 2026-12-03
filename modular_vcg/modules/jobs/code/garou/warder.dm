@@ -1,4 +1,5 @@
 /datum/outfit/job/vampire/warder
+	id = /obj/item/card/park_ranger/leader
 	ears = /obj/item/radio/headset/darkpack/nps_rangers
 	uniform = /obj/item/clothing/under/vampire/turtleneck_black/ranger
 	suit = /obj/item/clothing/suit/vampire/vest/police/captain/ranger

@@ -1,10 +1,18 @@
 /obj/item/card/park_ranger/staff
 	name = "\improper Park Staff badge"
 	desc = "A pretty park attracts more visitors. Keep the park clean and tidy."
+	icon_state = "grey_id"
+	worn_icon_state = "grey_id"
+
+/obj/item/card/park_ranger/oversight
+	icon_state = "grey_id"
+	worn_icon_state = "grey_id"
 
 /obj/item/card/park_ranger
 	name = "\improper NPS Ranger badge"
 	desc = "A gold shield with the Department of the Interior seal, identifying its wearer as a federal law enforcement Ranger of the NPS."
+	icon_state = "police_badge"
+	worn_icon_state = "police_badge"
 
 /obj/item/card/park_ranger/lead_ranger
 	name = "\improper NPS Lead Ranger badge"
