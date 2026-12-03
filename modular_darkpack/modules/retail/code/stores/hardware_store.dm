@@ -6,12 +6,13 @@
 		new /datum/data/vending_product("respirator", /obj/item/clothing/mask/gas/vampire),
 		new /datum/data/vending_product("gas filter", /obj/item/gas_filter, 20),
 		new /datum/data/vending_product("earmuffs", /obj/item/clothing/ears/earmuffs, 50),
-		new /datum/data/vending_product("baseball bat", /obj/item/melee/baseball_bat/vamp, 200),
+		new /datum/data/vending_product("baseball bat", /obj/item/melee/baseball_bat/vamp),
 		new /datum/data/vending_product("knife", /obj/item/knife/vamp, 100),
 		new /datum/data/vending_product("stake", /obj/item/vampire_stake, 100),
 		new /datum/data/vending_product("scythe", /obj/item/scythe/vamp, 2000),
 		new /datum/data/vending_product("shovel", /obj/item/shovel/vamp, 800),
 		new /datum/data/vending_product("box of light bulbs", /obj/item/storage/box/lights/mixed, 80),
+		new /datum/data/vending_product("camera assembly", /obj/item/wallframe/camera, 500),
 		new /datum/data/vending_product("construction vest", /obj/item/clothing/suit/hazardvest, 80),
 		new /datum/data/vending_product("toolbelt", /obj/item/storage/belt/utility, 20),
 		new /datum/data/vending_product("multitool", /obj/item/multitool, 20),
@@ -34,6 +35,7 @@
 		new /datum/data/vending_product("cloth", /obj/item/stack/sheet/cloth, 5),
 		new /datum/data/vending_product("door repair kit", /obj/item/door_repair_kit, 300),
 		new /datum/data/vending_product("wooden plank", /obj/item/stack/sheet/mineral/wood, 10),
+		new /datum/data/vending_product("bunch of wooden plank", /obj/item/stack/sheet/mineral/wood/fifty, 450), // CRIMSON EDIT ADD
 		new /datum/data/vending_product("bamboo cuttings", /obj/item/stack/sheet/mineral/bamboo, 10),
 		new /datum/data/vending_product("bronze sheet", /obj/item/stack/sheet/bronze, 10),
 		new /datum/data/vending_product("sandstone brick", /obj/item/stack/sheet/mineral/sandstone, 10),
@@ -42,6 +44,7 @@
 		new /datum/data/vending_product("leather sheet", /obj/item/stack/sheet/leather, 10),
 		new /datum/data/vending_product("remote signaler", /obj/item/assembly/signaler, 50), // CRIMSON EDIT ADD - bombs
 		new /datum/data/vending_product("iron sheet", /obj/item/stack/sheet/iron, 10),
+		new /datum/data/vending_product("bunch of iron sheet", /obj/item/stack/sheet/iron/fifty, 450), // CRIMSON EDIT ADD
 		new /datum/data/vending_product("glass sheet", /obj/item/stack/sheet/glass, 10),
 		new /datum/data/vending_product("plastic sheet", /obj/item/stack/sheet/plastic, 10),
 		new /datum/data/vending_product("cardboard sheet", /obj/item/stack/sheet/cardboard, 10),
