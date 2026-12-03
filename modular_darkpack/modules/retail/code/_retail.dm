@@ -37,6 +37,10 @@
 
 //whether or not the user can shop at this store.
 /obj/structure/retail/proc/can_shop(mob/user)
+	// CRIMSON EDIT ADDITION START - NO MESSAGE HERE OR ui_status WILL SPAM!!!!
+	if(refuses_police && is_police(user))
+		return FALSE
+	// CRIMSON EDIT ADDITION END
 	return TRUE
 
 /obj/structure/retail/can_interact(mob/user)
@@ -46,6 +50,10 @@
 
 /obj/structure/retail/attackby(obj/item/I, mob/user, params)
 	. = ..()
+	// CRIMSON EDIT ADDITION START - police lockout
+	if(refuses_police && refuse_police_customer(user, my_owner))
+		return
+	// CRIMSON EDIT ADDITION END
 	if(can_shop(user))
 		if(owner_needed == TRUE && (!my_owner || (get_dist(src, my_owner) > 4) || (my_owner.stat >= HARD_CRIT)))
 			to_chat(user, span_alert("There's no teller here to sell you things..."))
