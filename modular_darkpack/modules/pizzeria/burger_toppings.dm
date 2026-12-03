@@ -74,3 +74,7 @@ GLOBAL_LIST_INIT(order_fries, list(
 /datum/burger_sauce/bbq
 	name = "bbq sauce"
 	reagent_type = /datum/reagent/consumable/bbqsauce
+
+/datum/burger_sauce/mustard
+	name = "mustard"
+	reagent_type = /datum/reagent/consumable/mustard
