@@ -271,11 +271,13 @@
 	var/accurate_range = 100
 	/// If true directly targeted turfs can be hit
 	var/can_hit_turfs = FALSE
+	//CRIMSON GRID EDIT - HITSCAN
 	/// Hard cap on tile-steps a single hitscan shot may take over its whole life, ricochets included.
 	/// range gets reset on every ricochet, so this is what bounds mirror loops and stops
 	var/hitscan_max_steps = 300
 	/// Tile-steps this shot has taken so far
 	VAR_PRIVATE/hitscan_steps_taken = 0
+	//CRIMSON GRID EDIT - HITSCAN
 
 /obj/projectile/Initialize(mapload)
 	. = ..()
@@ -1099,6 +1101,7 @@
 	var/new_angle = closer_angle_difference(angle, angle_between_points(RETURN_PRECISE_POINT(src), new_point))
 	set_angle(angle + clamp(new_angle, -homing_turn_speed, homing_turn_speed))
 
+//CRIMSON GRID EDIT - HITSCAN
 ///this now just does everything at once so its actual hitscan, and we just pray we don't have infinite loops
 /obj/projectile/proc/process_hitscan()
 	if (isnull(movement_vector))
@@ -1122,6 +1125,7 @@
 		if (++hitscan_steps_taken >= hitscan_max_steps)
 			qdel(src)
 			return
+//CRIMSON GRID EDIT - HITSCAN
 
 /// Creates (or wipes clean) list of tracer keypoints and creates a first point.
 /obj/projectile/proc/record_hitscan_start(offset = TRUE)
