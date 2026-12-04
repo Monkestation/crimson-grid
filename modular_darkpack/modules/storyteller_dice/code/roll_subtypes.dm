@@ -196,12 +196,12 @@
 	bumper_text = "generic roll"
 	applicable_stats = list() //Set by the call itself
 
-/datum/storyteller_roll/generic_roll/New(list/stat_list,difficulty_number = 5,no_reroll = TRUE,reroll_delay = 1,title)
+/datum/storyteller_roll/generic_roll/New(title = "generic roll", list/stat_list,difficulty_number = 5,no_reroll = TRUE,reroll_delay = 1)
+	bumper_text = title
 	applicable_stats = stat_list
 	difficulty = difficulty_number
 	roll_use_last_result = no_reroll
 	reroll_cooldown = reroll_delay
-	title = bumper_text
 	. = ..()
 
 // CG EDIT END - lore checks rolls

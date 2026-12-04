@@ -12,9 +12,9 @@
 	roll_difficulty = 1
 	skill_list = list(STAT_INTELLIGENCE,STAT_ACADEMICS)
 	lore_info = "<br>This test should succeed if I look at the plate again."
-	lore_text = "<p>This is the general description. This gets sent no matter what.</p>"
-	lore_detail = "<p>As expected, success. Not this message should appear for me no matter what for the rest of the round.</p>"
-	lore_detail_false = "<p>I am very good at rolling. This message will now repeat without a roll ntil the round is over.</p>"
+	lore_text = "This is the general description. This gets sent no matter what."
+	lore_detail = "<br>As expected, success. Not this message should appear for me no matter what for the rest of the round."
+	lore_detail_false = "<br>I am very good at rolling. This message will now repeat without a roll ntil the round is over."
 
 /datum/lore_datum/tester_datum_2
 	name = "Tester Lore 2"

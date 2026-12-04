@@ -55,7 +55,7 @@
 	if(won_rolls.Find(src) == 0 && lost_rolls.Find(src) == 0)
 		if(lore_skills.len > 0)
 			var/datum/storyteller_roll/generic_roll/lore_roll
-			lore_roll = new(lore_skills,lore_diff,title = "lore roll")
+			lore_roll = new("lore roll",lore_skills,lore_diff)
 			roll_result = lore_roll.st_roll(user, user)
 	//CG EDIT END
 	examine_list += "<i>[lore]</i>"
