@@ -106,7 +106,7 @@
 		var/climb_delay = 1 TURNS
 		// CRIMSON GRID ADDITION START |
 		if(user.has_status_effect(/datum/status_effect/city_running)) //if city running is active make climbing faster
-			climb_delay *= 0.25
+			climb_delay *= 0.15
 		//CRIMSON GRID ADITTION END
 
 		var/result = do_after(user, climb_delay, src)
