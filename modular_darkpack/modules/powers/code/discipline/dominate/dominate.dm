@@ -117,6 +117,11 @@
 
 	var/theirpower = target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
 
+	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_VENTRUE)
+		theirpower -= 2
+	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
+
 	if(HAS_TRAIT(target, TRAIT_IRON_WILL))
 		theirpower += 3
 
