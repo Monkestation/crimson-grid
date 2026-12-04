@@ -12,6 +12,8 @@
 	var/lore_extra_fail
 	var/list/lore_skills = list()
 	var/lore_diff = 5
+	var/list/won_rolls = list()
+	var/list/lost_rolls = list()
 	// CG EDIT END
 
 	// CG EDIT START - lore checks rolls
@@ -21,10 +23,12 @@
 
 	src.lore_hint = lore_hint || span_notice("You can [EXAMINE_HINT("look closer")] to learn a little more about [target].")
 	src.lore = lore
+	// CG EDIT START - lore checks rolls
 	src.lore_extra = lore_extra
 	src.lore_extra_fail = lore_extra_fail
 	src.lore_skills = lore_skills
 	src.lore_diff = lore_diff
+	// CG EDIT END
 	if(!lore)
 		stack_trace("[type] initialized without lore! Double-check element addition?")
 		return ELEMENT_INCOMPATIBLE
@@ -48,19 +52,27 @@
 	SIGNAL_HANDLER
 	// CG EDIT START - lore checks rolls
 	var/roll_result
-	if(lore_skills.len > 0)
-		var/datum/storyteller_roll/generic_roll/lore_roll
-		lore_roll = new(lore_skills,lore_diff)
-		roll_result = lore_roll.st_roll(user, user)
+	if(won_rolls.Find(src) == 0 && lost_rolls.Find(src) == 0)
+		if(lore_skills.len > 0)
+			var/datum/storyteller_roll/generic_roll/lore_roll
+			lore_roll = new(lore_skills,lore_diff,title = "lore roll")
+			roll_result = lore_roll.st_roll(user, user)
 	//CG EDIT END
 	examine_list += "<i>[lore]</i>"
 	// CG EDIT START - lore checks rolls
-	if(roll_result)
-		switch(roll_result)
-			if(ROLL_SUCCESS)
-				examine_list += "<i>[lore_extra]</i>"
-			if(ROLL_FAILURE,ROLL_BOTCH)
-				examine_list += "<i>[lore_extra_fail]</i>"
+	if(won_rolls.Find(src) == 0 && lost_rolls.Find(src) == 0)
+		if(roll_result)
+			switch(roll_result)
+				if(ROLL_SUCCESS)
+					examine_list += "<i>[lore_extra]</i>"
+					won_rolls.Add(src)
+				if(ROLL_FAILURE,ROLL_BOTCH)
+					examine_list += "<i>[lore_extra_fail]</i>"
+					lost_rolls.Add(src)
+		else
+			examine_list += "<i>[lore_extra]</i>"
 	else
-		examine_list += "<i>[lore_extra]</i>"
+		if(won_rolls.Find(src) == 1) examine_list += "<i>[lore_extra]</i>"
+		if(lost_rolls.Find(src) == 1) examine_list += "<i>[lore_extra_fail]</i>"
+
 	//CG EDIT END

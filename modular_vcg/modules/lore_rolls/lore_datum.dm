@@ -11,16 +11,16 @@
 	name = "Tester Lore 1"
 	roll_difficulty = 1
 	skill_list = list(STAT_INTELLIGENCE,STAT_ACADEMICS)
-	lore_info = "Hi, I'm a tester datum. Look at me again!"
-	lore_text = "Debugging is fun!"
-	lore_detail = "Waow you passed the roll!"
-	lore_detail_false = "Oh no! You failed this one!"
+	lore_info = "<br>This test should succeed if I look at the plate again."
+	lore_text = "<p>This is the general description. This gets sent no matter what.</p>"
+	lore_detail = "<p>As expected, success. Not this message should appear for me no matter what for the rest of the round.</p>"
+	lore_detail_false = "<p>I am very good at rolling. This message will now repeat without a roll ntil the round is over.</p>"
 
 /datum/lore_datum/tester_datum_2
 	name = "Tester Lore 2"
 	roll_difficulty = 10
 	skill_list = list(STAT_STRENGTH,STAT_ATHLETICS)
-	lore_info = "Hi, I'm a tester datum 2. Look at me again!"
-	lore_text = "Debugging is super fun!"
-	lore_detail = "Waow you passed the 2nd roll! Somehow."
-	lore_detail_false = "As expected, you failed this one!"
+	lore_info = "<br>This test should fail if I look at the plate again."
+	lore_text = "<p>This is the general description for the other plate. This gets sent no matter what.</p>"
+	lore_detail = "<p>I am very good at rolling. This message will now repeat without a roll ntil the round is over.</p>"
+	lore_detail_false = "<p>As expected, failure. Not this message should appear for me no matter what for the rest of the round.</p>"
