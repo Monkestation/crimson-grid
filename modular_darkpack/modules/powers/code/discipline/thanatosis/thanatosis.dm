@@ -142,7 +142,7 @@
 	possible_shapes = list(/mob/living/basic/samedi_ash_pile)
 	convert_damage = TRUE
 	convert_damage_type = BRUTE
-	owner_has_control = FALSE //CG Add - No Disc Usage While Ash
+	owner_has_control = FALSE //CRIMSON GRID ADD - No Disc Usage While Ash
 
 /datum/discipline_power/thanatosis/ashes_to_ashes
 	name = "Ashes to Ashes"
@@ -171,10 +171,10 @@
 	dust_transformation = new(owner.mind)
 	dust_transformation.Grant(owner)
 	dust_transformation.Activate(owner)
-	RegisterSignal(owner, COMSIG_POWER_TRY_ACTIVATE, PROC_REF(block_non_thanatosis_powers)) //CG Add - No Disc Usage While Ash
+	RegisterSignal(owner, COMSIG_POWER_TRY_ACTIVATE, PROC_REF(block_non_thanatosis_powers)) //CRIMSON GRID ADD - No Disc Usage While Ash
 	RegisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT, PROC_REF(deactivate))
 
-//CG ADD START - No Disc Usage While Ash
+//CRIMSON GRID ADD START - No Disc Usage While Ash
 /datum/discipline_power/thanatosis/ashes_to_ashes/proc/block_non_thanatosis_powers(mob/living/source, datum/discipline_power/power, atom/target)
     SIGNAL_HANDLER
 
@@ -183,7 +183,7 @@
 
     to_chat(source, span_warning("Only Thanatosis powers can be used in this form."))
     return POWER_PREVENT_ACTIVATE
-//CG ADD END
+//CRIMSON GRID ADD END
 
 /datum/discipline_power/thanatosis/ashes_to_ashes/deactivate()
 	UnregisterSignal(owner, COMSIG_POWER_TRY_ACTIVATE) //CG Add - No Disc Usage While Ash
