@@ -30999,7 +30999,11 @@
 /obj/item/ammo_box/magazine/darkpack556,
 /obj/item/ammo_box/darkpack/c556,
 /obj/item/wirecutters,
-/obj/item/gun/ballistic/automatic/darkpack/ar15,
+/obj/item/gun/ballistic/automatic/darkpack/ar15{
+	desc = "This rifle has an official hunting license and 'supposed' modifications. The underclass should keep their heads down.";
+	masquerade_violating = 0;
+	name = "Licensed AR-15 Carbine"
+	},
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 1
 	},
