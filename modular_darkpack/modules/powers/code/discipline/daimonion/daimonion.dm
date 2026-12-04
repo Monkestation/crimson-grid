@@ -194,10 +194,6 @@
 
 // CRIMSON GRID ADD: DARK THAUMATURGY 2
 /datum/discipline_power/daimonion/fear_of_the_void_below/pre_activation_checks(mob/living/target)
-	. = ..()
-	if(!fear_of_the_void_below_roll)
-		fear_of_the_void_below_roll = new()
-	fear_of_the_void_below_roll.difficulty = target.st_get_stat(STAT_COURAGE) + 4
 	success_count = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/fear_of_the_void_below, difficulty = target.st_get_stat(STAT_COURAGE) + 4)
 	if(success_count <= 0)
 		to_chat(owner, span_warning("[target] has too much willpower to induce fear into them!"))
@@ -209,7 +205,8 @@
 		if(resist_count > success_count)
 			to_chat(owner, span_warning("You fail to envelop [target]'s mind as they subdue their beast!"))
 			return FALSE
-// CRIMSON GRID ADD END: DARK THAUMMATURGY 2
+	return TRUE
+// CRIMSON GRID ADD END: DARK THAUMATURGY 2
 
 /datum/discipline_power/daimonion/fear_of_the_void_below/activate(mob/living/carbon/human/target)
 	. = ..()
