@@ -103,7 +103,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 	MODIFY_PHYSIOLOGY(human_who_gained_species, BRUTE, 0.5)
 	// CRIMSON EDIT ADD END - Zulo Buffs
 
-//CG ADD START - ZULU CANNOT USE DISCIPLINES
+//CG ADD START - ZULO CANNOT USE DISCIPLINES
 /datum/species/tzimisce_zulo_form/proc/block_non_vicissitude_powers(mob/living/carbon/human/human_who_gained_species, datum/discipline_power/power, atom/target)
 	SIGNAL_HANDLER
 
@@ -112,7 +112,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 
 	to_chat(human_who_gained_species, span_warning("Only Vicissitude powers can be used in this form."))
 	return POWER_PREVENT_ACTIVATE
-//CG END - ZULU CANNOT USE DISCIPLINES
+//CG END - ZULO CANNOT USE DISCIPLINES
 
 /datum/species/tzimisce_zulo_form/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
 	. = ..()
@@ -133,7 +133,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 		zulo_backpack_to_hide.worn_icon_state = initial(zulo_backpack_to_hide.worn_icon_state)
 		human.update_worn_back()
 		zulo_backpack_to_hide = null
-	UnregisterSignal(human, COMSIG_POWER_TRY_ACTIVATE) //CG Add - Zulu cannot use disciplines
+	UnregisterSignal(human, COMSIG_POWER_TRY_ACTIVATE) //CG Add - Zulo cannot use disciplines
 	UnregisterSignal(human, COMSIG_LIVING_DEATH)
 
 	// CRIMSON EDIT ADD START - Zulo Buffs
