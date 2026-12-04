@@ -104,10 +104,10 @@
 		add_fingerprint(user)
 
 		var/climb_delay = 1 TURNS
-		// City Running: climb walls in a quarter of the normal time
-		if(user.has_status_effect(/datum/status_effect/city_running))
+		// CRIMSON GRID ADDITION START |
+		if(user.has_status_effect(/datum/status_effect/city_running)) //if city running is active make climbing faster
 			climb_delay *= 0.15
-
+		//CRIMSON GRID ADITTION END
 		if(!result || HAS_TRAIT(user, LEANING_TRAIT))
 			to_chat(user, span_notice("You were interrupted and failed to climb up."))
 			return
