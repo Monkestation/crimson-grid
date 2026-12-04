@@ -2091,6 +2091,7 @@
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 8
 	},
+/obj/effect/decal/cleanable/litter,
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/hos)
 "agA" = (
@@ -2269,6 +2270,7 @@
 "ahb" = (
 /obj/effect/turf_decal/siding/wood/dark,
 /obj/structure/closet/crate/bin,
+/obj/effect/decal/cleanable/litter,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "ahc" = (
@@ -2390,9 +2392,10 @@
 /turf/open/misc/grass/nosmooth,
 /area/vtm/outside/chinatown)
 "ahv" = (
-/obj/structure/reagent_dispensers/water_cooler,
 /obj/machinery/light/directional/north,
-/turf/open/floor/wood/smooth/old,
+/obj/structure/table/wood,
+/obj/item/storage/fancy/donut_box,
+/turf/open/floor/city/bacotell,
 /area/vtm/interior/hos)
 "ahw" = (
 /obj/structure/railing{
@@ -2402,15 +2405,18 @@
 /turf/open/floor/city/church,
 /area/vtm/interior/church/staff)
 "ahx" = (
-/obj/structure/table/wood,
-/obj/item/storage/fancy/donut_box,
-/obj/structure/coclock,
-/turf/open/floor/wood/smooth/old,
+/obj/structure/closet/secure_closet/freezer/empty,
+/obj/item/food/sandwich/peanut_butter_jelly,
+/obj/item/food/sandwich/peanut_butter_banana,
+/obj/item/food/ready_donk/country_chicken,
+/obj/item/food/ready_donk/donkrange_chicken,
+/obj/item/food/ready_donk/mac_n_cheese,
+/turf/open/floor/city/bacotell,
 /area/vtm/interior/hos)
 "ahy" = (
-/obj/structure/table/wood,
 /obj/machinery/computer/security/telescreen/entertainment/directional/north,
-/turf/open/floor/wood/smooth/old,
+/obj/machinery/griddle,
+/turf/open/floor/city/bacotell,
 /area/vtm/interior/hos)
 "ahz" = (
 /obj/structure/bookcase/random/nonfiction,
@@ -3261,10 +3267,10 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "ajR" = (
-/obj/structure/table/wood,
 /obj/item/toner,
 /obj/item/toner,
 /obj/machinery/light/directional/north,
+/obj/machinery/photocopier/prebuilt,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "ajS" = (
@@ -3703,6 +3709,9 @@
 /obj/structure/vampfence{
 	dir = 8
 	},
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/hos)
 "ale" = (
@@ -3715,10 +3724,6 @@
 "alg" = (
 /obj/structure/flora/bush/sparsegrass/style_random,
 /turf/open/water,
-/area/vtm/interior/corax_caern)
-"alh" = (
-/obj/structure/flora/rock/pile/darkpack,
-/turf/open/floor/plating/rough/cave,
 /area/vtm/interior/corax_caern)
 "ali" = (
 /obj/structure/bonfire/prelit/fire_barrel,
@@ -3812,6 +3817,9 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/litter,
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/hos)
 "alz" = (
@@ -3822,7 +3830,6 @@
 /area/vtm/interior/corax_caern)
 "alA" = (
 /obj/structure/glowshroom/single,
-/obj/structure/flora/rock/darkpack,
 /turf/open/misc/dirt,
 /area/vtm/interior/corax_caern)
 "alB" = (
@@ -3917,6 +3924,7 @@
 /area/vtm/interior/hos)
 "alN" = (
 /obj/structure/railing/corner,
+/obj/effect/turf_decal/siding/white/corner,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/hos)
 "alO" = (
@@ -3932,6 +3940,10 @@
 /obj/item/cardboard_cutout,
 /obj/structure/railing{
 	dir = 6
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 6;
+	pixel_y = -1
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/hos)
@@ -3971,6 +3983,7 @@
 /obj/structure/flora/bush/reed/style_random{
 	pixel_x = 13
 	},
+/obj/structure/lattice/catwalk,
 /turf/open/water,
 /area/vtm/interior/corax_caern)
 "alV" = (
@@ -4021,6 +4034,10 @@
 /obj/structure/railing{
 	dir = 6
 	},
+/obj/effect/turf_decal/siding/white{
+	dir = 6;
+	pixel_y = -1
+	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/hos)
 "amf" = (
@@ -4059,6 +4076,12 @@
 /obj/item/feather{
 	pixel_x = -14;
 	pixel_y = 3
+	},
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 4
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/hos)
@@ -4731,6 +4754,9 @@
 	},
 /obj/item/storage/ashtray,
 /obj/structure/table,
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm)
 "anV" = (
@@ -4738,10 +4764,16 @@
 /obj/structure/railing{
 	dir = 9
 	},
+/obj/effect/turf_decal/siding/white{
+	dir = 9
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm)
 "anW" = (
 /obj/structure/railing{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/white{
 	dir = 1
 	},
 /turf/open/floor/plating/concrete,
@@ -8726,6 +8758,11 @@
 	},
 /turf/open/openspace,
 /area/vtm/interior/tzimisce_manor)
+"bex" = (
+/obj/structure/flora/bush/sparsegrass/style_random,
+/obj/structure/lattice/catwalk,
+/turf/open/water,
+/area/vtm/interior/corax_caern)
 "bez" = (
 /obj/structure/table,
 /obj/item/reagent_containers/cup/watering_can/metal,
@@ -14846,6 +14883,10 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/church/staff)
+"crh" = (
+/obj/structure/lattice/catwalk,
+/turf/open/water,
+/area/vtm/interior/corax_caern)
 "cri" = (
 /obj/effect/turf_decal/caution/stand_clear/red{
 	dir = 4
@@ -31563,6 +31604,10 @@
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower)
+"gaB" = (
+/obj/structure/table/wood,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "gaF" = (
 /obj/structure/railing,
 /turf/open/misc/cn_roof/red{
@@ -38536,6 +38581,10 @@
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/shop/sanfran/fh_grocery)
+"hEh" = (
+/obj/effect/decal/rugs,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "hEk" = (
 /turf/open/water/river,
 /area/vtm/interior/tzimisce_sanctum)
@@ -42475,6 +42524,12 @@
 /obj/structure/cable/layer1,
 /turf/open/floor/circuit,
 /area/vtm/interior/glasswalker)
+"iyY" = (
+/obj/effect/turf_decal/siding/wood/dark,
+/obj/structure/table/wood,
+/obj/structure/sink/basin/directional/east,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "izh" = (
 /obj/structure/chair/plastic/darkpack,
 /obj/effect/landmark/start/darkpack/forest_wolves/keeper,
@@ -60572,6 +60627,10 @@
 /obj/effect/decal/pallet,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/house/sanfran/cn_8)
+"mze" = (
+/obj/machinery/oven/range,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "mzh" = (
 /obj/structure/closet/crate/bin,
 /obj/machinery/light/directional/north,
@@ -63514,6 +63573,10 @@
 /obj/structure/platform/lowwall/brick_old/window,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/shop/sanfran/fh_gumma_s)
+"neU" = (
+/obj/effect/decal/cleanable/litter,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "neW" = (
 /obj/effect/decal/wallpaper/grey,
 /turf/closed/wall/vampwall/bar,
@@ -64094,6 +64157,10 @@
 /obj/structure/chair/sofa/left/brown,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/wyld/caern/internal)
+"nly" = (
+/obj/effect/turf_decal/siding/wood/dark,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "nlD" = (
 /obj/machinery/light/prince/directional/north,
 /turf/open/floor/carpet/green,
@@ -67587,6 +67654,9 @@
 	},
 /turf/open/floor/carpet/darkpack/redsilver,
 /area/vtm/interior/house/sanfran/cn_8)
+"nYe" = (
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "nYi" = (
 /obj/structure/hedge,
 /obj/structure/railing{
@@ -69909,6 +69979,13 @@
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/anarch)
+"oyF" = (
+/obj/effect/turf_decal/siding/wood/dark{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/litter,
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/hos)
 "oyG" = (
 /obj/structure/chair/wood/darkpack/red,
 /turf/open/floor/wood/smooth/old,
@@ -71393,6 +71470,12 @@
 /obj/structure/glowshroom/single,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/house/sanfran/ph_17)
+"oQL" = (
+/obj/effect/turf_decal/bordur{
+	dir = 4
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/mail_office)
 "oQT" = (
 /obj/structure/table/countertop/bacotell,
 /turf/open/floor/city/bacotell,
@@ -72381,6 +72464,11 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron/white/textured_large,
 /area/vtm/interior/endron_facility/restricted)
+"pfg" = (
+/obj/effect/turf_decal/siding/wood/dark,
+/obj/effect/decal/cleanable/litter,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "pfo" = (
 /obj/structure/closet/cabinet,
 /obj/item/clothing/under/vampire/graveyard,
@@ -72592,6 +72680,10 @@
 /obj/structure/curtain/cloth/fancy,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/sabbat_lair)
+"phQ" = (
+/obj/effect/decal/cleanable/litter,
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/hos)
 "phV" = (
 /obj/effect/turf_decal/bordur{
 	dir = 6
@@ -76384,6 +76476,15 @@
 /obj/item/bedsheet/red,
 /turf/open/floor/carpet/lone,
 /area/vtm/interior/tzimisce_manor)
+"pZe" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/railing,
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/structure/curtain/cloth/fancy,
+/turf/open/openspace,
+/area/vtm/interior/corax/bawn)
 "pZg" = (
 /obj/structure/table/wood,
 /obj/effect/turf_decal/siding/wood{
@@ -97460,6 +97561,16 @@
 /obj/structure/table/wood,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/us_5)
+"uFh" = (
+/obj/item/feather,
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/interior/hos)
 "uFo" = (
 /obj/structure/chair/office/darkpack/black{
 	dir = 4
@@ -221495,9 +221606,9 @@ abc
 abc
 abc
 abc
-abc
-abc
-abc
+oQL
+oQL
+oQL
 abc
 abc
 qfd
@@ -285206,10 +285317,10 @@ ntq
 ntq
 agS
 ajR
-agq
+alW
 aiM
 ajn
-agq
+alW
 ajn
 aiM
 agq
@@ -285992,8 +286103,8 @@ ahO
 ago
 agS
 ahv
-agq
-agq
+gaB
+iyY
 agq
 agq
 aha
@@ -286238,21 +286349,21 @@ aje
 ajH
 ajE
 aje
-ajo
-ajb
 agq
+ajb
+alW
 agS
 aio
-agB
+phQ
 agB
 agB
 ahI
 agS
 ahx
-agq
+neU
+nly
 agq
 ahi
-agq
 aha
 agU
 agO
@@ -286495,21 +286606,21 @@ aju
 ajH
 aju
 aju
-agq
+alW
 ajc
 aiK
 agS
 aiq
 agB
 ahU
-agB
+phQ
 agB
 agS
 ahy
-agq
+hEh
+nly
 agq
 ahj
-agq
 aha
 agU
 agP
@@ -286762,15 +286873,15 @@ ahV
 ahP
 ahJ
 agS
-ahz
-agq
-agq
+mze
+nYe
+pfg
 agq
 agq
 ahb
 agS
 agR
-agD
+oyF
 agD
 agv
 ago
@@ -345875,7 +345986,7 @@ akx
 amf
 alz
 alR
-alf
+crh
 alf
 akv
 akv
@@ -346132,8 +346243,8 @@ akx
 alg
 alf
 alU
-alf
-alg
+crh
+bex
 akY
 akW
 akP
@@ -346389,8 +346500,8 @@ akx
 akx
 amf
 alf
-alf
-alh
+crh
+akF
 akF
 akL
 akG
@@ -348449,7 +348560,7 @@ akv
 akv
 akv
 akv
-akS
+pZe
 akv
 akv
 akv
@@ -353582,7 +353693,7 @@ amz
 amz
 amz
 ago
-alx
+uFh
 amk
 ame
 ntq

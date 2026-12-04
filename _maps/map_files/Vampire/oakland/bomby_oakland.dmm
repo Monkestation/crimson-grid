@@ -1824,14 +1824,6 @@
 /obj/machinery/microwave,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/hos)
-"afd" = (
-/obj/machinery/computer/security/telescreen/entertainment/directional/north,
-/turf/open/floor/city/bacotell,
-/area/vtm/interior/hos)
-"afe" = (
-/obj/machinery/light/directional/north,
-/turf/open/floor/city/bacotell,
-/area/vtm/interior/hos)
 "aff" = (
 /obj/structure/vampdoor/wood{
 	name = "Office";
@@ -1853,18 +1845,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "afh" = (
-/obj/structure/closet/secure_closet/freezer,
-/obj/item/storage/box/coffeepack/robusta,
-/obj/item/storage/box/coffeepack/robusta,
-/obj/item/storage/box/coffeepack/robusta,
-/obj/item/reagent_containers/condiment/milk,
-/obj/item/storage/box/coffeepack,
-/obj/item/reagent_containers/condiment/milk,
-/obj/item/storage/box/coffeepack,
-/obj/item/storage/box/coffeepack,
-/obj/item/reagent_containers/condiment/milk,
-/obj/item/reagent_containers/condiment/milk,
-/obj/item/reagent_containers/condiment/milk,
+/obj/machinery/oven/range,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/hos)
 "afi" = (
@@ -13544,6 +13525,11 @@
 "cAx" = (
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/tzimisce_manor)
+"cAG" = (
+/obj/effect/decal/wallpaper/blue,
+/obj/machinery/light/directional/north,
+/turf/closed/wall/vampwall/market,
+/area/vtm/interior/hos)
 "cAJ" = (
 /obj/structure/flora/tree/vamp,
 /obj/structure/flora/bush/fullgrass/style_random,
@@ -15710,6 +15696,21 @@
 /obj/effect/decal/wallpaper/red,
 /turf/closed/wall/vampwall/rich,
 /area/vtm/interior/millennium_tower)
+"dde" = (
+/obj/item/storage/box/coffeepack/robusta,
+/obj/item/storage/box/coffeepack/robusta,
+/obj/item/storage/box/coffeepack/robusta,
+/obj/item/reagent_containers/condiment/milk,
+/obj/item/storage/box/coffeepack,
+/obj/item/reagent_containers/condiment/milk,
+/obj/item/storage/box/coffeepack,
+/obj/item/storage/box/coffeepack,
+/obj/item/reagent_containers/condiment/milk,
+/obj/item/reagent_containers/condiment/milk,
+/obj/item/reagent_containers/condiment/milk,
+/obj/structure/closet/secure_closet/freezer,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "ddh" = (
 /obj/machinery/shower/directional/north,
 /obj/effect/turf_decal/box,
@@ -31785,6 +31786,14 @@
 /obj/structure/flora/bush/flowers_br/style_random,
 /turf/open/misc/grass/nosmooth,
 /area/vtm/interior/bianchiBank)
+"gKE" = (
+/obj/effect/turf_decal/bordur,
+/obj/structure/vampdoor/wood,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/hos)
 "gKJ" = (
 /obj/structure/jesuscross{
 	pixel_x = -16;
@@ -32141,6 +32150,15 @@
 	},
 /turf/open/floor/carpet/purple,
 /area/vtm/interior/jazzclub)
+"gOE" = (
+/obj/effect/turf_decal/bordur{
+	dir = 4
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm)
 "gOF" = (
 /obj/effect/turf_decal/siding/wood/dark/corner{
 	dir = 4
@@ -63061,6 +63079,15 @@
 "nFX" = (
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/tzimisce_sanctum)
+"nFZ" = (
+/obj/effect/turf_decal/bordur{
+	dir = 1
+	},
+/obj/structure/railing{
+	dir = 1
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm)
 "nGc" = (
 /obj/structure/table/wood/fancy/royalblack,
 /obj/item/flashlight/flare/candle/infinite{
@@ -64144,6 +64171,15 @@
 	},
 /turf/open/floor/city/circled,
 /area/vtm/interior/shop/oakland/fd_grocery)
+"nSv" = (
+/obj/effect/turf_decal/bordur/corner{
+	dir = 1
+	},
+/obj/structure/railing{
+	dir = 5
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm)
 "nSH" = (
 /obj/item/kirbyplants/darkpack/random,
 /obj/effect/turf_decal/siding/wood/dark/corner,
@@ -65829,6 +65865,10 @@
 	},
 /turf/open/floor/city/church,
 /area/vtm/interior/church/staff)
+"okJ" = (
+/obj/structure/table/wood,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "okM" = (
 /obj/effect/decal/wallpaper/red/low,
 /obj/structure/platform/lowwall/bar/window,
@@ -88879,6 +88919,11 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/misc/dirt/rails,
 /area/vtm/interior/caves)
+"tvy" = (
+/obj/machinery/computer/security/telescreen/entertainment/directional/north,
+/obj/machinery/griddle,
+/turf/open/floor/city/bacotell,
+/area/vtm/interior/hos)
 "tvA" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -108369,6 +108414,15 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/sewer/nosferatu_warren)
+"xMm" = (
+/obj/effect/turf_decal/bordur/corner{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 9
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm)
 "xMn" = (
 /obj/structure/chair/wood/darkpack{
 	dir = 1
@@ -209298,7 +209352,7 @@ xEp
 wmS
 mjT
 wUD
-uvs
+jAT
 adh
 adh
 adh
@@ -209502,10 +209556,10 @@ dnj
 wmS
 mjT
 wUD
-adh
 adZ
 afc
 aeU
+okJ
 aeN
 adS
 aev
@@ -209911,7 +209965,7 @@ wmS
 mjT
 mjT
 adZ
-afj
+tvy
 aeX
 aeX
 aeP
@@ -210114,9 +210168,9 @@ dnj
 wmS
 mjT
 mjT
-adh
 adZ
-afd
+afj
+aeX
 aeX
 aeP
 adS
@@ -210318,9 +210372,9 @@ rfu
 vcO
 mjT
 mjT
-acT
-adZ
-afe
+cAG
+dde
+aeX
 aeX
 aeP
 aeI
@@ -251524,8 +251578,8 @@ mjT
 mjT
 mjT
 mjT
-mjT
-mjT
+xMm
+its
 adZ
 ahX
 adS
@@ -251728,8 +251782,8 @@ mjT
 mjT
 mjT
 mjT
-mjT
-mjT
+nFZ
+mTg
 aik
 ahY
 ahI
@@ -251932,8 +251986,8 @@ mjT
 mjT
 mjT
 mjT
-mjT
-mjT
+nFZ
+mTg
 aik
 aia
 acT
@@ -252136,8 +252190,8 @@ mjT
 mjT
 mjT
 mjT
-mjT
-mjT
+nFZ
+mTg
 aik
 aia
 acT
@@ -252340,9 +252394,9 @@ mjT
 mjT
 mjT
 mjT
-mjT
-mjT
-aik
+nFZ
+mTg
+gKE
 aib
 ahJ
 ahJ
@@ -252544,8 +252598,8 @@ mjT
 mjT
 mjT
 mjT
-mjT
-mjT
+nFZ
+mTg
 adZ
 ahV
 adS
@@ -252748,8 +252802,8 @@ mjT
 mjT
 mjT
 mjT
-mjT
-mjT
+nSv
+gOE
 adZ
 aic
 adS
