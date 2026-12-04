@@ -102,14 +102,13 @@
 	if(above_turf && istype(above_turf, /turf/open/openspace))
 		to_chat(user, span_notice("You start climbing up..."))
 		add_fingerprint(user)
-
+		// CRIMSON GRID ADDITION START | Makes the City Running gift climbing timer shorter
 		var/climb_delay = 1 TURNS
-		// CRIMSON GRID ADDITION START |
 		if(user.has_status_effect(/datum/status_effect/city_running)) //if city running is active make climbing faster
-			climb_delay *= 0.15
-		//CRIMSON GRID ADITTION END
+			climb_delay *= 0.25
 
 		var/result = do_after(user, climb_delay, src)
+		//CRIMSON GRID ADITTION END
 		if(!result || HAS_TRAIT(user, LEANING_TRAIT))
 			to_chat(user, span_notice("You were interrupted and failed to climb up."))
 			return
