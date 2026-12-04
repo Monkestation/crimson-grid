@@ -196,7 +196,7 @@
 	bumper_text = "generic roll"
 	applicable_stats = list() //Set by the call itself
 
-/datum/storyteller_roll/generic_roll/New(list/stat_list,difficulty_number = 5,no_reroll = TRUE,reroll_delay = 1 SCENES)
+/datum/storyteller_roll/generic_roll/New(list/stat_list,difficulty_number = 5,no_reroll = TRUE,reroll_delay = 1)
 	applicable_stats = stat_list
 	difficulty = difficulty_number
 	roll_use_last_result = no_reroll

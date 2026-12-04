@@ -7,5 +7,20 @@
 	var/lore_detail = "Detailed lore text." // Displayed as an addition to the above, when a skill check is passed
 	var/lore_detail_false = "False lore text." //Displayed when test is failed or botched
 
-/obj/proc/attach_lore(datum/lore_datum/attached_datum)
-	AddElement(/datum/element/examine_lore, lore_data = attached_datum)
+/datum/lore_datum/tester_datum_1
+	name = "Tester Lore 1"
+	roll_difficulty = 1
+	skill_list = list(STAT_INTELLIGENCE,STAT_ACADEMICS)
+	lore_info = "Hi, I'm a tester datum. Look at me again!"
+	lore_text = "Debugging is fun!"
+	lore_detail = "Waow you passed the roll!"
+	lore_detail_false = "Oh no! You failed this one!"
+
+/datum/lore_datum/tester_datum_2
+	name = "Tester Lore 2"
+	roll_difficulty = 10
+	skill_list = list(STAT_STRENGTH,STAT_ATHLETICS)
+	lore_info = "Hi, I'm a tester datum 2. Look at me again!"
+	lore_text = "Debugging is super fun!"
+	lore_detail = "Waow you passed the 2nd roll! Somehow."
+	lore_detail_false = "As expected, you failed this one!"
