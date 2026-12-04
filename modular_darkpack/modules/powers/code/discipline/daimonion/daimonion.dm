@@ -159,15 +159,17 @@
 	numerical = TRUE
 // CRIMSON GRID ADD END: DARK THAUMATURGY
 
-/datum/discipline_power/daimonion/fear_of_the_void_below/pre_activation_checks(mob/living/target)
-	if(!fear_of_the_void_below_roll)
-		fear_of_the_void_below_roll = new()
-	fear_of_the_void_below_roll.difficulty = target.st_get_stat(STAT_COURAGE) + 4
-	var/roll = fear_of_the_void_below_roll.st_roll(owner, target)
-	if(roll != ROLL_SUCCESS)
-		to_chat(owner, span_warning("[target] has too much willpower to induce fear into them!"))
-		return FALSE
-	return TRUE
+// CRIMSON GRID REMOVAL: RE-BAAL-ANCE
+///datum/discipline_power/daimonion/fear_of_the_void_below/pre_activation_checks(mob/living/target)
+//	if(!fear_of_the_void_below_roll)
+//		fear_of_the_void_below_roll = new()
+//	fear_of_the_void_below_roll.difficulty = target.st_get_stat(STAT_COURAGE) + 4
+//	var/roll = fear_of_the_void_below_roll.st_roll(owner, target)
+//	if(roll != ROLL_SUCCESS)
+//		to_chat(owner, span_warning("[target] has too much willpower to induce fear into them!"))
+//		return FALSE
+//	return TRUE
+// CRIMSON GRID REMOVAL END: RE-BAAL-ANCE
 
 // CRIMSON GRID ADD: DARK THAUMATURGY 2
 /datum/discipline_power/daimonion/fear_of_the_void_below/pre_activation_checks(mob/living/target)
@@ -197,7 +199,7 @@
 	to_chat(target, span_warning("Your greatest fear envelops you!"))
 	switch(success_count)
 		if(1)
-			target.adjust_confusion(3 SECONDS)
+			target.adjust_confusion(10 SECONDS) // CRIMSON GRID ADD: RE-BAAL-ANCE
 		if(2)
 			GLOB.move_manager.move_away(target, owner, 10, target.cached_multiplicative_slowdown, 1 SCENES)
 			to_chat(target, span_userdanger("R U N !"))
@@ -217,7 +219,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
 	target_type = TARGET_LIVING | TARGET_TURF | TARGET_OBJ // CRIMSON GRID ADD: DARK THAUMATURGY
 	range = 7
-	cooldown_length = 30 SECONDS // CRIMSON GRID ADD: DARK THAUMATURGY 2
+	cooldown_length = 15 SECONDS // CRIMSON GRID ADD: DARK THAUMATURGY 2
 	activate_sound = 'modular_darkpack/modules/powers/sounds/daimonion_fireball.ogg'
 	aggravating = TRUE
 	hostile = TRUE
