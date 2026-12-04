@@ -18,8 +18,10 @@
 	src.lore_hint = lore_hint || span_notice("You can [EXAMINE_HINT("look closer")] to learn a little more about [target].")
 	src.lore = lore
 	// CG EDIT START - lore checks rolls
-	if(lore_data.skill_list.len > 0)
-		lore_roll = New(lore_data.skill_list,lore_data.roll_difficulty)
+	if(lore_data.skill_list.len > 0) // This isnt the prettiest way of doing this, but is like this to make sure it modularizes cleanly into TG
+		src.lore_roll = New(lore_data.skill_list,lore_data.roll_difficulty)
+		src.lore_hint = lore_data.lore_info
+		src.lore = lore_data.lore_text
 	// CG EDIT END
 	if(!lore)
 		stack_trace("[type] initialized without lore! Double-check element addition?")
