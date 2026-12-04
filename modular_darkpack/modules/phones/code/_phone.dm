@@ -147,6 +147,7 @@
 /obj/item/smartphone/attack_self(mob/user, modifiers)
 	. = ..()
 	if(!opened)
+		// put something here
 		toggle_screen(user)
 	ui_interact(user)
 
