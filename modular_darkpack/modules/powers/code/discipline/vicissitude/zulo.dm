@@ -95,7 +95,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 	if(zulo_backpack_to_hide)
 		zulo_backpack_to_hide.worn_icon_state = "empty"
 		human_who_gained_species.update_worn_back()
-	RegisterSignal(human_who_gained_species, COMSIG_POWER_TRY_ACTIVATE, PROC_REF(block_non_vicissitude_powers)) //CG Add - Zulu cannot use disciplines
+	RegisterSignal(human_who_gained_species, COMSIG_POWER_TRY_ACTIVATE, PROC_REF(block_non_vicissitude_powers)) //CG Add - Zulo cannot use disciplines
 	RegisterSignal(human_who_gained_species, COMSIG_LIVING_DEATH, PROC_REF(revert_on_zulo_death))
 
 
