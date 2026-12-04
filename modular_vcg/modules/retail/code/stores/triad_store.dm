@@ -30,6 +30,7 @@
 	new /datum/data/vending_product("Gun of Great power many dead", /obj/item/gun/ballistic/automatic/darkpack/sniper, 2000),
 	new /datum/data/vending_product("Ammo of destruction", /obj/item/ammo_box/darkpack/c50, 500),
 	new /datum/data/vending_product("pyrotechnics from John Woo film", 	/obj/item/grenade/flashbang, 300),
+	new /datum/data/vending_product("Gun stolen from Govenor", 	/obj/item/gun/ballistic/shotgun/spas12/fullstock, 5000)
 
 
 
