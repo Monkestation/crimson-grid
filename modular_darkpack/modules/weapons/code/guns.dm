@@ -999,7 +999,7 @@
 	mag_display = TRUE
 	fire_sound = 'modular_darkpack/modules/deprecated/sounds/pomp.ogg'
 	slot_flags = ITEM_SLOT_BACK
-	projectile_damage_multiplier = 0.9
+	// projectile_damage_multiplier = 0.9 // CRIMSON EDIT REMOVAL
 	masquerade_violating = TRUE
 	recoil = 6
 	serial_type = "AL"
