@@ -15,7 +15,7 @@
 /obj/item/ritual_tome/necromancy/Initialize(mapload)
 	. = ..()
 	for(var/datum/data/vending_product/prize in products_list)
-		prize.amount = 1
+		prize.amount = 999
 		prize.max_amount = 10
 
 /obj/item/ritual_tome/necromancy/attack_self(mob/user)
