@@ -103,7 +103,11 @@
 		to_chat(user, span_notice("You start climbing up..."))
 		add_fingerprint(user)
 
-		var/result = do_after(user, 1 TURNS, src)
+		var/climb_delay = 1 TURNS
+		// City Running: climb walls in a quarter of the normal time
+		if(user.has_status_effect(/datum/status_effect/city_running))
+			climb_delay *= 0.15
+
 		if(!result || HAS_TRAIT(user, LEANING_TRAIT))
 			to_chat(user, span_notice("You were interrupted and failed to climb up."))
 			return
