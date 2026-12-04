@@ -44,6 +44,7 @@
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "shit"
 	fishing_datum = /datum/fish_source/sewer
+	// reagent_to_extract =
 
 /turf/open/water/vamp_sewer/Initialize(mapload)
 	. = ..()
