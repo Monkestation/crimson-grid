@@ -298,39 +298,6 @@
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_dice_rolled(mob/living/roller, datum/storyteller_roll/roll_datum, atom/target, atom/using_item, bonus, difficulty)
 	*difficulty += 2
 
-// LEVEL 5
-/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/marionette
-	name = "Marionette"
-
-	level = 5
-	cooldown_length = 2 MINUTES
-	target_type = TARGET_HUMAN
-	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED | DISC_CHECK_SEE
-	range = 8
-	hostile = TRUE
-	violates_masquerade = TRUE
-	/// weakref of our controller
-	var/datum/weakref/controller
-
-/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/marionette/pre_activation_checks(mob/living/carbon/human/target)
-	. = ..()
-	if(target.possessed)
-		to_chat(owner, span_warning("This target is already controlled by someone!"))
-		return FALSE
-	var/datum/martionatte_controller/our_controller = controller?.resolve()
-	if(our_controller)
-		to_chat(owner, span_warning("You are already controlling someone! End your current action."))
-		return FALSE
-
-/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/marionette/activate(mob/living/carbon/human/target)
-	. = ..()
-	if(.)
-		return
-	var/datum/martionatte_controller/new_controller = new(owner, target, src)
-	// Use same var as dominate 5 to avoid jank
-	target.possessed = TRUE
-	controller = WEAKREF(new_controller)
-
 /obj/item/path_spellbook/mastery_of_mortal_shell
 	name = "mastery of mortal shell"
 	icon = 'modular_vcg/modules/paths/icons/paths.dmi'
