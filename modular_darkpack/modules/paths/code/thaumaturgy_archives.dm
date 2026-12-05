@@ -23,6 +23,13 @@
 	new /datum/data/vending_product("Movement of the Mind Spellbook (Level III)",	/obj/item/path_spellbook/movement_of_mind/level3,	210),
 	new /datum/data/vending_product("Movement of the Mind Spellbook (Level IV)",	/obj/item/path_spellbook/movement_of_mind/level4,	240),
 	new /datum/data/vending_product("Movement of the Mind Spellbook (Level V)",	/obj/item/path_spellbook/movement_of_mind/level5, 270),
+
+	// Mastery of the Mortal Shell
+	new /datum/data/vending_product("Mastery of the Mortal Shell (Level I)",	/obj/item/path_spellbook/mastery_of_mortal_shell/level1,	130),
+	new /datum/data/vending_product("Mastery of the Mortal Shell (Level II)",	/obj/item/path_spellbook/mastery_of_mortal_shell/level2,	180),
+	new /datum/data/vending_product("Mastery of the Mortal Shell (Level III)",	/obj/item/path_spellbook/mastery_of_mortal_shell/level3,	210),
+	new /datum/data/vending_product("Mastery of the Mortal Shell (Level IV)",	/obj/item/path_spellbook/mastery_of_mortal_shell/level4,	240),
+
 	// CRIMSON GRID EDIT END
 	// ARTIFACTS
 	// Lower tier artifacts

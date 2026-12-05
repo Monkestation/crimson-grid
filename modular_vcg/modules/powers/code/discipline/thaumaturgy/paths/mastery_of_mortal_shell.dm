@@ -1,22 +1,27 @@
+/**
+ * Mastery of the Mortal Shell
+ *
+ * Thaumaturgy path focused on debuffs
+ * Powers last number of turns equal to amount of successes
+ * Target can only be under effect of one power at a time
+ *
+ */
 /datum/discipline/path/mastery_of_mortal_shell
 	name = "Mastery of the Mortal Shell"
-	desc = "..."
+	desc = "A path of Thaumaturgy that allows user to control body and muscles of beings."
 	icon_state = "mortalshell"
 	icon = 'modular_vcg/modules/paths/icons/paths.dmi'
 	power_type = /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell
 
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell
-	name = "mastery of mortal shell Power Name"
-	desc = "mastery of mortal shell Power Description"
-
+	name = "Mastery of the Mortal Shell Power Name"
+	desc = "Mastery of the Mortal Shell Power Description"
 	effect_sound = 'sound/effects/magic/repulse.ogg'
 
 /datum/status_effect/mastery_of_mortal_shell
 	id = "mastery_of_mortal_shell"
 	status_type = STATUS_EFFECT_REFRESH
 	alert_type = null
-	/// Max duration we can have
-	var/max_duration = 30 SECONDS
 
 /datum/status_effect/mastery_of_mortal_shell/on_creation(mob/living/new_owner, success_count)
 	. = ..()
@@ -26,10 +31,10 @@
 
 	if(success_count)
 		// Let's not make it last forever
-		duration = min(success_count * 1 TURNS, max_duration)
+		duration = success_count * 1 TURNS
 
 /datum/status_effect/mastery_of_mortal_shell/refresh(effect, success_count)
-	duration = min(duration + (success_count * 1 TURNS), max_duration)
+	duration = duration + (success_count * 1 TURNS)
 
 // LEVEL 1
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/one
@@ -42,6 +47,12 @@
 	range = 1
 	hostile = FALSE
 	violates_masquerade = FALSE
+
+	grouped_powers = list(
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/two,
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/three,
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four
+	)
 
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/one/activate(atom/target)
 	. = ..()
@@ -91,6 +102,12 @@
 	range = 1
 	hostile = FALSE
 	violates_masquerade = FALSE
+
+	grouped_powers = list(
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/one,
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/three,
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four
+	)
 
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/two/can_activate(atom/target)
 	. = ..()
@@ -184,6 +201,12 @@
 	hostile = FALSE
 	violates_masquerade = FALSE
 
+	grouped_powers = list(
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/one,
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/two,
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four
+	)
+
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/three/activate(atom/target)
 	. = ..()
 	if(.)
@@ -245,7 +268,7 @@
 // LEVEL 4
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four
 	name = "Body Failure"
-	desc = "Successful activation grants effect similar to Seizure, except that damage is lethal due to mass tissue and organ failire.\
+	desc = "Successful activation grants effect similar to Seizure, except that damage is lethal due to mass tissue and organ failire. \
 		Victim suffers +2 difficulty penalty to all actions. Caster must keep visual contact with the target to maintain the effect."
 	level = 4
 	cooldown_length = 3 TURNS
@@ -254,6 +277,12 @@
 	range = 8
 	hostile = FALSE
 	violates_masquerade = FALSE // Looks more like a stroke or a heart attack - Rites of Blood p. 139
+
+	grouped_powers = list(
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/one,
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/two,
+		/datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/three
+	)
 
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four/activate(atom/target)
 	. = ..()
@@ -297,22 +326,4 @@
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_dice_rolled(mob/living/roller, datum/storyteller_roll/roll_datum, atom/target, atom/using_item, bonus, difficulty)
 	*difficulty += 2
 
-/obj/item/path_spellbook/mastery_of_mortal_shell
-	name = "mastery of mortal shell"
-	icon = 'modular_vcg/modules/paths/icons/paths.dmi'
-	icon_state = "mortalshell_spellbook"
-	path_type = /datum/discipline/path/mastery_of_mortal_shell
-	identified = TRUE
-	do_after_time = 1
-
-/obj/item/path_spellbook/mastery_of_mortal_shell/level1
-	path_level = 1
-
-/obj/item/path_spellbook/mastery_of_mortal_shell/level2
-	path_level = 2
-
-/obj/item/path_spellbook/mastery_of_mortal_shell/level3
-	path_level = 3
-
-/obj/item/path_spellbook/mastery_of_mortal_shell/level4
-	path_level = 4
+// TODO: Implement level 5 in a way that's balanced and not janky
