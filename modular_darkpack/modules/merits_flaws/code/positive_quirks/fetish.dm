@@ -12,7 +12,8 @@ GLOBAL_LIST_INIT(fetish_merit_choice, generate_merit_fetishes())
 // W20 p. 137 for the garou background rather then the kinfolk merit.
 /datum/quirk/darkpack/item_quirk/fetish
 	name = "Fetish"
-	desc = "You own a weak fetish. You may have inherited this item, received it as a gift, it should have an important value to you."
+	desc = {"You own a weak fetish. You may have inherited this item, received
+			it as a gift, it should have an important value to you."}
 	value = 3 // Middle ground price between the kinfolk merit or garou background
 	// Acctually a kinfolk merit in the books.
 	allowed_splats = list(SPLAT_KINFOLK, SPLAT_GAROU, SPLAT_CORAX)

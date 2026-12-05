@@ -2,8 +2,8 @@
 /datum/quirk/darkpack/disfigured
 	name = "Disfigured"
 	desc = {"A hideous disfigurement makes your appearance disturbing and memorable.
-	The difficulties of all die rolls relating to social interaction are increased by two.
-	You may not have an Appearance rating greater than 2."}
+			The difficulties of all die rolls relating to social interaction are
+			increased by two. You may not have an Appearance rating greater than 2."}
 	icon = FA_ICON_FACE_GRIMACE
 	value = -2
 	gain_text = span_notice("Your face is disfigured!")
