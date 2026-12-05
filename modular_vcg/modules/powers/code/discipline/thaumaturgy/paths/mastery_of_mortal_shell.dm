@@ -30,7 +30,6 @@
 			qdel(old_status)
 
 	if(success_count)
-		// Let's not make it last forever
 		duration = success_count * 1 TURNS
 
 /datum/status_effect/mastery_of_mortal_shell/refresh(effect, success_count)
