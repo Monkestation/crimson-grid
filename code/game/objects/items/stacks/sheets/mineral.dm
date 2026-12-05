@@ -627,23 +627,20 @@ GLOBAL_LIST_INIT(zaukerite_recipes, list(
 	. = ..()
 	. += GLOB.zaukerite_recipes
 
-// CRIMSON EDIT ADD START - Sell Valuables
-/obj/item/stack/sheet/mineral/gold/Initialize(mapload, new_amount, merge = TRUE, list/mat_override = null, mat_amt = 1)
-	. = ..()
-	AddComponent(/datum/component/selling, 50, "precious metal", FALSE)
-
 /obj/item/stack/sheet/mineral/diamond
-	var/fence_value = 1000
+	var/fence_value = 0
 	var/fence_illegal = FALSE
 
 /obj/item/stack/sheet/mineral/diamond/Initialize(mapload, new_amount, merge = TRUE, list/mat_override = null, mat_amt = 1)
 	. = ..()
-	AddComponent(/datum/component/selling, fence_value, "gem", fence_illegal)
+	if(fence_value)
+		AddComponent(/datum/component/selling, fence_value, "gem", fence_illegal)
 
 /obj/item/stack/sheet/mineral/diamond/crown
 	name = "The Crown Diamond"
+	desc = "Apparently, one of the diamonds that would go on the crown of a long dead king. This one is just a replica, however." // CRIMSON EDIT ADD - Crown Diamond Nerf
 	merge_type = /obj/item/stack/sheet/mineral/diamond/crown
-	fence_value = 5000
+	fence_value = 500 // CRIMSON EDIT ADD - Crown Diamond Nerf
 	fence_illegal = TRUE
 
 /obj/item/stack/sheet/mineral/diamond/heart
