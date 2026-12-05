@@ -51,5 +51,9 @@
 		imp = new imp_type(src)
 	update_appearance()
 
+/obj/item/implanter/Destroy(force)
+	. = ..()
+	imp = null
+
 /obj/item/implanter/nameformat(input, user)
 	return "implanter[input?  " ([input])" : null]"
