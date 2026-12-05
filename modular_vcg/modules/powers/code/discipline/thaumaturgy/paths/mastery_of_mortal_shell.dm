@@ -1,5 +1,5 @@
 /datum/discipline/path/mastery_of_mortal_shell
-	name = "mastery_of_mortal_shell"
+	name = "Mastery of the Mortal Shell"
 	desc = "..."
 	icon_state = "mortalshell"
 	icon = 'modular_vcg/modules/paths/icons/paths.dmi'
@@ -89,8 +89,8 @@
 	target_type = TARGET_LIVING
 	check_flags = DISC_CHECK_FREE_HAND | DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED
 	range = 1
-	hostile = TRUE
-	violates_masquerade = TRUE
+	hostile = FALSE
+	violates_masquerade = FALSE
 
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/two/can_activate(atom/target)
 	. = ..()
@@ -174,14 +174,15 @@
 // LEVEL 3
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/three
 	name = "Seizure"
-
+	desc = "Seizure causes body to erupt into a fit of convulsions. Pain caused by the power drives victim to incapacitation. \
+		Victims suffer +2 difficulty to all physical actions and one point of bashing damage every turn. "
 	level = 3
 	cooldown_length = 3 TURNS
 	target_type = TARGET_LIVING
 	check_flags = DISC_CHECK_FREE_HAND | DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED
 	range = 1
-	hostile = TRUE
-	violates_masquerade = TRUE
+	hostile = FALSE
+	violates_masquerade = FALSE
 
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/three/activate(atom/target)
 	. = ..()
@@ -202,8 +203,8 @@
 /datum/status_effect/mastery_of_mortal_shell/seizure/on_apply()
 	. = ..()
 	RegisterSignal(owner, COMSIG_LIVING_PRE_DICE_ROLLED, PROC_REF(on_dice_rolled))
-	owner.Knockdown(15 SECONDS)
-	owner.Paralyze(5 SECONDS)
+	owner.Knockdown(10 SECONDS)
+	owner.Paralyze(3 SECONDS)
 	owner.set_jitter_if_lower(5 SECONDS)
 	owner.set_stutter_if_lower(10 SECONDS)
 
@@ -211,16 +212,16 @@
 						span_danger("Pain overwhelms you as muscles around your body tighten uncontrollably!"))
 
 /datum/status_effect/mastery_of_mortal_shell/seizure/tick(seconds_between_ticks)
-	if(SPT_PROB(25, seconds_between_ticks))
+	if(SPT_PROB(35, seconds_between_ticks))
 		owner.Paralyze(3 SECONDS)
 		owner.set_jitter_if_lower(5 SECONDS)
 		if(COOLDOWN_FINISHED(src, emote_cooldown))
 			owner.emote("twitch")
-			COOLDOWN_START(src, emote_cooldown, 5 SECONDS)
+			COOLDOWN_START(src, emote_cooldown, 3 SECONDS)
 
 	// It's stated that mortals can chocke to their deaths when under effects of seizure
-	if(SPT_PROB(5, seconds_between_ticks))
-		owner.adjust_oxy_loss(60)
+	if(SPT_PROB(40, seconds_between_ticks))
+		owner.adjust_oxy_loss(20)
 		owner.set_stutter_if_lower(10 SECONDS)
 		to_chat(owner, span_danger("You choke as your tongue cuts off your air supply!"))
 		owner.emote(pick("gag", "choke"))
@@ -244,14 +245,15 @@
 // LEVEL 4
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four
 	name = "Body Failure"
-
+	desc = "Successful activation grants effect similar to Seizure, except that damage is lethal due to mass tissue and organ failire.\
+		Victim suffers +2 difficulty penalty to all actions. Caster must keep visual contact with the target to maintain the effect."
 	level = 4
 	cooldown_length = 3 TURNS
 	target_type = TARGET_LIVING
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED | DISC_CHECK_SEE
 	range = 8
-	hostile = TRUE
-	violates_masquerade = TRUE
+	hostile = FALSE
+	violates_masquerade = FALSE // Looks more like a stroke or a heart attack - Rites of Blood p. 139
 
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four/activate(atom/target)
 	. = ..()
@@ -270,10 +272,7 @@
 		ORGAN_SLOT_HEART,
 		ORGAN_SLOT_LIVER,
 		ORGAN_SLOT_LUNGS,
-		ORGAN_SLOT_EYES,
-		ORGAN_SLOT_EARS,
 		ORGAN_SLOT_STOMACH,
-		ORGAN_SLOT_BRAIN
 	)
 	/// Ref of the caster
 	var/mob/living/caster
@@ -287,7 +286,7 @@
 		to_chat(caster, span_warning("[owner] leaves your view, stopping the effects of the power!"))
 		qdel(src)
 		return
-	owner.adjust_organ_loss(pick(organs_to_kill), rand(5, 10) * seconds_between_ticks)
+	owner.adjust_organ_loss(pick(organs_to_kill), rand(15, 35) * seconds_between_ticks)
 	return ..()
 
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_remove()
