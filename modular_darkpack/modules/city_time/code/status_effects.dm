@@ -21,14 +21,16 @@
 /datum/status_effect/sunlight_burning/on_apply()
 	if(!SScity_time.daytime_started)
 		return FALSE
-	if(!owner.visible_to_sky())
+
+	var/datum/splat/werewolf/shifter/corax/corax_owner = get_corax_splat(owner)
+	if(!owner.visible_to_sky() && !corax_owner)
 		return FALSE
 
 	var/datum/splat/vampire/kindred/kindred_owner = get_kindred_splat(owner)
 	if(!kindred_owner)
 		return FALSE
 	// Humanity 10 vamps are immume to the light. atleast for the amount of time our day lasts.
-	if(CONFIG_GET(flag/humanity_sunlight_resistance) && !owner.is_enlightenment() && (owner.st_get_stat(STAT_MORALITY) >= 10))
+	if(CONFIG_GET(flag/humanity_sunlight_resistance) && !owner.is_enlightenment() && (owner.st_get_stat(STAT_MORALITY) >= 10) && !corax_owner)	//Helios hates corax abominations and burns them even if they have 10 humanity.
 		return FALSE
 
 	to_chat(owner, span_danger("THE SUN SEARS YOUR FLESH"))
@@ -37,7 +39,7 @@
 /datum/status_effect/sunlight_burning/tick(seconds_per_tick)
 	. = ..()
 	if(SScity_time.daytime_started)
-		if(owner.visible_to_sky() && get_kindred_splat(owner))
+		if((owner.visible_to_sky() || get_corax_splat(owner)) && get_kindred_splat(owner))
 			owner.apply_damage(1 TTRPG_DAMAGE, BURN)
 			if(HAS_TRAIT(owner, TRAIT_LIGHT_WEAKNESS))
 				owner.apply_damage(2 TTRPG_DAMAGE, BURN)

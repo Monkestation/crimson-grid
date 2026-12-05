@@ -58,6 +58,8 @@
 	// V20 p.51
 	if(HAS_TRAIT(roller, TRAIT_DIFFICULT_FRENZY))
 		. += 2
+	if(get_shifter_splat(roller))	//Abominations have difficulty resisting frenzy
+		. += 1
 	if(HAS_TRAIT(roller, TRAIT_UNCONTROLLABLE))
 		. = 10
 
