@@ -35,6 +35,7 @@
 	failure_message = "You feel your teeth becoming normal again."
 
 /datum/quirk/darkpack/wyrmtainted_trait/not_kinfolk
+	name = "Wyrmtainted (Non-Kinfolk)"
 	value = -1
 	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL)
 
