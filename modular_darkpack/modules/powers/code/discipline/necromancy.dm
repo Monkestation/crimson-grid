@@ -165,6 +165,7 @@
 		to_chat(owner, span_warning("You've absorbed the body's residual lifeforce. You gain <b>BLOOD</b> and <b>A SOUL</b>."))
 		dusted.dust(just_ash = TRUE)
 		owner.adjust_blood_pool(2) // corpses = 2 blood
+		owner.adjust_brute_loss(-10) // CRIMSON GRID ADD: Necro 3 heals a bit, like, you are stealing lifeforce
 		if(isliving(owner))
 			owner.collected_souls += 1
 			to_chat(owner, span_cult("You absorb the soul of the departed into your necromantic grimoire. It's essence can now assist you in your studies from beyond the Shroud..."))
