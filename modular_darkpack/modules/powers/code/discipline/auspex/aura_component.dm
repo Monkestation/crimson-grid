@@ -24,13 +24,13 @@
 	// A list of currently selected emotions by the player
 	var/current_aura = AURA_INNOCENT
 	var/current_emotion_name = ""
+	/// Not ours, lives in smoke_holders_by_color forever
 	var/obj/effect/abstract/shared_particle_holder/aura_smoke
 	var/examine_message = ""
-	var/obj/effect/aura_overlay/aura_glow_image
-	var/obj/effect/aura_overlay/aura_base_image
-	var/obj/effect/aura_overlay/aura_smoke_image
-
-	var/obj/effect/aura_overlay/aura_classic_image
+	/// Particle color -> smoke holder. Every aura of the same color shares one emitter instead of each mob running its own 1024 particles
+	var/static/list/smoke_holders_by_color = list()
+	/// Carries every aura sprite as overlays, so the hud image only has two vis_contents to check per tick
+	var/obj/effect/aura_overlay/aura_layers
 
 /datum/component/aura/RegisterWithParent()
 	. = ..()
@@ -54,12 +54,8 @@
 	UnregisterSignal(parent_mob, list(COMSIG_MOB_EMOTION_CHANGED, COMSIG_MOB_UPDATE_AURA, COMSIG_LIVING_GAINED_SPLAT, COMSIG_LIVING_LOSE_SPLAT, SIGNAL_ADDTRAIT(TRAIT_IN_FRENZY), SIGNAL_REMOVETRAIT(TRAIT_IN_FRENZY)), COMSIG_ATOM_EXAMINE)
 	if(isnpc(parent_mob))
 		UnregisterSignal(parent_mob, list(COMSIG_COMBAT_MODE_TOGGLED))
-	QDEL_NULL(aura_smoke)
-	QDEL_NULL(aura_glow_image)
-	QDEL_NULL(aura_base_image)
-	QDEL_NULL(aura_smoke_image)
-
-	QDEL_NULL(aura_classic_image)
+	aura_smoke = null
+	QDEL_NULL(aura_layers)
 	return ..()
 
 /datum/component/aura/proc/update_emotions(mob/changed_mob, new_emotion)
@@ -182,7 +178,7 @@
 	else if(has_pale_blotches(parent_mob))
 		examine_message += "Pale blotches mark [parent_mob.p_their()] aura."
 
-	if(isavatar(parent_mob) || isobserver(parent_mob))
+	if(isavatar(parent_mob))
 		examine_message += "[parent_mob.p_Their()] aura is weak and intermittent, fading in and out."
 
 /datum/component/aura/proc/update_aura()
@@ -193,10 +189,6 @@
 	if(!holder)
 		holder = new
 	holder.plane = ABOVE_LIGHTING_PLANE
-	if(!aura_smoke)
-		aura_smoke = new /obj/effect/abstract/shared_particle_holder(null, /particles/smoke/aura)
-		aura_smoke.blend_mode = 2
-		aura_smoke.add_filter("particle_blur", 1, gauss_blur_filter(8))
 	var/mutable_appearance/aura_appearance
 	if(parent_mob.heart_is_beating())
 		aura_appearance = mutable_appearance('modular_darkpack/modules/powers/icons/auras.dmi', "aura", ABOVE_MOB_LAYER, parent_mob, ABOVE_GAME_PLANE)
@@ -222,8 +214,14 @@
 
 	aura_appearance.color = output_color
 
-	if(aura_smoke)
-		aura_smoke.particles.color = output_color ? (output_color + pick("20","30")) : "#ffffff09"
+	var/smoke_color = output_color ? (output_color + pick("20","30")) : "#ffffff09"
+	aura_smoke = smoke_holders_by_color[smoke_color]
+	if(!aura_smoke)
+		aura_smoke = new /obj/effect/abstract/shared_particle_holder(null, /particles/smoke/aura)
+		aura_smoke.blend_mode = 2
+		aura_smoke.add_filter("particle_blur", 1, gauss_blur_filter(8))
+		aura_smoke.particles.color = smoke_color
+		smoke_holders_by_color[smoke_color] = aura_smoke
 
 	holder.icon = null
 	holder.icon_state = null
@@ -246,91 +244,58 @@
 
 
 /datum/component/aura/proc/update_aura_overlays(mutable_appearance/aura_appearance, image/holder)
-	holder.vis_contents = aura_smoke ? list(aura_smoke) : list()
+	// overlays on the hud image itself would click as the mob, so they ride on one mouse-transparent obj instead
+	if(!aura_layers)
+		aura_layers = new(null)
+		aura_layers.plane = ABOVE_LIGHTING_PLANE
+	holder.vis_contents = list(aura_smoke, aura_layers)
 	var/mob/parent_mob = parent
-	if(!aura_glow_image)
-		aura_glow_image = new(null)
-		aura_glow_image.icon = 'modular_darkpack/modules/powers/icons/auras.dmi'
-		aura_glow_image.icon_state = "aura"
-		aura_glow_image.layer = ABOVE_MOB_LAYER - 0.01
-		aura_glow_image.plane = ABOVE_LIGHTING_PLANE
-		aura_glow_image.add_filter("ambient_blur", 1, gauss_blur_filter(12))
-	aura_glow_image.color = aura_appearance.color
-	aura_glow_image.icon_state = aura_appearance.icon_state || "aura"
-	aura_glow_image.alpha = 20
-	holder.vis_contents += aura_glow_image
+	var/aura_state = aura_appearance.icon_state || "aura"
 
-	if(!aura_base_image)
-		aura_base_image = new(null)
-		aura_base_image.icon = 'modular_darkpack/modules/powers/icons/auras.dmi'
-		aura_base_image.icon_state = "aura"
-		aura_base_image.layer = ABOVE_MOB_LAYER
-		aura_base_image.plane = ABOVE_LIGHTING_PLANE
-	aura_base_image.color = aura_appearance.color
-	aura_base_image.icon_state = aura_appearance.icon_state || "aura"
-	aura_base_image.transform = matrix(0.8, MATRIX_SCALE)
-	aura_base_image.alpha = 175
-	holder.vis_contents += aura_base_image
+	var/mutable_appearance/glow = mutable_appearance('modular_darkpack/modules/powers/icons/auras.dmi', aura_state, ABOVE_MOB_LAYER - 0.01, alpha = 20)
+	glow.color = aura_appearance.color
+	glow.filters = filter(type = "blur", size = 12)
 
+	var/mutable_appearance/base = mutable_appearance('modular_darkpack/modules/powers/icons/auras.dmi', aura_state, ABOVE_MOB_LAYER, alpha = 175)
+	base.color = aura_appearance.color
+	base.transform = matrix(0.8, MATRIX_SCALE)
 
-	if(!aura_classic_image)
-		aura_classic_image = new(null)
-		aura_classic_image.icon = 'modular_darkpack/modules/powers/icons/auras.dmi'
-		aura_classic_image.icon_state = "old_aura"
-		aura_classic_image.layer = ABOVE_MOB_LAYER + 4.03
-		aura_classic_image.plane = ABOVE_LIGHTING_PLANE
-	aura_classic_image.color = aura_appearance.color
-	aura_classic_image.icon_state = "old_aura"
-	aura_classic_image.alpha = 255
-
-	if(!aura_smoke_image)
-		aura_smoke_image = new(null)
-		aura_smoke_image.icon = 'modular_darkpack/modules/powers/icons/auras.dmi'
-		aura_smoke_image.icon_state = "smoke"
-		aura_smoke_image.layer = ABOVE_MOB_LAYER + 4.01
-		aura_smoke_image.plane = ABOVE_LIGHTING_PLANE
-	aura_smoke_image.color = aura_appearance.color
-	aura_smoke_image.alpha = 50
-
-	var/matrix/smoke_transform = matrix()
-	smoke_transform.Scale(1, pick(1.25, 1.5))
-	aura_smoke_image.transform = smoke_transform
-
+	var/mutable_appearance/classic = mutable_appearance('modular_darkpack/modules/powers/icons/auras.dmi', "old_aura", ABOVE_MOB_LAYER + 4.03)
+	classic.color = aura_appearance.color
 	var/matrix/classic_aura_transform = matrix()
 	classic_aura_transform.Scale(pick(0.65, 0.75), 1)
-	aura_classic_image.transform = classic_aura_transform
+	classic.transform = classic_aura_transform
 
-	holder.vis_contents += aura_classic_image
-	holder.vis_contents += aura_smoke_image
+	var/mutable_appearance/smoke = mutable_appearance('modular_darkpack/modules/powers/icons/auras.dmi', "smoke", ABOVE_MOB_LAYER + 4.01, alpha = 50)
+	smoke.color = aura_appearance.color
+	var/matrix/smoke_transform = matrix()
+	smoke_transform.Scale(1, pick(1.25, 1.5))
+	smoke.transform = smoke_transform
 
+	var/list/layers = list(glow, base, classic, smoke)
 	if(HAS_TRAIT(parent_mob, TRAIT_AURA_OF_CONFIDENCE))
+		aura_layers.overlays = layers
 		return
 
 	if(HAS_TRAIT(parent_mob, TRAIT_DIABLERIE) && !HAS_TRAIT(parent_mob, TRAIT_HIDDEN_DIABLERIE))
-		var/mutable_appearance/diablerie_image = mutable_appearance('modular_darkpack/modules/powers/icons/auras.dmi', "diab", ABOVE_MOB_LAYER + 1, parent_mob, ABOVE_GAME_PLANE)
-		holder.add_overlay(diablerie_image)
-		aura_classic_image.color = "#1717178b"
+		layers += mutable_appearance('modular_darkpack/modules/powers/icons/auras.dmi', "diab", ABOVE_MOB_LAYER + 1, parent_mob, ABOVE_GAME_PLANE)
+		classic.color = "#1717178b"
 
 	if(current_aura == AURA_ANXIOUS)
-		var/icon/temporary_icon_holder = icon('modular_darkpack/modules/powers/icons/auras.dmi', "old_aura")
-		var/icon/static_icon = getStaticIcon(temporary_icon_holder)
-		var/obj/effect/aura_overlay/static_image = new(null)
-		static_image.icon = static_icon
-		static_image.icon_state = "old_aura"
-		static_image.layer = ABOVE_MOB_LAYER + 2
-		static_image.plane = ABOVE_LIGHTING_PLANE
-		static_image.appearance_flags |= RESET_COLOR
-		static_image.alpha = 150
-		holder.vis_contents += static_image
+		var/static/icon/static_icon
+		if(!static_icon)
+			static_icon = getStaticIcon(icon('modular_darkpack/modules/powers/icons/auras.dmi', "old_aura"))
+		layers += mutable_appearance(static_icon, "old_aura", ABOVE_MOB_LAYER + 2, alpha = 150, appearance_flags = RESET_COLOR)
 
 	if(has_pale_blotches(parent_mob))
 		var/list/hsv_color_value = rgb2hsv(aura_appearance.color)
 		hsv_color_value[2] = hsv_color_value[2] * 0.7 // Reduce saturation for ghouls
-		aura_smoke_image.color = hsv2rgb(hsv_color_value)
-		aura_classic_image.icon_state = "old_aura_ghoul"
-		aura_smoke_image.alpha = 50
+		smoke.color = hsv2rgb(hsv_color_value)
+		classic.icon_state = "old_aura_ghoul"
 
-	if(isavatar(parent_mob) || isobserver(parent_mob))
+	aura_layers.overlays = layers
+
+	if(isavatar(parent_mob))
 		holder.opacity = holder.opacity * 0.5
 
 
