@@ -11,7 +11,7 @@
 		if(VA.identified)
 			to_chat(identifier, span_warning("You have already identified this artifact."))
 			return
-		VA.identify()
+		VA.identify(identifier)
 		identifier.research_points += VA.research_value
 		qdel(src)
 		return
