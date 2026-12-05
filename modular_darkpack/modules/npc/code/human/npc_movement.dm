@@ -333,7 +333,7 @@
 
 	// Walking around behaviour
 	else if (walktarget && !staying)
-		GLOB.move_manager.move_to_cached_route(src, walktarget, cached_multiplicative_slowdown)
+		GLOB.move_manager.move_to(src, walktarget, 0, cached_multiplicative_slowdown)
 
 	if (!has_weapon || danger_source || !spawned_weapon)
 		return
