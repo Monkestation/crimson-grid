@@ -1,8 +1,7 @@
 // VTM pg. 495
 /datum/quirk/darkpack/light_sensitive
 	name = "Light Sensitive"
-	desc = {"You're more sensitive to the sun than others.
-Sunlight deals double damage to you."}
+	desc = {"You're more sensitive to the sun than others. Sunlight deals double damage to you."}
 	icon = FA_ICON_SUN
 	value = -1 // A lot less awful than in the ttrpg
 	mob_trait = TRAIT_LIGHT_WEAKNESS
