@@ -4,8 +4,6 @@
 	icon = 'modular_vcg/modules/paths/icons/paths.dmi'
 	icon_state = "mortalshell_spellbook"
 	path_type = /datum/discipline/path/mastery_of_mortal_shell
-	identified = TRUE
-	do_after_time = 1
 
 /obj/item/path_spellbook/mastery_of_mortal_shell/level1
 	name = "mastery of the mortal shell (level I)"
