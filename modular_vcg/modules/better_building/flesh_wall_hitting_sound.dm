@@ -1,6 +1,6 @@
 /obj/structure/fleshwall
 
-// Crimson Grid add - Flesh wall meat attacks sounds
+// Crimson Grid add - Flesh wall meat attacksas sounds
 /obj/structure/fleshwall/play_attack_sound(damage_amount, damage_type, damage_flag)
 	switch(damage_type)
 		if(BRUTE)
