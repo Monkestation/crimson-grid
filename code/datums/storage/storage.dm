@@ -196,6 +196,7 @@
 
 	inited.item_flags |= IN_STORAGE
 	RegisterSignal(inited, COMSIG_MOUSEDROPPED_ONTO, PROC_REF(mousedrop_receive))
+	grid_register_unplaced(inited)
 
 /// Automatically ran on all object insertions: flag marking and view refreshing.
 /datum/storage/proc/handle_enter(datum/source, obj/item/arrived)
@@ -207,6 +208,7 @@
 	arrived.item_flags |= IN_STORAGE
 	arrived.on_enter_storage(src)
 	RegisterSignal(arrived, COMSIG_MOUSEDROPPED_ONTO, PROC_REF(mousedrop_receive))
+	grid_register_unplaced(arrived)
 	SEND_SIGNAL(arrived, COMSIG_ITEM_STORED, src)
 	if(!block_insert_remove_updates)
 		refresh_views()
@@ -218,7 +220,8 @@
 
 	if(!istype(gone))
 		return
-
+	if(grid)
+		grid_remove_item(gone)
 	gone.item_flags &= ~IN_STORAGE
 	gone.on_exit_storage(src)
 	UnregisterSignal(gone, COMSIG_MOUSEDROPPED_ONTO)
@@ -241,6 +244,19 @@
 	if(!block_insert_remove_updates)
 		refresh_views()
 		parent.update_appearance()
+
+/// Gives an item that bypassed attempt_insert (raw new(), forceMove, etc.) a grid slot.
+/datum/storage/proc/grid_register_unplaced(obj/item/thing)
+	if(!grid)
+		return
+	if(LAZYACCESS(first_coordinates_item, thing))
+		return // came in through attempt_insert, already placed
+	var/coords = find_first_open_grid_coordinates(thing)
+	if(!coords)
+		// No room in the grid. It will exist in contents but be unrenderable.
+		stack_trace("[thing.type] was put in grid storage [parent.type] with no free grid space!")
+		return
+	grid_add_item(thing, coords)
 
 /// Set the passed atom as the parent
 /datum/storage/proc/set_parent(atom/new_parent)
