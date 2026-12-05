@@ -58,14 +58,14 @@ GLOBAL_LIST_INIT(drug_products, init_drug_products())
 /datum/drug_product/meth
 	name = "crystal meth"
 	item_types = list(/obj/item/food/drug/meth_crystal)
-	base_price = 60
+	base_price = 180
 	weight = 3
 	purity_reagent = /datum/reagent/drug/methamphetamine
 
 /datum/drug_product/opium
 	name = "opium"
 	item_types = list(/obj/item/food/drug/opium)
-	base_price = 35
+	base_price = 105
 	weight = 2
 	purity_reagent = /datum/reagent/medicine/morphine
 	min_purity_choices = list(0, 0, 30, 50)
@@ -73,7 +73,7 @@ GLOBAL_LIST_INIT(drug_products, init_drug_products())
 /datum/drug_product/mdma
 	name = "MDMA"
 	item_types = list(/obj/item/food/drug/lab_product/mdma)
-	base_price = 45
+	base_price = 135
 	weight = 2
 	min_amount = 2
 	max_amount = 4
@@ -82,7 +82,7 @@ GLOBAL_LIST_INIT(drug_products, init_drug_products())
 /datum/drug_product/yayo
 	name = "yayo"
 	item_types = list(/obj/item/food/drug/lab_product/yayo)
-	base_price = 90
+	base_price = 240
 	weight = 1
 	max_amount = 2
 	purity_reagent = /datum/reagent/drug/cocaine
@@ -90,7 +90,7 @@ GLOBAL_LIST_INIT(drug_products, init_drug_products())
 /datum/drug_product/fentanyl
 	name = "fentanyl"
 	item_types = list(/obj/item/food/drug/lab_product/fentanyl)
-	base_price = 80
+	base_price = 220
 	weight = 1
 	max_amount = 2
 	purity_reagent = /datum/reagent/drug/fentanyl
@@ -99,7 +99,7 @@ GLOBAL_LIST_INIT(drug_products, init_drug_products())
 /datum/drug_product/cannabis
 	name = "cannabis bud"
 	item_types = list(/obj/item/food/grown/cannabis)
-	base_price = 20
+	base_price = 60
 	weight = 4
 	min_amount = 2
 	max_amount = 5
