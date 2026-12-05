@@ -259,9 +259,9 @@
 		species_exception = string_list(species_exception)
 
 	if(grid_width <= 0)
-		grid_width = 1 GRID_BOXES
+		grid_width = 1 GRID_BOXES * w_class
 	if(grid_height <= 0)
-		grid_height = 1 GRID_BOXES
+		grid_height = 1 GRID_BOXES * w_class
 
 	if(sharpness && force > 5) //give sharp objects butchering functionality, for consistency
 		AddComponent(/datum/component/butchering, speed = 8 SECONDS * toolspeed)
@@ -1529,7 +1529,7 @@ GAME_VERB_SRC(/obj/item, verb_pickup, oview(1), "Pick up", null)
 		return TRUE
 	if(SEND_SIGNAL(src, COMSIG_ITEM_OFFERING, offerer) & COMPONENT_OFFER_INTERRUPT)
 		return TRUE
-		
+
 	return FALSE
 
 /**
