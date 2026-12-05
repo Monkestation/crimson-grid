@@ -2,7 +2,8 @@
 /datum/quirk/darkpack/lame
 	name = "Lame"
 	desc = {"One or both of your legs are damaged, which prevents you from running or walking easily.
-You are forced to walk with a crutch or possibly leg braces, and you have a pronounced limp to your stride."} // we give them one leg trait to select, since using both will make them unable to walk entirely.
+			You are forced to walk with a crutch or possibly leg braces, and you have a pronounced
+			limp to your stride."} // we give them one leg trait to select, since using both will make them unable to walk entirely.
 	icon = FA_ICON_CRUTCH
 	value = -3
 	gain_text = span_notice("Your legs ache!")
