@@ -744,6 +744,10 @@
 	caliber = CALIBER_44MAG
 	max_ammo = 13
 
+/obj/item/gun/ballistic/rifle/darkpack
+	grid_width = 4 GRID_BOXES
+	grid_height = 2 GRID_BOXES
+
 /obj/item/gun/ballistic/rifle/darkpack/lever
 	name = "lever action rifle"
 	desc = "A .44 caliber lever action rifle, perfect for casual hunters, reenactors, and urban cowboys. Yeehaw!"
@@ -788,6 +792,8 @@
 	inhand_icon_state = "lever_sawn"
 	w_class = WEIGHT_CLASS_NORMAL
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/darkpack/lever/sawnoff
+	grid_width = 3 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/internal/vampire/sniper
 	name = "sniper rifle internal magazine"
@@ -929,6 +935,8 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_MEDIUM
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff
+	grid_width = 5 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/internal/vampshotgun
 	name = "shotgun internal magazine"
@@ -975,6 +983,8 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_MEDIUM
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff
+	grid_width = 5 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 //Suppressor code is currently borking during unit tests, so i'm just gonna get rid of it and see if that helps
 /obj/item/suppressor/darkpack_oil
@@ -1126,6 +1136,8 @@
 	projectile_damage_multiplier = 1.5 //150 damage; it is a single-shot.
 	serial_shown = FALSE	//No serial, it's a musket.
 	actions_types = list()
+	grid_width = 5 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/musket/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	..()
@@ -1142,3 +1154,5 @@
 	spread = 25		//+25 from sawing off anyway, good fucking luck
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
+	grid_width = 3 GRID_BOXES
+	grid_height = 1 GRID_BOXES
