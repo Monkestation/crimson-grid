@@ -694,6 +694,8 @@
 // CRIMSON GRID EDIT START - FIXING RECOIL
 	burst_fire_selection = FALSE
 // CRIMSON GRID EDIT END - FIXING RECOIL
+	grid_width = 5 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 
 /obj/item/gun/ballistic/automatic/darkpack/fal/automatic
