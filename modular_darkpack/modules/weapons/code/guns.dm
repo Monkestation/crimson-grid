@@ -40,6 +40,8 @@
 	vary_fire_sound = FALSE
 	fire_sound_volume = 85
 	recoil = 3
+	grid_width = 2 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 // CRIMSON GRID EDIT START - FIXING RECOIL
 	burst_fire_selection = FALSE
 // CRIMSON GRID EDIT END - FIXING RECOIL
@@ -60,6 +62,8 @@
 	projectile_damage_multiplier = 1.2 //21.6 damage, slightly higher than the m1911, just so it is possible to kill NPCs within 6 bullets
 	recoil = 2
 	serial_type = "SN"
+	grid_width = 1 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 // CRIMSON GRID EDIT START - FIXING RECOIL
 	burst_fire_selection = FALSE
 // CRIMSON GRID EDIT END - FIXING RECOIL
@@ -94,6 +98,8 @@
 	caliber = CALIBER_44MAG
 	max_ammo = 7
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack/deagle
 	name = "\improper Desert Eagle"
@@ -105,6 +111,8 @@
 	recoil = 4
 	fire_sound = 'modular_darkpack/modules/weapons/sounds/deagle.ogg'
 	serial_type = "MR"
+	grid_width = 3 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 // CRIMSON GRID EDIT START - FIXING RECOIL
 	burst_fire_selection = FALSE
 // CRIMSON GRID EDIT END - FIXING RECOIL
@@ -143,6 +151,8 @@
 	caliber = CALIBER_45ACP
 	max_ammo = 8
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack/m1911
 	name = "\improper Colt 1911"
@@ -154,6 +164,8 @@
 	vary_fire_sound = FALSE
 	fire_sound_volume = 100
 	serial_type = "CM"
+	grid_width = 2 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 // CRIMSON GRID EDIT START - FIXING RECOIL
 	burst_fire_selection = FALSE
 // CRIMSON GRID EDIT END - FIXING RECOIL
@@ -168,6 +180,8 @@
 	caliber = CALIBER_9MMPARA
 	max_ammo = 15
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack/glock19
 	name = "\improper Brokk 19"
@@ -183,6 +197,8 @@
 	fire_sound = 'modular_darkpack/modules/weapons/sounds/glock.ogg'
 	fire_sound_volume = 100
 	serial_type = "GG"
+	grid_width = 2 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 
 /obj/item/ammo_box/magazine/glock45acp
 	name = "automatic pistol magazine (.45 ACP)"
@@ -193,6 +209,8 @@
 	caliber = CALIBER_45ACP
 	max_ammo = 12
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 
 /obj/item/ammo_box/magazine/glock45acp/hp
 	ammo_type = /obj/item/ammo_casing/vampire/c45acp/HP
@@ -212,6 +230,8 @@
 	fire_sound = 'modular_darkpack/modules/weapons/sounds/glock.ogg'
 	fire_sound_volume = 100
 	serial_type = "GG"
+	grid_width = 2 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack/beretta
 	name = "\improper Elite 92G"
@@ -230,6 +250,8 @@
 	fire_sound_volume = 75
 	custom_price = 1200
 	serial_type = "BH"
+	grid_width = 2 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack/beretta/toreador
@@ -249,6 +271,8 @@
 	max_ammo = 18
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 	custom_price = 200
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/semi9mm/toreador
 	name = "custom pistol magazine (9mm)"
@@ -281,6 +305,8 @@
 	rack_sound = 'sound/items/weapons/gun/pistol/slide_lock.ogg'
 	fire_sound = 'modular_darkpack/modules/deprecated/sounds/uzi.ogg'
 	serial_type = "IWI"
+	grid_width = 2 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/darkpack9mp5
 	name = "mp5 magazine (9mm)"
@@ -291,6 +317,8 @@
 	caliber = CALIBER_9MMPARA
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/mp5
 	name = "\improper HK MP5"
@@ -310,6 +338,8 @@
 	rack_sound = 'sound/items/weapons/gun/pistol/slide_lock.ogg'
 	fire_sound = 'modular_darkpack/modules/deprecated/sounds/mp5.ogg'
 	serial_type = "H&K"
+	grid_width = 2 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 	var/rof = 0.15 SECONDS
 
 
@@ -327,6 +357,8 @@
 	caliber = CALIBER_45ACP
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/mac10
 	name = "\improper Braddock .45"
@@ -349,6 +381,8 @@
 	fire_sound = 'modular_darkpack/modules/weapons/sounds/mac10.ogg' // DARKPACK sound effect
 	serial_type = "GBI"
 	var/rof = 0.055 SECONDS //1090 RPM, if any other gun has the same fire rate as this gun, increase this gun so its the new fastest
+	grid_width = 2 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/mac10/Initialize(mapload)
 	. = ..()
@@ -378,6 +412,8 @@
 	suppressed_volume = 70
 	accepted_magazine_type = /obj/item/ammo_box/magazine/darkpack45custom
 	can_unsuppress = FALSE
+	grid_width = 2 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/darkpack/c46pdw
 	name = "4.6mm MP7 magazine"
@@ -432,6 +468,8 @@
 	caliber = CALIBER_556NATO
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/darkpack556/hunt
 	name = "rifle magazine (5.56mm)"
@@ -460,6 +498,8 @@
 	fire_sound = 'modular_darkpack/modules/deprecated/sounds/rifle.ogg'
 	masquerade_violating = TRUE
 	serial_type = "CAR"
+	grid_width = 8 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/huntrifle
 	name = "hunting rifle"
@@ -484,6 +524,8 @@
 	masquerade_violating = FALSE
 	custom_price = 2000
 	serial_type = "R&C"
+	grid_width = 8 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 //CRIMSON GRID EDIT START - FIXING RECOIL
 	burst_fire_selection = FALSE
 //CRIMSON GRID EDIT END - FIXING RECOIL
@@ -497,6 +539,8 @@
 	caliber = CALIBER_545SOVIET
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/ak74
 	name = "\improper Kalashnikov's Automatic Rifle 74"
@@ -520,6 +564,8 @@
 	masquerade_violating = TRUE
 	can_be_sawn_off	= TRUE
 	serial_type = "KA"
+	grid_width = 6 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 	var/rof = 0.2 SECONDS //300 RPM
 
 /obj/item/gun/ballistic/automatic/darkpack/ak74/Initialize(mapload)
@@ -535,6 +581,8 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_MEDIUM
 	recoil = 8	//Increased recoil due to sawing off the stock on a full-auto. Bootleg draco.
+	grid_width = 4 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/darkpackaug
 	name = "AUG magazine (5.56mm)"
@@ -545,6 +593,8 @@
 	caliber = CALIBER_556NATO
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/aug
 	name = "\improper Steyr AUG-77"
@@ -568,6 +618,8 @@
 	masquerade_violating = TRUE
 	obj_flags = NONE
 	serial_type = "SA"
+	grid_width = 8 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/darkpackthompson
 	name = "tommy gun magazine (.45 ACP)"
@@ -578,6 +630,8 @@
 	caliber = CALIBER_45ACP
 	max_ammo = 50
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 2 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/thompson
 	name = "\improper Thompson Submachine Gun"
@@ -598,6 +652,8 @@
 	fire_sound = 'modular_darkpack/modules/deprecated/sounds/thompson.ogg'
 	masquerade_violating = TRUE
 	serial_type = "AO"
+	grid_width = 5 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 	var/rof = 0.15 SECONDS //400 RPM
 
 /obj/item/gun/ballistic/automatic/darkpack/thompson/Initialize(mapload)
@@ -638,6 +694,8 @@
 // CRIMSON GRID EDIT START - FIXING RECOIL
 	burst_fire_selection = FALSE
 // CRIMSON GRID EDIT END - FIXING RECOIL
+	grid_width = 5 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 
 /obj/item/gun/ballistic/automatic/darkpack/fal/automatic
@@ -690,6 +748,10 @@
 	caliber = CALIBER_44MAG
 	max_ammo = 13
 
+/obj/item/gun/ballistic/rifle/darkpack
+	grid_width = 4 GRID_BOXES
+	grid_height = 2 GRID_BOXES
+
 /obj/item/gun/ballistic/rifle/darkpack/lever
 	name = "lever action rifle"
 	desc = "A .44 caliber lever action rifle, perfect for casual hunters, reenactors, and urban cowboys. Yeehaw!"
@@ -734,6 +796,8 @@
 	inhand_icon_state = "lever_sawn"
 	w_class = WEIGHT_CLASS_NORMAL
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/darkpack/lever/sawnoff
+	grid_width = 3 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/internal/vampire/sniper
 	name = "sniper rifle internal magazine"
@@ -775,6 +839,8 @@
 	actions_types = list()
 	masquerade_violating = TRUE
 	serial_type = "RB"
+	grid_width = 4 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/autosniper
 	name = "auto-sniper rifle"
@@ -807,6 +873,8 @@
 	actions_types = list()
 	masquerade_violating = TRUE
 	serial_type = "DS"
+	grid_width = 8 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 // CRIMSON GRID EDIT START - FIXING RECOIL
 	burst_fire_selection = FALSE
 // CRIMSON GRID EDIT END - FIXING RECOIL
@@ -823,6 +891,8 @@
 	caliber = CALIBER_762NATO
 	max_ammo = 10
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/internal/vampshotgun
 	name = "shotgun internal magazine"
@@ -831,6 +901,10 @@
 	//multiload = FALSE
 	max_ammo = 6
 	masquerade_violating = FALSE
+
+/obj/item/gun/ballistic/shotgun
+	grid_width = 6 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/shotgun/vampire
 	name = "shotgun"
@@ -867,6 +941,8 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_MEDIUM
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff
+	grid_width = 4 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/internal/vampshotgun
 	name = "shotgun internal magazine"
@@ -913,6 +989,8 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_MEDIUM
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff
+	grid_width = 4 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 //Suppressor code is currently borking during unit tests, so i'm just gonna get rid of it and see if that helps
 /obj/item/suppressor/darkpack_oil
@@ -1003,6 +1081,8 @@
 	masquerade_violating = TRUE
 	recoil = 6
 	serial_type = "AL"
+	grid_width = 5 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/gun/ballistic/shotgun/toy/crossbow/vampire
 	name = "crossbow"
@@ -1022,6 +1102,8 @@
 	masquerade_violating = FALSE
 	obj_flags = NONE
 	serial_shown = FALSE	//No serial, it's a crossbow.
+	grid_width = 5 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/internal/vampcrossbow
 	ammo_type = /obj/item/ammo_casing/caseless/bolt
@@ -1060,6 +1142,8 @@
 	projectile_damage_multiplier = 1.5 //150 damage; it is a single-shot.
 	serial_shown = FALSE	//No serial, it's a musket.
 	actions_types = list()
+	grid_width = 5 GRID_BOXES
+	grid_height = 1 GRID_BOXES
 
 /obj/item/gun/ballistic/automatic/darkpack/musket/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	..()
@@ -1076,3 +1160,5 @@
 	spread = 25		//+25 from sawing off anyway, good fucking luck
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
+	grid_width = 3 GRID_BOXES
+	grid_height = 1 GRID_BOXES
