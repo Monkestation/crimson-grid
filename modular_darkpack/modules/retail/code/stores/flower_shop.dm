@@ -76,6 +76,10 @@
 		new /datum/data/vending_product("Tobacco seeds", /obj/item/seeds/tobacco, 50),
 		new /datum/data/vending_product("Wheat seeds", /obj/item/seeds/wheat, 50),
 		new /datum/data/vending_product("Fermentation Barrel", /obj/structure/fermenting_barrel, 230),
+		// CRIMSON GRID EDIT START
+		new /datum/data/vending_product("potted plant", /obj/item/kirbyplants/darkpack/random, 75),
+		new /datum/data/vending_product("weird potted plant", /obj/item/kirbyplants/random, 75),
+		// CRIMSON GRID EDIT END
 		new /datum/data/vending_product("Soil sack", /obj/item/soil_sack),
 		new /datum/data/vending_product("Rich soil sack", /obj/item/soil_sack/rich),
 		new /datum/data/vending_product("Vermaculite soil sack", /obj/item/soil_sack/vermaculite),

@@ -14,7 +14,7 @@
 	// Who owns this phone on initialization?
 	var/datum/weakref/owner_weakref
 	// There's a radio in my phone that calls me stud muffin.
-	var/obj/item/radio/phone_radio
+	var/obj/item/radio/vampire/phone_radio
 	// Cooldown for the phone call sound.
 	COOLDOWN_DECLARE(ringer_cooldown)
 	// Contacts the phone has saved.
@@ -62,7 +62,6 @@
 	var/list/conversations = list()
 	var/current_viewed_conversation = null
 	var/phone_background = ""
-	var/custom_background = null // ori's request to add a custom background URL
 	var/endpost_username = null //username for the endpost app
 
 /obj/item/smartphone/Initialize(mapload)
@@ -78,7 +77,6 @@
 	irc_channel = new()
 	wiki_book = new()
 	become_hearing_sensitive(ROUNDSTART_TRAIT)
-	RegisterSignal(src, COMSIG_MOVABLE_HEAR, PROC_REF(handle_hearing))
 	phone_background = "BG_[rand(1,18)]" // pick a random phone background when spawned
 
 /obj/item/smartphone/proc/update_initialized_contacts(mob/living/carbon/owner, client/owner_client)
@@ -395,6 +393,7 @@
 				unpublish_number(user, contact, save = (make_persistent == "Remove persistently"))
 				return TRUE
 
+		// ori's request to add a custom background URL
 		if("custom_background")
 			// CRIMSON EDIT START
 			if(!user.client?.is_donator())
@@ -407,10 +406,13 @@
 				return
 			// CRIMSON EDIT END
 			to_chat(user, span_danger("Do NOT use images that can be considered offensive or obscene, or that contain references to something that happened after the year [CURRENT_STATION_YEAR]. Recommended image dimensions: 400x600 "))
-			custom_background = tgui_input_text(user, "Input background image URL", "Custom Background")
+			var/custom_background = tgui_input_text(user, "Input background image URL", "Custom Background")
 			if(!custom_background)
 				to_chat(user, span_danger("You must input a URL to set a custom background."))
 				return
+			if(!validate_allowed_image_url(user, custom_background))
+				return FALSE
+
 			phone_background = custom_background
 			log_phone("[key_name(user)] set a custom background image on [src]: [custom_background]")
 			return TRUE
