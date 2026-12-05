@@ -689,6 +689,23 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 	. = ..()
 	MouseMove(location, control, params)
 
+/atom/movable/screen/storage/cell/Click(location, control, params)
+	var/list/modifiers = params2list(params)
+	var/datum/storage/storage_master = master_ref?.resolve()
+	var/datum/storage_interface/ui = owner_interface
+	if(LAZYACCESS(modifiers, RIGHT_CLICK))
+		if(storage_master)
+			var/obj/item/flipper = usr.get_active_held_item()
+			if(!flipper || (!usr.Adjacent(flipper) && !usr.DirectAccess(flipper)) || !isliving(usr))
+				return
+			var/old_width = flipper.grid_width
+			var/old_height = flipper.grid_height
+			flipper.grid_height = old_width
+			flipper.grid_width = old_height
+			ui.update_hover(usr, params)
+			return
+	. = ..()
+
 /atom/movable/screen/storage/cell/MouseExited(location, control, params)
 	. = ..()
 	var/datum/storage_interface/ui = owner_interface

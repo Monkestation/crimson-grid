@@ -898,6 +898,10 @@
 	max_ammo = 6
 	masquerade_violating = FALSE
 
+/obj/item/gun/ballistic/shotgun
+	grid_width = 6 GRID_BOXES
+	grid_height = 2 GRID_BOXES
+
 /obj/item/gun/ballistic/shotgun/vampire
 	name = "shotgun"
 	desc = "A traditional shotgun with wood furniture and a six-round tube magazine."
@@ -919,8 +923,6 @@
 	inhand_y_dimension = 32
 	custom_price = 1000
 	serial_type = "L"
-	grid_width = 6 GRID_BOXES
-	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff
 	name = "sawn-off shotgun internal magazine"
@@ -935,7 +937,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_MEDIUM
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff
-	grid_width = 5 GRID_BOXES
+	grid_width = 4 GRID_BOXES
 	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/internal/vampshotgun
@@ -983,7 +985,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_MEDIUM
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff
-	grid_width = 5 GRID_BOXES
+	grid_width = 4 GRID_BOXES
 	grid_height = 2 GRID_BOXES
 
 //Suppressor code is currently borking during unit tests, so i'm just gonna get rid of it and see if that helps
