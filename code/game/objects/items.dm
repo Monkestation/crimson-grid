@@ -259,9 +259,9 @@
 		species_exception = string_list(species_exception)
 
 	if(grid_width <= 0)
-		grid_width = 1 GRID_BOXES * w_class
+		grid_width = 1 GRID_BOXES * max(1, w_class - 1)
 	if(grid_height <= 0)
-		grid_height = 1 GRID_BOXES * w_class
+		grid_height = 1 GRID_BOXES * max(1, w_class - 1)
 
 	if(sharpness && force > 5) //give sharp objects butchering functionality, for consistency
 		AddComponent(/datum/component/butchering, speed = 8 SECONDS * toolspeed)

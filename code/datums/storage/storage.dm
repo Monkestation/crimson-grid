@@ -1479,3 +1479,9 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	final_appearance.icon = final_icon
 	final_appearance.transform = final_appearance.transform.Translate(-width_offset / 2, -height_offset / 2)
 	return final_appearance
+
+/datum/storage/proc/grid_item_at(coordinates)
+	var/list/items = LAZYACCESS(grid_coordinates_to_item, coordinates)
+	if(!length(items))
+		return null
+	return items[1]

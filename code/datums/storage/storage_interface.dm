@@ -14,11 +14,30 @@
 
 	/// Storage that owns us
 	var/datum/storage/parent_storage
+	/// HUD we were created for, needed to spawn hit cells later
+	var/datum/hud/owner_hud
+
+	/// One invisible hit-test atom per grid square (grid mode only).
+	/// A single spanning atom only fires MouseEntered once, so we need one per square.
+	var/list/atom/movable/screen/storage/hit_cell/hit_cells
+
+	/// Last hover state, so we can skip redundant updates
+	var/hover_item_ref
+	var/hover_coordinates
+	var/hover_w
+	var/hover_h
+	var/hover_valid
+	var/hover_shown = FALSE
+	/// world.time of the last hit cell enter / exit, used to tell "crossed into next square" from "left the grid"
+	var/hover_entered_at = 0
+	var/hover_exited_at = 0
+	/// Pending timer that clears the hover if we really left the grid
+	var/clear_timer
 
 /datum/storage_interface/New(ui_style, datum/storage/parent_storage, mob/user)
 	..()
 	src.parent_storage = parent_storage
-	var/datum/hud/owner_hud = user.hud_used
+	owner_hud = user.hud_used
 	closer = new(null, owner_hud, parent_storage)
 	upper = new(null, owner_hud, parent_storage)
 	cells = new(null, owner_hud, parent_storage)
@@ -33,14 +52,19 @@
 		ui_elem.icon = ui_style
 	if(parent_storage.grid)
 		hovering = new(null, owner_hud)
-	for (var/atom/movable/screen/ui_elem as anything in list_ui_elements(initializing = TRUE))
-		ui_elem.icon = ui_style
+		// the hit cells own all mouse events in grid mode
+		cells.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /// Returns all UI elements under this theme
 /datum/storage_interface/proc/list_ui_elements(initializing = FALSE)
-	return list(cells, corner_top_left, corner_top_right, corner_bottom_left, corner_bottom_right, rowjoin_left, rowjoin_right, upper, closer)
+	. = list(cells, corner_top_left, corner_top_right, corner_bottom_left, corner_bottom_right, rowjoin_left, rowjoin_right, upper, closer)
+	if(length(hit_cells))
+		. += hit_cells
 
 /datum/storage_interface/Destroy(force)
+	if(clear_timer)
+		deltimer(clear_timer)
+		clear_timer = null
 	QDEL_NULL(closer)
 	QDEL_NULL(upper)
 	QDEL_NULL(cells)
@@ -51,45 +75,123 @@
 	QDEL_NULL(rowjoin_left)
 	QDEL_NULL(rowjoin_right)
 	QDEL_NULL(hovering)
+	QDEL_LIST(hit_cells)
 	parent_storage = null
+	owner_hud = null
 	return ..()
 
-/datum/storage_interface/proc/update_hover(mob/user, params)
-	if(!user.client)
+/// Hides the hover highlight without touching client.screen (just an alpha change)
+/datum/storage_interface/proc/clear_hover(mob/user)
+	if(!hover_shown)
 		return
-	user.client.screen -= hovering
+	hover_shown = FALSE
+	hover_coordinates = null
+	hover_item_ref = null
+	if(hovering)
+		hovering.alpha = 0
 
-	if(! parent_storage.can_be_reached_by(user) || !isliving(user))
+/// Called when the mouse leaves a hit cell. Entering the neighbouring square fires Enter right after Exit,
+/// so we only clear if no Enter followed shortly after, i.e. the cursor actually left the grid.
+/datum/storage_interface/proc/queue_clear(mob/user)
+	hover_exited_at = world.time
+	if(clear_timer || !hover_shown)
+		return
+	clear_timer = addtimer(CALLBACK(src, PROC_REF(finish_clear), user), 1, TIMER_STOPPABLE)
+
+/datum/storage_interface/proc/finish_clear(mob/user)
+	clear_timer = null
+	if(hover_entered_at >= hover_exited_at)
+		return // we moved into another square, keep the hover
+	clear_hover(user)
+
+/// Updates the hover highlight. `coordinates` is a precomputed grid coordinate from a hit cell,
+/// so there is no params parsing here.
+/datum/storage_interface/proc/update_hover(mob/user, coordinates)
+	hover_entered_at = world.time
+	if(!user?.client || !isliving(user) || !coordinates || !hovering)
 		return
 	var/obj/item/held_item = user.get_active_held_item()
-	if(!held_item)
+	if(!held_item || !parent_storage.can_be_reached_by(user))
+		clear_hover(user)
 		return
 
-	var/list/modifiers = params2list(params)
-	var/screen_loc = LAZYACCESS(modifiers, SCREEN_LOC)
-	var/coordinates = parent_storage.screen_loc_to_grid_coordinates(screen_loc)
-	if(!coordinates)
+	var/w = parent_storage.get_used_grid_size(held_item, TRUE)
+	var/h = parent_storage.get_used_grid_size(held_item, FALSE)
+	var/item_ref = REF(held_item)
+
+	// Nothing changed since last time: do nothing at all
+	if(hover_shown && item_ref == hover_item_ref && w == hover_w && h == hover_h && (coordinates ~= hover_coordinates))
 		return
 
-	var/used_gridwidth = parent_storage.get_used_grid_size(held_item, TRUE)
-	var/used_gridheight = parent_storage.get_used_grid_size(held_item, FALSE)
+	var/size_changed = (w != hover_w || h != hover_h)
+	hover_item_ref = item_ref
+	hover_coordinates = coordinates
 
-	if(parent_storage.validate_grid_coordinates(coordinates, used_gridwidth, used_gridheight, held_item))
-		hovering.color = COLOR_ASSEMBLY_GOLD
-	else
-		hovering.color = COLOR_RED_LIGHT
+	var/valid = parent_storage.validate_grid_coordinates(coordinates, w, h, held_item)
+	if(valid != hover_valid)
+		hover_valid = valid
+		hovering.color = valid ? COLOR_ASSEMBLY_GOLD : COLOR_RED_LIGHT
 
-	hovering.transform = matrix()
-	hovering.users |= user.client
-	var/scale_x = used_gridwidth / world.icon_size
-	var/scale_y = used_gridheight / world.icon_size
-	hovering.transform = hovering.transform.Scale(scale_x, scale_y)
-	var/translate_x = (world.icon_size / 2) * (scale_x - 1)
-	var/translate_y = (world.icon_size / 2) * (scale_y - 1)
-	hovering.transform = hovering.transform.Translate(translate_x, translate_y)
+	if(size_changed)
+		hover_w = w
+		hover_h = h
+		var/scale_x = w / world.icon_size
+		var/scale_y = h / world.icon_size
+		var/matrix/matrix = matrix().Scale(scale_x, scale_y)
+		matrix.Translate(
+			(world.icon_size / 2) * (scale_x - 1),
+			(world.icon_size / 2) * (scale_y - 1),
+		)
+		hovering.transform = matrix //fuck byond tbh
 
 	hovering.screen_loc = parent_storage.grid_coordinates_to_screen_loc(coordinates)
-	user.client.screen |= hovering
+	hovering.alpha = initial(hovering.alpha) // 96
+
+	// Only touch client.screen when it isn't already there
+	if(!(user.client in hovering.users))
+		hovering.users += user.client
+		user.client.screen += hovering
+	hover_shown = TRUE
+
+/// Builds (when the size changes) and positions one hit cell per grid square
+/datum/storage_interface/proc/update_hit_cells(
+	screen_start_x,
+	screen_pixel_x,
+	screen_start_y,
+	screen_pixel_y,
+	columns,
+	rows,
+	mob/user_looking,
+)
+	if(!parent_storage.grid)
+		return
+
+	if(length(hit_cells) != columns * rows)
+		if(user_looking.client && length(hit_cells))
+			user_looking.client.screen -= hit_cells
+		QDEL_LIST(hit_cells)
+		hit_cells = list()
+		for(var/i in 1 to columns * rows)
+			var/atom/movable/screen/storage/hit_cell/hit = new(null, owner_hud, parent_storage)
+			hit.owner_interface = src
+			hit.icon = cells.icon
+			hit_cells += hit
+		if(user_looking.client)
+			user_looking.client.screen += hit_cells
+
+	var/index = 1
+	for(var/y in 0 to rows - 1)
+		for(var/x in 0 to columns - 1)
+			var/atom/movable/screen/storage/hit_cell/hit = hit_cells[index++]
+			hit.screen_loc = "[screen_start_x + x]:[screen_pixel_x],[screen_start_y + y]:[screen_pixel_y]"
+			// Precompute once so the format always matches what validate_grid_coordinates / grid_coordinates_to_screen_loc expect
+			hit.coordinates = parent_storage.screen_loc_to_grid_coordinates(hit.screen_loc)
+
+	// squares moved or were rebuilt: drop the stale hover cache
+	hover_coordinates = null
+	hover_shown = FALSE
+	if(hovering)
+		hovering.alpha = 0
 
 /// Updates position of all UI elements
 /datum/storage_interface/proc/update_position(
@@ -132,6 +234,8 @@
 	upper.invisibility = parent_storage.parent.loc?.atom_storage ? 0 : INVISIBILITY_MAXIMUM
 
 	closer.screen_loc = "[screen_start_x + columns]:[screen_pixel_x - 5],[screen_start_y]:[screen_pixel_y]"
+
+	update_hit_cells(screen_start_x, screen_pixel_x, screen_start_y, screen_pixel_y, columns, rows, user_looking)
 
 	add_items(arglist(args))
 
@@ -189,7 +293,8 @@
 		if(!anchor)
 			continue // shouldn't happen once grid_add_item is called on insert, but don't render orphans
 
-		thing.mouse_opacity = MOUSE_OPACITY_OPAQUE
+		// The hit cells sit above the items and forward clicks, so items must not compete for mouse events
+		thing.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 		var/mutable_appearance/bound_underlay = parent_storage.get_bound_underlay(thing)
 		thing.underlays = list(bound_underlay)
