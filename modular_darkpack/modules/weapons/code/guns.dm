@@ -564,7 +564,7 @@
 	masquerade_violating = TRUE
 	can_be_sawn_off	= TRUE
 	serial_type = "KA"
-	grid_width = 8 GRID_BOXES
+	grid_width = 6 GRID_BOXES
 	grid_height = 2 GRID_BOXES
 	var/rof = 0.2 SECONDS //300 RPM
 
@@ -581,6 +581,8 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	weapon_weight = WEAPON_MEDIUM
 	recoil = 8	//Increased recoil due to sawing off the stock on a full-auto. Bootleg draco.
+	grid_width = 4 GRID_BOXES
+	grid_height = 2 GRID_BOXES
 
 /obj/item/ammo_box/magazine/darkpackaug
 	name = "AUG magazine (5.56mm)"
