@@ -23,6 +23,8 @@
 	/// Controls the screen_loc that owned plane masters will use when generating relays. Due to a Byond bug, relays using the CENTER positional loc
 	/// Will be improperly offset
 	var/relay_loc = "1,1"
+	/// If the last offset build scaled our planes, so we know to reset them once when scaling turns off
+	var/planes_scaled = FALSE
 
 /datum/plane_master_group/New(key, map = "")
 	. = ..()
@@ -60,9 +62,6 @@
 		return
 
 	set_hud(viewing_hud)
-	our_hud.master_groups[key] = src
-	show_hud()
-	refresh_planes_offset()
 
 /// Well, refresh our group, mostly useful for plane specific updates
 /datum/plane_master_group/proc/refresh_hud()
@@ -208,6 +207,10 @@
 	// So we can talk in 1 -> max_offset * 2 + 1, rather then -max_offset -> max_offset
 	var/offset_offset = SSmapping.max_plane_offset + 1
 
+	// Unscaled transforms are all identity, so once they've been reset there's no point animating every plane to them again
+	var/update_transforms = use_scale || planes_scaled
+	planes_scaled = use_scale
+
 	for(var/plane_key, _plane in plane_masters)
 		var/atom/movable/screen/plane_master/plane = _plane
 		if(plane.offsetting_flags & BLOCKS_PLANE_OFFSETTING)
@@ -225,7 +228,7 @@
 		else if(plane.is_outside_bounds)
 			plane.inside_bounds(our_mob)
 
-		if(!plane.multiz_scaled)
+		if(!update_transforms || !plane.multiz_scaled)
 			continue
 
 		if(plane.force_hidden || plane.is_outside_bounds || visual_offset < 0)
@@ -240,6 +243,13 @@
 /// This is because it's annoying to get turfs to position inside it correctly
 /// If you wanna try someday feel free, but I can't manage it
 /datum/plane_master_group/popup
+
+/// Popup group for views that never show the map, like the character preview
+/// Only builds planes for offset 0, since the ones for lower z levels would never get used
+/datum/plane_master_group/popup/no_multiz
+
+/datum/plane_master_group/popup/no_multiz/build_plane_masters(starting_offset, ending_offset)
+	return ..(starting_offset, 0)
 
 /// Holds the main plane master
 /datum/plane_master_group/main
