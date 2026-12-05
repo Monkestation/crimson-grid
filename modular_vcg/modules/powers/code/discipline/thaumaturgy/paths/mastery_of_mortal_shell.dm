@@ -211,7 +211,7 @@
 						span_danger("Pain overwhelms you as muscles around your body tighten uncontrollably!"))
 
 /datum/status_effect/mastery_of_mortal_shell/seizure/tick(seconds_between_ticks)
-	if(SPT_PROB(45, seconds_between_ticks))
+	if(SPT_PROB(25, seconds_between_ticks))
 		owner.Paralyze(3 SECONDS)
 		owner.set_jitter_if_lower(5 SECONDS)
 		if(COOLDOWN_FINISHED(src, emote_cooldown))
@@ -258,7 +258,7 @@
 	if(.)
 		return
 	var/mob/living/living_target = target
-	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure/body_failure, null, owner)
+	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure/body_failure, success_count, owner)
 
 // body failure is basically seizure but more severe
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure
@@ -287,7 +287,7 @@
 		to_chat(caster, span_warning("[owner] leaves your view, stopping the effects of the power!"))
 		qdel(src)
 		return
-	owner.adjust_organ_loss(pick(organs_to_kill), rand(5, 15) * seconds_between_ticks)
+	owner.adjust_organ_loss(pick(organs_to_kill), rand(5, 10) * seconds_between_ticks)
 	return ..()
 
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_remove()
@@ -317,6 +317,3 @@
 
 /obj/item/path_spellbook/mastery_of_mortal_shell/level4
 	path_level = 4
-
-/obj/item/path_spellbook/mastery_of_mortal_shell/level5
-	path_level = 5
