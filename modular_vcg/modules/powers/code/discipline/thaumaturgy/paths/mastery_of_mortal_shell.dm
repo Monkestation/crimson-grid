@@ -16,7 +16,7 @@
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell
 	name = "Mastery of the Mortal Shell Power Name"
 	desc = "Mastery of the Mortal Shell Power Description"
-	effect_sound = 'sound/effects/magic/repulse.ogg'
+	effect_sound = 'modular_darkpack/modules/powers/sounds/vicissitude.ogg'
 
 /datum/status_effect/mastery_of_mortal_shell
 	id = "mastery_of_mortal_shell"
