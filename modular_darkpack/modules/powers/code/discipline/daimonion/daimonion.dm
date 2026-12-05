@@ -6,11 +6,20 @@
 ●●● Conflagration: No roll
 ●●●● Psychomania: target's lowest Virtue
 ●●●●● Condemnation: Intelligence + Occult vs. target's Willpower"}
+	id = DISCIPLINE_DAIMONION
 	icon_state = "daimonion"
 	clan_restricted = TRUE
 	power_type = /datum/discipline_power/daimonion
 	signature_clan = VAMPIRE_CLAN_BAALI
 	max_selectable_level = 5 	// CRIMSON GRID ADD END: DARK THAUMATURGY
+
+// CRIMSON GRID ADD: DARK THAUMATURGY 2
+/datum/discipline/daimonion/post_gain()
+	. = ..()
+	var/datum/action/ritual_drawing/dark_thaumaturgy/dark_thaumaturgy = new()
+	dark_thaumaturgy.Grant(owner)
+	dark_thaumaturgy.level = level
+// CRIMSON GRID ADD END: DARK THAUMATURGY 2
 
 /datum/discipline_power/daimonion
 	name = "Daimonion power name"
@@ -30,8 +39,17 @@
 	vitae_cost = 0
 	frenzy_usable = FALSE
 
+	ttrpg_sources = list(
+		//Percetion + Empathy vs Self Control OR Instinct + 4.
+		//Needing 2 successes to see Clans come from the success requirements to see "central derangement or formative trauma from the subject's past",
+		//which we interpret at their Splat & Clan here.
+		/datum/source_book/vtm20 = 445,
+		//Humanity 9+ making you appear human is made up, technically you are being so human that you are fooling demons.
+		/datum/source_book/homebrew = WE_MADE_IT_UP,
+	)
+
 	cancelable = TRUE
-	var/datum/storyteller_roll/sense_the_sin/sense_the_sin_roll
+	var/successes
 
 /datum/storyteller_roll/sense_the_sin
 	bumper_text = "sense the sin"
@@ -39,14 +57,19 @@
 	roll_output_type = ROLL_FLAG_ROLLER
 
 /datum/discipline_power/daimonion/sense_the_sin/pre_activation_checks(mob/living/target)
-	if(!sense_the_sin_roll)
-		sense_the_sin_roll = new()
-	sense_the_sin_roll.difficulty = max(target.st_get_stat(STAT_SELF_CONTROL), target.st_get_stat(STAT_INSTINCT)) + 4
-	var/roll = sense_the_sin_roll.st_roll(owner, target)
-	if(roll != ROLL_SUCCESS)
+	successes = SSroll.storyteller_roll_datum(
+		owner,
+		target,
+		roll_datum = /datum/storyteller_roll/sense_the_sin,
+		difficulty = (max(target.st_get_stat(STAT_SELF_CONTROL), target.st_get_stat(STAT_INSTINCT)) + 4),
+		numerical = TRUE,
+	)
+	if(successes <= 0)
 		return FALSE
-	else
-		return TRUE
+	return TRUE
+
+///How many successes you need to see Splat information.
+#define SUCCESS_REQUIREMENT_SPLAT 3
 
 /datum/discipline_power/daimonion/sense_the_sin/activate(mob/living/carbon/human/target)
 	. = ..()
@@ -58,8 +81,20 @@
 		to_chat(owner, span_notice("Their body is weak and feeble."))
 	if(target.st_get_stat(STAT_DEXTERITY) <= 2)
 		to_chat(owner, span_notice("They lack coordination."))
+
+	var/datum/st_stat/morality_path/morality/stat_morality = target.storyteller_stats[STAT_MORALITY]
+	if(!length(target.splats) || ((stat_morality?.morality_path?.alignment == MORALITY_HUMANITY) && (stat_morality?.get_score() >= 9)))
+		to_chat(owner, span_notice("[target] is a feeble worm with no strengths or visible weaknesses, a mere human."))
+		return
+
+	if(successes < SUCCESS_REQUIREMENT_SPLAT)
+		return
+
 	if(get_garou_splat(target))
 		to_chat(owner, span_notice("Their natural banishment is silver..."))
+	else if(get_shifter_splat(target))
+		to_chat(owner, span_notice("They are closer to animals than humans..."))
+
 	if(get_kindred_splat(target))
 		var/datum/subsplat/vampire_clan/target_clan = target.get_clan()
 		if(!target_clan)
@@ -68,8 +103,12 @@
 		baali_get_stolen_disciplines(target, owner)
 		if(target_sense_the_sin_weakness)
 			to_chat(owner, span_notice("[target.name] [target_sense_the_sin_weakness]"))
+	//Ghoul temp stuff while persistent bloodbonds isn't here.
+	if(get_ghoul_splat(target))
+		to_chat(owner, span_notice("[target] is addicted to vampiric vitae, a ghouled human."))
+
 	/* DARKPACK TODO - bloodbonds
-	if(isghoul(target))
+	if(get_ghoul_splat(target))
 		var/mob/living/carbon/human/ghoul = target
 
 		if(ghoul.mind.enslaved_to)
@@ -90,15 +129,8 @@
 		if(target.mind.dharma?.Po == "Fool")
 			to_chat(owner, span_notice("[target] doesn't like to be pointed at!"))
 	*/
-	if(!get_kindred_splat(target) && !get_ghoul_splat(target) && !get_shifter_splat(target) /*&& !iscathayan(target)*/)
-		to_chat(owner, span_notice("[target] is a feeble worm with no strengths or visible weaknesses, a mere human."))
 
-
-			/* DARKPACK TODO: Warrior Salubri / Salubri Warrior
-			if(VAMPIRE_CLAN_SALUBRI_WARRIOR)
-				to_chat(owner, span_notice("[target] pursues an endless revenge."))
-				return
-			*/
+#undef SUCCESS_REQUIREMENT_SPLAT
 
 /datum/discipline_power/daimonion/sense_the_sin/proc/baali_get_stolen_disciplines(mob/living/target, mob/living/owner)
 	if(!owner || !target)
@@ -160,24 +192,26 @@
 		return FALSE
 	return TRUE
 
-/datum/discipline_power/daimonion/fear_of_the_void_below/activate(mob/living/carbon/human/target)
-	. = ..()
-	// CRIMSON GRID ADD: DARK THAUMATURGY
-	if(!fear_of_the_void_below_roll)
-		fear_of_the_void_below_roll = new()
-	fear_of_the_void_below_roll.difficulty = target.st_get_stat(STAT_COURAGE) + 4
+// CRIMSON GRID ADD: DARK THAUMATURGY 2
+/datum/discipline_power/daimonion/fear_of_the_void_below/pre_activation_checks(mob/living/target)
 	success_count = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/fear_of_the_void_below, difficulty = target.st_get_stat(STAT_COURAGE) + 4)
 	if(success_count <= 0)
 		to_chat(owner, span_warning("[target] has too much willpower to induce fear into them!"))
-		return
+		return FALSE
 	if(get_kindred_splat(target))
 		if(!fear_of_the_void_below_resist)
 			fear_of_the_void_below_resist = new()
 		var/resist_count = SSroll.storyteller_roll_datum(target, owner, /datum/storyteller_roll/fear_of_the_void_below_resist, difficulty = owner.st_get_stat(STAT_PERMANENT_WILLPOWER))
 		if(resist_count > success_count)
-			to_chat(owner, span_warning("You fail to envelop [target]'s mind as they subdue their their beast!"))
-			return
-	target.apply_status_effect(/datum/status_effect/dread_gaze)
+			to_chat(owner, span_warning("You fail to envelop [target]'s mind as they subdue their beast!"))
+			return FALSE
+	return TRUE
+// CRIMSON GRID ADD END: DARK THAUMATURGY 2
+
+/datum/discipline_power/daimonion/fear_of_the_void_below/activate(mob/living/carbon/human/target)
+	. = ..()
+	// CRIMSON GRID ADD: DARK THAUMATURGY
+	target.apply_status_effect(/datum/status_effect/daimonion_dread) // CRIMSON GRID ADD: DARK THAUMATURGY 2
 	target.emote("tremble")
 	target.emote(pick("scream","cry"))
 	to_chat(target, span_warning("Your greatest fear envelops you!"))
@@ -203,6 +237,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
 	target_type = TARGET_LIVING | TARGET_TURF | TARGET_OBJ // CRIMSON GRID ADD: DARK THAUMATURGY
 	range = 7
+	cooldown_length = 30 SECONDS // CRIMSON GRID ADD: DARK THAUMATURGY 2
 	activate_sound = 'modular_darkpack/modules/powers/sounds/daimonion_fireball.ogg'
 	aggravating = TRUE
 	hostile = TRUE
@@ -212,6 +247,13 @@
 	color = "#1c1f1d"
 	damage = 40 //CRIMSON GRID ADD: DARK THAUMATURGY
 	damage_type = BURN // CRIMSON GRID ADD END: DARK THAUMATURGY
+	// CRIMSON GRID ADD: DARK THAUMATURGY 2
+	ignite_chance = 100
+	fire_turf_chance = 100
+	ignite_color = COLOR_VERY_DARK_LIME_GREEN
+	fire_turf_type = /obj/effect/abstract/turf_fire/infernal
+	hit_prone_targets = TRUE
+	// CRIMSON GRID ADD END: DARK THAUMATURGY 2
 
 // CRIMSON GRID ADD: DAIMOINON -> DAIMONION
 /datum/discipline_power/daimonion/conflagration/activate(atom/target)

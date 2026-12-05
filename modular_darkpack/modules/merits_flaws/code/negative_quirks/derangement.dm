@@ -122,18 +122,22 @@ GLOBAL_LIST_INIT(derangement_phrases,list(
 		'modular_darkpack/modules/powers/sounds/dementation/child_cry.ogg',
 		'modular_darkpack/modules/powers/sounds/dementation/man_moan.ogg', // zombie like moaning sounds
 		'modular_darkpack/modules/powers/sounds/dementation/woman_moan.ogg',
-		'modular_darkpack/modules/powers/sounds/dementation/evillaugh.ogg'
+		'modular_darkpack/modules/powers/sounds/dementation/evillaugh.ogg',
 	)
 	hallucinator.playsound_local(hallucinator, pick(ambient_sounds), vol = 20, vary = FALSE)
 
 /datum/hallucination/malk/object
-	var/static/list/audible_hallucinations = GLOB.derangement_phrases
 
 /datum/hallucination/malk/object/start()
+	return hallucinator.malkavian_voices()
+
+/// used by both Malkavian Derangement and Dementation 3 "Eyes of Chaos"
+/mob/living/proc/malkavian_voices(dementationtext, range=7)
+	var/static/list/audible_hallucinations = GLOB.derangement_phrases
 	var/list/objects = list()
 
-	for(var/obj/object in view(hallucinator))
-		if((object.invisibility > hallucinator.see_invisible) || !object.loc || !object.name || (object in hallucinator.contents))
+	for(var/obj/object in view(range, src))
+		if((object.invisibility > see_invisible) || !object.loc || !object.name || (object in contents))
 			continue
 		var/weight = 1
 		if(isitem(object))
@@ -147,13 +151,15 @@ GLOBAL_LIST_INIT(derangement_phrases,list(
 		return
 
 	var/obj/speaker = pick_weight(objects)
-	var/speech = spooky_font_replace(pick(audible_hallucinations))
-	var/language = hallucinator.get_random_understood_language()
-	var/message = hallucinator.compose_message(speaker, language, speech)
-	hallucinator.playsound_local(hallucinator, audible_hallucinations[speech], vol = 20, vary = TRUE)
-	if(hallucinator.client.prefs.read_preference(/datum/preference/toggle/see_rc_emotes))
-		hallucinator.create_chat_message(speaker, language, speech, spans = list("italics"))
-	to_chat(hallucinator, span_cult_italic(message))
+	if(!dementationtext)
+		dementationtext = pick(audible_hallucinations)
+		playsound_local(src, audible_hallucinations[dementationtext], vol = 20, vary = TRUE)
+	dementationtext = spooky_font_replace(dementationtext)
+	var/language = get_random_understood_language()
+	var/message = compose_message(speaker, language, dementationtext)
+	if(client.prefs.read_preference(/datum/preference/toggle/see_rc_emotes))
+		create_chat_message(speaker, language, dementationtext, spans = list("italics"))
+	to_chat(src, span_cult_italic(message))
 
 	return TRUE
 
@@ -193,11 +199,11 @@ GLOBAL_LIST_INIT(derangement_phrases,list(
 			pick_list_replacements(malk_file, "be_upset"),
 			pick_list_replacements(malk_file, "get_reprimanded_old"),
 		)
-	var/delay = 4 SECONDS
+	var/delay = 2 SECONDS
 	for(var/line in scold_lines)
 		addtimer(CALLBACK(src, PROC_REF(talk), line), delay)
-		delay += 5 SECONDS
-	addtimer(CALLBACK(src, PROC_REF(exit)), delay + 10 SECONDS)
+		delay += 2 SECONDS
+	addtimer(CALLBACK(src, PROC_REF(exit)), delay + 4 SECONDS)
 	return TRUE
 
 
@@ -210,10 +216,15 @@ GLOBAL_LIST_INIT(derangement_phrases,list(
 
 // the random hallucination type will store overrides and extensions of basegame hallucinations, as well as untouched basegame hallucinations like eyes_in_the_dark
 /datum/hallucination/malk/random
-	var/list/hallucinations = list(/datum/hallucination/eyes_in_dark, /datum/hallucination/your_mother/malk, /datum/hallucination/blood_flow/malk)
+	var/list/hallucinations = list(
+		/datum/hallucination/eyes_in_dark = 4,
+		/datum/hallucination/blood_flow/malk = 3,
+		/datum/hallucination/your_mother/malk = 2,
+		/datum/hallucination/delusion/preset/zombie = 1,
+	)
 
 /datum/hallucination/malk/random/start()
-	hallucinator.cause_hallucination(pick(hallucinations), "malkavian derangement")
+	hallucinator.cause_hallucination(pick_weight(hallucinations), "malkavian derangement")
 	return TRUE
 
 // 'Blood Flow'

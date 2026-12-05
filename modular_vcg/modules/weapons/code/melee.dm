@@ -25,6 +25,45 @@
 	embed_type = /datum/embedding/spear
 	wound_bonus = 15
 
+/obj/item/sheriffblade/vamp
+	name = "sheriff's special"
+	desc = "A sword that was brought by the Sheriff from parts unknown. An odd but efficient design to say the least."
+	icon = 'modular_vcg/modules/weapons/icons/weapons64x32.dmi'
+	icon_state = "sheriffblade0"
+	base_icon_state = "sheriffblade"
+	lefthand_file = 'modular_vcg/modules/weapons/icons/melee_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/melee_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/worn_melee.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
+	sharpness = SHARP_EDGED
+	/// How much damage to do unwielded
+	var/force_unwielded = 0
+	/// How much damage to do wielded
+	var/force_wielded = 0
+
+	force_unwielded = 2 LETHAL_TTRPG_DAMAGE // Dual wield if u want smth good.
+	force_wielded = 5 TTRPG_DAMAGE
+	attack_difficulty = 7
+	armour_penetration = 50 // Normally 75 pen, that pens army armor. Instead, 50. Pens bullet proof.
+	w_class = WEIGHT_CLASS_BULKY
+	block_chance = 45
+	attack_verb_continuous = list("slashes", "cuts")
+	attack_verb_simple = list("slash", "cut")
+	hitsound = 'sound/items/weapons/rapierhit.ogg'
+	wound_bonus = 5
+
+	pixel_w = -8
+	custom_price = 3750 // Sheriff's either dead or stupid.
+
+/obj/item/sheriffblade/vamp/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/two_handed, force_unwielded=force_unwielded, force_wielded=force_wielded, update_icon_state = TRUE)
+
+/obj/item/fireaxe/update_icon_state()
+	icon_state = "[base_icon_state]0"
+	return ..()
+
 /obj/item/fireaxe/vamp/battle
 	name = "battle axe"
 	desc = "For going medieval on someone. A beastly war axe with two heads!"
@@ -38,7 +77,6 @@
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT // Should really be suit storage
 	w_class = WEIGHT_CLASS_BULKY
-
 	// WTA pg. 302
 	force_unwielded = 2 TTRPG_DAMAGE
 	force_wielded = 2.5 LETHAL_TTRPG_DAMAGE
@@ -48,3 +86,26 @@
 
 	pixel_w = -8
 	custom_price = 2250  // credit to Infared Baron for the sprite
+
+/datum/crafting_recipe/torch
+	name = "Torch"
+	time = 50
+	reqs = list(/obj/item/stack/sheet/mineral/wood = 5, /obj/item/stack/sheet/mineral/coal = 1)
+	result = /obj/item/flashlight/flare/torch
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
+	category = CAT_WEAPON_MELEE
+	skill_required_for_use = STAT_CRAFTS
+	skill_dots_minimum = 3
+
+/obj/item/flashlight/flare/torch/attack_self(mob/user)
+	. = ..()
+	if(light_on && isliving(user))
+		var/mob/living/lighter = user
+		lighter.trigger_rotschreck(src, 5)
+
+/obj/item/flashlight/flare/torch/afterattack(atom/target, mob/user, click_parameters)
+	. = ..()
+	if(isliving(target) && get_temperature() && prob(25))
+		var/mob/living/victim = target
+		victim.adjust_fire_stacks(1)
+		fuel -= 1 MINUTES

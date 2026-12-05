@@ -271,6 +271,13 @@
 	var/accurate_range = 100
 	/// If true directly targeted turfs can be hit
 	var/can_hit_turfs = FALSE
+	//CRIMSON GRID EDIT - HITSCAN
+	/// Hard cap on tile-steps a single hitscan shot may take over its whole life, ricochets included.
+	/// range gets reset on every ricochet, so this is what bounds mirror loops and stops
+	var/hitscan_max_steps = 300
+	/// Tile-steps this shot has taken so far
+	VAR_PRIVATE/hitscan_steps_taken = 0
+	//CRIMSON GRID EDIT - HITSCAN
 
 /obj/projectile/Initialize(mapload)
 	. = ..()
@@ -284,6 +291,7 @@
 		generate_hitscan_tracers()
 	STOP_PROCESSING(SSprojectiles, src)
 	firer = null
+	fired_from = null
 	original = null
 	QDEL_NULL(embed_data)
 	if (movement_vector)
@@ -423,11 +431,12 @@
 /obj/projectile/proc/firer_deleted(datum/source)
 	SIGNAL_HANDLER
 	// Shooting yourself point-blank
-	if (firer == original)
+	if (source == original)
 		original = null
-	if (firer == fired_from)
+	if (source == fired_from)
 		fired_from = null
-	firer = null
+	if (source == firer)
+		firer = null
 
 /obj/projectile/proc/original_deleted(datum/source)
 	SIGNAL_HANDLER
@@ -436,6 +445,16 @@
 /obj/projectile/proc/fired_from_deleted(datum/source)
 	SIGNAL_HANDLER
 	fired_from = null
+
+/// Changes who fired us after we've been fired, moving the qdel listener over to the new firer
+/obj/projectile/proc/set_firer(atom/movable/new_firer)
+	if (firer == new_firer)
+		return
+	if (firer && firer != fired_from && firer != original)
+		UnregisterSignal(firer, COMSIG_QDELETING)
+	firer = new_firer
+	if (firer)
+		RegisterSignal(firer, COMSIG_QDELETING, PROC_REF(firer_deleted), override = TRUE)
 
 /obj/projectile/proc/on_ricochet(atom/target)
 	ricochets++
@@ -1069,7 +1088,7 @@
 			return movements_done
 
 		// Prevents long-range high-speed projectiles from ruining the server performance by moving 100 tiles per tick when subsystem is set to a high cap
-		if (TICK_CHECK)
+		if (!hitscan && TICK_CHECK)
 			// If we ran out of time, add whatever distance we're yet to pass to overrun debt to be processed next tick and break the loop
 			overrun += pixels_to_move
 			return movements_done
@@ -1094,7 +1113,8 @@
 	var/new_angle = closer_angle_difference(angle, angle_between_points(RETURN_PRECISE_POINT(src), new_point))
 	set_angle(angle + clamp(new_angle, -homing_turn_speed, homing_turn_speed))
 
-/// Attempts to force the projectile to move until the subsystem runs out of processing time, the projectile impacts something or gets frozen by timestop
+//CRIMSON GRID EDIT - HITSCAN
+///this now just does everything at once so its actual hitscan, and we just pray we don't have infinite loops
 /obj/projectile/proc/process_hitscan()
 	if (isnull(movement_vector))
 		qdel(src)
@@ -1106,14 +1126,18 @@
 		if (QDELETED(src))
 			return
 
-		if (!TICK_CHECK && !paused)
-			continue
+		// Timestop shit
+		if (paused)
+			create_hitscan_point()
+			generate_hitscan_tracers(impact_point = FALSE, impact_visual = FALSE)
+			record_hitscan_start(offset = FALSE)
+			return
 
-		create_hitscan_point()
-		// Create tracers if we get timestopped or lagchunk so there aren't weird delays
-		generate_hitscan_tracers(impact_point = FALSE, impact_visual = FALSE)
-		record_hitscan_start(offset = FALSE)
-		return
+		//gwahhhh infinite loops
+		if (++hitscan_steps_taken >= hitscan_max_steps)
+			qdel(src)
+			return
+//CRIMSON GRID EDIT - HITSCAN
 
 /// Creates (or wipes clean) list of tracer keypoints and creates a first point.
 /obj/projectile/proc/record_hitscan_start(offset = TRUE)
@@ -1377,7 +1401,7 @@
 	// redirect the projectile
 	original = locate(new_x, new_y, z)
 	starting = current_tile
-	firer = hit_atom
+	set_firer(hit_atom)
 	yo = new_y - current_tile.y
 	xo = new_x - current_tile.x
 	var/new_angle_s = angle + rand(120, 240)

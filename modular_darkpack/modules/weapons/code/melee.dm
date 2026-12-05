@@ -189,7 +189,7 @@
 
 /obj/item/claymore/longsword/keeper/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
 	. = ..()
-	fera_silver_damage(target, 5, 1)
+	fera_silver_damage(target, 5, 1, attack_modifiers) // CRIMSON EDIT CHANGE - Original: fera_silver_damage(target, 5, 1)
 
 /obj/item/melee/baseball_bat/vamp
 	name = "baseball bat"
@@ -237,6 +237,10 @@
 	slot_flags = ITEM_SLOT_BELT
 	resistance_flags = FIRE_PROOF
 	obj_flags = CONDUCTS_ELECTRICITY
+
+/obj/item/melee/vamp/tire/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/kneecapping)
 
 /obj/item/knife/vamp
 	name = "knife"
@@ -388,6 +392,16 @@
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/weapons/icons/weapons_onfloor.dmi')
 	custom_materials = list(/datum/material/wood = SHEET_MATERIAL_AMOUNT * 2)
 	custom_price = 20
+	// CRIMSON EDIT ADD - Buffs Police Baton
+	cooldown = (0.7 SECONDS)
+	stamina_damage = 1.5 LETHAL_TTRPG_DAMAGE
+	knockdown_time = (0.3 SECONDS)
+	stun_armour_penetration = 25
+	// CRIMSON EDIT ADD END - Buffs Police Baton
+
+/obj/item/melee/baton/vamp/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/kneecapping)
 
 /obj/item/switchblade/vamp
 	name = "switchblade"
