@@ -15,6 +15,7 @@
 		new /datum/data/vending_product("7.52x51 ammo", /obj/item/ammo_box/darkpack/c762x51mm, 1500), // Crimson Grid Additon
 		new /datum/data/vending_product("shotgun", /obj/item/gun/ballistic/shotgun/vampire, 900),
 		new /datum/data/vending_product("double barrel shotgun", /obj/item/gun/ballistic/shotgun/vampire/doublebarrel, 1100),
+		new /datum/data/vending_product("Govenator 12 Short", /obj/item/gun/ballistic/shotgun/spas12, 3000),//Crimson Grid ADDS SPAS 12
 		new /datum/data/vending_product("12ga shotgun shells, buckshot", /obj/item/ammo_box/darkpack/c12g/buck, 400),
 		new /datum/data/vending_product("desert eagle magazine", /obj/item/ammo_box/magazine/m44, 100),
 		new /datum/data/vending_product("hunting rifle magazine, 7.62x51", /obj/item/ammo_box/magazine/darkpack556/hunt, 200), // Crimson Grid Edit - Was 5.56
