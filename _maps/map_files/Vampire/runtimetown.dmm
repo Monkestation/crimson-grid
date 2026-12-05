@@ -1,11 +1,20 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/obj/effect/turf_decal/asphaltline{
-	dir = 8;
-	pixel_y = 12
+/obj/effect/turf_decal/stripes/line{
+	dir = 10
 	},
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
+/turf/open/misc/dirt,
+/area/vtm/outside/supply)
+"ab" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 5
+	},
+/turf/open/misc/dirt,
+/area/vtm/outside/supply)
+"ac" = (
+/obj/effect/landmark/cargo_train_stop,
+/turf/open/misc/dirt/rails,
+/area/vtm/outside/supply)
 "ad" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -15,9 +24,56 @@
 	},
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/pacificheights)
+"ae" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/turf/open/misc/dirt/rails,
+/area/vtm/outside/supply)
+"af" = (
+/obj/effect/landmark/ert_spawn,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
+"ag" = (
+/obj/machinery/computer/cargo{
+	dir = 4
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/supply)
 "ah" = (
 /obj/effect/turf_decal/bordur/corner,
 /turf/open/floor/plating/sidewalk,
+/area/vtm/outside/pacificheights)
+"ai" = (
+/obj/effect/turf_decal/asphaltline,
+/obj/effect/landmark/ert_shuttle_spawn,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
+"aj" = (
+/obj/effect/landmark/ert_shuttle_brief_spawn,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
+"ak" = (
+/obj/effect/turf_decal/asphaltline{
+	dir = 8;
+	pixel_y = 12
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
+"al" = (
+/obj/effect/decal/cleanable/cardboard,
+/obj/structure/closet/cardboard,
+/obj/item/laptop,
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
+"am" = (
+/obj/effect/decal/cleanable/litter,
+/obj/machinery/camera/autoname/directional/east,
+/obj/effect/mapping_helpers/networked/network_id{
+	network_id = "SewerNet"
+	},
+/obj/effect/landmark/latejoin_masquerade,
+/turf/open/misc/beach/vamp,
 /area/vtm/outside/pacificheights)
 "an" = (
 /obj/structure/vampfence/corner/rich{
@@ -25,6 +81,19 @@
 	},
 /turf/open/misc/dirt,
 /area/vtm/graveyard)
+"ao" = (
+/obj/effect/decal/cleanable/cardboard,
+/obj/effect/decal/graffiti/large,
+/obj/machinery/pc_server/mapped,
+/obj/effect/mapping_helpers/pc_server/network_name{
+	network_name = "SewerNet"
+	},
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
+"ap" = (
+/obj/machinery/computer/pc/debug,
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
 "av" = (
 /obj/structure/table,
 /obj/item/ammo_box/magazine/darkpack45acp,
@@ -66,13 +135,6 @@
 /obj/structure/roadsign/crosswalk,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights)
-"bs" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/effect/abstract/cargo_landing_spot,
-/turf/open/misc/dirt,
-/area/vtm/outside/supply)
 "by" = (
 /obj/structure/retail/pharmacy{
 	dir = 8
@@ -126,10 +188,6 @@
 /obj/structure/table/countertop/teal,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
-"ce" = (
-/obj/machinery/computer/pc/debug,
-/turf/open/misc/beach/vamp,
-/area/vtm/outside/pacificheights)
 "cf" = (
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/pacificheights)
@@ -199,12 +257,6 @@
 	dir = 8
 	},
 /turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
-"dl" = (
-/obj/effect/decal/cleanable/cardboard,
-/obj/structure/closet/cardboard,
-/obj/item/laptop,
-/turf/open/misc/beach/vamp,
 /area/vtm/outside/pacificheights)
 "dA" = (
 /obj/structure/table,
@@ -577,13 +629,6 @@
 "jH" = (
 /turf/closed/wall/vampwall/brick,
 /area/vtm/interior/graveyard)
-"jK" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 5
-	},
-/obj/effect/abstract/cargo_landing_spot,
-/turf/open/misc/dirt,
-/area/vtm/outside/supply)
 "jQ" = (
 /obj/structure/vampfence/rich{
 	dir = 4
@@ -737,13 +782,6 @@
 "lX" = (
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
-"lY" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 10
-	},
-/obj/effect/abstract/cargo_landing_spot,
-/turf/open/misc/dirt,
-/area/vtm/outside/supply)
 "lZ" = (
 /obj/transfer_point_vamp{
 	id = "test_3"
@@ -1005,12 +1043,6 @@
 "qs" = (
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
-"qt" = (
-/obj/machinery/computer/cargo/express{
-	dir = 4
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/supply)
 "qC" = (
 /obj/machinery/door/poddoor/shutters/preopen{
 	transport_linked_id = "DebugElevator3";
@@ -1243,15 +1275,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
-"tI" = (
-/obj/effect/decal/cleanable/litter,
-/obj/machinery/camera/autoname/directional/east,
-/obj/effect/mapping_helpers/networked/network_id{
-	network_id = "SewerNet"
-	},
-/obj/effect/landmark/latejoin_masquerade,
-/turf/open/misc/beach/vamp,
-/area/vtm/outside/pacificheights)
 "tP" = (
 /mob/living/carbon/human/npc/shop,
 /obj/effect/decal/carpet{
@@ -1320,10 +1343,6 @@
 "uQ" = (
 /turf/open/floor/city/toilet,
 /area/vtm/interior/shop/gummaguts)
-"uR" = (
-/obj/effect/landmark/ert_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "uX" = (
 /obj/effect/landmark/navigate_destination,
 /turf/open/floor/plating/rough,
@@ -1450,11 +1469,6 @@
 /obj/structure/table/countertop/green,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
-"wK" = (
-/obj/effect/turf_decal/asphaltline,
-/obj/effect/landmark/ert_shuttle_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "wO" = (
 /obj/effect/decal/cleanable/trash,
 /turf/open/misc/beach/vamp,
@@ -1874,15 +1888,6 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/techshop)
-"Ew" = (
-/obj/effect/decal/cleanable/cardboard,
-/obj/effect/decal/graffiti/large,
-/obj/machinery/pc_server/mapped,
-/obj/effect/mapping_helpers/pc_server/network_name{
-	network_name = "SewerNet"
-	},
-/turf/open/misc/beach/vamp,
-/area/vtm/outside/pacificheights)
 "EE" = (
 /obj/machinery/light/directional/west,
 /turf/open/misc/dirt,
@@ -2342,11 +2347,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
-"LC" = (
-/obj/effect/turf_decal/stripes/line,
-/obj/effect/abstract/cargo_landing_spot,
-/turf/open/misc/dirt,
-/area/vtm/outside/supply)
 "LE" = (
 /obj/effect/gibspawner/human,
 /turf/open/floor/city/toilet,
@@ -2816,15 +2816,6 @@
 /obj/effect/spawner/random/vending/snackvend,
 /turf/open/misc/beach/vamp,
 /area/vtm/outside/pacificheights)
-"QZ" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/item/supplypod_beacon{
-	anchored = 1
-	},
-/turf/open/misc/dirt/rails,
-/area/vtm/outside/supply)
 "Ri" = (
 /obj/structure/table,
 /obj/item/surgery_tray/full,
@@ -2872,10 +2863,6 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
-"RI" = (
-/obj/effect/landmark/ert_shuttle_brief_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "RP" = (
 /obj/effect/decal/cleanable/trash{
 	icon_state = "trash7"
@@ -3608,7 +3595,7 @@ iJ
 lM
 VH
 Ef
-Ew
+ao
 aM
 wO
 NR
@@ -3676,9 +3663,9 @@ QN
 hH
 Kz
 Ef
-ce
-tI
-dl
+ap
+am
+al
 Bf
 UJ
 UJ
@@ -4040,7 +4027,7 @@ ik
 ik
 ik
 ik
-uR
+af
 cD
 NR
 Rj
@@ -4108,7 +4095,7 @@ hi
 hi
 hi
 hi
-wK
+ai
 vA
 NR
 Rj
@@ -4176,7 +4163,7 @@ ik
 ik
 ik
 ik
-RI
+aj
 Cg
 NR
 Rj
@@ -4575,7 +4562,7 @@ kb
 NR
 cj
 ik
-aa
+ak
 tW
 VD
 NR
@@ -6074,10 +6061,10 @@ Gr
 VQ
 ik
 Ce
-qt
+ag
 FO
 Wa
-FT
+Lb
 Wa
 Wa
 Lb
@@ -6281,7 +6268,7 @@ Fs
 lN
 lN
 Wa
-Lb
+ac
 Wa
 Wa
 FT
@@ -6553,8 +6540,8 @@ Fs
 Wa
 Wa
 Ut
-QZ
-lY
+ae
+aa
 Wa
 FT
 mn
@@ -6620,7 +6607,7 @@ HJ
 Fs
 Wa
 Wa
-bs
+Mn
 Lb
 kj
 Wa
@@ -6688,7 +6675,7 @@ ik
 Fs
 Wa
 Wa
-bs
+Mn
 Lb
 kj
 Wa
@@ -6758,7 +6745,7 @@ Wa
 Wa
 Mn
 Lb
-LC
+kj
 Wa
 Lb
 Wa
@@ -6826,7 +6813,7 @@ Wa
 Wa
 Mn
 Lb
-LC
+kj
 Wa
 Lb
 sR
@@ -6892,7 +6879,7 @@ ik
 Fs
 Wa
 Wa
-jK
+ab
 wj
 rM
 Wa
