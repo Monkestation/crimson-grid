@@ -131,7 +131,7 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c12g
 	caliber = CALIBER_12G
 	//multiload = FALSE
-	max_ammo = 6
+	max_ammo = 8
 	masquerade_violating = FALSE
 
 /obj/item/ammo_box/magazine/internal/spas12/stedos
@@ -139,7 +139,7 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c12g
 	caliber = CALIBER_12G
 	//multiload = FALSE
-	max_ammo = 9
+	max_ammo = 10
 	masquerade_violating = FALSE
 
 /obj/item/gun/ballistic/shotgun/spas12
