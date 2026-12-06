@@ -77,3 +77,7 @@
 /obj/item/storage/fancy/hardcase
 	grid_width = 3 GRID_BOXES
 	grid_height = 2 GRID_BOXES
+
+/obj/item/binoculars
+	grid_width = 2 GRID_BOXES
+	grid_height = 1 GRID_BOXES
