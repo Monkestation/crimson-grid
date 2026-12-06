@@ -87,6 +87,13 @@
 	pixel_w = -8
 	custom_price = 2250  // credit to Infared Baron for the sprite
 
+/obj/item/sledgehammer/vamp
+	name = "westfield mall sledgehammer"
+	desc = {"A large two handed tool used for demolition.
+	This tool seems to be sold and promoted by the salesman at Westfield Mall
+	that also sells scooters.
+	"}
+
 /datum/crafting_recipe/torch
 	name = "Torch"
 	time = 50
@@ -95,7 +102,7 @@
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	category = CAT_WEAPON_MELEE
 	skill_required_for_use = STAT_CRAFTS
-	skill_dots_minimum = 3
+	skill_dots_minimum = 2
 
 /obj/item/flashlight/flare/torch/attack_self(mob/user)
 	. = ..()
