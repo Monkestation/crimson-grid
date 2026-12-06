@@ -146,7 +146,7 @@
 	masquerade_violating = TRUE
 
 /datum/armor/riot_suit
-	melee = 80
+	melee = 75
 	bullet = 50
 	laser = 10
 	energy = 10
