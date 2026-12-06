@@ -902,7 +902,7 @@
 	current_size = RESIZE_DEFAULT_SIZE
 
 /datum/reagent/toxin/fentanyl
-	name = "Fentanyl"
+	name = "Fentanyl - OLD" //Crimson Grid Edit
 	description = "Inhibits brain function and causes toxin damage before eventually knocking out the patient."
 	color = "#64916E"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
