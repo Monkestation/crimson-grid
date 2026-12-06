@@ -674,11 +674,16 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 
 	var/obj/item/inserted = usr.get_active_held_item()
 	if(inserted)
-		storage_master.attempt_insert(inserted, usr)
+		storage_master.attempt_insert(inserted, usr, modifiers = params2list(params))
 
 	return TRUE
 
 /atom/movable/screen/storage/cell
+	var/datum/storage_interface/owner_interface
+
+/atom/movable/screen/storage/cell/Destroy()
+	. = ..()
+	owner_interface = null
 
 /atom/movable/screen/storage/cell/mouse_drop_receive(atom/target, mob/living/user, params)
 	var/datum/storage/storage = master_ref?.resolve()
@@ -696,6 +701,50 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 	storage.real_location.contents -= target
 	storage.real_location.contents += target
 	storage.refresh_views()
+
+
+
+/// Invisible per-square hit-test atom for grid storage. One atom per square means MouseEntered
+/// fires on every square crossing, which a single spanning atom can't do.
+/atom/movable/screen/storage/hit_cell
+	icon_state = "storage_cell" // needs a real state; a null icon may have no hit area
+	alpha = 0 // invisible but still hittable
+	mouse_opacity = MOUSE_OPACITY_OPAQUE
+	plane = ABOVE_HUD_PLANE
+	var/datum/storage_interface/owner_interface
+	/// Grid coordinates of this square, precomputed in update_hit_cells()
+	var/coordinates
+
+/atom/movable/screen/storage/hit_cell/Destroy()
+	owner_interface = null
+	return ..()
+
+/atom/movable/screen/storage/hit_cell/MouseEntered(location, control, params)
+	. = ..()
+	owner_interface?.update_hover(usr, coordinates)
+
+/atom/movable/screen/storage/hit_cell/MouseExited(location, control, params)
+	. = ..()
+	owner_interface?.queue_clear(usr)
+
+/atom/movable/screen/storage/hit_cell/Click(location, control, params)
+	var/list/modifiers = params2list(params)
+	if(LAZYACCESS(modifiers, RIGHT_CLICK))
+		var/obj/item/flipper = usr.get_active_held_item()
+		if(!flipper || (!usr.Adjacent(flipper) && !usr.DirectAccess(flipper)) || !isliving(usr))
+			return
+		var/old_width = flipper.grid_width
+		flipper.grid_width = flipper.grid_height
+		flipper.grid_height = old_width
+		owner_interface?.update_hover(usr, coordinates)
+		return
+
+	// We sit above the stored items, so forward the click to whatever occupies this square
+	var/datum/storage/storage_master = master_ref?.resolve()
+	var/obj/item/occupant = storage_master?.grid_item_at(coordinates)
+	if(occupant)
+		return occupant.Click(location, control, params)
+	return ..()
 
 /atom/movable/screen/storage/corner
 	icon_state = "storage_corner_topleft"
@@ -716,6 +765,20 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 
 /atom/movable/screen/storage/rowjoin/right
 	icon_state = "storage_rowjoin_right"
+
+/atom/movable/screen/storage_hover
+	icon = 'icons/hud/storage.dmi'
+	icon_state = "white"
+	plane = ABOVE_HUD_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	alpha = 96
+	var/list/users = list()
+
+/atom/movable/screen/storage_hover/Destroy()
+	. = ..()
+	for(var/client/client in users)
+		client.screen -= src
+		users -= client
 
 /atom/movable/screen/throw_catch
 	name = "throw/catch"
