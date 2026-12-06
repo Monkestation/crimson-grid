@@ -722,10 +722,24 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 /atom/movable/screen/storage/hit_cell/MouseEntered(location, control, params)
 	. = ..()
 	owner_interface?.update_hover(usr, coordinates)
+	var/datum/storage/storage_master = master_ref?.resolve()
+	var/obj/item/occupant = storage_master?.grid_item_at(coordinates)
+	if(occupant)
+		name = occupant.name
+	else
+		name = ""
 
 /atom/movable/screen/storage/hit_cell/MouseExited(location, control, params)
 	. = ..()
 	owner_interface?.queue_clear(usr)
+
+/atom/movable/screen/storage/hit_cell/add_context(atom/source, list/context, obj/item/held_item, mob/user)
+	. = ..()
+	var/datum/storage/storage_master = master_ref?.resolve()
+	var/obj/item/occupant = storage_master?.grid_item_at(coordinates)
+	if(occupant)
+		return occupant.add_context(source, context, held_item, user)
+
 
 /atom/movable/screen/storage/hit_cell/Click(location, control, params)
 	var/list/modifiers = params2list(params)

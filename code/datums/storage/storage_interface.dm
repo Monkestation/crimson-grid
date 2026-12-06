@@ -300,7 +300,7 @@
 		thing.underlays = list(bound_underlay)
 
 		thing.screen_loc = parent_storage.grid_coordinates_to_screen_loc(anchor, thing)
-		SET_PLANE(thing, ABOVE_HUD_PLANE, our_turf)
+		SET_PLANE(thing, SPLASHSCREEN_PLANE, our_turf)
 
 		if(parent_storage.numerical_stacking)
 			thing.maptext = "" // grid mode doesn't stack visually; each item occupies its own footprint
