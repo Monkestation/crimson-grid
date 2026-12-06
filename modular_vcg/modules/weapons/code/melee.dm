@@ -96,6 +96,7 @@
 	lefthand_file = 'modular_vcg/modules/weapons/icons/melee_lefthand.dmi'
 	righthand_file = 'modular_vcg/modules/weapons/icons/melee_righthand.dmi'
 	worn_icon = 'modular_vcg/modules/weapons/icons/worn_melee.dmi'
+	worn_icon_state = "sledgehammer0"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
 	force = 1.5 LETHAL_TTRPG_DAMAGE
 	force_wielded = 2.5 LETHAL_TTRPG_DAMAGE
@@ -118,14 +119,9 @@
 
 /obj/item/flashlight/flare/torch/attack_self(mob/user)
 	. = ..()
-	if(!light_on)
-		return
-	var/mob/living/lighter = user
-	lighter.trigger_rotschreck(src, 5)
-	for(var/mob/living/carbon/human/hearer in get_hearers_in_view(3, src))
-		if(hearer == user)
-			continue
-		hearer.trigger_rotschreck(src, 3)
+	if(light_on && isliving(user))
+		var/mob/living/lighter = user
+		lighter.trigger_rotschreck(src, 5)
 
 /obj/item/flashlight/flare/torch/afterattack(atom/target, mob/user, click_parameters)
 	. = ..()
