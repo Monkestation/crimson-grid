@@ -13,6 +13,9 @@
 		new /datum/data/vending_product("canvas (45x27)", /obj/item/canvas/fortyfive_twentyseven, 45),
 		new /datum/data/vending_product("paper bin", /obj/item/paper_bin, 20),
 		new /datum/data/vending_product("paint palette", /obj/item/paint_palette, 20),
+// CRIMSON GRID EDIT START
+		new /datum/data/vending_product("hand labeler", /obj/item/hand_labeler, 20),
+// CRIMSON GRID EDIT END
 		new /datum/data/vending_product("Bible", /obj/item/book/bible, 20),
 		new /datum/data/vending_product("Quran", /obj/item/vampirebook/quran, 20),
 		new /datum/data/vending_product("spray paint", /obj/item/toy/crayon/spraycan, 25),
