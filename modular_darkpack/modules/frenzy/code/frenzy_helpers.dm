@@ -1,9 +1,9 @@
-/mob/living/proc/get_blood_frenzy_targets(range = DEFAULT_SIGHT_DISTANCE)
+/mob/living/proc/get_blood_frenzy_targets(list/seen)
 	var/list/blood = list()
 
-	for(var/obj/effect/decal/cleanable/blood/blood_spot in view(range, src))
+	for(var/obj/effect/decal/cleanable/blood/blood_spot in seen)
 		blood += blood_spot
-	for(var/mob/living/carbon/human/possible_blood_bag in view(range, src))
+	for(var/mob/living/carbon/human/possible_blood_bag in seen)
 		if(possible_blood_bag.is_bloodied())
 			blood += possible_blood_bag
 
@@ -37,13 +37,13 @@
 	return victims
 
 
-/mob/living/proc/get_fire_frenzy_targets(range = DEFAULT_SIGHT_DISTANCE)
+/mob/living/proc/get_fire_frenzy_targets(list/seen)
 	var/list/fire = list()
 
-	for(var/obj/effect/abstract/turf_fire/flames in view(range, src))
+	for(var/obj/effect/abstract/turf_fire/flames in seen)
 		fire += flames
 
-	for(var/mob/living/carbon/human/guy in view(range, src))
+	for(var/mob/living/carbon/human/guy in seen)
 		if(guy.on_fire)
 			fire += guy
 

@@ -178,6 +178,10 @@
 /mob/living/carbon/human/npc/death(gibbed)
 	. = ..()
 
+	// the pool respawns a replacement right away, so bodies left lying around just pile up all round
+	if(stat == DEAD)
+		addtimer(CALLBACK(src, PROC_REF(try_cleanup_corpse)), 20 MINUTES, TIMER_UNIQUE)
+
 	if (!LAZYLEN(drop_on_death_list))
 		return
 
@@ -185,6 +189,14 @@
 		LAZYREMOVE(drop_on_death_list, dropping_item)
 		REMOVE_TRAIT(dropping_item, TRAIT_NODROP, NPC_ITEM_TRAIT)
 		dropItemToGround(dropping_item, TRUE)
+
+/mob/living/carbon/human/npc/proc/try_cleanup_corpse()
+	if(stat != DEAD || mind || key || client)
+		return
+	if(!isturf(loc) || pulledby || buckled || length(get_hearers_in_range(ceil(maxviewdist(world.view) / 2), src, RECURSIVE_CONTENTS_CLIENT_MOBS)))
+		addtimer(CALLBACK(src, PROC_REF(try_cleanup_corpse)), 2 MINUTES)
+		return
+	qdel(src)
 
 //============================================================
 
