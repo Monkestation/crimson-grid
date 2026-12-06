@@ -88,12 +88,24 @@
 	custom_price = 2250  // credit to Infared Baron for the sprite
 
 /obj/item/sledgehammer/vamp
-	name = "westfield mall sledgehammer"
-	desc = {"A large two handed tool used for demolition.
-	This tool seems to be sold and promoted by the salesman at Westfield Mall
-	that also sells scooters.
-	"}
+	name = "sledgehammer"
+	desc = "A large two handed tool with a huge hammer head on top used for demolition."
+	icon = 'modular_vcg/modules/weapons/icons/weapons.dmi'
+	icon_state = "sledgehammer0"
+	base_icon_state = "sledgehammer"
+	lefthand_file = 'modular_vcg/modules/weapons/icons/melee_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/melee_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/worn_melee.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
+	force = 1.5 LETHAL_TTRPG_DAMAGE
+	force_wielded = 2.5 LETHAL_TTRPG_DAMAGE
+	attack_difficulty = 7
 
+/obj/item/sledgehammer/vamp/add_deep_lore()
+	AddElement(/datum/element/examine_lore, \
+		lore = "This tool seems to be sold and promoted by the salesman at Westfield Mall \
+		that also sells scooters." \
+	)
 /datum/crafting_recipe/torch
 	name = "Torch"
 	time = 50
@@ -106,9 +118,14 @@
 
 /obj/item/flashlight/flare/torch/attack_self(mob/user)
 	. = ..()
-	if(light_on && isliving(user))
-		var/mob/living/lighter = user
-		lighter.trigger_rotschreck(src, 5)
+	if(!light_on)
+		return
+	var/mob/living/lighter = user
+	lighter.trigger_rotschreck(src, 5)
+	for(var/mob/living/carbon/human/hearer in get_hearers_in_view(3, src))
+		if(hearer == user)
+			continue
+		hearer.trigger_rotschreck(src, 3)
 
 /obj/item/flashlight/flare/torch/afterattack(atom/target, mob/user, click_parameters)
 	. = ..()
