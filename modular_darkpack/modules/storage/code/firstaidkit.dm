@@ -10,8 +10,6 @@
 	lefthand_file = 'modular_darkpack/modules/storage/icons/firstaidkit_lefthand.dmi'
 	righthand_file = 'modular_darkpack/modules/storage/icons/firstaidkit_righthand.dmi'
 	w_class = WEIGHT_CLASS_NORMAL
-	grid_width = 2 GRID_BOXES
-	grid_height = 2 GRID_BOXES
 	storage_type = /datum/storage/grid/firstaid
 
 /obj/item/storage/medkit/darkpack/standard
@@ -143,8 +141,6 @@
 	icon_state = "firstaid_ifak"
 	inhand_icon_state = "firstaid_ifak"
 	custom_price = 20
-	grid_width = 1 GRID_BOXES
-	grid_height = 2 GRID_BOXES
 	storage_type = /datum/storage/grid/firstaid/ifak
 
 /obj/item/storage/medkit/darkpack/ifak/PopulateContents()

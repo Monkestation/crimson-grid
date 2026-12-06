@@ -61,3 +61,19 @@
 /obj/item/sim_card
 	grid_width = 1 GRID_BOXES
 	grid_height = 1 GRID_BOXES
+
+/obj/item/storage/medkit/darkpack
+	grid_width = 2 GRID_BOXES
+	grid_height = 2 GRID_BOXES
+
+/obj/item/storage/medkit/darkpack/ifak
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
+
+/obj/item/darkpack/drill
+	grid_width = 10 GRID_BOXES
+	grid_height = 10 GRID_BOXES
+
+/obj/item/storage/fancy/hardcase
+	grid_width = 3 GRID_BOXES
+	grid_height = 2 GRID_BOXES
