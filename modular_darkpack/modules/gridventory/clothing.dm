@@ -21,3 +21,15 @@
 /obj/item/clothing/gloves
 	grid_width = 1 GRID_BOXES
 	grid_height = 1 GRID_BOXES
+
+/obj/item/clothing/shoes
+	grid_width = 2 GRID_BOXES
+	grid_height = 1 GRID_BOXES
+
+/obj/item/clothing/mask
+	grid_height = 2 GRID_BOXES
+	grid_width = 1 GRID_BOXES
+
+/obj/item/clothing/ears
+	grid_height = 1 GRID_BOXES
+	grid_width = 1 GRID_BOXES
