@@ -8,11 +8,13 @@
 /turf/open/floor/plating/concrete/Initialize(mapload)
 	. = ..()
 	icon_state = "concrete[rand(1, 4)]"
+	base_icon_state = icon_state
 
 /turf/open/floor/plating/asphalt
 	name = "asphalt"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "asphalt1"
+	base_icon_state = "asphalt1"
 	footstep = FOOTSTEP_ASPHALT
 	barefootstep = FOOTSTEP_ASPHALT
 
@@ -28,6 +30,7 @@
 			heavyfootstep = FOOTSTEP_SNOW
 	if(prob(50))
 		icon_state = "asphalt[rand(1, 3)]"
+		base_icon_state = icon_state
 	if(prob(25))
 		new /obj/effect/turf_decal/asphalt(src)
 
@@ -35,6 +38,7 @@
 	name = "sidewalk"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "sidewalk_alt"
+	base_icon_state = "sidewalk_alt"
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
 
@@ -61,6 +65,7 @@
 /turf/open/floor/plating/sidewalk/Initialize(mapload)
 	. = ..()
 	icon_state = "[base_icon_state][rand(1, number_of_variations)]"
+	base_icon_state = icon_state
 	var/area/my_area = loc
 	if(my_area.outdoors)
 		if(check_holidays(FESTIVE_SEASON))
@@ -95,6 +100,7 @@
 	name = "roof"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "roof"
+	base_icon_state = "roof"
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
 
@@ -122,6 +128,7 @@
 	name = "granite"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "granite"
+	base_icon_state = "granite"
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
 
@@ -132,6 +139,7 @@
 	name = "rough floor"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "rough"
+	base_icon_state = "rough"
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
 
@@ -141,29 +149,30 @@
 /turf/open/floor/plating/rough/cave/Initialize(mapload)
 	. = ..()
 	icon_state = "cave[rand(1, 7)]"
+	base_icon_state = icon_state
 
 /turf/open/floor/plating/stone
 	name = "rough floor"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
-	icon_state = "stone"
+	icon_state = "stone1"
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
-
-/turf/open/floor/plating/stone
-	icon_state = "stone1"
 
 /turf/open/floor/plating/stone/Initialize(mapload)
 	. = ..()
 	icon_state = "stone[rand(1, 7)]"
+	base_icon_state = icon_state
 
 /turf/open/floor/plating/grate
 	name = "grate"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "lattice_new"
+	base_icon_state = "lattice_new"
 	footstep = FOOTSTEP_CATWALK
 
 /turf/open/floor/plating/grate/dirty
 	icon_state = "lattice_new_dirt"
+	base_icon_state = "lattice_new_dirt"
 
 /turf/open/misc/grass/random
 	WHEN_MAP(icon = 'modular_darkpack/modules/walls/icons/floors.dmi')
@@ -201,6 +210,7 @@
 /turf/open/misc/dirt/rails
 	name = "rails"
 	icon_state = "dirt_rails"
+	base_icon_state = "dirt_rails"
 
 /turf/open/misc/dirt/rails/Initialize(mapload)
 	. = ..()
@@ -217,6 +227,7 @@
 	name = "sand"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "sand1"
+	base_icon_state = "sand1"
 	footstep = FOOTSTEP_SAND
 	barefootstep = FOOTSTEP_SAND
 	baseturfs = /turf/open/misc/beach/vamp
@@ -239,3 +250,4 @@
 	desc = "Floors, floors, floors..."
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "black"
+	base_icon_state = "black"
