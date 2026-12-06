@@ -65,7 +65,7 @@
 /obj/effect/client_image_holder/baali_demon/proc/on_contact(mob/living/victim)
 	victim.visible_message(span_warning("[victim] falls on their knees"), span_warning("[src.name] grasps your head with its hands"))
 	// CRIMSON GRID ADD: DARK THAUMATURGY
-	victim.Immobilize(3 SECONDS)
+	victim.Immobilize(4 SECONDS) // CRIMSON GRID ADD: RE-BAAL-ANCE
 	if(victim.body_position == STANDING_UP)
 		victim.toggle_resting()
 	// CRIMSON GRID ADD END: DARK THAUMATURGY
@@ -76,7 +76,7 @@
 /obj/effect/client_image_holder/baali_demon/spectre/on_contact(mob/living/victim)
 	victim.visible_message(span_warning("[victim] collapses onto the ground"), span_warning("[src.name] touches you with an outstretched hand"))
 	// CRIMSON GRID ADD: DARK THAUMATURGY
-	victim.Immobilize(3 SECONDS)
+	victim.Immobilize(4 SECONDS) // CRIMSON GRID ADD: RE-BAAL-ANCE
 	if(victim.body_position == STANDING_UP)
 		victim.toggle_resting()
 	// CRIMSON GRID ADD END: DARK THAUMATURGY
@@ -86,7 +86,7 @@
 /obj/effect/client_image_holder/baali_demon/wyrm/on_contact(mob/living/victim)
 	victim.visible_message(span_warning("[victim] whines in animalistic fear"), span_cult("THE WYRM HAS NOTICED ME"))
 	// CRIMSON GRID ADD: DARK THAUMATURGY
-	victim.Immobilize(3 SECONDS)
+	victim.Immobilize(4 SECONDS) // CRIMSON GRID ADD: RE-BAAL-ANCE
 	if(victim.body_position == STANDING_UP)
 		victim.toggle_resting()
 	// CRIMSON GRID ADD END: DARK THAUMATURGY
@@ -96,7 +96,7 @@
 /obj/effect/client_image_holder/baali_demon/banu/on_contact(mob/living/victim)
 	victim.visible_message(span_warning("[victim] grasps their chest, feeling for a hole"), span_cult("THE [src.name] PLUCKS OUT YOUR HEART"))
 	// CRIMSON GRID ADD: DARK THAUMATURGY
-	victim.Immobilize(3 SECONDS)
+	victim.Immobilize(4 SECONDS) // CRIMSON GRID ADD: RE-BAAL-ANCE
 	if(victim.body_position == STANDING_UP)
 		victim.toggle_resting()
 	// CRIMSON GRID ADD END: DARK THAUMATURGY
@@ -109,7 +109,7 @@
 	victim.visible_message(span_warning("[victim] collapses onto the ground, convulsing"), span_cult("THE [src.name] TAKES YOUR VITAE"))
 	victim.playsound_local(src, 'modular_darkpack/modules/powers/sounds/daimonion_laughs/malklaugh.ogg', 50, FALSE)
 	// CRIMSON GRID ADD: DARK THAUMATURGY
-	victim.Immobilize(3 SECONDS)
+	victim.Immobilize(4 SECONDS) // CRIMSON GRID ADD: RE-BAAL-ANCE
 	if(victim.body_position == STANDING_UP)
 		victim.toggle_resting()
 	// CRIMSON GRID ADD END: DARK THAUMATURGY
