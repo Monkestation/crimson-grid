@@ -13,7 +13,6 @@
 	masquerade_violating = TRUE
 	obj_flags = NONE
 	st_attack_attribute = STAT_BRAWL
-	armour_penetration = 30 // CRIMSON EDIT ADDITION
 
 /obj/item/gangrel_claws/Initialize(mapload)
 	. = ..()
