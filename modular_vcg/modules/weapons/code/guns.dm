@@ -131,7 +131,7 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c12g
 	caliber = CALIBER_12G
 	//multiload = FALSE
-	max_ammo = 5
+	max_ammo = 6
 	masquerade_violating = FALSE
 
 /obj/item/ammo_box/magazine/internal/spas12/stedos
@@ -196,7 +196,7 @@
 	icon_state = new_icon_state
 	inhand_icon_state = new_icon_state
 	worn_icon_state = new_icon_state
-	
+
 /obj/item/gun/ballistic/shotgun/spas12/folding_stock/click_alt(mob/user)
 	if(!user?.is_holding(src))
 		return CLICK_ACTION_BLOCKING
