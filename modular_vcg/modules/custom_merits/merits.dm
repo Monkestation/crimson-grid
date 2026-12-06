@@ -29,6 +29,34 @@
 	var/obj/item/organ/cyberimp/arm/toolkit/tzimisce/arm_blade = new()
 	arm_blade.Insert(human_holder)
 
+/datum/quirk/darkpack/persistent_scars
+	name = "Persistent Scars"
+	desc = "You have scars that seem to persist for a longer time. "
+	value = 0
+	icon = FA_ICON_HAND_DOTS
+	allowed_splats = list(SPLAT_KINDRED)
+
+/datum/quirk/darkpack/wyrmtainted
+	name = "Wyrm Tainted"
+	desc = "Due to some supernatural accident, an unfortunate quirk of heredity, or whatever reason, you have the stink of the Wyrm, a God of destruction in the eyes of most shapeshifters. Some shapeshifters are able to notice your stink and may seek to KILL you for your association with the Wyrm."
+	value = -1
+	mob_trait = TRAIT_WYRMTAINTED
+	gain_text = span_notice("You feel tainted.")
+	lose_text = span_notice("You don't feel tainted anymore.")
+	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL, SPLAT_KINFOLK)
+	icon = FA_ICON_WORM
+	failure_message = "You don't feel tainted anymore."
+
+/datum/quirk/darkpack/abyss_technology_interference
+	name = "Abyss Technology Interference"
+	desc = "Your connection to the abyss is especially strong, it manifests itself by making your speech over electrical devices garbled and distorted heavily regardless of your occult and technology stats."
+	ttrpg_sources = list(/datum/source_book/homebrew = WE_MADE_IT_UP)
+	value = -2
+	mob_trait = TRAIT_GARBLED_SPEECH
+	allowed_splats = list(SPLAT_KINDRED)
+	included_clans = list(VAMPIRE_CLAN_LASOMBRA)
+	icon = FA_ICON_BOLT_LIGHTNING
+
 /datum/quirk/darkpack/item_quirk/gun_license
 	name = "Concealed Carry Permit"
 	desc = "You have a permit to carry small concealed firearms."
