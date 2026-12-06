@@ -211,7 +211,7 @@
 	if(.)
 		return
 	var/mob/living/living_target = target
-	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure, success_count)
+	living_target.apply_status_effect(/datum/status_effect/mastery_of_mortal_shell/seizure, success_count, owner)
 
 /datum/status_effect/mastery_of_mortal_shell/seizure
 	id = "seizure"
@@ -221,6 +221,12 @@
 	COOLDOWN_DECLARE(emote_cooldown)
 	/// damage we do per turn
 	var/damage_per_turn = 1 TTRPG_DAMAGE
+	/// Ref of the caster
+	var/mob/living/caster
+
+/datum/status_effect/mastery_of_mortal_shell/seizure/on_creation(mob/living/new_owner, success_count, caster)
+	src.caster = caster
+	return ..()
 
 /datum/status_effect/mastery_of_mortal_shell/seizure/on_apply()
 	. = ..()
@@ -251,7 +257,7 @@
 	// one bashing damage every turn
 	if(COOLDOWN_FINISHED(src, damage_cooldown))
 		to_chat(owner, span_danger("Your body convulses and twists itself!"))
-		owner.apply_damage(damage_per_turn, BRUTE)
+		owner.apply_damage(damage_per_turn + caster.thaum_damage_plus, BRUTE)
 		COOLDOWN_START(src, damage_cooldown, 1 TURNS)
 
 /datum/status_effect/mastery_of_mortal_shell/seizure/on_remove()
@@ -263,6 +269,10 @@
 
 	if((STAT_STRENGTH in roll_datum.applicable_stats) || (STAT_DEXTERITY in roll_datum.applicable_stats) || (STAT_STAMINA in roll_datum.applicable_stats))
 		*difficulty += 2
+
+/datum/status_effect/mastery_of_mortal_shell/seizure/on_remove()
+	. = ..()
+	caster = null
 
 // LEVEL 4
 /datum/discipline_power/thaumaturgy/path/mastery_of_mortal_shell/four
@@ -302,12 +312,6 @@
 		ORGAN_SLOT_LUNGS,
 		ORGAN_SLOT_STOMACH,
 	)
-	/// Ref of the caster
-	var/mob/living/caster
-
-/datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_creation(mob/living/new_owner, success_count, caster)
-	src.caster = caster
-	return ..()
 
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/tick(seconds_between_ticks)
 	if(!can_see(caster, owner, 8) || caster.is_blind())
@@ -316,10 +320,6 @@
 		return
 	owner.adjust_organ_loss(pick(organs_to_kill), rand(15, 35) * seconds_between_ticks)
 	return ..()
-
-/datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_remove()
-	. = ..()
-	caster = null
 
 // Penalty applies to all actions
 /datum/status_effect/mastery_of_mortal_shell/seizure/body_failure/on_dice_rolled(mob/living/roller, datum/storyteller_roll/roll_datum, atom/target, atom/using_item, bonus, difficulty)
