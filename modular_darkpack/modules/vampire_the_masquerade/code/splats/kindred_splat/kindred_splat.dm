@@ -3,6 +3,7 @@
 	desc = "Undead predators that have been feeding on humanity since stone was first turned into tools. \
 			They use the powers of their stolen blood to control human societies."
 	id = SPLAT_KINDRED
+	
 	splat_traits = list(
 		TRAIT_LIMBATTACHMENT,
 		TRAIT_NOHUNGER,
