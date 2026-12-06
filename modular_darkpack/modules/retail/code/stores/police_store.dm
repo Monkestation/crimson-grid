@@ -50,6 +50,8 @@
 		new /datum/data/vending_product("auto sniper", /obj/item/gun/ballistic/automatic/darkpack/autosniper, 200),
 		new /datum/data/vending_product("PSG1 7.62 magazine", /obj/item/ammo_box/magazine/vamp762x51PSG1, 20),
 		new /datum/data/vending_product("sniper rifle", /obj/item/gun/ballistic/automatic/darkpack/sniper, 200),
+		new /datum/data/vending_product("Governator 12 Folding", /obj/item/gun/ballistic/shotgun/spas12/folding_stock, 200),//CRIMSON GRID EDIT ADDS SPAS 12s
+		new /datum/data/vending_product("Governator 12 Short", /obj/item/gun/ballistic/shotgun/spas12, 200),//CRIMSON GRID EDIT ADDS SPAS 12s
 
 		//Ammo
 		new /datum/data/vending_product(".50 cal ammo box", /obj/item/ammo_box/darkpack/c50, 80),
