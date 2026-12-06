@@ -46,6 +46,6 @@
 		new /datum/data/vending_product("12 gauge HP slugs", /obj/item/ammo_box/darkpack/c12g/hp, 800),
 		new /datum/data/vending_product("12 gauge AP slugs", /obj/item/ammo_box/darkpack/c12g/ap, 800),
 		new /datum/data/vending_product("12 gauge slugs", /obj/item/ammo_box/darkpack/c12g, 400),
-		new /datum/data/vending_product("Firing Pin", /obj/item/firing_pin, 1000)
+		new /datum/data/vending_product("Firing Pin", /obj/item/firing_pin, 100)
 		// CRIMSON GRID ADDITION END - Armory Ammunition Additions
 	)
