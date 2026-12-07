@@ -75,7 +75,7 @@
 	. = ..()
 	if(target.st_get_stat(STAT_CHARISMA) <= 2)
 		to_chat(owner, span_notice("They are not social or influencing."))
-	if(target.st_get_stat(STAT_PERMANENT_WILLPOWER) <= 2)
+	if(target.st_get_stat(STAT_PERMANENT_WILLPOWER) <= 4) //CRIMSON GRID EDIT: RE-BAAL-ANCE
 		to_chat(owner, span_notice("They lack appropiate willpower."))
 	if(target.st_get_stat(STAT_STRENGTH) <= 2)
 		to_chat(owner, span_notice("Their body is weak and feeble."))
@@ -226,7 +226,7 @@
 			if(target.body_position == STANDING_UP)
 				target.toggle_resting()
 		if(4)
-			target.Unconscious(4 SECONDS) // CRIMSON GRID EDIT: RE-BAAL-ANCE
+			target.Immobilize(4 SECONDS) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 			if(target.body_position == STANDING_UP)
 				target.toggle_resting()
 		if(5 to INFINITY)
@@ -351,8 +351,8 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
 	target_type = TARGET_LIVING
 	range = 7
-	cooldown_length = 15 SECONDS // CRIMSON GRID EDIT: RE-BAAL-ANCE
-	violates_masquerade = TRUE
+	cooldown_length = 30 SECONDS // CRIMSON GRID EDIT: RE-BAAL-ANCE
+	violates_masquerade = FALSE // CRIMSON GRID EDIT: RE-BAAL-ANCE
 	vitae_cost = 0
 	var/datum/storyteller_roll/condemnation/condemnation_roll
 	var/list/available_curses
@@ -386,17 +386,18 @@
 	if(!condemnation_roll)
 		condemnation_roll = new()
 
-	condemnation_roll.difficulty = target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
+	condemnation_roll.difficulty = target.st_get_stat(STAT_TEMPORARY_WILLPOWER) -2
 	var/roll = condemnation_roll.st_roll(owner, target)
 	if(roll != ROLL_SUCCESS)
 		to_chat(owner, span_warning("You fail to pierce their mind and the target remains free of your curse."))
 		//not sure if target should get a to_chat?
 		return
 
-	if(owner.bloodpool <= 0) // CRIMSON GRID ADD: RE-BAAL-ANCE
-		to_chat(owner, span_warning("You lack any blood to curse someone."))
+	if(owner.bloodpool < (chosen_curse_datum.bloodcost)) // CRIMSON GRID ADD: RE-BAAL-ANCE
+		to_chat(owner, span_warning("You lack the blood to curse someone."))
 		return
 
 	target.apply_status_effect(chosen_curse_datum)
+	owner.say("#Malediceris.")
 	owner.bloodpool -= chosen_curse_datum.bloodcost
 	owner.bloodpool = clamp(owner.bloodpool, 0, owner.maxbloodpool)
