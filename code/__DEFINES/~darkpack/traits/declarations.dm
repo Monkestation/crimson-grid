@@ -39,6 +39,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_STAKE_RESISTANT "stake_resistant"
 #define TRAIT_STAKE_IMMUNE "stake_immune"
 #define TRAIT_STAKED "staked"
+#define TRAIT_DECOMPOSED "decomposed"
 #define TRAIT_LAZY "lazy"
 #define TRAIT_HOMOSEXUAL "homosexual"
 #define TRAIT_HUNTED "hunted"
@@ -211,6 +212,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_PIERCED_VEIL "pierced_veil"
 #define TRAIT_PREY_EXCLUSION "prey_exclusion"
 #define TRAIT_PROMETHEAN_CLAY "promethean_clay"
+#define TRAIT_RITE_OF_TALISMAN_DEDICATION "rite_of_talisman_dedication"
 #define TRAIT_SANGUINE_INCONGRUITY "sanguine_incongruity"
 #define TRAIT_STILLNESS_OF_DEATH "stillness_of_death"
 #define TRAIT_THE_LARGEST_MAW "the_largest_maw"
@@ -221,6 +223,12 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_VAMPIRE_TERRITORIAL "territorial"
 #define TRAIT_VICTIM_OF_THE_MASQUERADE "victim_of_the_masquerade"
 #define TRAIT_WEAK_WILLED "weak_willed"
+#define TRAIT_PRIMAL_PERCEPTION "primal_perception"
+#define TRAIT_UNSCENTED "unscented"
+#define TRAIT_RECOGNIZE_WEREWOLVES "recognize_werewolves"
+#define TRAIT_OUTSIDER "outsider"
+#define TRAIT_VEILED "veiled"
+#define TRAIT_GOOD_OLD_BOY_OR_GIRL "good_old_boy_or_girl"
 
 // Below are traits given by items/clothing being equiped or worn
 #define TRAIT_BRASSKNUCKLES "brassknuckles"
