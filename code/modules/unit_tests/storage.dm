@@ -20,8 +20,10 @@
 	small_thing.update_weight_class(WEIGHT_CLASS_NORMAL)
 	TEST_ASSERT_EQUAL(small_thing.loc, storage_item, "A small item changed into normal size should not have ejected from the backpack")
 
-	small_thing.update_weight_class(WEIGHT_CLASS_BULKY)
-	TEST_ASSERT_NOTEQUAL(small_thing.loc, storage_item, "A small item changed back into bulky size should have ejected from the backpack")
+	//CRIMSON GRID EDIT - STORAGE (NO LONGER TRUE)
+	//small_thing.update_weight_class(WEIGHT_CLASS_BULKY)
+	//TEST_ASSERT_NOTEQUAL(small_thing.loc, storage_item, "A small item changed back into bulky size should have ejected from the backpack")
+	//CRIMSON GRID EDIT - STORAGE (NO LONGER TRUE)
 
 /datum/unit_test/common_item_inserting
 
