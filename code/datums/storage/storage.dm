@@ -246,12 +246,13 @@
 		parent.update_appearance()
 
 /// Gives an item that bypassed attempt_insert (raw new(), forceMove, etc.) a grid slot.
+/// Rotates the item if it only fits in the other orientation.
 /datum/storage/proc/grid_register_unplaced(obj/item/thing)
 	if(!grid)
 		return
 	if(LAZYACCESS(first_coordinates_item, thing))
 		return // came in through attempt_insert, already placed
-	var/coords = find_first_open_grid_coordinates(thing)
+	var/coords = find_grid_spot_with_rotation(thing)
 	if(!coords)
 		// No room in the grid. It will exist in contents but be unrenderable.
 		stack_trace("[thing.type] was put in grid storage [parent.type] with no free grid space!")
@@ -422,6 +423,9 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 /**
  * Checks if an item is capable of being inserted into the storage.
  *
+ * For grid storage this is a dry run: the item is never left rotated by this proc.
+ * The rotation itself is committed in attempt_insert.
+ *
  * Arguments
  * * obj/item/to_insert - the item we're checking
  * * messages - if TRUE, will print out a message if the item is not valid
@@ -502,25 +506,14 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			return FALSE
 
 	if(grid)
-		var/coordinates = LAZYACCESS(modifiers, SCREEN_LOC)
-		if(coordinates)
-			coordinates = screen_loc_to_grid_coordinates(coordinates)
-		if(!coordinates || !validate_grid_coordinates(coordinates, to_insert.grid_width, to_insert.grid_height, to_insert))
-			// fall back: scan for first open cell
-			var/found = FALSE
-			for(var/cy in 0 to screen_max_rows - 1)
-				for(var/cx in 0 to screen_max_columns - 1)
-					var/candidate = "[cx],[cy]"
-					if(validate_grid_coordinates(candidate, to_insert.grid_width, to_insert.grid_height, to_insert))
-						coordinates = candidate
-						found = TRUE
-						break
-				if(found)
-					break
-			if(!found)
-				if(messages && user)
-					user.balloon_alert(user, "no room!")
-				return FALSE
+		// Dry run: tries the item as-is, then rotated, without leaving it rotated.
+		var/preferred = LAZYACCESS(modifiers, SCREEN_LOC)
+		if(preferred)
+			preferred = screen_loc_to_grid_coordinates(preferred)
+		if(!find_grid_spot_with_rotation(to_insert, preferred, commit = FALSE))
+			if(messages && user)
+				user.balloon_alert(user, "no room!")
+			return FALSE
 	return TRUE
 
 /// Returns a count of how many items held due to exception_hold we have
@@ -541,6 +534,9 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 /**
  * Attempts to insert an item into the storage
  *
+ * For grid storage, if the item doesn't fit in its current orientation it is rotated 90 degrees
+ * and tried again. The rotation is only committed once every other check has passed.
+ *
  * Arguments
  * * obj/item/to_insert - the item we're inserting
  * * mob/user - (optional) the user who is inserting the item.
@@ -551,20 +547,6 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 /datum/storage/proc/attempt_insert(obj/item/to_insert, mob/user, override = FALSE, force = STORAGE_NOT_LOCKED, messages = TRUE, list/modifiers)
 	SHOULD_NOT_SLEEP(TRUE)
 
-	var/grid_coords
-	if(grid)
-		var/coords = LAZYACCESS(modifiers, SCREEN_LOC)
-		coords = coords ? screen_loc_to_grid_coordinates(coords) : null
-		var/used_gridwidth = get_used_grid_size(to_insert, TRUE)
-		var/used_gridheight = get_used_grid_size(to_insert, FALSE)
-		if(!coords || !validate_grid_coordinates(coords, used_gridwidth, used_gridheight, to_insert))
-			coords = find_first_open_grid_coordinates(to_insert)
-		if(!coords)
-			if(messages && user)
-				user.balloon_alert(user, "no room!")
-			return FALSE
-		grid_coords = coords
-
 	if(!can_insert(to_insert, user, messages = messages, force = force, modifiers = modifiers))
 		return FALSE
 	if(SEND_SIGNAL(parent, COMSIG_ATOM_PRE_STORED_ITEM, to_insert, user, force, messages) & BLOCK_STORAGE_INSERT)
@@ -573,6 +555,13 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		return FALSE
 
 	if(grid)
+		var/preferred = LAZYACCESS(modifiers, SCREEN_LOC)
+		if(preferred)
+			preferred = screen_loc_to_grid_coordinates(preferred)
+		// can_insert already proved a spot exists in one orientation, so this commits the rotation if needed
+		var/grid_coords = find_grid_spot_with_rotation(to_insert, preferred, commit = TRUE)
+		if(!grid_coords)
+			return FALSE
 		grid_add_item(to_insert, grid_coords)
 
 	SEND_SIGNAL(parent, COMSIG_ATOM_STORED_ITEM, to_insert, user, force)
@@ -1399,6 +1388,40 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			if(validate_grid_coordinates(candidate, used_gridwidth, used_gridheight, thing))
 				return candidate
 	return null
+
+/// Swaps an item's grid footprint (same thing the right-click flipper does).
+/datum/storage/proc/rotate_grid_item(obj/item/thing)
+	var/old_width = thing.grid_width
+	thing.grid_width = thing.grid_height
+	thing.grid_height = old_width
+
+/// Finds a spot for the item in its CURRENT orientation. Prefers preferred_coords (e.g. the clicked cell).
+/datum/storage/proc/find_grid_spot(obj/item/thing, preferred_coords)
+	if(preferred_coords && validate_grid_coordinates(preferred_coords, get_used_grid_size(thing, TRUE), get_used_grid_size(thing, FALSE), thing))
+		return preferred_coords
+	return find_first_open_grid_coordinates(thing)
+
+/**
+ * Tries the item as-is, then rotated 90 degrees if that fails.
+ * Returns the coordinate string, or null if neither orientation fits.
+ *
+ * Arguments
+ * * obj/item/thing - the item we're placing
+ * * preferred_coords - (optional) coordinate string to try first, e.g. the clicked cell
+ * * commit - if TRUE the item is left rotated when only the rotated orientation fit.
+ *   If FALSE the item is always restored (use for pure checks).
+ */
+/datum/storage/proc/find_grid_spot_with_rotation(obj/item/thing, preferred_coords, commit = TRUE)
+	var/coords = find_grid_spot(thing, preferred_coords)
+	if(coords)
+		return coords
+	if(thing.grid_width == thing.grid_height)
+		return null // square, rotating changes nothing
+	rotate_grid_item(thing)
+	coords = find_grid_spot(thing, preferred_coords)
+	if(!coords || !commit)
+		rotate_grid_item(thing) // put it back
+	return coords
 
 /datum/storage/proc/grid_add_item(obj/item/storing, coordinates)
 	var/coordinate_x = text2num(copytext(coordinates, 1, findtext(coordinates, ",")))
