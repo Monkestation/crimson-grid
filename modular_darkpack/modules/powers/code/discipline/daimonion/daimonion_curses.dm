@@ -45,7 +45,7 @@
 
 /datum/status_effect/condemnation/physical_weakness
 	id = "physical_weakness"
-	name = "Baby Strength"
+	name = "weakened body"
 	genrequired = 12
 	bloodcost = 3
 
