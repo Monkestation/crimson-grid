@@ -86,9 +86,9 @@
 
 /datum/storage/grid/firstaid/New(atom/parent, max_slots, max_specific_storage, max_total_storage, rustle_sound, remove_rustle_sound, list/holdables = null)
 	. = ..()
-	if(!isnull(holdables))
-		set_holdable(holdables)
+	if(!isnull(list_of_everything_medkits_can_hold))
+		set_holdable(list_of_everything_medkits_can_hold)
 
 /datum/storage/grid/firstaid/ifak
 	screen_max_columns = 3
-	screen_max_rows = 3
+	screen_max_rows = 4

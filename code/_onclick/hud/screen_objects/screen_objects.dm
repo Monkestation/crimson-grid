@@ -743,7 +743,18 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 
 /atom/movable/screen/storage/hit_cell/Click(location, control, params)
 	var/list/modifiers = params2list(params)
+	if(LAZYACCESS(modifiers, MIDDLE_CLICK))
+		var/datum/storage/storage_master = master_ref?.resolve()
+		var/obj/item/occupant = storage_master?.grid_item_at(coordinates)
+		if(occupant)
+			occupant.Click(location, control, params)
+			return
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
+		var/datum/storage/storage_master = master_ref?.resolve()
+		var/obj/item/occupant = storage_master?.grid_item_at(coordinates)
+		if(occupant)
+			occupant.Click(location, control, params)
+			return
 		var/obj/item/flipper = usr.get_active_held_item()
 		if(!flipper || (!usr.Adjacent(flipper) && !usr.DirectAccess(flipper)) || !isliving(usr))
 			return
