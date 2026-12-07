@@ -143,7 +143,6 @@
 	slowdown = 0.5
 	w_class = WEIGHT_CLASS_BULKY
 	armor_type = /datum/armor/riot_suit
-	masquerade_violating = TRUE
 
 /datum/armor/riot_suit
 	melee = 75
