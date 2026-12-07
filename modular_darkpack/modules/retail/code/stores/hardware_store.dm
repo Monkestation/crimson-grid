@@ -68,6 +68,25 @@
 		new /datum/data/vending_product("spray paint", /obj/item/toy/crayon/spraycan, 25),
 		new /datum/data/vending_product("decal painter", /obj/item/airlock_painter/decal, 25),
 		new /datum/data/vending_product("lead pipe", /obj/item/lead_pipe, 50),
+// CRIMSON EDIT ADD START
+		new /datum/data/vending_product("thermometer", /obj/item/thermometer, 20),
+		new /datum/data/vending_product("gas analyzer", /obj/item/analyzer, 30),
+		new /datum/data/vending_product("glowstick", /obj/item/flashlight/glowstick, 10),
+		new /datum/data/vending_product("red glowstick", /obj/item/flashlight/glowstick/red, 10),
+		new /datum/data/vending_product("blue glowstick", /obj/item/flashlight/glowstick/blue, 10),
+		new /datum/data/vending_product("cyan glowstick", /obj/item/flashlight/glowstick/cyan, 10),
+		new /datum/data/vending_product("orange glowstick", /obj/item/flashlight/glowstick/orange, 10),
+		new /datum/data/vending_product("yellow glowstick", /obj/item/flashlight/glowstick/yellow, 10),
+		new /datum/data/vending_product("pink glowstick", /obj/item/flashlight/glowstick/pink, 10),
+		new /datum/data/vending_product("hand labeler", /obj/item/hand_labeler, 20),
+		new /datum/data/vending_product("jerrycan", /obj/item/reagent_containers/cup/jerrycan, 32),
+		new /datum/data/vending_product("oil can", /obj/item/reagent_containers/cup/jerrycan/oil, 185),
+//cells
+		new /datum/data/vending_product("AA Cell", /obj/item/stock_parts/power_store/cell/crap, 3),
+		new /datum/data/vending_product("power cell", /obj/item/stock_parts/power_store/cell, 10),
+		new /datum/data/vending_product("upgraded power cell", /obj/item/stock_parts/power_store/cell/upgraded, 30),
+		new /datum/data/vending_product("upgraded power cell+", /obj/item/stock_parts/power_store/cell, 45),
+// CRIMSON EDIT ADD END
 		new /datum/data/vending_product("lead cell", /obj/item/stock_parts/power_store/cell/lead, 50),
 		new /datum/data/vending_product("mirror", /obj/item/wallframe/mirror, 100)
 	)
