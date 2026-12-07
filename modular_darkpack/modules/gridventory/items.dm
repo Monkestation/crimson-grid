@@ -89,3 +89,7 @@
 /obj/item/storage/box/papersack
 	grid_width = 2 GRID_BOXES
 	grid_height = 3 GRID_BOXES
+
+/obj/item/instrument
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
