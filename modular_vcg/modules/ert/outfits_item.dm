@@ -28,6 +28,7 @@
 	name = "automatic pistol magazine (.45 ACP Silver)"
 	ammo_type = /obj/item/ammo_casing/vampire/c45acp/silver
 
+
 /datum/outfit/job/vampire/sad
 	name = "SAD Operative"
 	ears = /obj/item/radio/headset/darkpack/police
@@ -77,3 +78,25 @@
 		/obj/item/ammo_box/darkpack/c45acp/wp = 1,
 		/obj/item/ammo_box/darkpack/c45acp/silver = 1,
 		)
+
+/datum/outfit/job/vampire/generic_hunter
+	name = "Hunter"
+
+	id = /obj/item/card/hunter
+	head = /obj/item/clothing/head/vampire/cowboy
+	uniform = /obj/item/clothing/under/vampire/brujah
+	gloves = /obj/item/clothing/gloves/vampire/leather
+	suit = /obj/item/clothing/suit/vampire/trench/alt/armored
+	shoes = /obj/item/clothing/shoes/vampire/jackboots
+	glasses = /obj/item/clothing/glasses/vampire/sun
+	backpack_contents = list(/obj/item/vampire_stake=2, /obj/item/intel_report=1, /obj/item/vampirebook/bible=1, /obj/item/masquerade_contract=1, /obj/item/card/credit=1)
+
+/datum/outfit/job/vampire/generic_hunter/pre_equip(mob/living/carbon/human/H)
+	. = ..()
+	if(H.mind)
+		H.mind.set_holy_role(HOLY_ROLE_PRIEST)
+
+/datum/outfit/job/vampire/generic_hunter/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	H.grant_language(/datum/language/latin, source = "job")
+
