@@ -65,6 +65,7 @@
 /mob/living/basic/pet/cat/protean/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/swing_attack)
+	AddComponent(/datum/component/jumper)
 
 //Da floppa
 /mob/living/basic/pet/cat/protean/floppa
@@ -75,7 +76,7 @@
 	icon_dead = "floppa_dead"
 	base_icon_state = "floppa"
 	icon = 'modular_vcg/modules/npc/icons/floppa.dmi'
-
+	pixel_x = -8
 
 //Tlacique Exclusive forms
 
@@ -100,6 +101,7 @@
 	attack_vis_effect = ATTACK_EFFECT_CLAW
 	sharpness = TRUE
 	can_breed = FALSE
+	pixel_x = -16
 
 /mob/living/basic/pet/cat/protean/puma
 	name = "Puma"
@@ -122,10 +124,7 @@
 	attack_vis_effect = ATTACK_EFFECT_CLAW
 	sharpness = TRUE
 	can_breed = FALSE
-
-/mob/living/basic/pet/cat/protean/puma/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/jumper)
+	pixel_x = -16
 
 /datum/action/cooldown/spell/shapeshift/gangrel/beast_form
 	var/chosen_icon_state

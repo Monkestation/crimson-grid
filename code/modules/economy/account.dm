@@ -44,6 +44,15 @@
 	/// How many paychecks to skip when payday is called.
 	var/paydays_to_skip = 0
 
+	/// Modifier to private cargo orders made with this account. Does not apply to goodies.
+	var/private_order_cost_modifier = 1.0
+	/// Modifier to cargo orders for goodies made with this account. Does not stack with private order cost modifier.
+	var/goody_order_cost_modifier = 1.0
+	/// Modifier to black market orders made with this account.
+	var/black_market_cost_modifier = 1.0
+	/// Modifier to the amount of money lost per CRAB-17 drain.
+	var/crab_17_drain_rate_modifier = 1.0
+
 /datum/bank_account/New(newname, job, modifier = 1, player_account = TRUE)
 	account_holder = newname
 	account_job = job
@@ -52,6 +61,9 @@
 	setup_unique_account_id()
 	update_account_job_lists(job)
 	pay_token = uppertext("[copytext(newname, 1, 2)][copytext(newname, -1)]-[random_capital_letter()]-[rand(1111,9999)]")
+
+	if(player_account)
+		private_order_cost_modifier *= 1.1
 
 /datum/bank_account/Destroy()
 	if(add_to_accounts)
@@ -150,7 +162,7 @@
  * * amount - the quantity of credits that will be written off if the value is negative, or added if it is positive.
  * * reason - the reason for the appearance or loss of money
  */
-/datum/bank_account/proc/adjust_money(amount, reason)
+/datum/bank_account/proc/adjust_money(amount, reason, garnish_loans = TRUE)
 	if((amount < 0 && has_money(-amount)) || amount > 0)
 		var/debt_collected = 0
 		if(account_debt > 0 && amount > 0)
@@ -160,6 +172,8 @@
 			add_log_to_history(amount, reason)
 		if(debt_collected)
 			pay_debt(debt_collected, FALSE)
+		if(garnish_loans && amount > 0 && SSlending)
+			SSlending.garnish_account(src, amount - debt_collected)
 		return TRUE
 	return FALSE
 

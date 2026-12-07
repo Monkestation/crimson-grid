@@ -8,12 +8,17 @@
 ●●● Entrancement: Appearance + Empathy vs. Willpower
 ●●●● Summon: Charisma + Subterfuge (difficulty 7)
 ●●●●● Majesty: Courage vs. Charisma + Intimidation"}
+	id = DISCIPLINE_PRESENCE
 	icon_state = "presence"
 	power_type = /datum/discipline_power/presence
 
-/datum/discipline/presence/post_gain()
+/datum/discipline/presence/post_gain(post_gain_applied)
 	. = ..()
-	ADD_TRAIT(owner, TRAIT_CHARMER, /datum/discipline/presence)
+	ADD_TRAIT(owner, TRAIT_CHARMER, DISCIPLINE_TRAIT(src))
+
+/datum/discipline/presence/post_loss()
+	REMOVE_TRAIT(owner, TRAIT_CHARMER, DISCIPLINE_TRAIT(src))
+	return ..()
 
 /datum/discipline_power/presence
 	name = "Presence power name"
@@ -38,6 +43,11 @@
 	// Do we have traits to modify our difficulties?
 	if((!(owner.obscured_slots & HIDEFACE))&(HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE))) // Are we visibly disfigured?
 		theirpower += 2 // Increase the difficulty by two.
+
+	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR)
+		theirpower -= 2
+	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
 
 	if(HAS_TRAIT(owner, TRAIT_ENCHANTING_VOICE))
 		theirpower -= 2

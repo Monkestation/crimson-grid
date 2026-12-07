@@ -14,7 +14,7 @@
 	// Who owns this phone on initialization?
 	var/datum/weakref/owner_weakref
 	// There's a radio in my phone that calls me stud muffin.
-	var/obj/item/radio/phone_radio
+	var/obj/item/radio/vampire/phone_radio
 	// Cooldown for the phone call sound.
 	COOLDOWN_DECLARE(ringer_cooldown)
 	// Contacts the phone has saved.
@@ -62,7 +62,6 @@
 	var/list/conversations = list()
 	var/current_viewed_conversation = null
 	var/phone_background = ""
-	var/custom_background = null // ori's request to add a custom background URL
 	var/endpost_username = null //username for the endpost app
 
 /obj/item/smartphone/Initialize(mapload)
@@ -78,7 +77,6 @@
 	irc_channel = new()
 	wiki_book = new()
 	become_hearing_sensitive(ROUNDSTART_TRAIT)
-	RegisterSignal(src, COMSIG_MOVABLE_HEAR, PROC_REF(handle_hearing))
 	phone_background = "BG_[rand(1,18)]" // pick a random phone background when spawned
 
 /obj/item/smartphone/proc/update_initialized_contacts(mob/living/carbon/owner, client/owner_client)
@@ -110,6 +108,7 @@
 		publish_number(owner, name_pref, save = FALSE)
 
 /obj/item/smartphone/Destroy(force)
+	unpublish_number()
 	SEND_SIGNAL(src, COMSIG_ALL_MASQUERADE_REINFORCE)
 	GLOB.phones_list -= src
 	for(var/datum/contact_network/contact_network as anything in contact_networks)
@@ -117,12 +116,11 @@
 			if(our_contact.number == sim_card.phone_number)
 				contact_network.contacts -= our_contact
 
-	remove_shared_particles(/particles/phone_ringing, delete_on_empty = FALSE)
+	remove_shared_particles("phone_ringing", delete_on_empty = FALSE)
 
 	lose_hearing_sensitivity(ROUNDSTART_TRAIT)
 	UnregisterSignal(src, COMSIG_MOVABLE_HEAR)
 	if(sim_card)
-		sim_card.phone_weakref = null
 		QDEL_NULL(sim_card)
 	if(phone_radio)
 		QDEL_NULL(phone_radio.keyslot)
@@ -395,6 +393,7 @@
 				unpublish_number(user, contact, save = (make_persistent == "Remove persistently"))
 				return TRUE
 
+		// ori's request to add a custom background URL
 		if("custom_background")
 			// CRIMSON EDIT START
 			if(!user.client?.is_donator())
@@ -407,10 +406,13 @@
 				return
 			// CRIMSON EDIT END
 			to_chat(user, span_danger("Do NOT use images that can be considered offensive or obscene, or that contain references to something that happened after the year [CURRENT_STATION_YEAR]. Recommended image dimensions: 400x600 "))
-			custom_background = tgui_input_text(user, "Input background image URL", "Custom Background")
+			var/custom_background = tgui_input_text(user, "Input background image URL", "Custom Background")
 			if(!custom_background)
 				to_chat(user, span_danger("You must input a URL to set a custom background."))
 				return
+			if(!validate_allowed_image_url(user, custom_background))
+				return FALSE
+
 			phone_background = custom_background
 			log_phone("[key_name(user)] set a custom background image on [src]: [custom_background]")
 			return TRUE
@@ -516,7 +518,7 @@
 			ringer = !ringer
 			balloon_alert(user, "ringer [ringer ? "on" : "off"]!")
 			if(!ringer)
-				remove_shared_particles(/particles/phone_ringing, delete_on_empty = FALSE)
+				remove_shared_particles("phone_ringing", delete_on_empty = FALSE)
 			return TRUE
 
 		if("vibration")
@@ -631,10 +633,18 @@
 		owner.write_preference_midround(/datum/preference/text/phone_published_name, sim_name)
 
 /obj/item/smartphone/proc/unpublish_number(mob/user, contact, save = FALSE)
+	if(isnull(contact))
+		for(var/published_contact in SSphones.published_phone_numbers)
+			if(SSphones.published_phone_numbers[published_contact] == sim_card.phone_number)
+				contact = sim_card.published_name
+				break
+		if(isnull(contact))
+			return
 	SSphones.published_phone_numbers -= contact
 	sim_card.published = FALSE
 	sim_card.published_name = null
-	to_chat(user, span_notice("Your number is now unpublished."))
+	if(user)
+		to_chat(user, span_notice("Your number is now unpublished."))
 	var/mob/living/carbon/human/owner = owner_weakref?.resolve()
 	var/name_pref = owner.client?.prefs?.read_preference(/datum/preference/text/phone_published_name)
 	if(save && owner && name_pref)
@@ -673,7 +683,7 @@
 
 //stuff to do after a text is received
 /obj/item/smartphone/proc/after_text_received(contact_name, message_text)
-	// This should support having your notifiactions set to hidden to not show detials without opening the app.
+	// This should support having your notifications set to hidden to not show details without opening the app.
 	receive_notification("Message+", contact_name, message_text)
 
 /obj/item/smartphone/proc/format_conversation(contact_number)

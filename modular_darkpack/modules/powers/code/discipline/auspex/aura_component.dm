@@ -76,7 +76,7 @@
 		return
 
 	current_emotion_name = new_emotion
-	current_aura = GLOB.aura_list[new_emotion]
+	current_aura = GLOB.aura_list_to_color[new_emotion]
 	update_aura()
 
 /datum/component/aura/proc/on_combat_mode_toggled(datum/source)
@@ -114,6 +114,8 @@
 	switch(current_aura)
 		if(AURA_AFRAID)
 			examine_message = "[parent_mob.p_Their()] aura burns a bright orange, tense and flickering at the edges."
+		if(AURA_CONFIDENCE)
+			examine_message = "[parent_mob.p_Their()] aura radiates a confident yellow."
 		if(AURA_AGGRESSIVE)
 			examine_message = "[parent_mob.p_Their()] aura radiates a deep purple, pulsing like an engine."
 		if(AURA_ANGRY)
