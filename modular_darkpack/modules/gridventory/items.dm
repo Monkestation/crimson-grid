@@ -81,3 +81,7 @@
 /obj/item/binoculars
 	grid_width = 2 GRID_BOXES
 	grid_height = 1 GRID_BOXES
+
+/obj/item/storage/box/matches
+	grid_width = 1 GRID_BOXES
+	grid_height = 1 GRID_BOXES
