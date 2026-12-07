@@ -17,9 +17,9 @@
 	id = "lying_weakness"
 	name = "No Lying Tongue"
 	duration = 20 MINUTES
+	alert_type = /atom/movable/screen/alert/status_effect/lying_weakness
 	genrequired = 13
 	bloodcost = 2
-	alert_type = /atom/movable/screen/alert/status_effect/lying_weakness
 
 /datum/status_effect/condemnation/lying_weakness/on_apply()
 	. = ..()
@@ -27,7 +27,7 @@
 		var/mob/living/carbon/human/human_owner = owner
 		human_owner.gain_trauma(/datum/brain_trauma/mild/mind_echo, TRAUMA_RESILIENCE_ABSOLUTE)
 	owner.st_add_stat_mod(STAT_MANIPULATION, -2, "lying_weakness")
-	to_chat(owner, span_userdanger(span_bold("Your tongue refuses to utter a single lie!")))
+	to_chat(owner, span_redtext(span_bold("Your tongue refuses to utter a single lie!"))) // this also functions as a roleplay effect and you can lie by omission
 
 /datum/status_effect/condemnation/lying_weakness/on_remove()
 	. = ..()
@@ -35,9 +35,9 @@
 		var/mob/living/carbon/human/human_owner = owner
 		human_owner.cure_trauma_type(/datum/brain_trauma/mild/mind_echo, TRAUMA_RESILIENCE_ABSOLUTE)
 	owner.st_add_stat_mod(STAT_MANIPULATION, 2)
-	to_chat(owner, span_userdanger(span_bold("You feel able to lie again!")))
+	to_chat(owner, span_greentext(span_bold("You feel able to lie again!")))
 
-	/atom/movable/screen/alert/status_effect/lying_weakness
+/atom/movable/screen/alert/status_effect/lying_weakness
 
 	name = "Cursed tongue"
 	desc = "You've been cursed by infernal magic - making you unable to lie."
@@ -54,14 +54,14 @@
 	owner.st_add_stat_mod(STAT_STRENGTH, -2, "physical_weakness")
 	owner.st_add_stat_mod(STAT_DEXTERITY, -2, "physical_weakness")
 	owner.st_add_stat_mod(STAT_STAMINA, -2, "physical_weakness")
-	to_chat(owner, span_userdanger(span_info("Your body feels weaker!")))
+	to_chat(owner, span_redtext(span_info("Your body feels weaker!")))
 
 /datum/status_effect/condemnation/physical_weakness/on_remove()
 	. = ..()
 	owner.st_add_stat_mod(STAT_STRENGTH, 2)
 	owner.st_add_stat_mod(STAT_DEXTERITY, 2)
 	owner.st_add_stat_mod(STAT_STAMINA, 2)
-	to_chat(owner, span_userdanger(span_bold("You feel your strength return!")))
+	to_chat(owner, span_greentext(span_bold("You feel your strength return!")))
 
 /datum/status_effect/condemnation/mental_weakness
 	id = "mental_weakness"
@@ -75,7 +75,7 @@
 	owner.st_add_stat_mod(STAT_INTELLIGENCE, -2, "mental_weakness")
 	owner.st_add_stat_mod(STAT_WITS, -2, "mental_weakness")
 	owner.st_add_stat_mod(STAT_TEMPORARY_WILLPOWER, -2, "mental_weakness")
-	to_chat(owner, span_userdanger(span_info("Your head feels foggy and you struggle to focus!")))
+	to_chat(owner, span_redtext(span_info("Your head feels foggy and you struggle to focus!")))
 
 /datum/status_effect/condemnation/mental_weakness/on_remove()
 	. = ..()
@@ -83,7 +83,7 @@
 	owner.st_add_stat_mod(STAT_INTELLIGENCE, 2)
 	owner.st_add_stat_mod(STAT_WITS, 2)
 	owner.st_add_stat_mod(STAT_TEMPORARY_WILLPOWER, 2)
-	to_chat(owner, span_userdanger(span_bold("Your head feels clear!")))
+	to_chat(owner, span_greentext(span_bold("Your head feels clear!")))
 
 /datum/status_effect/condemnation/gun_weakness
 	id = "gun_weakness"
@@ -95,13 +95,13 @@
 	. = ..()
 	owner.st_add_stat_mod(STAT_FIREARMS, -2, "gun_weakness")
 	ADD_TRAIT(owner, TRAIT_CLUMSY,  "gun_weakness")
-	to_chat(owner, span_userdanger(span_info("Your hands feel clumsy!")))
+	to_chat(owner, span_redtext(span_info("Your hands feel clumsy!")))
 
 /datum/status_effect/condemnation/gun_weakness/on_remove()
 	. = ..()
 	owner.st_add_stat_mod(STAT_FIREARMS, 2)
 	REMOVE_TRAIT(owner, TRAIT_CLUMSY, "gun_weakness")
-	to_chat(owner, span_userdanger(span_bold("You feel coordinated again!")))
+	to_chat(owner, span_greentext(span_bold("You feel coordinated again!")))
 
 /datum/status_effect/condemnation/melee_weakness
 	id = "melee_weakness"
@@ -113,13 +113,13 @@
 	. = ..()
 	owner.st_add_stat_mod(STAT_MELEE, -2, "melee_weakness")
 	owner.st_add_stat_mod(STAT_BRAWL, -2, "melee_weakness")
-	to_chat(owner, span_userdanger(span_info("Your memories of combat are faint!")))
+	to_chat(owner, span_redtext(span_info("Your memories of combat are faint!")))
 
 /datum/status_effect/condemnation/melee_weakness/on_remove()
 	. = ..()
 	owner.st_add_stat_mod(STAT_MELEE, 2)
 	owner.st_add_stat_mod(STAT_BRAWL, 2)
-	to_chat(owner, span_userdanger(span_bold("You remember how to fight properly!")))
+	to_chat(owner, span_greentext(span_bold("You remember how to fight properly!")))
 
 
 
@@ -137,7 +137,7 @@
 	MODIFY_PHYSIOLOGY(owner, BRUTE, 2)
 	MODIFY_PHYSIOLOGY(owner, BURN, 2)
 	MODIFY_PHYSIOLOGY(owner, AGGRAVATED, 2)
-	to_chat(owner, span_userdanger(span_bold("You feel doomed to die!")))
+	to_chat(owner, span_redtext(span_bold("You feel doomed to die!")))
 
 /datum/status_effect/condemnation/success_weakness/on_remove()
 	. = ..()
@@ -145,7 +145,7 @@
 	MODIFY_PHYSIOLOGY(owner, BRUTE, 0.50)
 	MODIFY_PHYSIOLOGY(owner, BURN, 0.50)
 	MODIFY_PHYSIOLOGY(owner, AGGRAVATED, 0.50)
-	to_chat(owner, span_userdanger(span_bold("You feel free from your infernal doom!")))
+	to_chat(owner, span_greentext(span_bold("You feel free from your infernal doom!")))
 
 /atom/movable/screen/alert/status_effect/success_weakness
 
