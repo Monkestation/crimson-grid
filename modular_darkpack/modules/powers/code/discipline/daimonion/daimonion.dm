@@ -217,7 +217,7 @@
 	to_chat(target, span_warning("Your greatest fear envelops you!"))
 	switch(success_count)
 		if(1)
-			target.adjust_confusion(5 SECONDS) // CRIMSON GRID ADD: RE-BAAL-ANCE
+			target.adjust_confusion(5 SECONDS) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 		if(2)
 			GLOB.move_manager.move_away(target, owner, 10, target.cached_multiplicative_slowdown, 1 SCENES)
 			to_chat(target, span_userdanger("R U N !"))
@@ -226,16 +226,13 @@
 			if(target.body_position == STANDING_UP)
 				target.toggle_resting()
 		if(4)
-			target.Immobilize(4 SECONDS) // CRIMSON GRID ADD START: RE-BAAL-ANCE
+			target.Unconscious(4 SECONDS) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 			if(target.body_position == STANDING_UP)
 				target.toggle_resting()
-			target.adjust_temp_blindness(4 SECONDS)
 		if(5 to INFINITY)
-			target.Paralyze(5 SECONDS)
+			target.Unconscious(5 SECONDS) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 			if(target.body_position == STANDING_UP)
 				target.toggle_resting()
-			target.adjust_temp_blindness(5 SECONDS) // You're "unconscious"
-		// CRIMSON GRID END: RE-BAAL-ANCE
 	// CRIMSON GRID ADD END: DARK THAUMATURGY
 
 //CONFLAGRATION
@@ -247,7 +244,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
 	target_type = TARGET_LIVING | TARGET_TURF | TARGET_OBJ // CRIMSON GRID ADD: DARK THAUMATURGY
 	range = 7
-	cooldown_length = 15 SECONDS // CRIMSON GRID ADD: RE-BAAL-ANCE
+	cooldown_length = 15 SECONDS // CRIMSON GRID EDIT: RE-BAAL-ANCE
 	activate_sound = 'modular_darkpack/modules/powers/sounds/daimonion_fireball.ogg'
 	aggravating = TRUE
 	hostile = TRUE
@@ -256,7 +253,7 @@
 /obj/projectile/flames/baali
 	color = "#1c1f1d"
 	damage = 40 //CRIMSON GRID ADD: DARK THAUMATURGY
-	damage_type = BURN // CRIMSON GRID ADD END: DARK THAUMATURGY
+	damage_type = BURN // CRIMSON GRID EDIT: DARK THAUMATURGY
 	// CRIMSON GRID ADD: DARK THAUMATURGY 2
 	ignite_chance = 100
 	fire_turf_chance = 100
@@ -354,7 +351,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
 	target_type = TARGET_LIVING
 	range = 7
-	cooldown_length = 15 SECONDS // CRIMSON GRID ADD: RE-BAAL-ANCE
+	cooldown_length = 15 SECONDS // CRIMSON GRID EDIT: RE-BAAL-ANCE
 	violates_masquerade = TRUE
 	vitae_cost = 0
 	var/datum/storyteller_roll/condemnation/condemnation_roll
@@ -396,5 +393,10 @@
 		//not sure if target should get a to_chat?
 		return
 
+	if(owner.bloodpool <= 0) // CRIMSON GRID ADD: RE-BAAL-ANCE
+		to_chat(owner, span_warning("You lack any blood to curse someone."))
+		return
+
 	target.apply_status_effect(chosen_curse_datum)
-	owner.bloodpool -= chosen_curse_datum.bloodcost // CRIMSON GRID ADD: RE-BAAL-ANCE
+	owner.bloodpool -= chosen_curse_datum.bloodcost
+	owner.bloodpool = clamp(owner.bloodpool, 0, owner.maxbloodpool)
