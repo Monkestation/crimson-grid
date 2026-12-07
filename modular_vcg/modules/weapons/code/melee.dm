@@ -99,8 +99,9 @@
 	worn_icon_state = "sledgehammer0"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
 	force = 1.5 LETHAL_TTRPG_DAMAGE
-	force_wielded = 2.5 LETHAL_TTRPG_DAMAGE
+	force_wielded = 2 LETHAL_TTRPG_DAMAGE
 	attack_difficulty = 7
+	custom_price = 750  // credit to Infared Baron for the sprite
 
 /obj/item/sledgehammer/vamp/add_deep_lore()
 	AddElement(/datum/element/examine_lore, \
