@@ -6,7 +6,7 @@
 	lefthand_file = 'modular_darkpack/modules/deprecated/icons/lefthand.dmi'
 	righthand_file = 'modular_darkpack/modules/deprecated/icons/righthand.dmi'
 	hitsound = 'sound/items/weapons/slash.ogg'
-	force = 1 TTRPG_DAMAGE
+	force = 1 LETHAL_TTRPG_DAMAGE // CRIMSON EDIT CHANGE - ORIGINAL: 1 TTRPG_DAMAGE
 	damtype = AGGRAVATED // Based on V20
 	sharpness = SHARP_POINTY
 	item_flags = DROPDEL

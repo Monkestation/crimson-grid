@@ -8,6 +8,7 @@
 ●●● Ashes to Ashes: Wits + Occult (difficulty 6)
 ●●●● Cold of the Grave: Wits + Occult (difficulty 6)
 ●●●●● Shambling Horde: Wits + Occult (difficulty 6)"}
+	id = DISCIPLINE_NECROMANCY
 	icon_state = "necromancy"
 	clan_restricted = TRUE
 	power_type = /datum/discipline_power/necromancy
@@ -158,12 +159,23 @@
 		return
 
 	if (isliving(target) && target.stat == DEAD)
+
+		if(!do_after(
+			owner,
+			5 SECONDS,
+			target = target,
+			timed_action_flags = DO_AFTER_CHECK_NEXT_MOVE | IGNORE_INCAPACITATED
+		))
+			to_chat(owner, span_warning("You stopped before fully absorbing the [target]'s soul."))
+			return FALSE
+
 		var/mob/living/dusted = target
 		owner.visible_message(span_warning("[owner] motions towards [target]."))
 		dusted.visible_message(span_danger("[target]'s body dissolves into dust before your very eyes!"))
 		to_chat(owner, span_warning("You've absorbed the body's residual lifeforce. You gain <b>BLOOD</b> and <b>A SOUL</b>."))
 		dusted.dust(just_ash = TRUE)
 		owner.adjust_blood_pool(2) // corpses = 2 blood
+		owner.adjust_brute_loss(-10) // CRIMSON GRID ADD: Necro 3 heals a bit, like, you are stealing lifeforce
 		if(isliving(owner))
 			owner.collected_souls += 1
 			to_chat(owner, span_cult("You absorb the soul of the departed into your necromantic grimoire. It's essence can now assist you in your studies from beyond the Shroud..."))
@@ -232,7 +244,8 @@
 			corpsebuff.apply_status_effect(/datum/status_effect/confusion, 10 SECONDS)
 
 			corpsebuff.apply_damage(50, TOX)
-			corpsebuff.Stun(3 SECONDS) // ignored by tough flesh and shapeshifted werewolves
+			if(!(HAS_TRAIT(corpsebuff, TRAIT_TOUGH_FLESH) || iscrinos(corpsebuff))) // ignored by tough flesh and shapeshifted werewolves
+				corpsebuff.Stun(3 SECONDS)
 			corpsebuff.add_movespeed_modifier(/datum/movespeed_modifier/corpsenerf)
 			corpsebuff.do_jitter_animation(2 SECONDS)
 

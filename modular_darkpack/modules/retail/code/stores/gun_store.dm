@@ -21,7 +21,7 @@
 		new /datum/data/vending_product("9mm pistol magazine, 18 rounds", /obj/item/ammo_box/magazine/semi9mm, 100),
 		new /datum/data/vending_product("Colt M1911 magazine", /obj/item/ammo_box/magazine/darkpack45acp, 50),
 		new /datum/data/vending_product("knife", /obj/item/knife/vamp, 100),
-		new /datum/data/vending_product("baseball bat", /obj/item/melee/baseball_bat/vamp, 200),
+		new /datum/data/vending_product("baseball bat", /obj/item/melee/baseball_bat/vamp),
 		new /datum/data/vending_product("real katana", /obj/item/katana/vamp, 1500),
 		new /datum/data/vending_product("machete", /obj/item/claymore/machete, 500),
 		new /datum/data/vending_product("taser", /obj/item/melee/baton/security/handtaser, 250),
@@ -45,6 +45,7 @@
 		new /datum/data/vending_product("7.62x51mm AP ammo", /obj/item/ammo_box/darkpack/c762x51mm/ap, 2500),
 		new /datum/data/vending_product("12 gauge HP slugs", /obj/item/ammo_box/darkpack/c12g/hp, 800),
 		new /datum/data/vending_product("12 gauge AP slugs", /obj/item/ammo_box/darkpack/c12g/ap, 800),
-		new /datum/data/vending_product("12 gauge slugs", /obj/item/ammo_box/darkpack/c12g, 400)
+		new /datum/data/vending_product("12 gauge slugs", /obj/item/ammo_box/darkpack/c12g, 400),
+		new /datum/data/vending_product("Firing Pin", /obj/item/firing_pin, 100)
 		// CRIMSON GRID ADDITION END - Armory Ammunition Additions
 	)
