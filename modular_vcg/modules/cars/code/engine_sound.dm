@@ -6,4 +6,3 @@
 	mid_sounds = list('modular_vcg/modules/cars/sound/engine_idle.ogg')
 	mid_length = 6 SECONDS
 	end_sound = 'modular_vcg/modules/cars/sound/engine_stop.ogg'
-	use_sound_tokens = TRUE
