@@ -140,6 +140,8 @@
 
 	/// Emote uses for activations of gifts and other things
 	var/warcry_emote = "howl"
+	/// Items stashed by Rite of Talisman Dedication while in a form that cannot equip items, as weakref(item) = slot
+	var/list/dedicated_items
 
 /datum/splat/werewolf/shifter/on_gain()
 	. = ..()
@@ -162,7 +164,7 @@
 	regain_gnosis_process(seconds_per_tick)
 	// Crinos heal in all forms. Lupus and homid born dont heal FAST FAST in their breed form.
 	// their fast healing is represented in day/days in breed-form so we just dont.
-	var/can_passively_heal = !(is_breed_form() && (get_breed_form_species() != /datum/species/human/shifter/war))
+	var/can_passively_heal = !((is_breed_form() && (get_breed_form_species() != /datum/species/human/shifter/war)) || get_kindred_splat(owner))
 	if(COOLDOWN_FINISHED(src, passive_healing_cd))
 		if(can_passively_heal)
 			// 2 to represent lethal. Fera passive regen closes burn (if we've the "can heal burn" gift), but not aggravated damage.
