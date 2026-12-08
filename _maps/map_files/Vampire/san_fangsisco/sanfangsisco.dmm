@@ -5102,6 +5102,7 @@
 "aZQ" = (
 /obj/structure/table/wood/fancy/black,
 /obj/machinery/sprinkler/area_managed,
+/obj/effect/spawner/random/occult/artifact/holy_only,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/oldchurch)
 "bac" = (
@@ -7692,17 +7693,13 @@
 /area/vtm/interior/house/sanfran/ph_16)
 "bAR" = (
 /obj/structure/table/wood,
-/obj/item/clothing/mask/vampire/balaclava{
-	pixel_x = 8;
-	pixel_y = 10
+/obj/item/ammo_box/darkpack/arrows,
+/obj/item/ammo_box/darkpack/arrows{
+	pixel_x = 10;
+	pixel_y = 8
 	},
-/obj/item/clothing/mask/vampire/balaclava,
-/obj/item/clothing/mask/vampire/balaclava{
-	pixel_x = -10;
-	pixel_y = 2
-	},
-/obj/item/clothing/mask/vampire/balaclava{
-	pixel_x = -6;
+/obj/item/ammo_box/darkpack/arrows{
+	pixel_x = -9;
 	pixel_y = 9
 	},
 /turf/open/floor/wood/smooth/old,
@@ -9851,23 +9848,11 @@
 /area/vtm/outside/unionsquare)
 "bVT" = (
 /obj/structure/table/wood,
-/obj/item/clothing/mask/vampire/venetian_mask{
-	pixel_x = 7;
-	pixel_y = -1
+/obj/item/gun/ballistic/shotgun/toy/crossbow/vampire{
+	pixel_x = 0;
+	pixel_y = 6
 	},
-/obj/item/clothing/mask/vampire/venetian_mask,
-/obj/item/clothing/mask/vampire/venetian_mask{
-	pixel_x = -7;
-	pixel_y = -1
-	},
-/obj/item/clothing/mask/vampire/venetian_mask/fancy{
-	pixel_x = 8;
-	pixel_y = 9
-	},
-/obj/item/clothing/mask/vampire/venetian_mask/fancy{
-	pixel_x = -8;
-	pixel_y = 10
-	},
+/obj/item/gun/ballistic/shotgun/toy/crossbow/vampire,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/oldchurch)
 "bVU" = (
@@ -11177,7 +11162,6 @@
 	pixel_x = 9;
 	pixel_y = 3
 	},
-/obj/item/ammo_box/darkpack/c12g,
 /obj/item/ammo_box/darkpack/c12g{
 	pixel_x = -8;
 	pixel_y = 9
@@ -11185,6 +11169,7 @@
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 8
 	},
+/obj/item/ammo_box/darkpack/c12g/buck/incendiary,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/oldchurch)
 "cjB" = (
@@ -14607,10 +14592,11 @@
 /area/vtm/interior/house/sanfran/cn_8)
 "cWI" = (
 /obj/structure/table/wood,
-/obj/item/gun/ballistic/shotgun/toy/crossbow/vampire{
-	name = "Saint Michael the Archangel"
+/obj/item/clothing/suit/vampire/vest/medieval,
+/obj/item/clothing/suit/vampire/vest/medieval{
+	pixel_x = 6;
+	pixel_y = 7
 	},
-/obj/item/ammo_box/darkpack/arrows,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/oldchurch)
 "cWJ" = (
@@ -32392,8 +32378,6 @@
 	pixel_x = 6;
 	pixel_y = 2
 	},
-/obj/item/clothing/suit/vampire/vest/medieval,
-/obj/item/clothing/suit/vampire/vest/medieval,
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 1
 	},
@@ -38616,21 +38600,25 @@
 /area/vtm/interior/endron_facility)
 "ieG" = (
 /obj/structure/table/wood,
-/obj/item/gun/ballistic/automatic/darkpack/ar15{
-	pixel_x = 0;
-	pixel_y = 9
-	},
-/obj/item/ammo_box/magazine/darkpack556{
-	pixel_x = 7;
-	pixel_y = -4
-	},
-/obj/item/ammo_box/magazine/darkpack556,
-/obj/item/ammo_box/magazine/darkpack556{
-	pixel_x = -5;
-	pixel_y = -1
-	},
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 9
+	},
+/obj/item/clothing/mask/vampire/venetian_mask/fancy{
+	pixel_x = 8;
+	pixel_y = 9
+	},
+/obj/item/clothing/mask/vampire/venetian_mask{
+	pixel_x = 7;
+	pixel_y = -1
+	},
+/obj/item/clothing/mask/vampire/venetian_mask,
+/obj/item/clothing/mask/vampire/venetian_mask{
+	pixel_x = -7;
+	pixel_y = -1
+	},
+/obj/item/clothing/mask/vampire/venetian_mask/fancy{
+	pixel_x = -8;
+	pixel_y = 10
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/oldchurch)
@@ -43257,11 +43245,6 @@
 /obj/fusebox,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/cog/caern)
-"jgL" = (
-/obj/structure/table/wood/fancy/black,
-/obj/effect/spawner/random/occult/artifact/holy_only,
-/turf/open/floor/carpet/darkpack,
-/area/vtm/interior/oldchurch)
 "jgO" = (
 /obj/effect/turf_decal/stock{
 	dir = 8
@@ -49576,13 +49559,6 @@
 /obj/structure/vampfence/corner/rich,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
-"kzz" = (
-/obj/effect/turf_decal/siding/wood/dark,
-/obj/effect/turf_decal/siding/wood/dark{
-	dir = 8
-	},
-/turf/open/floor/carpet/darkpack,
-/area/vtm/interior/oldchurch)
 "kzH" = (
 /obj/effect/decal/cleanable/blood/oil,
 /obj/structure/railing,
@@ -57113,6 +57089,10 @@
 	},
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/jazzclub)
+"mdA" = (
+/obj/effect/turf_decal/siding/wood/dark,
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/oldchurch)
 "mdD" = (
 /obj/machinery/vending/snack{
 	pixel_x = -3
@@ -58913,12 +58893,6 @@
 	},
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/cog/pantry)
-"myR" = (
-/obj/effect/turf_decal/siding/wood/dark{
-	dir = 4
-	},
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/oldchurch)
 "myV" = (
 /obj/structure/glowshroom/single,
 /turf/open/misc/dirt,
@@ -79270,6 +79244,13 @@
 /obj/effect/landmark/npcactivity,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
+"qQv" = (
+/obj/structure/table/wood/fancy/black,
+/obj/item/gun/ballistic/shotgun/toy/crossbow/vampire{
+	name = "Saint Michael the Archangel"
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/oldchurch)
 "qQG" = (
 /obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/wood/smooth/old,
@@ -93293,6 +93274,12 @@
 /obj/machinery/light/prince/directional/north,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/chantry)
+"tQY" = (
+/obj/effect/turf_decal/siding/wood/dark{
+	dir = 1
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/oldchurch)
 "tRe" = (
 /turf/open/openspace,
 /area/vtm/interior/endron_facility/plant)
@@ -197443,7 +197430,7 @@ dvN
 dvN
 dvN
 dvN
-dvN
+thy
 fYI
 fYI
 fYI
@@ -197700,7 +197687,7 @@ dvN
 dvN
 dvN
 dvN
-dvN
+thy
 fYI
 fYI
 jzL
@@ -198990,7 +198977,7 @@ gkD
 jfx
 oWl
 vtS
-jgL
+ifC
 nCa
 vyS
 fwN
@@ -262723,7 +262710,7 @@ dvN
 dvN
 dvN
 dvN
-dvN
+thy
 fYI
 fYI
 fYI
@@ -263239,10 +263226,10 @@ dvN
 dvN
 lrr
 gLE
-vKt
-vKt
-vKt
-vKt
+imP
+uEd
+uEd
+sJO
 bVT
 lrr
 ruY
@@ -263496,14 +263483,14 @@ dvN
 dvN
 lrr
 gNu
+tQY
 vKt
 vKt
-vKt
-vKt
+mdA
 fwN
 lrr
+qQv
 pdU
-fwN
 fwN
 qoV
 fYI
@@ -263753,10 +263740,10 @@ fYI
 fYI
 lrr
 pmc
-vKt
-vKt
-vKt
-vKt
+vaw
+xOK
+xOK
+blk
 fwN
 ist
 fwN
@@ -264016,8 +264003,8 @@ fwN
 cbL
 cWI
 lrr
+dqu
 pdU
-fwN
 fwN
 qoV
 fYI
@@ -264531,8 +264518,8 @@ lrr
 grM
 fYI
 lrr
-myR
-myR
+fwN
+fwN
 fYI
 fYI
 ubk
@@ -264790,7 +264777,7 @@ fwN
 fwN
 fwN
 fwN
-dqu
+fwN
 fYI
 ubk
 grB
@@ -265046,7 +265033,7 @@ byj
 uEd
 uEd
 ata
-kzz
+sJO
 fwN
 fYI
 ubk
@@ -265560,8 +265547,8 @@ fwN
 fwN
 fix
 fwN
-dir
-dir
+fwN
+fwN
 fYI
 jIL
 fwN
@@ -266064,7 +266051,7 @@ dvN
 dvN
 dvN
 dvN
-vhv
+fYI
 fYI
 fYI
 fYI
