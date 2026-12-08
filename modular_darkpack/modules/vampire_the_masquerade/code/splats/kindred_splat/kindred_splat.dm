@@ -3,7 +3,7 @@
 	desc = "Undead predators that have been feeding on humanity since stone was first turned into tools. \
 			They use the powers of their stolen blood to control human societies."
 	id = SPLAT_KINDRED
-
+	
 	splat_traits = list(
 		TRAIT_LIMBATTACHMENT,
 		TRAIT_NOHUNGER,
@@ -18,6 +18,10 @@
 		TRAIT_DRINKS_BLOOD,
 		TRAIT_PALE_AURA,
 		TRAIT_SCARRING_RESISTANT,
+//CRIMSON GRID ADDITION START - o2 and cold buffs
+		TRAIT_NODROWN,
+		TRAIT_NO_OXYLOSS_PASSOUT,
+//CRIMSON GRID ADDITION END
 	)
 	splat_actions = list(
 		/datum/action/cooldown/mob_cooldown/give_vitae,
@@ -98,10 +102,14 @@
 
 	// Set blood type
 	owner.set_blood_type(/datum/blood_type/kindred)
-
+	//CRMISON GRID ADDITION START - unique body temperatures
+	owner.dna.species.bodytemp_normal = T0C
+	owner.dna.species.bodytemp_heat_damage_limit = (T20C + 50)
+	owner.dna.species.bodytemp_cold_damage_limit = (T20C - 60)
+	//CRMISON GRID ADDITION END
 	// Apply temperature & burn damage modifiers - Kindred do not get harmed by tempatures, but do by combustion/physical flame damage.
 	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_HEAT, 2)
-	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_COLD, 0.25)
+	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_COLD, 0.01) //CRIMSON GRID EDIT - original MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_COLD, 0.25)
 
 
 /datum/splat/vampire/kindred/on_lose()
@@ -125,10 +133,14 @@
 
 	// Reset blood type
 	owner.set_blood_type()
-
+	//CRMISON GRID ADDITION START - unique body temperatures
+	owner.dna.species.bodytemp_normal = initial(owner.dna.species.bodytemp_normal)
+	owner.dna.species.bodytemp_heat_damage_limit = initial(owner.dna.species.bodytemp_heat_damage_limit)
+	owner.dna.species.bodytemp_cold_damage_limit = initial(owner.dna.species.bodytemp_cold_damage_limit)
+	//CRMISON GRID ADDITION END
 	// Reset temperature & burn damage modifiers
 	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_HEAT, 0.5)
-	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_COLD, 4)
+	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_COLD, 4.25) //CRIMSON GRID EDIT - original MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_COLD, 4)
 
 	// Reset bloodpool size from Generation
 	owner.maxbloodpool = initial(owner.maxbloodpool)
