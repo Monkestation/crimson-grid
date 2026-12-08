@@ -599,7 +599,7 @@ const IdleView = () => {
             ))}
           </Stack>
           {data.instability > 0 && (
-            <NoticeBox warning mt={1}>
+            <NoticeBox mt={1}>
               Something went in out of order. The cook will be harder.
             </NoticeBox>
           )}
@@ -643,12 +643,10 @@ const StageTracker = () => {
 
 const CookView = () => {
   const { act, data } = useBackend<Data>();
-  const [playing, setPlaying] = useState(false);
-
-  // A new stage always starts at the "ready" screen
-  useEffect(() => {
-    setPlaying(false);
-  }, [data.stage]);
+  // Remember which stage the player started, so a new stage (or a new batch)
+  // can never inherit a "playing" flag from the previous one.
+  const [playingStage, setPlayingStage] = useState<number | null>(null);
+  const playing = playingStage === data.stage;
 
   const Game = GAMES[data.stage - 1];
   const lastScore = data.stage_scores[data.stage_scores.length - 1];
@@ -701,7 +699,7 @@ const CookView = () => {
                   textAlign="center"
                   onClick={() => {
                     act('begin_stage');
-                    setPlaying(true);
+                    setPlayingStage(data.stage);
                   }}
                 >
                   Start
