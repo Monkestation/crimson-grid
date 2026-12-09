@@ -1,11 +1,12 @@
-/* /datum/quirk/darkpack/rite_of_talisman_dedication // Currently unused as Rite is active by default as part of splat traits.
+/* /datum/quirk/darkpack/rite_of_talisman_dedication // CRIMSON EDIT REMOVE - Currently unused as Rite is active by default as part of splat traits.
 	name = "Rite of Talisman Dedication"
 	desc = "You have performed a Rite of Talisman Dedication. Your equipped items meld into your form when shifting into one that cannot equip them, to be returned to you upon shifting into one that can. Your clothing is no longer damaged by shifting."
 	ttrpg_sources = list(/datum/source_book/wta20 = 211)
 	value = 3
 	mob_trait = TRAIT_RITE_OF_TALISMAN_DEDICATION
 	icon = FA_ICON_SHIRT
-	allowed_splats = SPLAT_SHIFTERS // This is one of the most common generic level 1 rites for fera. */
+	allowed_splats = SPLAT_SHIFTERS // This is one of the most common generic level 1 rites for fera.
+	*/
 
 // slots that depend on suit/uniform, so these need to be available first
 #define DEDICATION_DEPENDENT_SLOTS (ITEM_SLOT_LPOCKET|ITEM_SLOT_RPOCKET|ITEM_SLOT_SUITSTORE|ITEM_SLOT_ID|ITEM_SLOT_BELT)
