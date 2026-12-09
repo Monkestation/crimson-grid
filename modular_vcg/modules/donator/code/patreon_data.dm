@@ -11,12 +11,17 @@
 	var/access_rank = ACCESS_NO_RANK
 
 /datum/patreon_data/New(ckey, datum/persistent_client/owner)
+	owner ||= GLOB.persistent_clients_by_ckey[ckey]
 	if(!owner)
+		stack_trace("patreon_data created with invalid ckey([ckey]) and owner([owner])")
+		qdel(src)
 		return
+
 	src.ckey = ckey
 	src.owner = owner
-	if(!SSdbcore.IsConnected())
-		owned_rank = NUKIE_RANK ///this is a testing variable
+	if(!SSdbcore.IsConnected() || owner.client?.holder || owner.client?.mentor_datum) //due to client use this does mean if someone DCs midway they wont have patreon set correctly
+		owned_rank = NUKIE_RANK ///DBcore check is for testing
+		access_rank = ACCESS_NUKIE_RANK
 		return
 
 	fetch_key_and_rank()
@@ -42,7 +47,7 @@
 /datum/patreon_data/proc/is_donator()
 	return owned_rank && owned_rank != NO_RANK && owned_rank != UNSUBBED
 
-/proc/patreon_rank_to_key(raw_rank)
+/datum/patreon_data/proc/patreon_rank_to_key(raw_rank)
 	switch(raw_rank)
 		if(THANKS_RANK)
 			. =  ACCESS_THANKS_RANK
@@ -57,13 +62,14 @@
 		else
 			. = ACCESS_NO_RANK // Silly but some still have null returns so default to no access.
 
+///This proc exists solely for places where client may not be set yet(within connection logic), it should be used no where else
 /proc/get_patreon_rank(ckey, raw = FALSE)
 	var/datum/patreon_data/cached_patreon = GLOB.persistent_clients_by_ckey[ckey]?.patreon
 	if(!isnull(cached_patreon))
 		return raw ? cached_patreon.owned_rank : cached_patreon.access_rank
 	var/datum/db_query/query_get_key = SSdbcore.NewQuery("SELECT patreon_rank FROM [format_table_name("player")] WHERE ckey = :ckey", list("ckey" = ckey))
-	var/owned_rank
-	var/access_rank
+	var/owned_rank = NO_RANK
+	var/access_rank = ACCESS_NO_RANK
 	if(query_get_key.warn_execute())
 		if(query_get_key.NextRow())
 			owned_rank = query_get_key.item[1]
@@ -71,7 +77,7 @@
 				owned_rank = NO_RANK
 	qdel(query_get_key)
 
-	if (!raw)
+	if(!raw)
 		switch(owned_rank)
 			if(THANKS_RANK)
 				access_rank =  ACCESS_THANKS_RANK
@@ -84,4 +90,4 @@
 			if(NUKIE_RANK, OLD_NUKIE_RANK, NUKIE_PREMIUM_RANK, ANOTHER_PREMIUM_RANK)
 				access_rank =  ACCESS_NUKIE_RANK
 
-	return access_rank
+	return raw ? owned_rank : access_rank
