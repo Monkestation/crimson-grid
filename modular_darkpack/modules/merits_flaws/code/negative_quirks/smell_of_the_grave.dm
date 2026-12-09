@@ -1,8 +1,9 @@
 // V20 p. 481
 /datum/quirk/darkpack/smell_of_the_grave
 	name = "Smell Of The Grave"
-	desc = {"You exude an odor of dampness and newly turned earth, which no amount of scents or perfumes will cover.
-Mortals in your immediate presence become uncomfortable, so the difficulties of all Social rolls to affect mortals increase by one."}
+	desc = {"You exude an odor of dampness and newly turned earth, which no amount of scents or
+			perfumes will cover. Mortals in your immediate presence become uncomfortable, making
+			the difficulties of all Social rolls affecting mortals increase by one."}
 	value = -1
 	mob_trait = TRAIT_GRAVE_SMELL
 	gain_text = span_notice("You smell awful.")
