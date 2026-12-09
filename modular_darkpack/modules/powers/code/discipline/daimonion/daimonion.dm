@@ -69,7 +69,7 @@
 	return TRUE
 
 ///How many successes you need to see Splat information.
-#define SUCCESS_REQUIREMENT_SPLAT 3
+#define SUCCESS_REQUIREMENT_SPLAT 2 // CRIMSON GRID EDIT: RE-BAAL-ANCE
 
 /datum/discipline_power/daimonion/sense_the_sin/activate(mob/living/carbon/human/target)
 	. = ..()
@@ -194,14 +194,14 @@
 
 // CRIMSON GRID ADD: DARK THAUMATURGY 2
 /datum/discipline_power/daimonion/fear_of_the_void_below/pre_activation_checks(mob/living/target)
-	success_count = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/fear_of_the_void_below, difficulty = target.st_get_stat(STAT_COURAGE) + 4)
+	success_count = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/fear_of_the_void_below, difficulty = target.st_get_stat(STAT_COURAGE) + 3) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 	if(success_count <= 0)
 		to_chat(owner, span_warning("[target] has too much willpower to induce fear into them!"))
 		return FALSE
 	if(get_kindred_splat(target))
 		if(!fear_of_the_void_below_resist)
 			fear_of_the_void_below_resist = new()
-		var/resist_count = SSroll.storyteller_roll_datum(target, owner, /datum/storyteller_roll/fear_of_the_void_below_resist, difficulty = owner.st_get_stat(STAT_PERMANENT_WILLPOWER))
+		var/resist_count = SSroll.storyteller_roll_datum(target, owner, /datum/storyteller_roll/fear_of_the_void_below_resist, difficulty = owner.st_get_stat(STAT_PERMANENT_WILLPOWER) - 2) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 		if(resist_count > success_count)
 			to_chat(owner, span_warning("You fail to envelop [target]'s mind as they subdue their beast!"))
 			return FALSE
@@ -252,8 +252,8 @@
 
 /obj/projectile/flames/baali
 	color = "#1c1f1d"
-	damage = 40 //CRIMSON GRID ADD: DARK THAUMATURGY
-	damage_type = BURN // CRIMSON GRID EDIT: DARK THAUMATURGY
+	damage = 60 //CRIMSON GRID EDIT: RE-BAAL-ANCE
+	damage_type = AGGRAVATED // CRIMSON GRID EDIT: RE-BAAL-ANCE
 	// CRIMSON GRID ADD: DARK THAUMATURGY 2
 	ignite_chance = 100
 	fire_turf_chance = 100
@@ -316,7 +316,7 @@
 		to_chat(owner, span_cult("[target] will suffer greatly."))
 		return TRUE
 
-	to_chat(owner, span_warning("[target] is too pure to manifest their fears!"))
+	to_chat(owner, span_warning("you fail to manifest their fears!")) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 	return FALSE
 
 /datum/discipline_power/daimonion/psychomania/activate(mob/living/target)
@@ -398,6 +398,5 @@
 		return
 
 	target.apply_status_effect(chosen_curse_datum)
-	owner.say("#Malediceris.")
 	owner.bloodpool -= chosen_curse_datum.bloodcost
 	owner.bloodpool = clamp(owner.bloodpool, 0, owner.maxbloodpool)

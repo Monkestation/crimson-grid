@@ -53,14 +53,12 @@
 	. = ..()
 	owner.st_add_stat_mod(STAT_STRENGTH, -2, "physical_weakness")
 	owner.st_add_stat_mod(STAT_DEXTERITY, -2, "physical_weakness")
-	owner.st_add_stat_mod(STAT_STAMINA, -2, "physical_weakness")
 	to_chat(owner, span_redtext(span_info("Your body feels weaker!")))
 
 /datum/status_effect/condemnation/physical_weakness/on_remove()
 	. = ..()
 	owner.st_add_stat_mod(STAT_STRENGTH, 2)
 	owner.st_add_stat_mod(STAT_DEXTERITY, 2)
-	owner.st_add_stat_mod(STAT_STAMINA, 2)
 	to_chat(owner, span_greentext(span_bold("You feel your strength return!")))
 
 /datum/status_effect/condemnation/mental_weakness
@@ -111,14 +109,14 @@
 
 /datum/status_effect/condemnation/melee_weakness/on_apply()
 	. = ..()
-	owner.st_add_stat_mod(STAT_MELEE, -2, "melee_weakness")
-	owner.st_add_stat_mod(STAT_BRAWL, -2, "melee_weakness")
+	owner.st_add_stat_mod(STAT_MELEE, -3, "melee_weakness")
+	owner.st_add_stat_mod(STAT_BRAWL, -3, "melee_weakness")
 	to_chat(owner, span_redtext(span_info("Your memories of combat are faint!")))
 
 /datum/status_effect/condemnation/melee_weakness/on_remove()
 	. = ..()
-	owner.st_add_stat_mod(STAT_MELEE, 2)
-	owner.st_add_stat_mod(STAT_BRAWL, 2)
+	owner.st_add_stat_mod(STAT_MELEE, 3)
+	owner.st_add_stat_mod(STAT_BRAWL, 3)
 	to_chat(owner, span_greentext(span_bold("You remember how to fight properly!")))
 
 
@@ -127,7 +125,7 @@
 	id = "success_weakness"
 	name = "The Mark Of Doom."
 	alert_type = /atom/movable/screen/alert/status_effect/success_weakness
-	duration = 7 MINUTES
+	duration = 10 MINUTES
 	genrequired = 10
 	bloodcost = 5
 
