@@ -140,6 +140,13 @@
 	/// item -> its anchor (top-left) coordinate, as list(x, y)
 	VAR_PRIVATE/list/first_coordinates_item
 
+	/// Pixel offset of the whole grid UI from its default spot, changed by dragging the handle.
+	/// Lives on the storage because items only have a single screen_loc, so it can't be per viewer.
+	var/grid_offset_x = 0
+	var/grid_offset_y = 0
+	/// Once a player drags the grid we stop auto-placing it
+	var/grid_user_moved = FALSE
+
 	/// Stops updates from being called on insert or remove, useful for mass insertions/removals - just don't forget to update it manually afterwards
 	VAR_FINAL/block_insert_remove_updates = FALSE
 
@@ -581,7 +588,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 /datum/storage/proc/mousedrop_receive(atom/dropped_onto, atom/movable/target, mob/user, params)
 	SIGNAL_HANDLER
 
-	if (src != user.active_storage)
+	if (!(src in user.open_storages))
 		return
 
 	if (!user.can_perform_action(parent, FORBID_TELEKINESIS_REACH))
@@ -971,8 +978,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 	if(!attack_hand_interact)
 		return
-	if(user.active_storage == src && parent.loc == user)
-		user.active_storage.hide_contents(user)
+	if((src in user.open_storages) && parent.loc == user)
 		hide_contents(user)
 		return COMPONENT_CANCEL_ATTACK_CHAIN
 	if(ishuman(user))
@@ -1111,7 +1117,7 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 /datum/storage/proc/can_see_contents()
 	var/list/seeing = list()
 	for (var/mob/user in is_using)
-		if(user.active_storage == src && user.client)
+		if((src in user.open_storages) && user.client)
 			seeing += user
 		else
 			hide_contents(user)
@@ -1119,6 +1125,11 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 /**
  * Show our storage to a mob.
+ *
+ * Grid storages stack: opening one does not close the others the mob has open.
+ * Non-grid storages replace everything, since they have no offset support.
+ * Refreshing an already open grid updates it in place instead of rebuilding its interface,
+ * so hit cells, hover state and an in-progress drag survive insertions and removals.
  *
  * Arguments
  * * mob/to_show - the mob to show the storage to
@@ -1134,16 +1145,46 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	// You can only inspect hidden contents if you're an observer
 	if(!isobserver(to_show) && !display_contents)
 		return FALSE
+	//crimson grid edit -STORAGE
+	var/already_open = (src in to_show.open_storages)
+	//crimson grid edit -STORAGE
 
-	if(to_show.active_storage != src && (!IS_UNCONSCIOUS_OR_CRIT(to_show)))
+	if(!already_open && (!IS_UNCONSCIOUS_OR_CRIT(to_show)))
 		for(var/obj/item/thing in real_location)
 			if(thing.on_found(to_show))
 				to_show.active_storage?.hide_contents(to_show)
 				return FALSE
 
-	to_show.active_storage?.hide_contents(to_show)
+	//crimson grid edit -STORAGE
+	var/refresh_in_place = grid && already_open && !isnull(LAZYACCESS(storage_interfaces, to_show))
+
+	if(!refresh_in_place)
+		if(already_open)
+			hide_contents(to_show)
+		if(length(to_show.open_storages))
+			for(var/datum/storage/other as anything in to_show.open_storages.Copy())
+				// grids coexist with other grids, everything else closes everything
+				if(grid && other.grid)
+					continue
+				other.hide_contents(to_show)
+
+	// Only auto-place on a fresh open, and only if nobody else is already looking at it
+	var/should_auto_place = grid && !refresh_in_place && !grid_user_moved && !length(is_using)
 
 	to_show.active_storage = src
+	LAZYOR(to_show.open_storages, src)
+
+	if(!refresh_in_place)
+		// Watch the viewer so we close when they can no longer interact with us.
+		// Unregistered in hide_contents, and only registered here when we weren't refreshing in place,
+		// so we never double register.
+		RegisterSignal(to_show, COMSIG_MOVABLE_MOVED, PROC_REF(on_viewer_state_changed))
+		RegisterSignal(to_show, COMSIG_LIVING_DEATH, PROC_REF(on_viewer_state_changed))
+		RegisterSignal(to_show, SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED), PROC_REF(on_viewer_state_changed))
+
+	if(should_auto_place)
+		auto_place_grid(to_show)
+	//crimson grid edit -STORAGE
 
 	if(ismovable(real_location))
 		var/atom/movable/movable_loc = real_location
@@ -1168,15 +1209,42 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 	return TRUE
 
+//crimson grid edit -STORAGE
+/// Can this mob still use us? Observers can always look.
+/datum/storage/proc/can_user_keep_open(mob/user)
+	if(isobserver(user))
+		return TRUE
+	if(user.stat == DEAD || user.incapacitated)
+		return FALSE
+	return can_be_reached_by(user)
+
+/// The viewer moved, died or got incapacitated: close if they can't interact with us anymore.
+/datum/storage/proc/on_viewer_state_changed(mob/source)
+	SIGNAL_HANDLER
+
+	if(!can_user_keep_open(source))
+		hide_contents(source)
+//crimson grid edit -STORAGE
+
 /**
  * Hide our storage from a mob.
  *
  * Arguments
  * * mob/to_hide - the mob to hide the storage from
  */
+//crimson grid edit -STORAGE
 /datum/storage/proc/hide_contents(mob/to_hide)
+	UnregisterSignal(to_hide, list(
+		COMSIG_MOVABLE_MOVED,
+		COMSIG_LIVING_DEATH,
+		SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED),
+	))
+
+	LAZYREMOVE(to_hide.open_storages, src)
+//crimson grid edit -STORAGE
 	if(to_hide.active_storage == src)
-		to_hide.active_storage = null
+		// fall back to the most recently opened storage that's still open, if any
+		to_hide.active_storage = length(to_hide.open_storages) ? to_hide.open_storages[length(to_hide.open_storages)] : null
 
 	if(!LAZYLEN(is_using) && ismovable(real_location))
 		var/atom/movable/movable_loc = real_location
@@ -1222,10 +1290,24 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 
 	var/columns
 	var/rows
+	//crimson grid edit -STORAGE
+	// Where the interface is told the UI starts. For grids this already includes the drag offset.
+	var/ui_start_x = screen_start_x
+	var/ui_start_y = screen_start_y
+	var/ui_pixel_x = screen_pixel_x
+	var/ui_pixel_y = screen_pixel_y
 	if(grid)
 		// grid mode: the box is always the full fixed footprint, not sized to content
 		columns = screen_max_columns
 		rows = screen_max_rows
+
+		var/origin_x = get_grid_origin_x()
+		var/origin_y = get_grid_origin_y()
+		ui_start_x = FLOOR(origin_x / world.icon_size, 1)
+		ui_start_y = FLOOR(origin_y / world.icon_size, 1)
+		ui_pixel_x = origin_x - (ui_start_x * world.icon_size)
+		ui_pixel_y = origin_y - (ui_start_y * world.icon_size)
+	//crimson grid edit -STORAGE
 	else
 		var/additional_row = (!(adjusted_contents % screen_max_columns) && adjusted_contents < max_slots)
 		columns = clamp(max_slots, 1, screen_max_columns)
@@ -1235,10 +1317,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		if (isnull(storage_interfaces[ui_user]))
 			continue
 		storage_interfaces[ui_user].update_position(
-			screen_start_x,
-			screen_pixel_x,
-			screen_start_y,
-			screen_pixel_y,
+			ui_start_x,
+			ui_pixel_x,
+			ui_start_y,
+			ui_pixel_y,
 			columns,
 			rows,
 			ui_user,
@@ -1292,6 +1374,77 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 /datum/storage/proc/get_grid_box_size()
 	return world.icon_size
 
+//crimson grid edit -STORAGE
+/// Absolute pixel position (screen tile * icon_size + pixel) of the grid's bottom left corner, drag offset included.
+/// Every grid coordinate <-> screen_loc conversion goes through these two so they can never disagree.
+/datum/storage/proc/get_grid_origin_x()
+	return (screen_start_x * world.icon_size) + screen_pixel_x + grid_offset_x
+
+/datum/storage/proc/get_grid_origin_y()
+	return (screen_start_y * world.icon_size) + screen_pixel_y + grid_offset_y
+
+/// "x:px,y:px" -> list(absolute_pixel_x, absolute_pixel_y), or null if it can't be parsed
+/datum/storage/proc/screen_loc_to_pixels(screen_loc)
+	if(!screen_loc)
+		return null
+	var/comma = findtext(screen_loc, ",")
+	if(!comma)
+		return null
+	var/x_part = copytext(screen_loc, 1, comma)
+	var/y_part = copytext(screen_loc, comma + 1)
+	var/colon_x = findtext(x_part, ":")
+	var/colon_y = findtext(y_part, ":")
+	var/tile_x = text2num(colon_x ? copytext(x_part, 1, colon_x) : x_part)
+	var/tile_y = text2num(colon_y ? copytext(y_part, 1, colon_y) : y_part)
+	var/px = colon_x ? text2num(copytext(x_part, colon_x + 1)) : 0
+	var/py = colon_y ? text2num(copytext(y_part, colon_y + 1)) : 0
+	if(isnull(tile_x) || isnull(tile_y))
+		return null
+	return list((tile_x * world.icon_size) + px, (tile_y * world.icon_size) + py)
+
+/// Keeps the grid (plus its drag handle row and close button) inside the user's viewport.
+/// Screen tiles are 1-based, so the first usable pixel is world.icon_size, not 0.
+/datum/storage/proc/clamp_grid_offset(offset_x, offset_y, mob/user)
+	if(!user?.client)
+		return list(offset_x, offset_y)
+	var/list/view_size = getviewsize(user.client.view)
+	var/base_x = (screen_start_x * world.icon_size) + screen_pixel_x
+	var/base_y = (screen_start_y * world.icon_size) + screen_pixel_y
+	var/width = (screen_max_columns + 1) * world.icon_size // +1 for the close button
+	var/height = (min(screen_max_rows, 24) + 1) * world.icon_size // +1 for the drag handle row
+	var/min_x = world.icon_size - base_x
+	var/min_y = world.icon_size - base_y
+	var/max_x = ((view_size[1] + 1) * world.icon_size) - width - base_x
+	var/max_y = ((view_size[2] + 1) * world.icon_size) - height - base_y
+	return list(
+		clamp(offset_x, min_x, max(min_x, max_x)),
+		clamp(offset_y, min_y, max(min_y, max_y)),
+	)
+
+/// Moves the whole grid UI to a new offset from its default position and redraws everything.
+/datum/storage/proc/set_grid_offset(new_x, new_y, mob/user)
+	if(!grid)
+		return
+	var/list/clamped = clamp_grid_offset(new_x, new_y, user)
+	if(clamped[1] == grid_offset_x && clamped[2] == grid_offset_y)
+		return
+	grid_offset_x = clamped[1]
+	grid_offset_y = clamped[2]
+	grid_user_moved = TRUE
+	orient_storage()
+
+/// Default placement: stack above any other grids this user already has open
+/datum/storage/proc/auto_place_grid(mob/user)
+	var/new_y = 0
+	for(var/datum/storage/other as anything in user.open_storages)
+		if(other == src || !other.grid)
+			continue
+		new_y = max(new_y, other.grid_offset_y + ((min(other.screen_max_rows, 24) + 1) * world.icon_size) + 8)
+	var/list/clamped = clamp_grid_offset(0, new_y, user)
+	grid_offset_x = clamped[1]
+	grid_offset_y = clamped[2]
+//crimson grid edit -STORAGE
+
 /// Returns the anchor coordinate string ("x,y") an item is placed at, or null.
 /datum/storage/proc/item_to_grid_anchor(obj/item/thing)
 	var/list/coords = LAZYACCESS(first_coordinates_item, thing)
@@ -1299,30 +1452,25 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 		return null
 	return "[coords[1]],[coords[2]]"
 
+/// Converts a screen_loc ("x:px,y:px", e.g. from click params) into a grid coordinate string, drag offset included.
 /datum/storage/proc/screen_loc_to_grid_coordinates(screen_loc)
 	if(!grid)
 		return FALSE
 
-	var/click_x = copytext(screen_loc, 1, findtext(screen_loc, ","))
-	var/click_pixel_x = text2num(copytext(click_x, findtext(click_x, ":") + 1))
-	click_x = text2num(copytext(click_x, 1, findtext(click_x, ":")))
+	var/list/pixels = screen_loc_to_pixels(screen_loc)
+	if(!pixels)
+		return FALSE
 
-	var/click_y = copytext(screen_loc, findtext(screen_loc, ",") + 1)
-	var/click_pixel_y = text2num(copytext(click_y, findtext(click_y, ":") + 1))
-	click_y = text2num(copytext(click_y, 1, findtext(click_y, ":")))
-
-	var/screen_x_pixels = (click_x * world.icon_size) + click_pixel_x
-	screen_x_pixels -= (src.screen_start_x * world.icon_size) + src.screen_pixel_x
+	var/screen_x_pixels = pixels[1] - get_grid_origin_x()
 	screen_x_pixels = FLOOR(screen_x_pixels / grid_box_size, 1)
 
-	var/screen_y_pixels = (click_y * world.icon_size) + click_pixel_y
-	screen_y_pixels -= (src.screen_start_y * world.icon_size) + src.screen_pixel_y
+	var/screen_y_pixels = pixels[2] - get_grid_origin_y()
 	screen_y_pixels = FLOOR(screen_y_pixels / grid_box_size, 1)
 
 	return "[screen_x_pixels],[screen_y_pixels]"
 
 /**
- * Converts a grid coordinate string into a screen_loc.
+ * Converts a grid coordinate string into a screen_loc, drag offset included.
  * If an item is passed, centers larger-than-1-cell items the same way the old code did.
  */
 /datum/storage/proc/grid_coordinates_to_screen_loc(coordinates, obj/item/sized_for)
@@ -1332,8 +1480,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	var/coordinate_x = text2num(copytext(coordinates, 1, findtext(coordinates, ",")))
 	var/coordinate_y = text2num(copytext(coordinates, findtext(coordinates, ",") + 1))
 
-	var/screen_x_pixels = (coordinate_x * grid_box_size) + (src.screen_start_x * world.icon_size) + src.screen_pixel_x
-	var/screen_y_pixels = (coordinate_y * grid_box_size) + (src.screen_start_y * world.icon_size) + src.screen_pixel_y
+	var/screen_x_pixels = (coordinate_x * grid_box_size) + get_grid_origin_x()
+	var/screen_y_pixels = (coordinate_y * grid_box_size) + get_grid_origin_y()
 
 	if(sized_for)
 		var/used_gridwidth = get_used_grid_size(sized_for, TRUE)
@@ -1368,6 +1516,8 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 			var/final_x = screen_x + current_x
 			var/final_y = screen_y + current_y
 			var/final_coordinates = "[final_x],[final_y]"
+			if(final_x < 0 || final_y < 0)
+				return FALSE
 			if(final_x >= (screen_max_columns * grid_box_ratio))
 				return FALSE
 			if(final_y >= (screen_max_rows * grid_box_ratio))
@@ -1508,3 +1658,10 @@ GLOBAL_LIST_EMPTY(cached_storage_typecaches)
 	if(!length(items))
 		return null
 	return items[1]
+
+//crimson grid edit -STORAGE
+/// Closes every storage UI this mob has open.
+/mob/proc/close_all_storages()
+	for(var/datum/storage/open as anything in open_storages?.Copy())
+		open.hide_contents(src)
+//crimson grid edit -STORAGE

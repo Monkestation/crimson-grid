@@ -650,6 +650,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 		var/mob/living/L = usr
 		L.Sleeping(400)
 
+
 /atom/movable/screen/storage
 	name = "storage"
 	icon = 'icons/hud/screen_midnight.dmi'
@@ -688,7 +689,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 /atom/movable/screen/storage/cell/mouse_drop_receive(atom/target, mob/living/user, params)
 	var/datum/storage/storage = master_ref?.resolve()
 
-	if (isnull(storage) || !istype(user) || storage != user.active_storage)
+	if (isnull(storage) || !istype(user) || !(storage in user.open_storages))
 		return
 
 	if (!user.can_perform_action(storage.parent, FORBID_TELEKINESIS_REACH))
@@ -702,7 +703,14 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 	storage.real_location.contents += target
 	storage.refresh_views()
 
-
+/// Strip above a grid storage. Click and drag it to move the whole grid.
+/// The drag itself is handled by the owning storage_interface through the client mouse signals,
+/// so this atom only needs to exist, be hittable, and not react to being dropped on things.
+/atom/movable/screen/storage/drag_handle
+	name = "move storage"
+	icon_state = "close_mid"
+	icon = 'icons/hud/storage.dmi'
+	mouse_opacity = MOUSE_OPACITY_OPAQUE
 
 /// Invisible per-square hit-test atom for grid storage. One atom per square means MouseEntered
 /// fires on every square crossing, which a single spanning atom can't do.
