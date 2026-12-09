@@ -192,7 +192,7 @@
 
 /datum/status_effect/shotgun_slowdown
 	id = "shotgun_slowdown"
-	duration = 0.75 SECONDS
+	duration = 0.8 SECONDS // must be multiple of 2
 	status_type = STATUS_EFFECT_REFRESH
 	tick_interval = STATUS_EFFECT_NO_TICK
 	alert_type = null
