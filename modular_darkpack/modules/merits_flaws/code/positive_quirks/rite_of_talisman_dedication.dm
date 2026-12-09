@@ -1,4 +1,5 @@
-/* /datum/quirk/darkpack/rite_of_talisman_dedication // CRIMSON EDIT REMOVE - Currently unused as Rite is active by default as part of splat traits.
+// CRIMSON EDIT REMOVE - Currently unused as Rite is active by default as part of splat traits.
+/* /datum/quirk/darkpack/rite_of_talisman_dedication
 	name = "Rite of Talisman Dedication"
 	desc = "You have performed a Rite of Talisman Dedication. Your equipped items meld into your form when shifting into one that cannot equip them, to be returned to you upon shifting into one that can. Your clothing is no longer damaged by shifting."
 	ttrpg_sources = list(/datum/source_book/wta20 = 211)
