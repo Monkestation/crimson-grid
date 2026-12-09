@@ -44,6 +44,11 @@
 	if((!(owner.obscured_slots & HIDEFACE))&(HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE))) // Are we visibly disfigured?
 		theirpower += 2 // Increase the difficulty by two.
 
+	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR)
+		theirpower -= 2
+	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
+
 	if(HAS_TRAIT(owner, TRAIT_ENCHANTING_VOICE))
 		theirpower -= 2
 

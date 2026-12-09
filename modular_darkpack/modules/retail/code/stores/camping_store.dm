@@ -30,6 +30,20 @@
 		new /datum/data/vending_product("Blazing bolts", /obj/item/ammo_box/darkpack/arrows/flaming, 2500),
 		// CRIMSON GRID ADDITION END - Armory Ammunition Additions
 		new /datum/data/vending_product("ice hiking boots", /obj/item/clothing/shoes/winterboots/ice_boots, 100),
+		// CRIMSON GRID ADDITION BEGIN - Misc additions
+		new /datum/data/vending_product("flare",/obj/item/flashlight/flare, 50), //maybe make it cheaper
+		new /datum/data/vending_product("matchbox",/obj/item/storage/box/matches, 5),
+		new /datum/data/vending_product("coal", /obj/item/stack/sheet/mineral/coal, 10),
+		new /datum/data/vending_product("wooden plank", /obj/item/stack/sheet/mineral/wood, 10),
+//glowsticks
+		new /datum/data/vending_product("glowstick", /obj/item/flashlight/glowstick, 10),
+		new /datum/data/vending_product("red glowstick", /obj/item/flashlight/glowstick/red, 10),
+		new /datum/data/vending_product("blue glowstick", /obj/item/flashlight/glowstick/blue, 10),
+		new /datum/data/vending_product("cyan glowstick", /obj/item/flashlight/glowstick/cyan, 10),
+		new /datum/data/vending_product("orange glowstick", /obj/item/flashlight/glowstick/orange, 10),
+		new /datum/data/vending_product("yellow glowstick", /obj/item/flashlight/glowstick/yellow,, 10),
+		new /datum/data/vending_product("pink glowstick", /obj/item/flashlight/glowstick/pink, 10),
+		// CRIMSON GRID ADDITION END - Misc additions
 	)
 	product_types = list(
 		/obj/item/fishing_rod,
