@@ -1,6 +1,7 @@
 /datum/quirk/darkpack/thaumaturgically_inept
 	name = "Thaumaturgically Inept"
-	desc = "Something about you refuses to respond to Thaumaturgy. It just doesn't work for you. Thaumaturgy will be completely removed when joining the game."
+	desc = {"Something about you refuses to respond to Thaumaturgy. It just doesn't
+			work for you. Thaumaturgy will be completely removed when joining the game."}
 	value = -5
 	icon = FA_ICON_BAN
 	allowed_splats = list(SPLAT_KINDRED)

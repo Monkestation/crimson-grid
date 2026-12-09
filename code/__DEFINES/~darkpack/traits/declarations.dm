@@ -82,6 +82,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_SENSITIVE_HUMANITY "sensitive_humanity"
 /// Difficulty rolls to resist or guide frenzy are two higher. They can also never spend willpower to avoid frenzy
 #define TRAIT_DIFFICULT_FRENZY "difficult_frenzy"
+/// Difficulty rolls to resist or guide frenzy are one lower.
+#define TRAIT_FRENZY_RESISTANT "frenzy_resistant"
 /// Difficulty rolls to rage roles are one higher.
 #define TRAIT_DIFFICULT_RAGE "difficult_rage"
 // Setite weakness, sunlight is particularly bad bad.
@@ -212,6 +214,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_PIERCED_VEIL "pierced_veil"
 #define TRAIT_PREY_EXCLUSION "prey_exclusion"
 #define TRAIT_PROMETHEAN_CLAY "promethean_clay"
+#define TRAIT_RITE_OF_TALISMAN_DEDICATION "rite_of_talisman_dedication"
 #define TRAIT_SANGUINE_INCONGRUITY "sanguine_incongruity"
 #define TRAIT_STILLNESS_OF_DEATH "stillness_of_death"
 #define TRAIT_THE_LARGEST_MAW "the_largest_maw"
