@@ -42,6 +42,7 @@
 	circuit_type = /obj/item/circuit_component/synth/headphones
 	shell_capacity = SHELL_CAPACITY_TINY
 	mouse_playable = FALSE
+	custom_price = 250 // DARKPACK EDIT ADD - ECONOMY
 
 /obj/item/instrument/piano_synth/headphones/Initialize(mapload)
 	. = ..()
