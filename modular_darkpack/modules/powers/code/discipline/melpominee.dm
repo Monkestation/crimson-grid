@@ -154,13 +154,13 @@
 		refund_blood()
 		return
 
-	var/input_message = tgui_input_text(owner, "What message will you project to them?", title = "Phantom Speaker", encode = FALSE)
+	var/input_message = tgui_input_text(owner, "What message will you project to them?", title = "Phantom Speaker", max_length = MAX_MESSAGE_LEN, encode = FALSE)
 	if (!input_message)
 		refund_blood()
 		return
 
 	//sanitisation!
-	input_message = trim(copytext_char(sanitize(input_message), 1, MAX_MESSAGE_LEN))
+	input_message = trim(copytext_char(input_message, 1, MAX_MESSAGE_LEN))
 	if(!owner.try_speak(input_message))
 		refund_blood()
 		return
@@ -229,6 +229,12 @@
 		owner.adjust_blood_pool(vitae_cost)
 		return FALSE
 
+/datum/storyteller_roll/madrigal
+	bumper_text = "madrigal protection"
+	applicable_stats = list(STAT_WITS, STAT_AWARENESS)
+	roll_output_type = ROLL_FLAG_ROLLER|ROLL_FLAG_TARGET
+	numerical = TRUE
+
 /datum/discipline_power/melpominee/madrigal/activate()
 	. = ..()
 	var/our_difficulty = 7
@@ -241,7 +247,7 @@
 		var/their_difficulty = 7
 		if(HAS_TRAIT(member, TRAIT_COLDLY_LOGICAL))
 			their_difficulty -= 1
-		var/their_power = SSroll.storyteller_roll_datum(member, difficulty = their_difficulty, applic_stats = list(STAT_WITS, STAT_AWARENESS), numerical = TRUE)
+		var/their_power = SSroll.storyteller_roll_datum(member, owner, difficulty = their_difficulty, roll_datum = /datum/storyteller_roll/madrigal)
 		if(our_power > their_power)
 			set_emotion(member, chosen_emotion)
 
