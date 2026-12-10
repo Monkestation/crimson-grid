@@ -147,6 +147,11 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c12g/buck/flech
 	icon_state = "12box_rubber"
 
+/obj/item/ammo_box/darkpack/c12g/buck/rubber
+	name = "ammo box (12g rubber pellets shell)"
+	ammo_type = /obj/item/ammo_casing/vampire/c12g/buck/rubber
+	icon_state = "12box_rubber"
+
 /obj/item/ammo_box/darkpack/c12g/buck/silver
 	name = "ammo box (12g silver buckshot shell)"
 	desc = "The box shows Action Bill blasting a war wolf leaping at him with silver buckshot. Too bad they arent real."

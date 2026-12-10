@@ -70,6 +70,7 @@
 		new /datum/data/vending_product("7.62x51mm AP ammo", /obj/item/ammo_box/darkpack/c762x51mm/ap, 80),
 		new /datum/data/vending_product("7.62x51mm HP ammo", /obj/item/ammo_box/darkpack/c762x51mm/hp, 80),
 		new /datum/data/vending_product("12 gauge flechette ammo box", /obj/item/ammo_box/darkpack/c12g/buck/flech, 80),
+		new /datum/data/vending_product("12 gauge rubber pellet ammo box", /obj/item/ammo_box/darkpack/c12g/buck/rubber, 80),
 		new /datum/data/vending_product(".50 BMG DU ammo", /obj/item/ammo_box/darkpack/c50/du, 200),
 		new /datum/data/vending_product("Tactical Riot Armor", /obj/item/clothing/suit/armor/riot/police, 500),
 // Crimson Grid Additions End - Armory Ammunition (and other) Additions

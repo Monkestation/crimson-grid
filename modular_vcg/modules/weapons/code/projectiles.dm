@@ -322,6 +322,14 @@
 	exposed_wound_bonus = 0
 	wound_bonus = 5
 
+/obj/projectile/bullet/darkpack/shotpellet/rubber
+	name = "12g shotgun rubber pellet"
+	damage = 1
+	stamina = 6
+	exposed_wound_bonus = 0
+	wound_bonus = -5
+	sharpness = NONE
+
 /obj/projectile/bullet/darkpack/shotpellet/silver
 	damage = 9
 

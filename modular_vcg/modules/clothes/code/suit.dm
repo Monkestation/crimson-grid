@@ -146,11 +146,13 @@
 		/obj/item/melee/baton,
 		/obj/item/restraints/handcuffs,
 		/obj/item/gun/ballistic/shotgun/vampire,
-		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun
+		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
+		/obj/item/gun/ballistic/shotgun/spas12,
+		/obj/item/gun/ballistic/shotgun/vamp_remington
 	)
 	flags_inv = HIDEJUMPSUIT
 	clothing_flags = THICKMATERIAL
-	slowdown = 0.5
+	slowdown = 0.2
 	w_class = WEIGHT_CLASS_BULKY
 	armor_type = /datum/armor/riot_suit
 
