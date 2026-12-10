@@ -1,6 +1,9 @@
 /datum/quirk/darkpack/iron_will
 	name = "Iron Will"
-	desc = "When you are determined and your mind is set, nothing can thwart you from your goals. Dementation, Dominate, and any mind altering discipline is at +3 difficulty against you, Presence doesn't fall under this." // TODO: no check exists for characters under 8 wp
+	desc = {"When you are determined and your mind is set, nothing can thwart
+			you from your goals. Dementation, Dominate, and any mind altering
+			discipline is at +3 difficulty against you, Presence doesn't fall
+			under this."} // TODO: no check exists for characters under 8 wp
 	ttrpg_sources = list(/datum/source_book/vtm20 = 485)
 	value = 3
 	mob_trait = TRAIT_IRON_WILL

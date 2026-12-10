@@ -1,6 +1,11 @@
 /datum/quirk/darkpack/horrific_appearance
 	name = "Horrific Appearance"
-	desc = "An increasingly common occurance among Clan Cappadocian is the excentuation of their Clan's curse. Numerous Cappadocians, already prone to appearing as walking corpses, have shown signs of accelerated corpse decay. Their skin draws tight over their bones and scales off in patches, along with excessive decomposition of the body, resulting in the loss of the nose and ears. Cappadocians suffering this flaw must always have an appearance of zero, and their face causes a masquerade breach, requiring the hiding of their appearance through disciplines or masks."
+	desc = {"An increasingly common occurance among Clan Cappadocian is the excentuation of their Clan's curse.
+			Numerous Cappadocians, already prone to appearing as walking corpses, have shown signs of accelerated
+			corpse decay. Their skin draws tight over their bones and scales off in patches; along with excessive
+			decomposition of the body, resulting in the loss of the nose and ears. Cappadocians suffering this
+			flaw always have an appearance of zero, and their face causes a masquerade breach, requiring the
+			hiding of their appearance through disciplines or masks."}
 	value = -3
 	mob_trait = TRAIT_HORRIFIC_APPEARANCE
 	gain_text = span_notice("Your corpsely body shows signs of accelerated decay!")
