@@ -73,7 +73,27 @@ SUBSYSTEM_DEF(time_track)
 			"air_superconductive_count",
 			"all_queries",
 			"queries_active",
-			"queries_standby"
+			"queries_standby",
+			"mc_ticks",
+			"mc_start_usage_avg",
+			"mc_start_usage_max",
+			"mc_end_usage_min",
+			"mc_end_usage_avg",
+			"mc_end_usage_max",
+			"mc_end_swing_avg",
+			"mc_overrun_ticks",
+			"cpu_avg",
+			"cpu_max",
+			"worst_ss",
+			"worst_ss_usage",
+			"mc_bailouts",
+			"mc_high_start_ticks",
+			"mc_late_resumes",
+			"mc_sleep_delta",
+			"mc_sleep_delta_max",
+			"verb_queue_total",
+			"verb_queue_max",
+			"verb_queue_ticks"
 		) + sendmaps_headers
 	)
 	return SS_INIT_SUCCESS
@@ -123,6 +143,12 @@ SUBSYSTEM_DEF(time_track)
 		send_maps_values += packet["calls"]
 
 	SSblackbox.record_feedback("associative", "time_dilation_current", 1, list("[ISOtime()]" = list("current" = "[time_dilation_current]", "avg_fast" = "[time_dilation_avg_fast]", "avg" = "[time_dilation_avg]", "avg_slow" = "[time_dilation_avg_slow]")))
+	var/mc_start_usage_avg = Master.contention_ticks ? (Master.contention_start_usage_sum / Master.contention_ticks) : 0
+	var/mc_end_usage_avg = Master.contention_end_ticks ? (Master.contention_end_usage_sum / Master.contention_end_ticks) : 0
+	var/mc_end_usage_min = isnull(Master.contention_end_usage_min) ? 0 : Master.contention_end_usage_min
+	var/mc_end_swing_avg = Master.contention_end_swing_samples ? (Master.contention_end_swing_sum / Master.contention_end_swing_samples) : 0
+	var/cpu_avg = Master.contention_ticks ? (Master.contention_cpu_sum / Master.contention_ticks) : 0
+	var/worst_ss = replacetext(Master.contention_worst_ss, ",", ";")
 	log_perf(
 		list(
 			world.time,
@@ -148,8 +174,30 @@ SUBSYSTEM_DEF(time_track)
 			length(SSair.active_super_conductivity),
 			SSdbcore.all_queries_num,
 			SSdbcore.queries_active_num,
-			SSdbcore.queries_standby_num
+			SSdbcore.queries_standby_num,
+			Master.contention_ticks,
+			mc_start_usage_avg,
+			Master.contention_start_usage_max,
+			mc_end_usage_min,
+			mc_end_usage_avg,
+			Master.contention_end_usage_max,
+			mc_end_swing_avg,
+			Master.contention_overrun_ticks,
+			cpu_avg,
+			Master.contention_cpu_max,
+			worst_ss,
+			Master.contention_worst_ss_usage,
+			Master.contention_bailouts,
+			Master.contention_high_start_ticks,
+			Master.contention_late_resumes,
+			Master.sleep_delta,
+			Master.contention_sleep_delta_max,
+			SSverb_manager.perf_verbs_executed,
+			SSverb_manager.perf_queue_max,
+			SSverb_manager.perf_queue_ticks
 		) + send_maps_values
 	)
 
 	SSdbcore.reset_tracking()
+	Master.reset_contention_stats()
+	SSverb_manager.reset_perf_stats()

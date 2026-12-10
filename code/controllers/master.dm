@@ -38,6 +38,26 @@ GLOBAL_REAL(Master, /datum/controller/master)
 	/// How long is the MC sleeping between runs, read only (set by Loop() based off of anti-tick-contention heuristics)
 	var/sleep_delta = 1
 
+	var/contention_ticks = 0
+	var/contention_start_usage_sum = 0
+	var/contention_start_usage_max = 0
+	var/contention_end_ticks = 0
+	var/contention_end_usage_sum = 0
+	var/contention_end_usage_min = null
+	var/contention_end_usage_max = 0
+	var/contention_prev_end_usage = null
+	var/contention_end_swing_sum = 0
+	var/contention_end_swing_samples = 0
+	var/contention_overrun_ticks = 0
+	var/contention_cpu_sum = 0
+	var/contention_cpu_max = 0
+	var/contention_worst_ss = ""
+	var/contention_worst_ss_usage = 0
+	var/contention_bailouts = 0
+	var/contention_high_start_ticks = 0
+	var/contention_late_resumes = 0
+	var/contention_sleep_delta_max = 1
+
 	/// Only run ticker subsystems for the next n ticks.
 	var/skip_ticks = 0
 
@@ -675,10 +695,22 @@ ADMIN_VERB(cmd_controller_view_ui, R_SERVER|R_DEBUG, "Controller Overview", "Vie
 
 		//Anti-tick-contention heuristics:
 		if (init_stage == INITSTAGE_MAX)
+			contention_ticks++
+			contention_start_usage_sum += starting_tick_usage
+			if (starting_tick_usage > contention_start_usage_max)
+				contention_start_usage_max = starting_tick_usage
+			var/current_cpu = world.cpu
+			contention_cpu_sum += current_cpu
+			if (current_cpu > contention_cpu_max)
+				contention_cpu_max = current_cpu
+
 			//if there are multiple sleeping procs running before us hogging the cpu, we have to run later.
 			// (because sleeps are processed in the order received, longer sleeps are more likely to run first)
 			if (starting_tick_usage > TICK_LIMIT_MC) //if there isn't enough time to bother doing anything this tick, sleep a bit.
 				sleep_delta *= 2
+				contention_bailouts++
+				if (sleep_delta > contention_sleep_delta_max)
+					contention_sleep_delta_max = sleep_delta
 				current_ticklimit = TICK_LIMIT_RUNNING * 0.5
 				sleep(world.tick_lag * (processing * sleep_delta))
 				continue
@@ -686,11 +718,16 @@ ADMIN_VERB(cmd_controller_view_ui, R_SERVER|R_DEBUG, "Controller Overview", "Vie
 			//Byond resumed us late. assume it might have to do the same next tick
 			if (last_run + CEILING(world.tick_lag * (processing * sleep_delta), world.tick_lag) < world.time)
 				sleep_delta += 1
+				contention_late_resumes++
 
 			sleep_delta = MC_AVERAGE_FAST(sleep_delta, 1) //decay sleep_delta
 
 			if (starting_tick_usage > (TICK_LIMIT_MC*0.75)) //we ran 3/4 of the way into the tick
 				sleep_delta += 1
+				contention_high_start_ticks++
+
+			if (sleep_delta > contention_sleep_delta_max)
+				contention_sleep_delta_max = sleep_delta
 		else
 			sleep_delta = 1
 
@@ -786,12 +823,46 @@ ADMIN_VERB(cmd_controller_view_ui, R_SERVER|R_DEBUG, "Controller Overview", "Vie
 		if (init_stage != INITSTAGE_MAX)
 			current_ticklimit = TICK_LIMIT_RUNNING * 2
 		else
+			var/ending_tick_usage = TICK_USAGE
+			contention_end_ticks++
+			contention_end_usage_sum += ending_tick_usage
+			if (isnull(contention_end_usage_min) || ending_tick_usage < contention_end_usage_min)
+				contention_end_usage_min = ending_tick_usage
+			if (ending_tick_usage > contention_end_usage_max)
+				contention_end_usage_max = ending_tick_usage
+			if (!isnull(contention_prev_end_usage))
+				contention_end_swing_sum += abs(ending_tick_usage - contention_prev_end_usage)
+				contention_end_swing_samples++
+			contention_prev_end_usage = ending_tick_usage
+			if (ending_tick_usage > 100)
+				contention_overrun_ticks++
+
 			current_ticklimit = TICK_LIMIT_RUNNING
 			if (processing * sleep_delta <= world.tick_lag)
 				current_ticklimit -= (TICK_LIMIT_RUNNING * 0.25) //reserve the tail 1/4 of the next tick for the mc if we plan on running next tick
 
 		check_and_perform_fast_update()
 		sleep(world.tick_lag * (processing * sleep_delta))
+
+/datum/controller/master/proc/reset_contention_stats()
+	contention_ticks = 0
+	contention_start_usage_sum = 0
+	contention_start_usage_max = 0
+	contention_end_ticks = 0
+	contention_end_usage_sum = 0
+	contention_end_usage_min = null
+	contention_end_usage_max = 0
+	contention_end_swing_sum = 0
+	contention_end_swing_samples = 0
+	contention_overrun_ticks = 0
+	contention_cpu_sum = 0
+	contention_cpu_max = 0
+	contention_worst_ss = ""
+	contention_worst_ss_usage = 0
+	contention_bailouts = 0
+	contention_high_start_ticks = 0
+	contention_late_resumes = 0
+	contention_sleep_delta_max = 1
 
 // This is what decides if something should run.
 /datum/controller/master/proc/CheckQueue(list/subsystemstocheck)
@@ -919,6 +990,9 @@ ADMIN_VERB(cmd_controller_view_ui, R_SERVER|R_DEBUG, "Controller Overview", "Vie
 
 			if (tick_usage < 0)
 				tick_usage = 0
+			if (tick_usage > contention_worst_ss_usage)
+				contention_worst_ss_usage = tick_usage
+				contention_worst_ss = queue_node.name
 			queue_node.tick_overrun = max(0, MC_AVG_FAST_UP_SLOW_DOWN(queue_node.tick_overrun, tick_usage-tick_precentage))
 			queue_node.state = state
 

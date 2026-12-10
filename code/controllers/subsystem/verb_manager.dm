@@ -33,6 +33,10 @@ SUBSYSTEM_DEF(verb_manager)
 	///running average of how many verb callbacks are executed every second. used for the stat entry
 	var/verbs_executed_per_second = 0
 
+	var/perf_verbs_executed = 0
+	var/perf_queue_max = 0
+	var/perf_queue_ticks = 0
+
 	///if TRUE we treat usr's with holders just like usr's without holders. otherwise they always execute immediately
 	var/can_queue_admin_verbs = FALSE
 
@@ -158,8 +162,18 @@ SUBSYSTEM_DEF(verb_manager)
 		executed_verbs++
 
 	verb_queue.Cut()
+	if(executed_verbs)
+		perf_verbs_executed += executed_verbs
+		perf_queue_ticks++
+		if(executed_verbs > perf_queue_max)
+			perf_queue_max = executed_verbs
 	verbs_executed_per_second = MC_AVG_SECONDS(verbs_executed_per_second, executed_verbs, wait SECONDS)
 	//note that wait SECONDS is incorrect if this is called outside of fire() but because byond is garbage i need to add a timer to rustg to find a valid solution
+
+/datum/controller/subsystem/verb_manager/proc/reset_perf_stats()
+	perf_verbs_executed = 0
+	perf_queue_max = 0
+	perf_queue_ticks = 0
 
 /datum/controller/subsystem/verb_manager/stat_entry(msg)
 	. = ..()
