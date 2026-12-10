@@ -43462,7 +43462,9 @@
 /turf/closed/wall/vampwall/painted,
 /area/vtm/interior/house/sanfran/us_3)
 "iKi" = (
-/obj/machinery/light/warm/directional/east,
+/obj/machinery/light/warm/directional/east{
+	bulb_colour = "#FF3232"
+	},
 /obj/structure/chair/sofa/corp/corner{
 	dir = 8
 	},
@@ -58446,7 +58448,6 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/ph_6)
 "lZf" = (
-/obj/machinery/light/small/directional/north,
 /obj/effect/decal/graffiti,
 /turf/open/floor/city/clinic,
 /area/vtm/interior/glasswalker)
@@ -61031,6 +61032,10 @@
 /obj/effect/mapping_helpers/networked/network_id/bianchi,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/bianchiBank)
+"mEx" = (
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/city/clinic,
+/area/vtm/interior/glasswalker)
 "mEz" = (
 /obj/effect/turf_decal/darkpack/dirt{
 	dir = 1
@@ -133893,8 +133898,8 @@ rkR
 vqA
 dbi
 dbi
-xpU
-mwe
+vqC
+mEx
 lZf
 mwe
 mwe
@@ -134150,7 +134155,7 @@ pVl
 vqA
 dbi
 dbi
-vqC
+xpU
 ofK
 mwe
 mwe
