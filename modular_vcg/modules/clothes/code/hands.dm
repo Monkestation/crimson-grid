@@ -21,3 +21,9 @@
 	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
 	icon_state = "operagloves_black"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+/obj/item/clothing/gloves/vampire/cleaning/green
+	icon_state = "gloves_cleaning_green"
+	brand = "CDC"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')

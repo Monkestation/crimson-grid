@@ -57,6 +57,36 @@
 	icon_state = "blackyellow_racejacket"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 	armor_type = /datum/armor/racing_jacket
+/obj/item/clothing/head/bio_hood/cdc
+	name = "CDC biological containment hood"
+	desc = "A biological containment hood directly from the CDC. Or the surplus store"
+	armor_type = /datum/armor/bio_suit_cdc
+	brand = "CDC"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "cdc_hazmat_hood_blue"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+/obj/item/clothing/suit/bio_suit/cdc
+	name = "CDC biological containment suit"
+	desc = "A biological containment suit directly from the CDC. Or the surplus store"
+	slowdown = 0.10//you do not need to be as slow as a knight while wearing this small bit of slow cause its bulky tho
+	armor_type = /datum/armor/bio_suit_cdc
+	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS
+	brand = "CDC"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "cdc_hazmat_suit_blue"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+
+/datum/armor/bio_suit_cdc
+	melee = 40//Big ass suit
+	bullet = 30
+	laser = 25
+	energy = 35
+	bomb = 10
+	bio = 100
+	fire = 80//You know those zombies in left for dead 2 in the hazmat suits that are on fire taking no damage. Yeah that, also fire armor funny
+	acid = 100
 
 /datum/armor/racing_jacket
 	melee = 30
