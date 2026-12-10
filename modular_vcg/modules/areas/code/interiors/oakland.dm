@@ -329,3 +329,6 @@
 
 /area/vtm/interior/house/oakland/fr_7
 	name = "Forest - Shack"
+
+/area/vtm/interior/sewer/bridge // Crimson Grid Addition: Adds a Zone Specifically for preventing sun in an area that would be covered from it.
+	name = "Bridge Underside"

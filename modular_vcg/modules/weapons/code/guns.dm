@@ -126,3 +126,97 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c9mm
 	caliber = CALIBER_9MMPARA
 
+/obj/item/ammo_box/magazine/internal/spas12
+	name = "Governator internal magazine"
+	ammo_type = /obj/item/ammo_casing/vampire/c12g
+	caliber = CALIBER_12G
+	//multiload = FALSE
+	max_ammo = 8
+	masquerade_violating = FALSE
+
+/obj/item/ammo_box/magazine/internal/spas12/stedos
+	name = "Governator internal magazine with stended mags"
+	ammo_type = /obj/item/ammo_casing/vampire/c12g
+	caliber = CALIBER_12G
+	//multiload = FALSE
+	max_ammo = 10
+	masquerade_violating = FALSE
+
+/obj/item/gun/ballistic/shotgun/spas12
+	name = "Governator 12"
+	desc = "A true weapon from the governor himself. A short barreled stockless shotgun specially designed for use one handed. Perfect for the subtle terminator"
+	icon = 'modular_vcg/modules/weapons/icons/guns.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/guns_on_mob.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	w_class = WEIGHT_CLASS_NORMAL
+	icon_state = "gov121"
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
+	inhand_icon_state = "gov121"
+	worn_icon_state = "gov121"
+	can_suppress = FALSE
+	recoil = 7
+	fire_delay = 4
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/spas12
+	fire_sound = 'modular_darkpack/modules/weapons/sounds/1187.ogg'
+	inhand_x_dimension = 32
+	inhand_y_dimension = 32
+	custom_price = 2000
+	serial_type = "LF"
+
+/obj/item/gun/ballistic/shotgun/spas12/shoot_live_shot(mob/living/user)
+	..()
+	rack()
+
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock
+	name = "Governator 12 with folding stock"
+	desc = "A shotgun personally chosen by the governator himself. This one features a folding stock making it adept at close quarters combat, while still maintaing a stock for longer ranged engagements"
+
+	// Starts unfolded.
+	w_class = WEIGHT_CLASS_BULKY
+	recoil = 6
+	icon_state = "gov122"
+	inhand_icon_state = "gov122"
+	worn_icon_state = "gov122"
+
+	var/stock_folded = FALSE
+	var/unfolded_recoil = 3
+	var/folded_recoil = 6
+
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/update_icon_updates_onmob)
+
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock/update_icon_state()
+	. = ..()
+
+	// gov123 is the folded-stock state; gov122 is unfolded.
+	var/new_icon_state = stock_folded ? "gov123" : "gov122"
+	icon_state = new_icon_state
+	inhand_icon_state = new_icon_state
+	worn_icon_state = new_icon_state
+
+/obj/item/gun/ballistic/shotgun/spas12/folding_stock/click_alt(mob/user)
+	if(!user?.is_holding(src))
+		return CLICK_ACTION_BLOCKING
+
+	if(!do_after(user, 1 SECONDS, target = src))
+		return CLICK_ACTION_BLOCKING
+
+	stock_folded = !stock_folded
+	w_class = stock_folded ? WEIGHT_CLASS_NORMAL : WEIGHT_CLASS_BULKY
+	recoil = stock_folded ? folded_recoil : unfolded_recoil
+
+	update_appearance()
+	balloon_alert_to_viewers("[stock_folded ? "folded" : "unfolded"] stock")
+	return CLICK_ACTION_SUCCESS
+
+
+/obj/item/gun/ballistic/shotgun/spas12/fullstock
+	name = "Governator 12 with extended mags"
+	desc = "A true weapon from the governor himself. Designed for longer ranged shooting with a extended magazine capacity and full stock"
+	recoil = 3
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/spas12/stedos
+	custom_price = 2500//Premium pricing
+	icon_state = "gov124"
