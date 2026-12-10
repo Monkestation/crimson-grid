@@ -25,11 +25,18 @@
 	var/books_to_load = 0
 	// DARKPACK EDIT START - bookshelf generation
 	// What books we don't want to generate on not their respective bookshelves
-	var/restricted_categories = list(
+	var/list/restricted_categories = list(
 		BOOK_CATEGORY_ADULT,
 		BOOK_CATEGORY_KINDRED,
 		BOOK_CATEGORY_LUPINE,
 		BOOK_CATEGORY_KUEIJIN,
+		BOOK_CATEGORY_HELIOS,
+		BOOK_CATEGORY_MAGI,
+		BOOK_CATEGORY_FAE,
+		BOOK_CATEGORY_SHADOWLANDS,
+		BOOK_CATEGORY_HUNTERS,
+		BOOK_CATEGORY_MUMMY,
+		BOOK_CATEGORY_INFERNAL,
 	)
 	// DARKPACK EDIT END
 
