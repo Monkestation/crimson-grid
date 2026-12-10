@@ -33,11 +33,9 @@
 		JOB_EMERGENCY_DISPATCHER
 	)
 
-// CRIMSON GRID EDIT START - Security console and records
 /datum/job/vampire/police_officer/after_spawn(mob/living/spawned, client/player_client)
 	. = ..()
 	spawned.add_mob_memory(/datum/memory/key/police_login)
-// CRIMSON GRID END
 
 /datum/outfit/job/vampire/police_officer
 	name = JOB_POLICE_OFFICER
@@ -50,8 +48,12 @@
 	belt = /obj/item/storage/belt/security/police
 	id = /obj/item/card/police
 	l_pocket = /obj/item/smartphone/police_officer
-	r_pocket = /obj/item/vamp/keys/police
-	backpack_contents = list(/obj/item/card/credit=1, /obj/item/ammo_box/darkpack/c9mm = 1, /obj/item/storage/medkit/darkpack/ifak = 1, /obj/item/bodycam_upgrade = 1)
+	r_pocket = /obj/item/storage/wallet/darkpack
+	backpack_contents = list(/obj/item/ammo_box/darkpack/c9mm = 1, /obj/item/storage/medkit/darkpack/ifak = 1, /obj/item/bodycam_upgrade = 1)
+	wallet_contents = list(
+		/obj/item/vamp/keys/police=1,
+		/obj/item/card/credit = 1
+	)
 
 /datum/outfit/job/vampire/police_officer/post_equip(mob/living/carbon/human/H)
 	..()
