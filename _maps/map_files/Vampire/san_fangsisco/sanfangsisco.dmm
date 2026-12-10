@@ -11561,12 +11561,6 @@
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
-"cnL" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/turf/open/water/beach/vamp,
-/area/vtm)
 "cnN" = (
 /obj/structure/chair/wood/darkpack{
 	dir = 8
@@ -30028,7 +30022,6 @@
 /obj/structure/jesuscross{
 	pixel_x = -16
 	},
-/obj/machinery/light/dim/directional/north,
 /turf/open/floor/plating/roofwalk,
 /area/vtm/interior/oldchurch)
 "gkH" = (
@@ -39464,6 +39457,7 @@
 "ioI" = (
 /obj/structure/table/wood/fancy/black,
 /obj/item/flashlight/flare/candle,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating/roofwalk,
 /area/vtm/interior/oldchurch)
 "ioK" = (
@@ -39743,7 +39737,6 @@
 /obj/structure/vampdoor/wood,
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/access/hunter,
-/obj/effect/turf_decal/siding/wood/dark,
 /obj/effect/mapping_helpers/door/lock_difficulty/ten,
 /obj/effect/mapping_helpers/door/bash_difficulty/ten,
 /turf/open/floor/plating/roofwalk/cobblestones,
@@ -70046,6 +70039,9 @@
 /obj/structure/vampdoor/wood,
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
 /obj/effect/mapping_helpers/door/lock_difficulty/six,
+/obj/effect/turf_decal/siding/wood/dark{
+	dir = 1
+	},
 /turf/open/floor/plating/roofwalk,
 /area/vtm/interior/oldchurch)
 "oQT" = (
@@ -82974,14 +82970,6 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/shop/sanfran/us_pharmacy)
-"rDX" = (
-/obj/effect/mapping_helpers/door/access/hunter,
-/obj/effect/mapping_helpers/door/lock,
-/obj/structure/vampdoor/wood,
-/obj/effect/mapping_helpers/door/bash_difficulty/five,
-/obj/effect/mapping_helpers/door/lock_difficulty/five,
-/turf/open/floor/plating/sidewalk/old,
-/area/vtm/interior/oldchurch)
 "rDZ" = (
 /obj/item/clothing/gloves/boxing,
 /obj/structure/table,
@@ -110465,7 +110453,6 @@
 	pixel_y = 9
 	},
 /obj/machinery/light/small/directional/north,
-/obj/machinery/light/small/dim/directional/north,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/house/sanfran/ut_3)
 "xzD" = (
@@ -196202,7 +196189,7 @@ cqQ
 cqQ
 cqQ
 cqQ
-cnL
+cqQ
 cqQ
 cqQ
 cqQ
@@ -198519,7 +198506,7 @@ ouE
 fwN
 fwN
 lDo
-rDX
+sWS
 sUh
 uSS
 wxE
