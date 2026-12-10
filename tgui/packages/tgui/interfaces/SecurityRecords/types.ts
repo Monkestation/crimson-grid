@@ -22,7 +22,7 @@ export type SecurityRecord = {
   name: string;
   note: string;
   rank: string;
-  recorded_rank: string; // CRIMSON EDIT ADD - CLETS
+  recorded_rank: string; // DARKPACK EDIT ADD - CLETS
   species: string;
   trim: string;
   job_icon: string;
