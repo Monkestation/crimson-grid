@@ -141,18 +141,21 @@
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/pre_activation_checks()
 	. = ..()
+	//this needs a sprite
+	choice = tgui_alert(owner, "How do you manifest the scales along your body?", "Scales", list("Subtle", "Obvious"))
+	if(isnull(choice))
+		return FALSE
 	owner.adjust_blood_pool(-1)
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/activate()
 	. = ..()
-	//this needs a sprite
-	choice = tgui_alert(owner, "How do you manifest the scales along your body?", "Scales", list("Subtle", "Obvious"))
-	if(choice == "Obvious")
-		owner.st_add_stat_mod(STAT_INTIMIDATION, 2, "Serpentis") // 'reduce intimidation difficulties by two' placeholder
-		owner.st_add_stat_mod(STAT_STAMINA, 3, "Serpentis") // 'reduces all soak difficulty to 5' placeholder
-		ADD_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
-	else
-		owner.st_add_stat_mod(STAT_STAMINA, 2, "Serpentis") // permanently on with no downsides according to dav20. its staying at fort one bro
+	switch(choice)
+		if("Obvious")
+			owner.st_add_stat_mod(STAT_INTIMIDATION, 2, "Serpentis") // 'reduce intimidation difficulties by two' placeholder
+			owner.st_add_stat_mod(STAT_STAMINA, 3, "Serpentis") // 'reduces all soak difficulty to 5' placeholder
+			ADD_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
+		if("Subtle")
+			owner.st_add_stat_mod(STAT_STAMINA, 2, "Serpentis") // permanently on with no downsides according to dav20. its staying at fort one bro
 	ADD_TRAIT(owner, TRAIT_SERPENTIS_SKIN, DISCIPLINE_TRAIT(type)) //ideally this would either be blatantly obvious or not so much depending on the choice. I guess masq violating face trait will work for obvious.
 	owner.st_add_stat_clamp(STAT_APPEARANCE, 0, "Serpentis")
 	/*
@@ -162,12 +165,13 @@
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/deactivate()
 	. = ..()
-	if(choice == "Obvious")
-		owner.st_remove_stat_mod(STAT_INTIMIDATION, 2, "Serpentis")
-		owner.st_remove_stat_mod(STAT_STAMINA, 3, "Serpentis")
-		REMOVE_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
-	else
-		owner.st_remove_stat_mod(STAT_STAMINA, 2, "Serpentis")
+	switch(choice)
+		if("Obvious")
+			owner.st_remove_stat_mod(STAT_INTIMIDATION, 2, "Serpentis")
+			owner.st_remove_stat_mod(STAT_STAMINA, 3, "Serpentis")
+			REMOVE_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
+		if("Subtle")
+			owner.st_remove_stat_mod(STAT_STAMINA, 2, "Serpentis")
 	REMOVE_TRAIT(owner, TRAIT_SERPENTIS_SKIN, DISCIPLINE_TRAIT(type))
 	owner.st_remove_stat_clamp(STAT_APPEARANCE, "Serpentis")
 
