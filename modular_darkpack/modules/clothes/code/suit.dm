@@ -499,7 +499,7 @@
 		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
 		/obj/item/gun/ballistic/shotgun/spas12,
 		/obj/item/gun/ballistic/shotgun/vamp_remington,
-		obj/item/gun/ballistic/automatic/darkpack/ar15
+		/obj/item/gun/ballistic/automatic/darkpack/ar15
 
 	)
 	// CRIMSON EDIT ADD END - POLICE EQUIPMENT
