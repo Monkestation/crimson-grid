@@ -105,6 +105,10 @@
 	name = "Gray Bomber Jacket"
 	item_path = /obj/item/clothing/suit/vampire/bomber_jacket_gray
 
+/datum/loadout_item/suit/jacket/hawaiian
+	name = "Hawaiian Shirt"
+	item_path = /obj/item/clothing/suit/costume/hawaiian
+
 // Trenchcoats
 /datum/loadout_item/suit/trenchcoat
 	abstract_type = /datum/loadout_item/suit/trenchcoat
