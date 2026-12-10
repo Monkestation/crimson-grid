@@ -1,8 +1,8 @@
 /datum/quirk/darkpack/tough_flesh
 	name = "Tough Flesh"
 	desc = {"You flesh is incredibly tough and is more resistant to forces or trauma that would knock you down.
-		You take half the damage from car crashes as well as having a slight increased resistance to stuns.
-		This merit does not provide physical damage resistance."}
+			You take half the damage from car crashes as well as having a slight increased resistance to stuns.
+			This merit does not provide physical damage resistance."}
 	ttrpg_sources = list(/datum/source_book/homebrew)
 	value = 3
 	mob_trait = TRAIT_TOUGH_FLESH
