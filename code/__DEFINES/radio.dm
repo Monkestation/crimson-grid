@@ -171,7 +171,7 @@
 #define FREQ_CAMARILLA 1507 // Camarilla comms frequency, purple
 #define FREQ_ANARCH 1509 // Anarch comms frequency, dark orange
 #define FREQ_ENDRON 1511 // Endron comms frequency, orange
-#define FREQ_CORAX 1513 // Corax comms frequency, blueish purple
+#define FREQ_CORAX 1515 // CRIMSON EDIT CHANGE: NPS user 1513 on CG, problem from DarkPack 1781 that needs fixing. Original: #define FREQ_CORAX 1513 // Corax comms frequency, blueish purple
 // DARKPACK EDIT ADD END
 
 // CRIMSON EDIT ADD START - 495
