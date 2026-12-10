@@ -74,7 +74,7 @@
 	desc = "The newest in medical technology we get the medecine directly into your lungs. Whats in it? Who knows. Has a faint reddish tint in the gas gauge. Use irresposarably!"
 	volume= 20
 	distribute_pressure = TANK_CLOWN_RELEASE_PRESSURE + 2
-	brand = "endron"
+	brand = "magadon"
 
 /obj/item/tank/internals/emergency_oxygen/wyrm_combatstims/populate_gas()
 	var/total_moles = (20 * ONE_ATMOSPHERE*1.3) * volume / (R_IDEAL_GAS_EQUATION * T20C)
@@ -86,7 +86,7 @@
 	flags_inv = HIDEFACIALHAIR | HIDEFACE | HIDEEYES | HIDEEARS | HIDESNOUT
 	flags_cover = MASKCOVERSMOUTH | MASKCOVERSEYES | PEPPERPROOF
 	visor_flags_cover = MASKCOVERSMOUTH | MASKCOVERSEYES | PEPPERPROOF
-	brand = "endron"
+	brand = "magadon"
 	desc = "A mask befitting a burger loving individual, Provides protection from smoke, smog."
 	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
 	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
