@@ -33,11 +33,9 @@
 		JOB_EMERGENCY_DISPATCHER
 	)
 
-// CRIMSON GRID EDIT START - Security console and records
 /datum/job/vampire/police_sergeant/after_spawn(mob/living/spawned, client/player_client)
 	. = ..()
 	spawned.add_mob_memory(/datum/memory/key/police_login)
-// CRIMSON GRID END
 
 /datum/job/vampire/police_sergeant/after_spawn(mob/living/spawned, client/player_client)
 	. = ..()
