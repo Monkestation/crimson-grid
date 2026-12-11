@@ -147,10 +147,10 @@
 
 	if(leaving == src)
 		return // Let's not block ourselves.
-	// CRIMSON GRID ADD
+	// CRIMSON GRID ADD - Move through Blood\Shadow FORM
 	if(leaving.pass_flags & PASSSTRUCTURE)
 		return
-	// CRIMSON GRID ADD END
+	// CRIMSON GRID ADD END - Move through Blood\Shadow FORM
 	if(!(direction & dir))
 		return
 
