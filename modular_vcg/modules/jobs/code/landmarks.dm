@@ -12,6 +12,8 @@ JOB_START_HELPER(forest_wolves/keeper, JOB_GAROU_KEEPER)
 JOB_START_HELPER(hospital/clinic_guard, JOB_CLINIC_GUARD)
 JOB_START_HELPER(hospital/clinic_lawyer, JOB_CLINIC_LAWYER)
 
+JOB_START_HELPER(sabbat/sabbat_servant, JOB_SABBAT_SERVANT)
+
 JOB_START_HELPER(city/mail, JOB_CITY_MAILMAN) // Crimson Grid Addition: Mail Officers
 
 
