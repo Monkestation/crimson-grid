@@ -42,6 +42,18 @@
 			SPLAT_CORAX = "A raven mourns the loss of the fallen"
 		)
 	)
+	// CRIMSON EDIT ADD START - Howling black list
+	var/static/list/blacklist_areas = list(
+		/area/vtm/interior/police/morgue,
+		/area/vtm/interior/endron_facility/restricted,
+		/area/vtm/interior/church/haven,
+		/area/vtm/interior/oldchurch,
+		/area/vtm/interior/baali,
+		/area/vtm/interior/clinic/haven,
+		/area/vtm/interior/wyrm_corrupted,
+		/area/vtm/interior/giovanni/basement,
+	)
+	// CRIMSON EDIT ADD END - Howling black list
 
 /datum/action/cooldown/power/gift/howling/IsAvailable(feedback)
 	. = ..()
@@ -49,6 +61,12 @@
 		if(feedback)
 			to_chat(owner, span_warning("Your howl echoes and dissipates into the Umbra, it's sound blanketed by the spiritual energy of the Velvet Shadow."))
 		return FALSE
+	// CRIMSON EDIT ADD START - Howling black list
+	if(is_type_in_list(get_area(owner), blacklist_areas))
+		if(feedback)
+			to_chat(owner, span_warning("Your howling would not work here."))
+		return FALSE
+	// CRIMSON EDIT ADD END - Howling black list
 
 /datum/action/cooldown/power/gift/howling/Activate(atom/target)
 	. = ..()
@@ -87,7 +105,7 @@
 	var/final_message
 	for(var/mob/living/howled_at in GLOB.player_list - owner)
 		// CRIMSON EDIT ADD START - 447 - Allows howlers to be recognised if they are in Guestbook, and allow Galliards to identify Auspice and Tribe of howlers
-		var/datum/splat/werewolf/shifter/listener_splat = get_shifter_splat(howled_at) // get recipient's splat info. Was: if(get_shifter_splat(howled_at)) 
+		var/datum/splat/werewolf/shifter/listener_splat = get_shifter_splat(howled_at) // get recipient's splat info. Was: if(get_shifter_splat(howled_at))
 		if(listener_splat)
 			var/howler_name = LAZYACCESS(howled_at.mind?.guestbook?.known_names, living_mob.real_name) // directly read names from Guestbook so known howlers don't become unknown when masked
 			var/howler_message = garou_message // define this here so it isn't shared across the loop.
