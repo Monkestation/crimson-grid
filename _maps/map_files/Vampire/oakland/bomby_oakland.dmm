@@ -1356,6 +1356,7 @@
 /obj/structure/chair/office/darkpack/blue{
 	dir = 4
 	},
+/obj/effect/decal/rugs,
 /turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/hos)
 "adQ" = (
@@ -1412,8 +1413,9 @@
 /turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/hos)
 "adW" = (
-/obj/effect/decal/rugs,
 /obj/structure/coclock,
+/obj/machinery/computer/pc/hos,
+/obj/structure/table/wood,
 /turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/hos)
 "adX" = (
@@ -2639,6 +2641,9 @@
 "ahB" = (
 /obj/structure/table/wood,
 /obj/effect/turf_decal/siding/wood/dark,
+/obj/machinery/computer/pc/hos{
+	dir = 1
+	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/hos)
 "ahC" = (
@@ -2746,6 +2751,9 @@
 /obj/structure/table/wood,
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 4
+	},
+/obj/machinery/computer/pc/hos{
+	dir = 8
 	},
 /turf/open/floor/carpet/darkpack/bluegold,
 /area/vtm/interior/hos)
@@ -9006,6 +9014,14 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
+"bAm" = (
+/obj/structure/table/wood,
+/obj/machinery/light/directional/north,
+/obj/machinery/computer/pc/hos{
+	dir = 4
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "bAr" = (
 /obj/structure/table,
 /obj/item/kirbyplants/darkpack/plant4{
@@ -40190,6 +40206,10 @@
 /obj/machinery/light/prince/directional/north,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/bianchiBank)
+"iDL" = (
+/obj/effect/decal/wallpaper/stone,
+/turf/closed/wall/vampwall/market,
+/area/vtm/interior/corax/bawn)
 "iDS" = (
 /obj/structure/flora/bush/sparsegrass/style_random{
 	pixel_y = 12
@@ -77327,11 +77347,6 @@
 /obj/machinery/light/small/dim/directional/north,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/clinic/haven)
-"qNs" = (
-/obj/effect/decal/wallpaper/blue,
-/obj/machinery/light/directional/north,
-/turf/closed/wall/vampwall/market,
-/area/vtm/interior/hos)
 "qNt" = (
 /obj/effect/turf_decal/siding/wideplating/orange/corner{
 	dir = 1
@@ -108517,6 +108532,13 @@
 	},
 /turf/open/water/beach/vamp/deep,
 /area/vtm/outside/forest)
+"xNX" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/pc/hos{
+	dir = 4
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "xNY" = (
 /obj/effect/turf_decal/siding/wood/light{
 	dir = 10
@@ -210388,7 +210410,7 @@ rfu
 vcO
 mjT
 mjT
-qNs
+adZ
 iKV
 aeX
 aeX
@@ -211413,7 +211435,7 @@ afr
 aey
 aeY
 adS
-aey
+xNX
 aeB
 adZ
 ael
@@ -251811,7 +251833,7 @@ agJ
 adS
 aey
 aey
-afJ
+iDL
 agn
 afL
 afL
@@ -252015,7 +252037,7 @@ adS
 adS
 aew
 aew
-afJ
+iDL
 afD
 afU
 agc
@@ -252219,7 +252241,7 @@ adS
 adS
 aey
 aey
-afJ
+iDL
 ago
 agi
 afL
@@ -252423,7 +252445,7 @@ adS
 adS
 adS
 adS
-afJ
+iDL
 agq
 afD
 afL
@@ -252627,7 +252649,7 @@ agY
 adS
 aeH
 adS
-afJ
+iDL
 agr
 afD
 afL
@@ -252828,10 +252850,10 @@ adS
 adS
 adh
 adZ
-agJ
+bAm
 agF
 adS
-afJ
+iDL
 afC
 afD
 afD
@@ -253035,7 +253057,7 @@ agZ
 adS
 adS
 adS
-afJ
+iDL
 ags
 afD
 afL
@@ -253239,7 +253261,7 @@ agZ
 adS
 adS
 adS
-afJ
+iDL
 agt
 afD
 afL
@@ -253443,7 +253465,7 @@ agZ
 adS
 adS
 adS
-afJ
+iDL
 agt
 afU
 afL
@@ -253647,7 +253669,7 @@ afJ
 afJ
 afJ
 afJ
-afJ
+iDL
 agt
 afL
 afL
@@ -253847,7 +253869,7 @@ ahN
 ahD
 adS
 ahf
-afJ
+iDL
 afD
 afD
 afL
@@ -254051,7 +254073,7 @@ ahE
 ahE
 adh
 adh
-afJ
+iDL
 afG
 agG
 afL

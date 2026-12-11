@@ -2145,6 +2145,9 @@
 /area/vtm/outside/fishermanswharf/lower)
 "agI" = (
 /obj/structure/table/wood,
+/obj/machinery/computer/pc/hos{
+	dir = 4
+	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/hos)
 "agJ" = (
@@ -3039,7 +3042,6 @@
 /area/vtm/interior/hos)
 "ajl" = (
 /obj/structure/table/wood,
-/obj/vampire_computer,
 /obj/machinery/light/directional/west,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
@@ -3161,12 +3163,6 @@
 	},
 /obj/machinery/vending/snack,
 /turf/open/floor/carpet/darkpack/redsilver,
-/area/vtm/interior/hos)
-"ajC" = (
-/obj/structure/table/wood,
-/obj/item/flashlight/lamp,
-/obj/machinery/light/directional/west,
-/turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "ajD" = (
 /obj/effect/landmark/start/darkpack/hos/hos_garrison,
@@ -76715,6 +76711,13 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/banu/haven)
+"qcn" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/pc/hos{
+	dir = 8
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "qct" = (
 /obj/machinery/barsign{
 	pixel_y = 32
@@ -99507,6 +99510,11 @@
 /obj/structure/barrels/rand,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
+"vcj" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/pc/hos,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "vcl" = (
 /obj/structure/vampdoor/simple{
 	dir = 8;
@@ -285062,7 +285070,7 @@ agS
 ajQ
 agq
 ajF
-ajC
+ajl
 aja
 ajl
 aiX
@@ -286607,7 +286615,7 @@ ajH
 aju
 aju
 alW
-ajc
+vcj
 aiK
 agS
 aiq
@@ -350597,7 +350605,7 @@ fII
 anQ
 agq
 agq
-ajE
+qcn
 aiM
 aja
 agS
