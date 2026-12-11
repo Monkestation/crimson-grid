@@ -50,5 +50,6 @@
 	uniform = /obj/item/clothing/under/vampire/punk
 	suit = /obj/item/clothing/suit/vampire/jacket/punk
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
+	belt = /obj/item/melee/baseball_bat/vamp/lucille
 	l_pocket = /obj/item/smartphone/brujah_primo
 	backpack_contents = list(/obj/item/vamp/keys/brujah/primogen=1, /obj/item/card/credit/elder=1, /obj/item/instrument/eguitar=1, /obj/item/card/whip, /obj/item/card/steward, /obj/item/card/myrmidon)
