@@ -26,7 +26,7 @@
 	)
 
 /datum/outfit/job/vampire/sabbatservant
-	name = JOB_SABBAT_PACK
+	name = JOB_SABBAT_SERVANT
 	jobtype = /datum/job/vampire/sabbatpack
 	l_pocket = /obj/item/smartphone/sabbat_servant
 	r_pocket = /obj/item/vamp/keys/sabbat
