@@ -274,7 +274,6 @@
 
 // Intermediate layer used by both GAME_PLANE and ABOVE_GAME_PLANE
 #define ABOVE_ALL_MOB_LAYER 4.7
-#define ABOVE_VAMP_DOOR_LAYER 4.71 // CRIMSON GRID ADD - Just for Barricades be higher, then the
 
 // ABOVE_GAME_PLANE layers
 #define NAVIGATION_EYE_LAYER 4.9
