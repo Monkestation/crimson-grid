@@ -12,6 +12,8 @@
 #define JOB_CLINIC_GUARD "Clinic Guard"
 #define JOB_CLINIC_LAWYER "General Counsel"
 
+// Sabbat
+#define JOB_SABBAT_SERVANT "Sabbat Servant"
 
 // Display orders
 #define JOB_DISPLAY_ORDER_MOUNTAIN_MASTER 1
@@ -25,6 +27,8 @@
 
 #define JOB_DISPLAY_ORDER_CLINIC_LAWYER JOB_DISPLAY_ORDER_CLINICS_DIRECTOR + 0.5 //Between Director and Doctor
 #define JOB_DISPLAY_ORDER_CLINIC_GUARD 3
+
+#define JOB_DISPLAY_ORDER_SABBATSERVANT JOB_DISPLAY_ORDER_SABBATPACK + 0.5 //Between Pack and Priest
 
 #define SUPERVISOR_TRIAD "the Mountain Master"
 

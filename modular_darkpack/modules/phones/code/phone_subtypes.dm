@@ -406,6 +406,11 @@
 		alist(NETWORK_ID = MEDICAL_NETWORK, OUR_ROLE = "General Counsel", USE_JOB_TITLE = TRUE)
 		)
 
+/obj/item/smartphone/sabbat_servant
+	contact_networks_pre_init = list(
+		alist(NETWORK_ID = SABBAT_NETWORK, OUR_ROLE = "Volunteer Janitor", USE_JOB_TITLE = FALSE)
+		)
+
 // CRIMSON EDIT ADD END - Triads and Rolelocks
 
 
