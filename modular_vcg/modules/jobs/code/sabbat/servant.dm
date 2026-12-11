@@ -32,9 +32,3 @@
 	r_pocket = /obj/item/vamp/keys/sabbat
 	uniform = /obj/item/clothing/under/vampire/homeless
 	backpack_contents = list(/obj/item/card/credit=1, /obj/item/rag=1)
-
-/datum/outfit/job/vampire/sabbatpack/pre_equip(mob/living/carbon/human/H)
-	. = ..()
-	if(H.mind)
-		H.mind.add_antag_datum(/datum/antagonist/sabbatist)
-
