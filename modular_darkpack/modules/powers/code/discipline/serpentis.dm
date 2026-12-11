@@ -274,7 +274,8 @@
 	icon = 'modular_darkpack/modules/deprecated/icons/48x48.dmi'
 	icon_state = "cobra"
 	icon_living = "cobra"
-	mob_biotypes = MOB_ORGANIC | MOB_HUMANOID | FLAMMABLE_MOB //CRIMSON GRID ADDITION - the 12 Plagues of Set (no more fireproofing)
+	mob_biotypes = MOB_ORGANIC | MOB_HUMANOID
+	basic_mob_flags = FLAMMABLE_MOB //CRIMSON GRID ADDITION - the 12 Plagues of Set (no more fireproofing)
 	physiology = list(BURN = 2) //CRIMSON GRID ADDITION - the 12 Plagues of Set (no more fireproofing)
 	speed = -0.4 //CRIMSON GRID EDIT - original mob speed = -1
 	maxHealth = 300
