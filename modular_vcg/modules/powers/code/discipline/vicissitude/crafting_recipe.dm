@@ -54,7 +54,7 @@
 	result = /mob/living/basic/pet/cat/darkpack/tzi
 	category = CAT_TZIMISCE
 	skill_required_for_use = STAT_MEDICINE
-	skill_dots_minimum = 3
+	skill_dots_minimum = 4
 
 /mob/living/basic/pet/cat/darkpack/tzi/on_craft_completion(list/components, datum/crafting_recipe/current_recipe, atom/crafter)
 	. = ..()
