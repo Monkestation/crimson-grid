@@ -66,6 +66,7 @@ GLOBAL_VAR(restart_counter)
 	RETURN_TYPE(/datum/controller/master)
 
 	if(!tracy_initialized)
+		byond_speedups_init() // CRIMSON ADDITION
 		Tracy = new
 #ifdef USE_BYOND_TRACY
 		if(Tracy.enable("USE_BYOND_TRACY defined"))
@@ -347,7 +348,7 @@ GLOBAL_VAR_INIT(last_maptick_time, 0)
 	if(!TgsAvailable())
 		return FALSE
 	// byond-tracy can't clean up itself, and thus we should always hard reboot if its enabled, to avoid an infinitely growing trace.
-	if(Tracy?.enabled)
+	if(Tracy?.enabled || byond_speedups_loaded)
 		return TRUE
 	var/ruhr = CONFIG_GET(number/rounds_until_hard_restart)
 	switch(ruhr)
@@ -381,6 +382,7 @@ GLOBAL_VAR_INIT(last_maptick_time, 0)
 	// CRIMSON EDIT ADDITION END
 	if(check_hard_reboot())
 		log_world("World hard rebooted at [server_timestamp()]")
+		byond_speedups_log_stats("at reboot") // CRIMSON ADDITION
 		SSplexora.notify_shutdown(PLEXORA_SHUTDOWN_KILLDD) // CRIMSON ADDITION
 		shutdown_logging() // See comment below.
 		QDEL_NULL(Tracy)
@@ -388,6 +390,7 @@ GLOBAL_VAR_INIT(last_maptick_time, 0)
 		TgsEndProcess()
 		return ..()
 
+	byond_speedups_log_stats("at reboot") // CRIMSON ADDITION
 	SSplexora.notify_shutdown() // CRIMSON ADDITION
 	log_world("World rebooted at [server_timestamp()]")
 
