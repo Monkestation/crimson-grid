@@ -152,7 +152,7 @@
 	)
 	flags_inv = HIDEJUMPSUIT
 	clothing_flags = THICKMATERIAL
-	slowdown = 0.2
+	slowdown = 0.25
 	w_class = WEIGHT_CLASS_BULKY
 	armor_type = /datum/armor/riot_suit
 
