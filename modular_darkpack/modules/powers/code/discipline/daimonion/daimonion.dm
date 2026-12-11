@@ -194,14 +194,14 @@
 
 // CRIMSON GRID ADD: DARK THAUMATURGY 2
 /datum/discipline_power/daimonion/fear_of_the_void_below/pre_activation_checks(mob/living/target)
-	success_count = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/fear_of_the_void_below, difficulty = target.st_get_stat(STAT_COURAGE) + 3) // CRIMSON GRID EDIT: RE-BAAL-ANCE
+	success_count = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/fear_of_the_void_below, difficulty = target.st_get_stat(STAT_COURAGE) + 4)
 	if(success_count <= 0)
 		to_chat(owner, span_warning("[target] has too much willpower to induce fear into them!"))
 		return FALSE
 	if(get_kindred_splat(target))
 		if(!fear_of_the_void_below_resist)
 			fear_of_the_void_below_resist = new()
-		var/resist_count = SSroll.storyteller_roll_datum(target, owner, /datum/storyteller_roll/fear_of_the_void_below_resist, difficulty = owner.st_get_stat(STAT_PERMANENT_WILLPOWER) - 2) // CRIMSON GRID EDIT: RE-BAAL-ANCE
+		var/resist_count = SSroll.storyteller_roll_datum(target, owner, /datum/storyteller_roll/fear_of_the_void_below_resist, difficulty = owner.st_get_stat(STAT_PERMANENT_WILLPOWER))
 		if(resist_count > success_count)
 			to_chat(owner, span_warning("You fail to envelop [target]'s mind as they subdue their beast!"))
 			return FALSE
@@ -219,7 +219,7 @@
 		if(1)
 			target.adjust_confusion(5 SECONDS) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 		if(2)
-			GLOB.move_manager.move_away(target, owner, 10, target.cached_multiplicative_slowdown, 1 SCENES)
+			GLOB.move_manager.move_away(target, owner, 10, target.cached_multiplicative_slowdown, 6 TURNS) // CRIMSON GRID EDIT: RE-BAAL-ANCE
 			to_chat(target, span_userdanger("R U N !"))
 		if(3)
 			target.Immobilize(3 SECONDS)
@@ -244,7 +244,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
 	target_type = TARGET_LIVING | TARGET_TURF | TARGET_OBJ // CRIMSON GRID ADD: DARK THAUMATURGY
 	range = 7
-	cooldown_length = 15 SECONDS // CRIMSON GRID EDIT: RE-BAAL-ANCE
+	cooldown_length = 10 SECONDS // CRIMSON GRID EDIT: RE-BAAL-ANCE
 	activate_sound = 'modular_darkpack/modules/powers/sounds/daimonion_fireball.ogg'
 	aggravating = TRUE
 	hostile = TRUE

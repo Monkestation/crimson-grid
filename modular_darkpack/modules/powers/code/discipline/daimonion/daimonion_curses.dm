@@ -134,7 +134,6 @@
 	owner.add_movespeed_modifier(/datum/movespeed_modifier/daimonion_curse)
 	MODIFY_PHYSIOLOGY(owner, BRUTE, 2)
 	MODIFY_PHYSIOLOGY(owner, BURN, 2)
-	MODIFY_PHYSIOLOGY(owner, AGGRAVATED, 2)
 	to_chat(owner, span_redtext(span_bold("You feel doomed to die!")))
 
 /datum/status_effect/condemnation/success_weakness/on_remove()
@@ -142,7 +141,6 @@
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/daimonion_curse)
 	MODIFY_PHYSIOLOGY(owner, BRUTE, 0.50)
 	MODIFY_PHYSIOLOGY(owner, BURN, 0.50)
-	MODIFY_PHYSIOLOGY(owner, AGGRAVATED, 0.50)
 	to_chat(owner, span_greentext(span_bold("You feel free from your infernal doom!")))
 
 /atom/movable/screen/alert/status_effect/success_weakness
