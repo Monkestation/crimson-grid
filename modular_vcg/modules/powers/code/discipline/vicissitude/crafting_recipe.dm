@@ -29,7 +29,7 @@
 	name = "Improved Liver"
 	time = 50
 	reqs = list(/obj/item/stack/sheet/meat = 20, /obj/item/organ/liver = 1)
-	result = /obj/item/organ/lungs/liver
+	result = /obj/item/organ/liver/evolved
 	category = CAT_TZIMISCE
 	skill_required_for_use = STAT_MEDICINE
 	skill_dots_minimum = 3
