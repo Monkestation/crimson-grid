@@ -134,7 +134,9 @@
 /obj/structure/railing/CanPass(atom/movable/mover, border_dir)
 	. = ..()
 	if(border_dir & dir)
+		log_admin("didnt go through from inside?")
 		return . || mover.throwing || (mover.movement_type & MOVETYPES_NOT_TOUCHING_GROUND)
+	log_admin("or now go through??")
 	return TRUE
 
 /obj/structure/railing/CanAStarPass(to_dir, datum/can_pass_info/pass_info)
@@ -147,6 +149,9 @@
 
 	if(leaving == src)
 		return // Let's not block ourselves.
+
+	if(leaving.pass_flags & PASSSTRUCTURE)
+		return
 
 	if(!(direction & dir))
 		return
