@@ -206,6 +206,7 @@ GLOBAL_LIST_INIT(save_file_chars, list(
 	save_flag = ALL,
 	shuttle_area_flag = SAVE_SHUTTLEAREA_DONTCARE,
 	list/obj_blacklist,
+	area/limit_to_area,
 )
 	var/width = maxx - minx
 	var/height = maxy - miny
@@ -221,7 +222,7 @@ GLOBAL_LIST_INIT(save_file_chars, list(
 		obj_blacklist = default_blacklist
 
 	//Step 0: Calculate the amount of letters we need (26 ^ n > turf count)
-	var/turfs_needed = width * height
+	var/turfs_needed = (width + 1) * (height + 1) * (depth + 1)
 	var/layers = FLOOR(log(GLOB.save_file_chars.len, turfs_needed) + 0.999,1)
 
 	//Step 1: Run through the area and generate file data
@@ -259,6 +260,11 @@ GLOBAL_LIST_INIT(save_file_chars, list(
 					place = /turf/template_noop
 					location = /area/template_noop
 					pull_from = null
+				//====Saving only one area====
+				if(limit_to_area && pull_from && get_area(pull_from) != limit_to_area)
+					place = /turf/template_noop
+					location = /area/template_noop
+					pull_from = null
 				//====Saving holodeck areas====
 				// All hologram objects get skipped and floor tiles get replaced with empty plating
 				if(ispath(location, /area/station/holodeck) && istype(place, /turf/open/floor/holofloor))
@@ -282,6 +288,8 @@ GLOBAL_LIST_INIT(save_file_chars, list(
 						if(obj_blacklist[thing.type])
 							continue
 						if(thing.flags_1 & HOLOGRAM_1)
+							continue
+						if((save_flag & SAVE_WHITELIST) && !(thing.flags_1 & SAVE_FLAG_WHITELISTED))
 							continue
 						if(is_multi_tile_object(thing) && (thing.loc != pull_from))
 							continue
