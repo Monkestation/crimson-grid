@@ -15,7 +15,6 @@
 	desc = "A pair of green rubber boots, designed to prevent slipping on wet surfaces."
 	name = "biological containment boots"
 	icon_state = "boots_cleaning_green"
-	inhand_icon_state = "boots_cleaning_green"
 	brand = "CDC"
 	slowdown = 0
 	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
