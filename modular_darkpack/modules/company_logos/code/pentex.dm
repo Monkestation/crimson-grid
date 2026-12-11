@@ -208,3 +208,9 @@
 /datum/brand/pentex/king/king // Confusing, but meaningful distinction. The actual breweries that make the booze.
 	manufacturer = "king2"
 	full_name = EVIL_BEER_COMPANY
+//Crimson Edit adds CDC as a brand
+/datum/brand/goverement/cdc/
+	manufacturer = "CDC"
+	full_name = CENTERS_FOR_DISEASE_CONTROL_AND_PREVENTION
+	slogan = "CDC 24/7 Saving Lives, Protecting People."
+//Crimson Edit adds CDC as a brand

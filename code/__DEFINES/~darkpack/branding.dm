@@ -219,4 +219,6 @@
 #define BRAND_BAND_3 "Phyre"
 #define BRAND_BAND_4 "Seventh Son" // Led by the Prince of Denver
 #define BRAND_BAND_5 "Ynglinga"
+//Crimson Edit adds CDC to branding
+#define CENTERS_FOR_DISEASE_CONTROL_AND_PREVENTION "CDC"
 // We should really port shiptest or tgmc's branding examine text stuff
