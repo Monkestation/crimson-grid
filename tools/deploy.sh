@@ -55,3 +55,5 @@ cp -r tgui/public/* $1/tgui/public/
 if [ "$(uname -o)" = "Msys" ]; then
 	cp ./*.dll $1/
 fi
+
+cp ./libbyond_speedups.so $1/
