@@ -147,10 +147,10 @@
 
 	if(leaving == src)
 		return // Let's not block ourselves.
-
+	// CRIMSON GRID ADD
 	if(leaving.pass_flags & PASSSTRUCTURE)
 		return
-
+	// CRIMSON GRID ADD END
 	if(!(direction & dir))
 		return
 
