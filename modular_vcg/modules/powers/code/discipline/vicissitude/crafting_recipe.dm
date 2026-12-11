@@ -21,6 +21,7 @@
 	time = 50
 	reqs = list(/obj/item/stack/sheet/meat = 20, /obj/item/organ/lungs = 1)
 	result = /obj/item/organ/lungs/evolved
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	category = CAT_TZIMISCE
 	skill_required_for_use = STAT_MEDICINE
 	skill_dots_minimum = 3
@@ -30,6 +31,7 @@
 	time = 50
 	reqs = list(/obj/item/stack/sheet/meat = 20, /obj/item/organ/liver = 1)
 	result = /obj/item/organ/liver/evolved
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	category = CAT_TZIMISCE
 	skill_required_for_use = STAT_MEDICINE
 	skill_dots_minimum = 3
@@ -41,7 +43,6 @@
 		/obj/item/guts = 1,
 		/obj/item/stack/sheet/meat = 20
 	)
-	custom_materials = list(/datum/material/meat = MEATSLAB_MATERIAL_AMOUNT * 20)
 
 /datum/crafting_recipe/tzi_cat
 	name = "flesh feline"
@@ -52,6 +53,7 @@
 		/obj/item/organ/brain,
 	)
 	result = /mob/living/basic/pet/cat/darkpack/tzi
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	category = CAT_TZIMISCE
 	skill_required_for_use = STAT_MEDICINE
 	skill_dots_minimum = 4
