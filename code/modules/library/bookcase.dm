@@ -114,7 +114,12 @@
 			/obj/item/path_spellbook/movement_of_mind/level2,
 			/obj/item/path_spellbook/movement_of_mind/level3,
 			/obj/item/path_spellbook/movement_of_mind/level4,
-			/obj/item/path_spellbook/movement_of_mind/level5)
+			/obj/item/path_spellbook/movement_of_mind/level5,
+			// Mastery of the Mortal Shell
+			/obj/item/path_spellbook/mastery_of_mortal_shell/level1,
+			/obj/item/path_spellbook/mastery_of_mortal_shell/level2,
+			/obj/item/path_spellbook/mastery_of_mortal_shell/level3,
+			/obj/item/path_spellbook/mastery_of_mortal_shell/level4)
 			// CRIMSON GRID EDIT END
 		new occult_book_type(src)
 		update_appearance()
