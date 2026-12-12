@@ -48,7 +48,7 @@
 	// CRIMSON EDIT ADD START - No howling while in hard crit or asleep
 	if(owner.stat >= HARD_CRIT || IS_UNCONSCIOUS(owner))
 		if(feedback)
-			to_chat(owner, span_warning("Your not conscious enough to howl."))
+			to_chat(owner, span_warning("You are not conscious enough to howl."))
 		return FALSE
 	// CRIMSON EDIT ADD END - No howling while in hard crit or asleep
 	if(istype(get_area(owner), /area/vtm/interior/penumbra))
