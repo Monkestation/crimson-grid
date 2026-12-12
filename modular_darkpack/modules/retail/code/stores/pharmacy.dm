@@ -47,5 +47,8 @@
 		new /datum/data/vending_product("magafinil pill bottle", /obj/item/storage/pill_bottle/magafinil, 200),
 		new /datum/data/vending_product("magaloft pill bottle", /obj/item/storage/pill_bottle/magaloft, 250),
 		new /datum/data/vending_product("magaversidin pill bottle", /obj/item/storage/pill_bottle/magaversidin, 300),
+		new /datum/data/vending_product("magabreathe canister", /obj/item/tank/internals/emergency_oxygen/wyrm_combatstims, 3000),
+		new /datum/data/vending_product("magabreathe applicator mask", /obj/item/clothing/mask/gas/darkpack/tactical, 800),//
+
 // CRIMSON EDIT ADD END - Magadon Drugs
 	)
