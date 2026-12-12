@@ -69,13 +69,13 @@
 	return TRUE
 
 ///How many successes you need to see Splat information.
-#define SUCCESS_REQUIREMENT_SPLAT 3
+#define SUCCESS_REQUIREMENT_SPLAT 2 // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: #define SUCCESS_REQUIREMENT_SPLAT 3
 
 /datum/discipline_power/daimonion/sense_the_sin/activate(mob/living/carbon/human/target)
 	. = ..()
 	if(target.st_get_stat(STAT_CHARISMA) <= 2)
 		to_chat(owner, span_notice("They are not social or influencing."))
-	if(target.st_get_stat(STAT_PERMANENT_WILLPOWER) <= 2)
+	if(target.st_get_stat(STAT_PERMANENT_WILLPOWER) <= 4) //CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: if(target.st_get_stat(STAT_PERMANENT_WILLPOWER) <= 2)
 		to_chat(owner, span_notice("They lack appropiate willpower."))
 	if(target.st_get_stat(STAT_STRENGTH) <= 2)
 		to_chat(owner, span_notice("Their body is weak and feeble."))
@@ -217,15 +217,23 @@
 	to_chat(target, span_warning("Your greatest fear envelops you!"))
 	switch(success_count)
 		if(1)
-			target.adjust_confusion(3 SECONDS)
+			target.adjust_confusion(5 SECONDS) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: target.adjust_confusion(3 SECONDS)
 		if(2)
-			GLOB.move_manager.move_away(target, owner, 10, target.cached_multiplicative_slowdown, 1 SCENES)
+			GLOB.move_manager.move_away(target, owner, 10, target.cached_multiplicative_slowdown, 6 TURNS) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL GLOB.move_manager.move_away(target, owner, 10, target.cached_multiplicative_slowdown, 1 SCENES)
 			to_chat(target, span_userdanger("R U N !"))
-		if(3 to INFINITY)
+		if(3) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: if(3 to INFINITY)
 			target.Immobilize(3 SECONDS)
 			if(target.body_position == STANDING_UP)
+			//target.adjust_temp_blindness(3 SECONDS) //CRIMSON GRID REMOVE: RE-BAAL-ANCE
 				target.toggle_resting()
-			target.adjust_temp_blindness(3 SECONDS) // You're "unconscious"
+		if(4) // CRIMSON GRID ADD: RE-BAAL-ANCE
+			target.Immobilize(4 SECONDS)
+			if(target.body_position == STANDING_UP)
+				target.toggle_resting()
+		if(5 to INFINITY) // CRIMSON GRID ADD: RE-BAAL-ANCE
+			target.Unconscious(5 SECONDS)
+			if(target.body_position == STANDING_UP)
+				target.toggle_resting()
 	// CRIMSON GRID ADD END: DARK THAUMATURGY
 
 //CONFLAGRATION
@@ -237,7 +245,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
 	target_type = TARGET_LIVING | TARGET_TURF | TARGET_OBJ // CRIMSON GRID ADD: DARK THAUMATURGY
 	range = 7
-	cooldown_length = 30 SECONDS // CRIMSON GRID ADD: DARK THAUMATURGY 2
+	cooldown_length = 10 SECONDS // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: cooldown_length = 30 SECONDS
 	activate_sound = 'modular_darkpack/modules/powers/sounds/daimonion_fireball.ogg'
 	aggravating = TRUE
 	hostile = TRUE
@@ -245,8 +253,8 @@
 
 /obj/projectile/flames/baali
 	color = "#1c1f1d"
-	damage = 40 //CRIMSON GRID ADD: DARK THAUMATURGY
-	damage_type = BURN // CRIMSON GRID ADD END: DARK THAUMATURGY
+	damage = 50 //CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: damage = 40
+	damage_type = AGGRAVATED //CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: damage_type = BURN
 	// CRIMSON GRID ADD: DARK THAUMATURGY 2
 	ignite_chance = 100
 	fire_turf_chance = 100
@@ -309,7 +317,7 @@
 		to_chat(owner, span_cult("[target] will suffer greatly."))
 		return TRUE
 
-	to_chat(owner, span_warning("[target] is too pure to manifest their fears!"))
+	to_chat(owner, span_warning("You fail to manifest their fears!")) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: to_chat(owner, span_warning("[target] is too pure to manifest their fears!"))
 	return FALSE
 
 /datum/discipline_power/daimonion/psychomania/activate(mob/living/target)
@@ -344,7 +352,8 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
 	target_type = TARGET_LIVING
 	range = 7
-	violates_masquerade = TRUE
+	cooldown_length = 30 SECONDS // CRIMSON GRID ADD: RE-BAAL-ANCE
+	violates_masquerade = FALSE // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: violates_masquerade = TRUE
 	vitae_cost = 0
 	var/datum/storyteller_roll/condemnation/condemnation_roll
 	var/list/available_curses
@@ -358,9 +367,9 @@
 /datum/discipline_power/daimonion/condemnation/activate(mob/living/target)
 	. = ..()
 
-	if(target.has_status_effect(/datum/status_effect/condemnation))
-		to_chat(owner, span_warning("They are already damned!"))
-		return
+	// if(target.has_status_effect(/datum/status_effect/condemnation))
+		// to_chat(owner, span_warning("They are already damned!"))
+		// return // CRIMSON GRID REMOVE: RE-BAAL-ANCE: it's a feature now to stack one of each curse type
 
 	var/datum/splat/vampire/kindred/kindred_splat = get_kindred_splat(owner)
 	if(!available_curses)
@@ -375,10 +384,14 @@
 
 	var/datum/status_effect/condemnation/chosen_curse_datum = available_curses[chosen_curse_name]
 
+	if(owner.bloodpool < (chosen_curse_datum.bloodcost)) // CRIMSON GRID ADD: RE-BAAL-ANCE
+		to_chat(owner, span_warning("You lack the blood to curse someone."))
+		return
+
 	if(!condemnation_roll)
 		condemnation_roll = new()
 
-	condemnation_roll.difficulty = target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
+	condemnation_roll.difficulty = target.st_get_stat(STAT_TEMPORARY_WILLPOWER) -2 // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: condemnation_roll.difficulty = target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
 	var/roll = condemnation_roll.st_roll(owner, target)
 	if(roll != ROLL_SUCCESS)
 		to_chat(owner, span_warning("You fail to pierce their mind and the target remains free of your curse."))
@@ -386,7 +399,5 @@
 		return
 
 	target.apply_status_effect(chosen_curse_datum)
-	owner.maxbloodpool -= chosen_curse_datum.bloodcost
+	owner.bloodpool -= chosen_curse_datum.bloodcost // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: owner.maxbloodpool -= chosen_curse_datum.bloodcost
 	owner.bloodpool = clamp(owner.bloodpool, 0, owner.maxbloodpool)
-
-
