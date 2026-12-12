@@ -25,6 +25,7 @@
 
 	if(istype(target, /obj/structure/window) || istype(target, /obj/structure/grille))
 		target.atom_destruction("potency 5")
+		playsound(potencer.loc, 'modular_darkpack/modules/powers/sounds/heavypunch.ogg', 50, TRUE)
 		potencer.do_attack_animation(target, ATTACK_EFFECT_SMASH)
 		potencer.changeNext_move(CLICK_CD_MELEE)
 	return NONE
