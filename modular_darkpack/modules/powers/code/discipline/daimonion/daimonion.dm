@@ -224,7 +224,7 @@
 		if(3) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: if(3 to INFINITY)
 			target.Immobilize(3 SECONDS)
 			if(target.body_position == STANDING_UP)
-			 //target.adjust_temp_blindness(3 SECONDS) //CRIMSON GRID REMOVE: RE-BAAL-ANCE
+			//target.adjust_temp_blindness(3 SECONDS) //CRIMSON GRID REMOVE: RE-BAAL-ANCE
 				target.toggle_resting()
 		if(4) // CRIMSON GRID ADD: RE-BAAL-ANCE
 			target.Immobilize(4 SECONDS)
