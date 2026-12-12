@@ -63,6 +63,9 @@
 /proc/log_telecomms(text, list/data)
 	logger.Log(LOG_CATEGORY_TELECOMMS, text, data)
 
+/proc/log_mechcomp(text, list/data)
+	logger.Log(LOG_CATEGORY_MECHCOMP, text, data)
+
 /// Logging for speech indicators.
 /proc/log_speech_indicators(text, list/data)
 	logger.Log(LOG_CATEGORY_SPEECH_INDICATOR, text, data)
