@@ -2,6 +2,8 @@
 	dupe_mode = COMPONENT_DUPE_HIGHLANDER
 	// whos got the power to beat the windows
 	var/owner
+	// we need to check the potency level
+	var/datum/status_effect/potence/potence
 
 /datum/component/windows_destruction/Initialize()
 	if (!ismob(parent))
@@ -18,14 +20,18 @@
 
 	if(!proximity || LAZYACCESS(modifiers, RIGHT_CLICK))
 		return
+	// check for Potency 5
+	potence = potencer.has_status_effect(/datum/status_effect/potence)
+	if(!potence || potence.level < 5)
+		return NONE
 
 	if(!potencer.can_unarmed_attack())
 		return COMPONENT_SKIP_ATTACK
 
 	if(QDELETED(target) || (target.resistance_flags & INDESTRUCTIBLE))
 		return NONE
-
-	if(istype(target, /obj/structure/window) || istype(target, /obj/structure/grille))
+	// ITS CHECKING IF USER HAS POTENCY OR NOT AT THE END                                         HERE
+	if((istype(target, /obj/structure/window) || istype(target, /obj/structure/grille)) & (potencer.st_get_stat(STAT_STRENGTH) >= 8))
 		target.atom_destruction("potency 5")
 		playsound(potencer.loc, 'modular_darkpack/modules/powers/sounds/heavypunch.ogg', 50, TRUE)
 		potencer.do_attack_animation(target, ATTACK_EFFECT_SMASH)
