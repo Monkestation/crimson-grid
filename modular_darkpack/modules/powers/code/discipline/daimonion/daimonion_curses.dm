@@ -74,7 +74,7 @@
 	owner.st_add_stat_mod(STAT_CHARISMA, -1, "mental_weakness")
 	owner.st_add_stat_mod(STAT_INTELLIGENCE, -1, "mental_weakness") // CRIMSON GRID ADD: RE-BAAL-ANCE
 	owner.st_add_stat_mod(STAT_WITS, -1, "mental_weakness") // CRIMSON GRID ADD: RE-BAAL-ANCE
-	owner.st_add_stat_mod(STAT_PERMANENT_WILLPOWER, -2, "mental_weakness") // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: owner.st_add_stat_mod(STAT_TEMPORARY_WILLPOWER, -1, "mental_weakness")
+	owner.st_add_stat_mod(STAT_TEMPORARY_WILLPOWER, -2, "mental_weakness") // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: owner.st_add_stat_mod(STAT_TEMPORARY_WILLPOWER, -1, "mental_weakness")
 	to_chat(owner, span_redtext(span_info("You can not think clearly!"))) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGNAL: to_chat(owner, span_userdanger(span_bold("You feel like a great curse was placed on you!")))
 
 /datum/status_effect/condemnation/mental_weakness/on_remove() // CRIMSON GRID ADD: RE-BAAL-ANCE
@@ -82,7 +82,7 @@
 	owner.st_remove_stat_mod(STAT_CHARISMA, "mental_weakness")
 	owner.st_remove_stat_mod(STAT_INTELLIGENCE, "mental_weakness")
 	owner.st_remove_stat_mod(STAT_WITS, "mental_weakness")
-	owner.st_remove_stat_mod(STAT_PERMANENT_WILLPOWER, "mental_weakness")
+	owner.st_remove_stat_mod(STAT_TEMPORARY_WILLPOWER, "mental_weakness")
 	to_chat(owner, span_greentext(span_bold("Your head feels clear again!")))
 
 // /datum/status_effect/condemnation/offspring_weakness/on_apply()  // CRIMSON GRID REMOVE: RE-BAAL-ANCE
