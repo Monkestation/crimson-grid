@@ -391,7 +391,7 @@
 	if(!condemnation_roll)
 		condemnation_roll = new()
 
-	condemnation_roll.difficulty = target.st_get_stat(STAT_TEMPORARY_WILLPOWER) -2 // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: condemnation_roll.difficulty = target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
+	condemnation_roll.difficulty = target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
 	var/roll = condemnation_roll.st_roll(owner, target)
 	if(roll != ROLL_SUCCESS)
 		to_chat(owner, span_warning("You fail to pierce their mind and the target remains free of your curse."))
@@ -399,5 +399,5 @@
 		return
 
 	target.apply_status_effect(chosen_curse_datum)
-	owner.bloodpool -= chosen_curse_datum.bloodcost // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: owner.maxbloodpool -= chosen_curse_datum.bloodcost
-	owner.bloodpool = clamp(owner.bloodpool, 0, owner.maxbloodpool)
+	owner.adjust_blood_pool(-chosen_curse_datum.bloodcost) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: owner.maxbloodpool -= chosen_curse_datum.bloodcost
+	//owner.bloodpool = clamp(owner.bloodpool, 0, owner.maxbloodpool) // CRIMSON GRID REMOVE: RE-BAAL-ANCE
