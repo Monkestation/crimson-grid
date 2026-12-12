@@ -364,7 +364,7 @@ GLOBAL_LIST_INIT(city_door_lock_ids, list())
 /obj/item/vamp/keys/clinic
 	name = "clinic keys"
 	accesslocks = list(
-		LOCKACCESS_CLINIC
+		LOCKACCESS_CLINIC,
 		LOCKACCESS_CLINMALK, // Shared with both Malkavian and clinic keys so Malks can access the word easier
 	)
 
