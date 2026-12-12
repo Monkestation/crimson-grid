@@ -40,6 +40,6 @@
 	if(atom_storage.attempt_insert(to_insert = inserter, override = TRUE, messages = FALSE))
 		total_weight += inserter.w_class
 		total_items++
-		say("[inserter.name] recieved from [component.name]")
+		say("[inserter.name] received from [component.name]")
 		return TRUE
 	return

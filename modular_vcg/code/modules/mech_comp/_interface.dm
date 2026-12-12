@@ -1,7 +1,7 @@
 /datum/mcinterface
 	var/obj/item/mcobject/owner
 
-	///A list of mcinterfaces that we are recieving from
+	///A list of mcinterfaces that we are receiving from
 	var/list/datum/mcinterface/inputs = list()
 	///A list of mcinterfaces that we are outputting to
 	var/list/datum/mcinterface/outputs = list()
