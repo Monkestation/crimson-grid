@@ -217,6 +217,7 @@ GLOBAL_LIST_INIT(city_door_lock_ids, list())
 	name = "insane keys"
 	accesslocks = list(
 		LOCKACCESS_MALK
+		LOCKACCESS_CLINMALK, // Shared with both Malkavian and clinic keys so Malks can access the word easier
 	)
 	color = "#8cc4ff"
 
@@ -231,6 +232,7 @@ GLOBAL_LIST_INIT(city_door_lock_ids, list())
 		LOCKACCESS_JAZZ_CLUB_DELIVERY,
 		LOCKACCESS_THEATRE,
 		LOCKACCESS_CLINIC, // CRIMSON GRID EDIT - Part of the Clinic
+		LOCKACCESS_CLINMALK, // Shared with both Malkavian and clinic keys so Malks can access the word easier
 	)
 	color = "#2c92ff"
 
@@ -363,6 +365,7 @@ GLOBAL_LIST_INIT(city_door_lock_ids, list())
 	name = "clinic keys"
 	accesslocks = list(
 		LOCKACCESS_CLINIC
+		LOCKACCESS_CLINMALK, // Shared with both Malkavian and clinic keys so Malks can access the word easier
 	)
 
 /obj/item/vamp/keys/clinics_director
@@ -371,6 +374,7 @@ GLOBAL_LIST_INIT(city_door_lock_ids, list())
 		LOCKACCESS_CLINIC,
 		LOCKACCESS_DIRECTOR,
 		LOCKACCESS_MALK, // CRIMSON GRID EDIT - Access to the Ward
+		LOCKACCESS_CLINMALK, // Shared with both Malkavian and clinic keys so Malks can access the word easier
 	)
 
 //===========================POLICE KEYS===========================

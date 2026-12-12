@@ -70,6 +70,8 @@
 /obj/effect/mapping_helpers/door/access/clinic
 	lock_id = LOCKACCESS_CLINIC
 
+/obj/effect/mapping_helpers/door/access/clinmalk
+	lock_id = LOCKACCESS_CLINMALK
 
 /obj/effect/mapping_helpers/door/access/primogen_ventrue
 	lock_id = LOCKACCESS_PRIMOGEN_VENTRUE

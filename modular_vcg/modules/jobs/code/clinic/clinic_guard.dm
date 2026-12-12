@@ -55,4 +55,5 @@
 	accesslocks = list(
 		LOCKACCESS_CLINIC,
 		LOCKACCESS_DIRECTOR,
+		LOCKACCESS_CLINMALK, // Shared with both Malkavian and clinic keys so Malks can access the word easier
 	)
