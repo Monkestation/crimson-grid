@@ -70,6 +70,10 @@
 	grid_width = 1 GRID_BOXES
 	grid_height = 2 GRID_BOXES
 
+/obj/item/storage/medkit/tactical_lite
+	grid_width = 1 GRID_BOXES
+	grid_height = 2 GRID_BOXES
+
 /obj/item/darkpack/drill
 	grid_width = 10 GRID_BOXES
 	grid_height = 10 GRID_BOXES
