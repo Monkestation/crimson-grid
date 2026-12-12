@@ -15,4 +15,5 @@
 	SIGNAL_HANDLER
 
 	if(istype(target, /obj/structure/window) || istype(target, /obj/structure/grille))
-		target.atom_destruction("fireaxe")
+		target.atom_destruction("potency 5")
+	return NONE
