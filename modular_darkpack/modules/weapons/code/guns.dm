@@ -49,6 +49,11 @@
 	name = "magnum revolver"
 	desc = "Feelin' lucky, punk?"
 
+/obj/item/gun/ballistic/revolver/darkpack/magnum/Initialize(mapload)
+	if(prob(15))
+		brand = "herculean"
+	. = ..()
+
 /obj/item/gun/ballistic/revolver/darkpack/snub
 	name = "snub-nosed revolver"
 	desc = "a cheap Saturday night special revolver. Sometimes called a 'purse gun'. It takes 9mm rounds."
@@ -69,6 +74,11 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c9mm
 	caliber = CALIBER_9MMPARA
 	max_ammo = 6
+
+/obj/item/gun/ballistic/revolver/darkpack/snub/Initialize(mapload)
+	if(prob(40))
+		brand = "herculean"
+	. = ..()
 
 //PISTOLS
 /obj/item/gun/ballistic/automatic/pistol/darkpack
@@ -159,6 +169,11 @@
 // CRIMSON GRID EDIT END - FIXING RECOIL
 
 
+/obj/item/gun/ballistic/automatic/pistol/darkpack/m1911/Initialize(mapload)
+	if(prob(5))
+		brand = "herculean"
+	. = ..()
+
 /obj/item/ammo_box/magazine/glock9mm
 	name = "automatic pistol magazine (9mm)"
 	icon = 'modular_darkpack/modules/weapons/icons/ammo.dmi'
@@ -183,6 +198,11 @@
 	fire_sound = 'modular_darkpack/modules/weapons/sounds/glock.ogg'
 	fire_sound_volume = 100
 	serial_type = "GG"
+
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19/Initialize(mapload)
+	if(prob(20))
+		brand = "herculean"
+	. = ..()
 
 /obj/item/ammo_box/magazine/glock45acp
 	name = "automatic pistol magazine (.45 ACP)"
