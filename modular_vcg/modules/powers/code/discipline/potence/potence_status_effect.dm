@@ -1,5 +1,5 @@
 /datum/status_effect/potence
-	var/datum/component/windows_destructioner/windows_destructioner
+	var/datum/component/windows_destruction/windows_destructioner
 
 /datum/status_effect/potence/on_apply()
 	. = ..()
