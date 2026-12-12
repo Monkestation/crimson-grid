@@ -22,7 +22,7 @@
 		return
 	// check for Potency 5
 	potence = potencer.has_status_effect(/datum/status_effect/potence)
-	log_admin(potence)
+	log_admin("[potence]")
 	if(!potence || potence.level < 5)
 		return NONE
 
@@ -32,8 +32,8 @@
 	if(QDELETED(target) || (target.resistance_flags & INDESTRUCTIBLE))
 		return NONE
 	// ITS CHECKING IF USER HAS POTENCY OR NOT AT THE END                                         HERE
-	if((istype(target, /obj/structure/window) || istype(target, /obj/structure/grille)) & (potencer.st_get_stat(STAT_STRENGTH) >= 8))
-		log_admin(potencer.st_get_stat(STAT_STRENGTH))
+	if(istype(target, /obj/structure/window) || istype(target, /obj/structure/grille))
+		log_admin("[potencer.st_get_stat(STAT_STRENGTH)]")
 		target.atom_destruction("potency 5")
 		playsound(potencer.loc, 'modular_darkpack/modules/powers/sounds/heavypunch.ogg', 50, TRUE)
 		potencer.do_attack_animation(target, ATTACK_EFFECT_SMASH)

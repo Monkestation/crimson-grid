@@ -5,6 +5,7 @@
 
 	var/level = 1
 	var/datum/component/tackler/tackler
+	var/datum/component/windows_destruction/windows_smasher
 	var/list/datum/weakref/affected_bodyparts
 
 /datum/status_effect/potence/on_creation(mob/living/new_owner, level)
@@ -32,6 +33,8 @@
 		basic_owner.attack_sound = 'modular_darkpack/modules/powers/sounds/heavypunch.ogg'
 
 	tackler = owner.AddComponent(/datum/component/tackler, stamina_cost=0, base_knockdown = 1 SECONDS, range = 2 + level, speed = 1, skill_mod = 0, min_distance = 0)
+	if(src.level >= 5)
+		windows_smasher = owner.AddComponent(/datum/component/windows_destruction)
 
 /datum/status_effect/potence/on_remove()
 	. = ..()
@@ -52,3 +55,5 @@
 	LAZYCLEARLIST(affected_bodyparts)
 
 	qdel(tackler)
+	if(owner.GetComponent(/datum/component/windows_destruction))
+		qdel(windows_smasher)
