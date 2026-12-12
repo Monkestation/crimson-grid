@@ -99,8 +99,8 @@
 	aggravating = TRUE
 	hostile = TRUE
 	violates_masquerade = TRUE
-	cooldown_length = 5 SECONDS
-	vitae_cost = 0
+	cooldown_length = 10 SECONDS
+	vitae_cost = 1 //free blood is bad
 	var/successes
 
 /datum/discipline_power/serpentis/the_tongue_of_the_asp/can_activate_untargeted(alert)
@@ -119,13 +119,53 @@
 	else
 		return FALSE
 
+/obj/item/gun/magic/tentacle/tongue
+	ammo_type = /obj/item/ammo_casing/magic/tongue
+
+/obj/item/ammo_casing/magic/tongue  //Using the ling tentacle as a subtype was a poor idea for this
+	name = "tongue"
+	desc = "A tongue."
+	projectile_type = /obj/projectile/tongue
+	caliber = CALIBER_TENTACLE
+	firing_effect_type = null
+	var/obj/item/gun/magic/tentacle/tongue/gun //the item that shot it
+
+/obj/item/ammo_casing/magic/tongue/Initialize(mapload)
+	gun = loc
+	. = ..()
+
+/obj/item/ammo_casing/magic/tongue/Destroy()
+	gun = null
+	return ..()
+
+/obj/projectile/tongue
+	name = "tongue"
+	icon_state = "tentacle_end"
+	pass_flags = PASSTABLE
+	damage = 0
+	damage_type = BRUTE
+	range = 8
+	hitsound = 'sound/items/weapons/shove.ogg'
+	var/chain
+	var/obj/item/ammo_casing/magic/tongue/source //the item that shot it
+	///Click params that were used to fire the tongue shot
+
+/obj/projectile/tongue/Initialize(mapload)
+	source = loc
+	. = ..()
+
+/obj/projectile/tongue/fire(setAngle)
+	if(firer)
+		chain = firer.Beam(src, icon_state = "tentacle", emissive = NONE)
+	..()
+
 /datum/discipline_power/serpentis/the_tongue_of_the_asp/activate(mob/living/target)
 	. = ..()
 	var/blood_to_take = min(2, target.bloodpool) // CRIMSON EDIT ADDITION - Blood Drain Check
 	target.adjust_blood_pool(-blood_to_take) // CRIMSON EDIT CHANGE - ORIGINAL: target.adjust_blood_pool(-2)
 	target.apply_damage(6 * successes, AGGRAVATED)//CRIMSON GRID CHANGE LOWERED DAMAGE
 	owner.adjust_blood_pool(blood_to_take) // CRIMSON EDIT CHANGE - ORIGINAL: owner.adjust_blood_pool(2)
-	var/obj/item/ammo_casing/magic/tentacle/casing = new (get_turf(owner))
+	var/obj/item/ammo_casing/magic/tongue/casing = new (get_turf(owner))
 	casing.fire_casing(target, owner, null, null, null, ran_zone(), 0,  owner)
 	qdel(casing)
 
@@ -235,6 +275,8 @@
 	icon_state = "cobra"
 	icon_living = "cobra"
 	mob_biotypes = MOB_ORGANIC | MOB_HUMANOID
+	basic_mob_flags = FLAMMABLE_MOB //CRIMSON GRID ADDITION - the 12 Plagues of Set (no more fireproofing)
+	physiology = list(BURN = 2) //CRIMSON GRID ADDITION - the 12 Plagues of Set (no more fireproofing)
 	speed = -0.4 //CRIMSON GRID EDIT - original mob speed = -1
 	maxHealth = 300
 	health = 300
