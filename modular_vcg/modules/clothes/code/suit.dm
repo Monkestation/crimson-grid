@@ -18,6 +18,11 @@
 	desc = "A fancy bomber jacket."
 	icon_state = "fur2"
 
+/obj/item/clothing/suit/vampire/toggled/bomber_jacket/black
+	name = "bomber jacket"
+	desc = "A fancy bomber jacket."
+	icon_state = "fur3"
+
 /obj/item/clothing/suit/vampire/toggled/plain_jacket
 	name = "plain brown jacket"
 	desc = "A plain brown jacket."
@@ -30,6 +35,11 @@
 	name = "plain black jacket"
 	desc = "A plain black jacket."
 	icon_state = "plain2"
+
+/obj/item/clothing/suit/vampire/toggled/plain_jacket/tan
+	name = "plain tan jacket"
+	desc = "A plain tan jacket."
+	icon_state = "plain3"
 
 /obj/item/clothing/suit/vampire/toggled/military_jacket
 	name = "military jacket"
@@ -121,3 +131,37 @@
 	name = "\improper NPS Chief Ranger duty vest"
 	icon_state = "fbivest"
 	desc = "Composite bulletproof vest with NPS Ranger markings, tailored for improved protection. This one has Chief Ranger insignia on it."
+
+// Police riot/tactical armor, inbetween of normal police vest and eod armor
+/obj/item/clothing/suit/armor/riot/police
+	name = "police tactical riot suit"
+	desc = "A tactical riot suit made for the police, protects well against melee and even wildlife attacks but is very encumbering."
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "riot"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+	allowed = list(
+		/obj/item/card/id,
+		/obj/item/flashlight,
+		/obj/item/melee/baton,
+		/obj/item/restraints/handcuffs,
+		/obj/item/gun/ballistic/shotgun/vampire,
+		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
+		/obj/item/gun/ballistic/shotgun/spas12,
+		/obj/item/gun/ballistic/shotgun/vamp_remington
+	)
+	flags_inv = HIDEJUMPSUIT
+	clothing_flags = THICKMATERIAL
+	slowdown = 0.25
+	w_class = WEIGHT_CLASS_BULKY
+	armor_type = /datum/armor/riot_suit
+
+/datum/armor/riot_suit
+	melee = 75
+	bullet = 50
+	laser = 10
+	energy = 10
+	bomb = 55
+	fire = 45
+	acid = 10
+	wound = 50

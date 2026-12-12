@@ -87,6 +87,27 @@
 	pixel_w = -8
 	custom_price = 2250  // credit to Infared Baron for the sprite
 
+/obj/item/sledgehammer/vamp
+	name = "sledgehammer"
+	desc = "A large two handed tool with a huge hammer head on top used for demolition."
+	icon = 'modular_vcg/modules/weapons/icons/weapons.dmi'
+	icon_state = "sledgehammer0"
+	base_icon_state = "sledgehammer"
+	lefthand_file = 'modular_vcg/modules/weapons/icons/melee_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/melee_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/worn_melee.dmi'
+	worn_icon_state = "sledgehammer0"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
+	force = 1.5 LETHAL_TTRPG_DAMAGE
+	force_wielded = 2 LETHAL_TTRPG_DAMAGE
+	attack_difficulty = 7
+	custom_price = 750  // credit to Infared Baron for the sprite
+
+/obj/item/sledgehammer/vamp/add_deep_lore()
+	AddElement(/datum/element/examine_lore, \
+		lore = "This tool seems to be sold and promoted by the salesman at Westfield Mall \
+		that also sells scooters." \
+	)
 /datum/crafting_recipe/torch
 	name = "Torch"
 	time = 50
@@ -95,7 +116,7 @@
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	category = CAT_WEAPON_MELEE
 	skill_required_for_use = STAT_CRAFTS
-	skill_dots_minimum = 3
+	skill_dots_minimum = 2
 
 /obj/item/flashlight/flare/torch/attack_self(mob/user)
 	. = ..()
@@ -109,3 +130,11 @@
 		var/mob/living/victim = target
 		victim.adjust_fire_stacks(1)
 		fuel -= 1 MINUTES
+
+// TG Weapon Changes Cause i wanna use these
+
+/obj/item/vorpalscythe
+	force = 3 LETHAL_TTRPG_DAMAGE
+
+/obj/item/cursed_katana
+	force = 2 LETHAL_TTRPG_DAMAGE
