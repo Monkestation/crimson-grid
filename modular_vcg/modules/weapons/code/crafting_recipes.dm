@@ -38,3 +38,29 @@
 	category = CAT_WEAPON_RANGED
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 
+/datum/crafting_recipe/aerosol_bomb
+	name = "Aerosol Bomb"
+	time = 10 SECONDS
+	reqs = list(
+	/obj/item/lighter = 1,
+	/obj/item/dyespray = 1,
+	/obj/item/stack/cable_coil = 5,)
+	result = /obj/item/grenade/aerosol_bomb
+	category = CAT_WEAPON_RANGED
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
+	skill_dots_minimum = 1
+
+
+
+/datum/crafting_recipe/bugspray_bomb
+	name = "Bugspray Bomb"
+	time = 10 SECONDS
+	reqs = list(
+	/obj/item/lighter = 1,
+	/obj/item/reagent_containers/spray/pestspray = 1,
+	/obj/item/stack/cable_coil = 5,)
+	result = /obj/item/grenade/aerosol_bomb/bugspray
+	category = CAT_WEAPON_RANGED
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
+	skill_dots_minimum = 1
+
