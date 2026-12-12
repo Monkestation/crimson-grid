@@ -3,7 +3,7 @@
 	desc = "The werewolf may send her howl far beyond the normal range of hearing and communicate a single word or concept to all other Garou across the city."
 	button_icon_state = "call_of_the_wyld"
 	rage_cost = 1
-	check_flags = null
+	check_flags = AB_CHECK_CONSCIOUS // CRIMSON EDIT CHANGE - Original: check_flags = null
 	innate_ability = TRUE
 	var/static/list/howls = list(
 		"attack" = list(
@@ -45,12 +45,6 @@
 
 /datum/action/cooldown/power/gift/howling/IsAvailable(feedback)
 	. = ..()
-	// CRIMSON EDIT ADD START - No howling while in crit
-	if(IS_UNCONSCIOUS_OR_CRIT(owner))
-		if(feedback)
-			to_chat(owner, span_warning("You must be conscious enough to howl."))
-		return FALSE
-	// CRIMSON EDIT ADD END - No howling while in crit
 	if(istype(get_area(owner), /area/vtm/interior/penumbra))
 		if(feedback)
 			to_chat(owner, span_warning("Your howl echoes and dissipates into the Umbra, it's sound blanketed by the spiritual energy of the Velvet Shadow."))
