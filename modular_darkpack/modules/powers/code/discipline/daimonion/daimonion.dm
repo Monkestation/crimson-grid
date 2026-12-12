@@ -317,7 +317,7 @@
 		to_chat(owner, span_cult("[target] will suffer greatly."))
 		return TRUE
 
-	to_chat(owner, span_warning("you fail to manifest their fears!")) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: to_chat(owner, span_warning("[target] is too pure to manifest their fears!"))
+	to_chat(owner, span_warning("You fail to manifest their fears!")) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: to_chat(owner, span_warning("[target] is too pure to manifest their fears!"))
 	return FALSE
 
 /datum/discipline_power/daimonion/psychomania/activate(mob/living/target)
@@ -367,9 +367,9 @@
 /datum/discipline_power/daimonion/condemnation/activate(mob/living/target)
 	. = ..()
 
-	if(target.has_status_effect(/datum/status_effect/condemnation))
-		to_chat(owner, span_warning("They are already damned!"))
-		return
+	// if(target.has_status_effect(/datum/status_effect/condemnation))
+		// to_chat(owner, span_warning("They are already damned!"))
+		// return // CRIMSON GRID REMOVE: RE-BAAL-ANCE: it's a feature now to stack one of each curse type
 
 	var/datum/splat/vampire/kindred/kindred_splat = get_kindred_splat(owner)
 	if(!available_curses)
