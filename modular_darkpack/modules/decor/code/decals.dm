@@ -126,7 +126,7 @@
 /obj/effect/turf_decal/bordur/corner
 	icon_state = "border_corner"
 
-/obj/effect/turf_decal/bordur/corner/inverse // DARKPACK TODO: needs a snow sprite
+/obj/effect/turf_decal/bordur/corner/inverse
 	icon_state = "border_corner_inverse"
 
 /obj/effect/turf_decal/bordur/end
@@ -145,11 +145,25 @@
 /obj/effect/turf_decal/darkpack/dirt
 	icon_state = "vampdirt_side"
 
+/obj/effect/turf_decal/darkpack/dirt/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
+
 /obj/effect/turf_decal/darkpack/dirt/corner
 	icon_state = "vampdirt_corner"
 
 /obj/effect/turf_decal/darkpack/sand
 	icon_state = "vampbeach_side"
+
+/obj/effect/turf_decal/darkpack/sand/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
 
 /obj/effect/turf_decal/darkpack/sand/corner
 	icon_state = "vampbeach_corner"
@@ -157,17 +171,38 @@
 /obj/effect/turf_decal/darkpack/grass
 	icon_state = "vampgrass_side"
 
+/obj/effect/turf_decal/darkpack/grass/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
+
 /obj/effect/turf_decal/darkpack/grass/corner
 	icon_state = "vampgrass_corner"
 
 /obj/effect/turf_decal/darkpack/rough
 	icon_state = "rough_side"
 
+/obj/effect/turf_decal/darkpack/rough/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
+
 /obj/effect/turf_decal/darkpack/rough/corner
 	icon_state = "rough_corner"
 
 /obj/effect/turf_decal/darkpack/cave
 	icon_state = "cave_side"
+
+/obj/effect/turf_decal/darkpack/cave/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
 
 /obj/effect/turf_decal/darkpack/cave/corner
 	icon_state = "cave_corner"

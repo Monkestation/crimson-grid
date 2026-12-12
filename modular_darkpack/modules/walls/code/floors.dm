@@ -135,12 +135,22 @@
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
 
+/turf/open/floor/plating/rough/Initialize(mapload)
+	. = ..()
+	var/area/my_area = loc
+	if(my_area.outdoors)
+		if(check_holidays(FESTIVE_SEASON))
+			icon_state = "snow[rand(1, 14)]"
+			footstep = FOOTSTEP_SNOW
+			barefootstep = FOOTSTEP_SNOW
+			heavyfootstep = FOOTSTEP_SNOW
+
 /turf/open/floor/plating/rough/cave
 	icon_state = "cave1"
 
 /turf/open/floor/plating/rough/cave/Initialize(mapload)
-	. = ..()
 	icon_state = "cave[rand(1, 7)]"
+	. = ..()
 
 /turf/open/floor/plating/stone
 	name = "rough floor"
