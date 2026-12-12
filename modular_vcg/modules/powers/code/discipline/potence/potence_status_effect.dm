@@ -4,7 +4,7 @@
 /datum/status_effect/potence/on_apply()
 	. = ..()
 
-	if(level >= 5)
+	if(src.level >= 5)
 		windows_destructioner = owner.AddComponent(/datum/component/windows_destruction)
 
 /datum/status_effect/potence/on_remove()

@@ -1,5 +1,7 @@
 /datum/component/windows_destruction
 	dupe_mode = COMPONENT_DUPE_HIGHLANDER
+	// whos got the power to beat the windows
+	var/owner
 
 /datum/component/windows_destruction/Initialize()
 	if (!ismob(parent))
