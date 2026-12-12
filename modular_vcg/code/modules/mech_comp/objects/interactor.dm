@@ -312,7 +312,7 @@
 /mob/living/carbon/human/dummy/mechcomp/Initialize(mapload)
 	. = ..()
 	if(!istype(loc, /obj/item/mcobject/interactor))
-		stack_trace("Attempted to initialize [type] outside of interaction component")
+		stack_trace("Attempted to initialize [type] outside of interaction component at [loc]")
 		return INITIALIZE_HINT_QDEL
 	name = src::name
 	real_name = src::name
