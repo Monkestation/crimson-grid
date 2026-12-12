@@ -154,14 +154,6 @@
 	variance = 20
 	icon_state = "12r"
 
-/obj/item/ammo_casing/vampire/c12g/buck/rubber
-	name = "12g rubber pellet shell"
-	desc = "A 12g rubber pellet shell, firing a number of small rubber balls"
-	projectile_type = /obj/projectile/bullet/darkpack/shotpellet/rubber
-	pellets = 12
-	variance = 30
-	icon_state = "12r"
-
 /obj/item/ammo_casing/vampire/c12g/buck/silver
 	name = "12g silver buckshot shell"
 	desc = "A 12g buckshot shell, loaded with silver pellets. For hunting monsters. As if those existed."
