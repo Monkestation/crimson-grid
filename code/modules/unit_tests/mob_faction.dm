@@ -11,6 +11,7 @@
 	ignored += typesof(/mob/eye/imaginary_friend)
 	ignored += typesof(/mob/living/silicon/robot/model)
 	ignored += typesof(/mob/eye/camera/remote) // These will always just qdel themselves immediately if there was no creator arg
+	ignored += typesof(/mob/living/carbon/human/dummy/mechcomp)	// shouldn't outside of an interaction component
 
 	/// We are going to add a 'test faction' here, something that won't be on any existing mobs
 	var/test_faction = "about_to_be_poofed"
