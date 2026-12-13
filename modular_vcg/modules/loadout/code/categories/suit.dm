@@ -50,10 +50,6 @@
 	name = "Red and White Racing Jacket"
 	item_path = /obj/item/clothing/suit/vampire/racing_jacket/redwhite
 
-/datum/loadout_item/suit/hawaii
-	name = "Hawaiian Shirt"
-	item_path = /obj/item/clothing/suit/costume/hawaiian
-
 /datum/loadout_item/suit/trenchcoat/whitecoat
 	name = "Trenchcoat (White)"
 	item_path = /obj/item/clothing/suit/vampire/trench/malkav
