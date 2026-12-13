@@ -63,7 +63,7 @@
 
 
 /obj/effect/mapping_helpers/door/lock_difficulty
-	icon_state = "locklevel_easy"
+	icon_state = "six"
 	icon = 'modular_darkpack/modules/doors/icons/mapping_helpers.dmi'
 	var/lock_difficulty
 
@@ -72,48 +72,48 @@
 
 /* This doesnt really exist...
 /obj/effect/mapping_helpers/door/lock_difficulty/one
-	icon_state = "locklevel_trivial"
+	icon_state = "one"
 	lock_difficulty = 1
 */
 
 /obj/effect/mapping_helpers/door/lock_difficulty/two
-	icon_state = "locklevel_trivial"
+	icon_state = "two"
 	lock_difficulty = 2
 
 /obj/effect/mapping_helpers/door/lock_difficulty/three
-	icon_state = "locklevel_trivial"
+	icon_state = "three"
 	lock_difficulty = 3
 
 /obj/effect/mapping_helpers/door/lock_difficulty/four
-	icon_state = "locklevel_trivial"
+	icon_state = "four"
 	lock_difficulty = 4
 
 /obj/effect/mapping_helpers/door/lock_difficulty/five
-	icon_state = "locklevel_trivial"
+	icon_state = "five"
 	lock_difficulty = 5
 
 /obj/effect/mapping_helpers/door/lock_difficulty/six
-	icon_state = "locklevel_easy"
+	icon_state = "six"
 	lock_difficulty = 6
 
 /obj/effect/mapping_helpers/door/lock_difficulty/seven
-	icon_state = "locklevel_medium"
+	icon_state = "seven"
 	lock_difficulty = 7
 
 /obj/effect/mapping_helpers/door/lock_difficulty/eight
-	icon_state = "locklevel_hard"
+	icon_state = "eight"
 	lock_difficulty = 8
 
 /obj/effect/mapping_helpers/door/lock_difficulty/nine
-	icon_state = "locklevel_harder"
+	icon_state = "nine"
 	lock_difficulty = 9
 
 /obj/effect/mapping_helpers/door/lock_difficulty/ten
-	icon_state = "locklevel_hardest"
+	icon_state = "ten"
 	lock_difficulty = 10
 
 /obj/effect/mapping_helpers/door/bash_difficulty
-	icon_state = "locklevel_easy"
+	icon_state = "six"
 	icon = 'modular_darkpack/modules/doors/icons/mapping_helpers.dmi'
 	pixel_x = 6
 	var/bash_difficulty
@@ -122,25 +122,25 @@
 	payload.bash_difficulty = bash_difficulty
 
 /obj/effect/mapping_helpers/door/bash_difficulty/five
-	icon_state = "locklevel_trivial"
+	icon_state = "five"
 	bash_difficulty = 5
 
 /obj/effect/mapping_helpers/door/bash_difficulty/six
-	icon_state = "locklevel_easy"
+	icon_state = "six"
 	bash_difficulty = 6
 
 /obj/effect/mapping_helpers/door/bash_difficulty/seven
-	icon_state = "locklevel_medium"
+	icon_state = "seven"
 	bash_difficulty = 7
 
 /obj/effect/mapping_helpers/door/bash_difficulty/eight
-	icon_state = "locklevel_hard"
+	icon_state = "eight"
 	bash_difficulty = 8
 
 /obj/effect/mapping_helpers/door/bash_difficulty/nine
-	icon_state = "locklevel_harder"
+	icon_state = "nine"
 	bash_difficulty = 9
 
 /obj/effect/mapping_helpers/door/bash_difficulty/ten
-	icon_state = "locklevel_hardest"
+	icon_state = "ten"
 	bash_difficulty = 10
