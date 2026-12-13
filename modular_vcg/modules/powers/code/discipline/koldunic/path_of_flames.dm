@@ -281,6 +281,8 @@
 	// Apply damage once per mob, after converting the tiles.
 	for(var/mob/living/victim in range(5, center_turf))
 		victim.apply_damage(100, BURN)
+		victim.adjust_fire_stacks(2)
+		victim.ignite_mob()//Considering the table top version is worded as and I quote almost instant death yea its gonna hurt afterburn is just to make it a bit more flashy but shouldnt be tooo much
 
 /proc/volcanic_blast_restore_tile(turf_x, turf_y, turf_z, original_turf_type, list/original_baseturfs)
 	var/turf/current_turf = locate(turf_x, turf_y, turf_z)
