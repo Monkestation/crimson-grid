@@ -362,18 +362,18 @@
 
 	if (check_holidays(FESTIVE_SEASON))
 		if (!length(O.suit))
-			O.suit = list(
+			O.suit = pick(list(
 				/obj/item/clothing/suit/vampire/coat/winter,
 				/obj/item/clothing/suit/vampire/coat/winter/alt
-			)
+			))
 		if (!length(O.neck) && prob(50))
-			O.neck = list(
+			O.neck = pick(list(
 				/obj/item/clothing/neck/vampire/scarf/red,
 				/obj/item/clothing/neck/vampire/scarf,
 				/obj/item/clothing/neck/vampire/scarf/blue,
 				/obj/item/clothing/neck/vampire/scarf/green,
 				/obj/item/clothing/neck/vampire/scarf/white
-			)
+			))
 
 	if(socialrole.id_type)
 		O.id = socialrole.id_type

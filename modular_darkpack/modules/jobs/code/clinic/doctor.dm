@@ -1,8 +1,8 @@
 /datum/job/vampire/doctor
 	title = JOB_DOCTOR
 	faction = FACTION_CITY
-	total_positions = 8 // CRIMSON EDIT CHANGE - Original: total_positions = 4
-	spawn_positions = 8 // CRIMSON EDIT CHANGE - Original: spawn_positions = 4
+	total_positions = 4
+	spawn_positions = 4
 	supervisors = "the Clinic Director"
 	config_tag = "DOCTOR"
 	job_flags = CITY_JOB_FLAGS
@@ -41,7 +41,6 @@
 		"EMT",
 	)
 
-
 /datum/outfit/job/vampire/clinic_doctor
 	name = JOB_DOCTOR
 	jobtype = /datum/job/vampire/doctor
@@ -54,6 +53,6 @@
 	gloves = /obj/item/clothing/gloves/vampire/latex
 	l_pocket = /obj/item/smartphone/doctor
 	r_pocket = /obj/item/vamp/keys/clinic
-	backpack_contents = list(/obj/item/card/credit=1, /obj/item/storage/medkit/darkpack/doctor=1)
+	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/storage/medkit/darkpack/doctor=1)
 
 	skillchips = list(/obj/item/skillchip/entrails_reader)
