@@ -135,3 +135,11 @@
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
 	force = 2 LETHAL_TTRPG_DAMAGE
 	sharpness = SHARP_POINTY
+
+// TG Weapon Changes Cause i wanna use these
+
+/obj/item/vorpalscythe
+	force = 3 LETHAL_TTRPG_DAMAGE
+
+/obj/item/cursed_katana
+	force = 2 LETHAL_TTRPG_DAMAGE
