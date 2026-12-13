@@ -55,9 +55,9 @@
 /datum/crafting_recipe/baseball_bat
 	name = "Baseball Bat"
 	time = 50
-	tool_behaviors = TOOL_KNIFE
+	tool_behaviors = list(TOOL_KNIFE)
 	reqs = list(/obj/item/stack/sheet/mineral/wood = 5)
-	result = /obj/item/baseball_bat/vamp
+	result = /obj/item/melee/baseball_bat/vamp
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	category = CAT_WEAPON_MELEE
 	skill_required_for_use = STAT_CRAFTS
@@ -66,9 +66,9 @@
 /datum/crafting_recipe/baseball_bat/spiked
 	name = "Nailbat"
 	time = 50
-	tool_behaviors = TOOL_WIRECUTTER
-	reqs = list(/obj/item/stack/rods = 5, /obj/item/baseball_bat/vamp = 1)
-	result = /obj/item/knife
+	tool_behaviors = list(TOOL_WIRECUTTER)
+	reqs = list(/obj/item/stack/rods = 5, /obj/item/melee/baseball_bat/vamp = 1)
+	result = /obj/item/melee/baseball_bat/vamp/spiked
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	category = CAT_WEAPON_MELEE
 	skill_required_for_use = STAT_CRAFTS

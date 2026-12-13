@@ -1,0 +1,8 @@
+/obj/item/storage/belt/fannypack/mabelt
+	name = "martial arts belt"
+	desc = "A simple sash made of tied cloth, cleverly rigged to hold a few small items."
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "mabelt"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+

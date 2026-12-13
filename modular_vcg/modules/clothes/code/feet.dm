@@ -11,3 +11,11 @@
 	desc = "A pair of brown leather boots with a harness."
 	icon_state = "harness2"
 
+/obj/item/clothing/shoes/vampire/sandals
+	name = "sandals"
+	desc = "A pair of wooden sandals. Well carved, comfortable enough, beats being barefoot."
+	icon_state = "sandals"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "sandals"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
