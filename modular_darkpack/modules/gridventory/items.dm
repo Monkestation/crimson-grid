@@ -97,3 +97,7 @@
 /obj/item/instrument
 	grid_width = 1 GRID_BOXES
 	grid_height = 2 GRID_BOXES
+
+/obj/item/storage/box/gum
+	grid_width = 1 GRID_BOXES
+	grid_height = 1 GRID_BOXES
