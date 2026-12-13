@@ -104,6 +104,12 @@
 	. = ..()
 	if(!.)
 		return
+	owner.visible_message(span_warning("[owner] focuses on [target] as a magma burst readys itself"),span_notice("You focus on [target] and summon a magma burst."))
+	var/successes = SSroll.storyteller_roll_datum(owner,target,	difficulty = 8,applic_stats = list(STAT_MANIPULATION, STAT_OCCULT),	numerical = TRUE)
+
+	if(successes <= 0)
+		to_chat(owner, span_warning("Your fail to summon the magma."))
+		return
 
 	var/original_turf_type = target_turf1.type
 	var/list/original_baseturfs1 = list()
