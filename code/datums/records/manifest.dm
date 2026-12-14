@@ -116,7 +116,7 @@ GLOBAL_DATUM_INIT(manifest, /datum/manifest, new)
 	var/obj/item/card/id/id_card = person.get_idcard(hand_first = FALSE)
 	var/assignment = id_card?.get_trim_assignment() || person.mind.assigned_role.title
 
-	// CRIMSON GRID EDIT - Security console and records
+	// DARKPACK EDIT - Security console and records
 	if(!person_client)
 		person_client = person.client
 
@@ -134,7 +134,7 @@ GLOBAL_DATUM_INIT(manifest, /datum/manifest, new)
 		qdel(dummy.wear_neck)
 		character_appearance = new(dummy.appearance)
 		qdel(dummy)
-	// CRIMSON GRID EDIT END
+	// DARKPACK EDIT END
 
 	var/person_gender = "Other"
 	if(person.gender == "male")
@@ -165,6 +165,11 @@ GLOBAL_DATUM_INIT(manifest, /datum/manifest, new)
 		locked_dna = record_dna,
 		mind_ref = person.mind,
 	)
+
+	// DARKPACK EDIT ADD START
+	if(isnull(person_client))
+		person_client = person.client || person.canon_client
+	// DARKPACK EDIT ADD END
 
 	new /datum/record/crew(
 		age = person.age,

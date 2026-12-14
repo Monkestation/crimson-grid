@@ -142,18 +142,21 @@
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/pre_activation_checks()
 	. = ..()
+	//this needs a sprite
+	choice = tgui_alert(owner, "How do you manifest the scales along your body?", "Scales", list("Subtle", "Obvious"))
+	if(isnull(choice))
+		return FALSE
 	owner.adjust_blood_pool(-1)
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/activate()
 	. = ..()
-	//this needs a sprite
-	choice = tgui_alert(owner, "How do you manifest the scales along your body?", "Scales", list("Subtle", "Obvious"))
-	if(choice == "Obvious")
-		owner.st_add_stat_mod(STAT_INTIMIDATION, 2, "Serpentis") // 'reduce intimidation difficulties by two' placeholder
-		owner.st_add_stat_mod(STAT_STAMINA, 3, "Serpentis") // 'reduces all soak difficulty to 5' placeholder
-		ADD_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
-	else
-		owner.st_add_stat_mod(STAT_STAMINA, 2, "Serpentis") // permanently on with no downsides according to dav20. its staying at fort one bro
+	switch(choice)
+		if("Obvious")
+			owner.st_add_stat_mod(STAT_INTIMIDATION, 2, "Serpentis") // 'reduce intimidation difficulties by two' placeholder
+			owner.st_add_stat_mod(STAT_STAMINA, 3, "Serpentis") // 'reduces all soak difficulty to 5' placeholder
+			ADD_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
+		if("Subtle")
+			owner.st_add_stat_mod(STAT_STAMINA, 2, "Serpentis") // permanently on with no downsides according to dav20. its staying at fort one bro
 	ADD_TRAIT(owner, TRAIT_SERPENTIS_SKIN, DISCIPLINE_TRAIT(type)) //ideally this would either be blatantly obvious or not so much depending on the choice. I guess masq violating face trait will work for obvious.
 	owner.st_add_stat_clamp(STAT_APPEARANCE, 0, "Serpentis")
 	/*
@@ -163,12 +166,13 @@
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/deactivate()
 	. = ..()
-	if(choice == "Obvious")
-		owner.st_remove_stat_mod(STAT_INTIMIDATION, 2, "Serpentis")
-		owner.st_remove_stat_mod(STAT_STAMINA, 3, "Serpentis")
-		REMOVE_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
-	else
-		owner.st_remove_stat_mod(STAT_STAMINA, 2, "Serpentis")
+	switch(choice)
+		if("Obvious")
+			owner.st_remove_stat_mod(STAT_INTIMIDATION, 2, "Serpentis")
+			owner.st_remove_stat_mod(STAT_STAMINA, 3, "Serpentis")
+			REMOVE_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
+		if("Subtle")
+			owner.st_remove_stat_mod(STAT_STAMINA, 2, "Serpentis")
 	REMOVE_TRAIT(owner, TRAIT_SERPENTIS_SKIN, DISCIPLINE_TRAIT(type))
 	owner.st_remove_stat_clamp(STAT_APPEARANCE, "Serpentis")
 
@@ -288,7 +292,7 @@
 
 	cooldown_length = 20 SECONDS
 
-	var/obj/item/urn/urn
+	var/obj/item/storage/urn/urn
 
 /datum/discipline_power/serpentis/the_heart_of_darkness/activate()
 	. = ..()
@@ -315,22 +319,36 @@
 		qdel(urn)
 		urn = null
 
-/obj/item/urn
+/obj/item/storage/urn
 	name = "organ urn"
 	desc = "Stores some precious organs..."
 	icon = 'modular_darkpack/modules/powers/icons/serpentis.dmi'
 	icon_state = "urn"
+	storage_type = /datum/storage/urn
 	var/mob/living/own
 
-/obj/item/urn/attackby(obj/item/I, mob/living/user, params)
+/obj/item/storage/urn/attackby(obj/item/I, mob/living/user, params)
 	. = ..()
 	qdel(src)
 
-/obj/item/urn/attack_self(mob/user)
+/obj/item/storage/urn/attack_self(mob/user)
 	. = ..()
+	balloon_alert(user, "breaking urn...")
+	if(!do_after(user, 3 SECONDS, src, timed_action_flags = IGNORE_USER_LOC_CHANGE|HIDE_INTERACTION))
+		return
 	qdel(src)
 
-/obj/item/urn/Destroy()
-	. = ..()
+/obj/item/storage/urn/Destroy(force)
 	if(own)
 		own.death()
+	own = null
+	return ..()
+
+///The Urn storage datum, which can hold organs and nothing else.
+/datum/storage/urn
+	max_total_storage = 18
+	max_slots = 6
+
+/datum/storage/urn/New(atom/parent, max_slots, max_specific_storage, max_total_storage, rustle_sound, remove_rustle_sound)
+	. = ..()
+	set_holdable(/obj/item/organ)
