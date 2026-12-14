@@ -73,12 +73,6 @@
 /obj/item/grenade/c4/pipebomb_ied/fire_act(exposed_temperature, exposed_volume)
 	detonate()//The pipebomb storage has gone up in smoke and blown up the entire factory
 
-
-
-
-
-
-
 /obj/item/grenade/aerosol_bomb
 	name = "aerosol bomb"
 	desc = "a bomb made out of a aerosol can"
