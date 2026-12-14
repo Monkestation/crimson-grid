@@ -122,19 +122,19 @@
 	payload.bash_difficulty = bash_difficulty
 
 /obj/effect/mapping_helpers/door/bash_difficulty/one
-	icon_state = "locklevel_trivial"
+	icon_state = "one"
 	bash_difficulty = 1
 
 /obj/effect/mapping_helpers/door/bash_difficulty/two
-	icon_state = "locklevel_trivial"
+	icon_state = "two"
 	bash_difficulty = 2
 
 /obj/effect/mapping_helpers/door/bash_difficulty/three
-	icon_state = "locklevel_trivial"
+	icon_state = "three"
 	bash_difficulty = 3
 
 /obj/effect/mapping_helpers/door/bash_difficulty/four
-	icon_state = "locklevel_trivial"
+	icon_state = "four"
 	bash_difficulty = 4
 
 /obj/effect/mapping_helpers/door/bash_difficulty/five
