@@ -176,13 +176,13 @@
 
 //CRIMSON GRID ADD START - No Disc Usage While Ash
 /datum/discipline_power/thanatosis/ashes_to_ashes/proc/block_non_thanatosis_powers(mob/living/source, datum/discipline_power/power, atom/target)
-    SIGNAL_HANDLER
+	SIGNAL_HANDLER
 
-    if(power.discipline?.id == DISCIPLINE_THANATOSIS)
-        return
+	if(power.discipline?.id == DISCIPLINE_THANATOSIS)
+		return
 
-    to_chat(source, span_warning("Only Thanatosis powers can be used in this form."))
-    return POWER_PREVENT_ACTIVATE
+	to_chat(source, span_warning("Only Thanatosis powers can be used in this form."))
+	return POWER_PREVENT_ACTIVATE
 //CRIMSON GRID ADD END
 
 /datum/discipline_power/thanatosis/ashes_to_ashes/deactivate()
