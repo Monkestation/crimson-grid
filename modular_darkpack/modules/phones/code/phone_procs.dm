@@ -89,7 +89,13 @@
 
 // Used for when the calling phone starts a phone call.
 /obj/item/smartphone/proc/start_phone_call(mob/user, called_phone_number)
+	var/turf/our_turf = get_turf(src)
+
 	if(check_missing_sim_card(user))
+		return
+
+	if(SSmapping.level_trait(our_turf.z, ZTRAIT_NO_SIGNAL))
+		balloon_alert(user, "no signal!")
 		return
 
 	var/obj/item/smartphone/calling_smartphone = SSphones.get_phone_from_number(called_phone_number)
@@ -131,9 +137,11 @@
 
 // Used for when the receiving phone gets a notification that they are being called by incoming_phone_number.
 /obj/item/smartphone/proc/receive_phone_call()
-	set_phone_state(PHONE_RINGING)
-	phone_ringing_timer = addtimer(CALLBACK(src, PROC_REF(miss_phone_call)), TIME_TO_RING, TIMER_STOPPABLE | TIMER_DELETE_ME)
-	add_phone_call_history(PHONE_CALL_RECEIVED, PHONE_CALL_RECEIVED_TOOLTIP)
+	var/turf/our_turf = get_turf(src)
+	if(!SSmapping.level_trait(our_turf.z, ZTRAIT_NO_SIGNAL))
+		set_phone_state(PHONE_RINGING)
+		phone_ringing_timer = addtimer(CALLBACK(src, PROC_REF(miss_phone_call)), TIME_TO_RING, TIMER_STOPPABLE | TIMER_DELETE_ME)
+		add_phone_call_history(PHONE_CALL_RECEIVED, PHONE_CALL_RECEIVED_TOOLTIP)
 
 // Used for when the receiving phone fails to pick up the phone call in time.
 /obj/item/smartphone/proc/miss_phone_call()
@@ -247,3 +255,6 @@
 		phone_radio.set_listening(FALSE)
 	phone_radio.recalculateChannels()
 
+/obj/item/radio/phone/can_receive(input_frequency, list/levels)
+	if(!SSmapping.level_trait(z, ZTRAIT_NO_SIGNAL))
+		return ..(input_frequency, RADIO_NO_Z_LEVEL_RESTRICTION) // without this, phones only work on their own map

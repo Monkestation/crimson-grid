@@ -83,6 +83,7 @@ Always compile, always use that verb, and always make sure that it works for wha
 #define ZTRAIT_ICE_RUINS "Ice Ruins"
 #define ZTRAIT_ICE_RUINS_UNDERGROUND "Ice Ruins Underground"
 #define ZTRAIT_ISOLATED_RUINS "Isolated Ruins" //Placing ruins on z levels with this trait will use turf reservation instead of usual placement.
+#define ZTRAIT_NO_SIGNAL "No Signal" // DARKPACK EDIT ADD - UMBRA // Can't use phones here
 
 // boolean - weather types that occur on the level
 #define ZTRAIT_SNOWSTORM "Weather_Snowstorm"
@@ -154,7 +155,8 @@ Always compile, always use that verb, and always make sure that it works for wha
 ///Z level traits for the umbra
 #define ZTRAITS_UMBRA list(\
 	ZTRAIT_MINING = TRUE, \
-	ZTRAIT_BASETURF = /turf/open/umbra)
+	ZTRAIT_BASETURF = /turf/open/umbra, \
+	ZTRAIT_NO_SIGNAL = TRUE)
 // DARKPACK EDIT ADD END
 
 ///Z level traits for Away Missions
