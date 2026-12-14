@@ -79,7 +79,8 @@
 	desc = "Highly spiritual nomads, the Silent Striders have headed deeper and longer into the depths of the Umbra than any other tribe."
 	gifts_provided = list(
 		// /datum/action/cooldown/power/gift/sense_wyrm, // DARKPACK TODO - (Selectable Gifts)
-		/datum/action/cooldown/power/gift/speed_of_thought,
+		// /datum/action/cooldown/power/gift/speed_of_thought, // DARKPACK TODO - (Selectable Gifts)
+		/datum/action/cooldown/power/gift/visions_of_duat,
 	)
 	subsplat_keys = /obj/item/vamp/keys/nps
 
