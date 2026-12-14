@@ -27,7 +27,7 @@
 	probability = 0
 	desc = "A harsh blizzard affects the city, burying any area unfortunate enough to be in its path."
 	target_trait = ZTRAIT_STATION
-	weather_temperature = ICEBOX_MIN_TEMPERATURE // Brrrr
+	weather_temperature = BODYTEMP_COLD_DAMAGE_LIMIT + 1 // Brrrr
 	weather_flags = (WEATHER_MOBS | WEATHER_BAROMETER | WEATHER_ENDLESS)
 
 
