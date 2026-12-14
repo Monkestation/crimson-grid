@@ -520,7 +520,7 @@
 	energy = 10
 	fire = 80
 	acid = 80
-	wound = 25 // DARKPACK EDIT CHANGE
+	wound = 25 // DARKPACK EDIT CHANGE 
 
 /obj/item/clothing/head/helmet/knight/blue
 	icon_state = "knight_blue"
