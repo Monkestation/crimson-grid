@@ -9,7 +9,10 @@
 
 /datum/station_trait/thunder_storm/on_round_start()
 	. = ..()
-	SSweather.run_weather(/datum/weather/particle/rain_storm/endless)
+	if(check_holidays(FESTIVE_SEASON))
+		SSweather.run_weather(/datum/weather/snow_storm/endless)
+	else
+		SSweather.run_weather(/datum/weather/particle/rain_storm/endless)
 
 /datum/weather/particle/rain_storm/endless
 	name = "endless rain"
@@ -18,6 +21,15 @@
 	turf_weather_chance = 0.0001
 	turf_thunder_chance = THUNDER_CHANCE_VERY_RARE
 	weather_flags = parent_type::weather_flags | WEATHER_ENDLESS
+
+/datum/weather/snow_storm/endless
+	name = "endless snow"
+	probability = 0
+	desc = "A harsh blizzard affects the city, burying any area unfortunate enough to be in its path."
+	target_trait = ZTRAIT_STATION
+	weather_temperature = ICEBOX_MIN_TEMPERATURE // Brrrr
+	weather_flags = (WEATHER_MOBS | WEATHER_BAROMETER | WEATHER_ENDLESS)
+
 
 /datum/station_trait/foggy_night
 	name = "Foggy Night"
