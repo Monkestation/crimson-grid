@@ -21,6 +21,8 @@
 		/obj/item/reagent_containers/dropper = 5,
 		/obj/item/reagent_containers/syringe = 5,
 		/obj/item/petri_dish/random = 6,
+		/obj/item/petri_dish/cultured/mouse = 6,
+		/obj/item/petri_dish/cultured/chicken = 6,
 	)
 	contraband = list(
 		/obj/item/knife/kitchen = 3,
