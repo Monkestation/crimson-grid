@@ -20,8 +20,8 @@
 
 /obj/item/mcobject/messaging/payment/examine(updates)
 	. = ..()
-	. += "<b>Current Price</b>: [price] credits"
-	. += "<b>Collected Money</b>: [collected] credits"
+	. += "<b>Current Price</b>: [price] dollars"
+	. += "<b>Collected Money</b>: [collected] dollars"
 
 /obj/item/mcobject/messaging/payment/Initialize(mapload)
 	. = ..()
@@ -84,8 +84,7 @@
 
 /obj/item/mcobject/messaging/payment/proc/eject_money()
 	if(collected)
-		var/obj/item/stack/dollar/money = new(drop_location())
-		money.amount = collected
+		var/obj/item/stack/dollar/money = new(drop_location(), collected)
 		collected = 0
 		update_appearance()
 	return
@@ -111,7 +110,6 @@
 
 	if(istype(attacking_item, /obj/item/card/credit))
 		if(attempt_charge(src, user, price) & COMPONENT_OBJ_CANCEL_CHARGE)
-			say("Not enough money!")
 			return
 		collected += price
 		INVOKE_ASYNC(src, TYPE_PROC_REF(/atom/movable, say), "[output_string]")
