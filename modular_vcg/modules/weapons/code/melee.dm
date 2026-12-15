@@ -152,11 +152,11 @@
 
 /obj/item/melee/sabre/vamp/Initialize(mapload)
     . = ..()
-    AddComponent(/datum/component/selling, 250, "sabre", FALSE)
+	AddComponent(/datum/component/selling, 250, "sabre", FALSE)
 
 /obj/item/melee/sabre/rapier/Initialize(mapload)
     . = ..()
-    AddComponent(/datum/component/selling, 300, "rapier", FALSE)
+	AddComponent(/datum/component/selling, 300, "rapier", FALSE)
 
 /obj/item/darkpack/spear/Initialize(mapload)
 	. = ..()
@@ -164,7 +164,7 @@
 
 /obj/item/sledgehammer/vamp/Initialize(mapload)
     . = ..()
-    AddComponent(/datum/component/selling, 200, "sledgehammer", FALSE)
+	AddComponent(/datum/component/selling, 200, "sledgehammer", FALSE)
 
 /obj/item/fireaxe/vamp/battle/Initialize(mapload)
 	. = ..()
