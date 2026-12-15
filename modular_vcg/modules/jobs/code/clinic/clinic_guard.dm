@@ -29,12 +29,6 @@
 	maximal_generation = 10
 	maximum_immortal_age = 100
 
-	known_contacts = list(
-		JOB_CLINIC_DIRECTOR,
-		JOB_DOCTOR,
-		JOB_EMERGENCY_DISPATCHER
-	)
-
 	tgui_icon = FA_ICON_HELMET_UN
 
 /datum/outfit/job/vampire/clinic_guard
