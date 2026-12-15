@@ -18,14 +18,6 @@
 
 	tgui_icon = FA_ICON_CAR
 
-	known_contacts = list(
-		JOB_CITY_MAILMAN,
-		JOB_TAXI_DRIVER,
-		JOB_DEALER,
-		JOB_SUPPLY_TECH,
-		JOB_STREET_JANITOR,
-	)
-
 	allowed_splats = list(SPLAT_GHOUL, SPLAT_KINFOLK, SPLAT_NONE, SPLAT_GAROU, SPLAT_CORAX, SPLAT_KINDRED)
 	allowed_tribes = list(TRIBE_GLASS_WALKERS, TRIBE_RONIN, TRIBE_STARGAZERS)
 	description = "You are a Mail Officer of the Federal Government. Your duty is to deliver products safely and on time. Your federal post grants you no authority over the city and no immunity from its laws. Respect the local government and law enforcement like any other citizen."
