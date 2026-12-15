@@ -39,11 +39,11 @@
 			var/mob/living/carbon/human/human_user = user
 			var/datum/bank_account/account = human_user.account_id ? SSeconomy.bank_accounts_by_id["[human_user.account_id]"] : null
 			if(account && (bank_pin == account.bank_pin))
-				to_chat(user, span_notice("You correctly enter the pin for the [source] by memory."))
+				to_chat(user, span_notice("You correctly enter the pin for [source] by memory."))
 				times_used_without_pin = 0
 				return TRUE
 
-		to_chat(user, span_notice("You dont know the pin for this [source] or dont know how to enter it."))
+		to_chat(user, span_notice("You dont know the pin for [source] or dont know how to enter it."))
 		return FALSE
 	else
 		times_used_without_pin += 1
