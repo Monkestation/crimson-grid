@@ -96,7 +96,7 @@
 		var/total_value = attacked_stack.get_item_credit_value()
 		var/stack_amount = attacked_stack.amount
 		if(total_value < price)
-			say("Not enough money!")
+			balloon_alert(user, "needs [price] [MONEY_NAME_AUTOPURAL(price)]!")
 			return
 
 		var/amount_to_reduce = ROUND_UP(price / (total_value / stack_amount))
