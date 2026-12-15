@@ -176,7 +176,7 @@
 	duration = initial(duration)
 
 /// Adds nextmove modifier multiplicatively to the owner while applied
-/datum/status_effect/proc/nextmove_modifier()
+/datum/status_effect/proc/nextmove_modifier(atom/fired_from) // CRIMSON EDIT CHANGE - add fired_from - ORIGINAL: /datum/status_effect/proc/nextmove_modifier()
 	return 1
 
 /// Adds nextmove adjustment additiviely to the owner while applied

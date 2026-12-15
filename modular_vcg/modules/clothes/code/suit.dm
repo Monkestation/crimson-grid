@@ -18,6 +18,11 @@
 	desc = "A fancy bomber jacket."
 	icon_state = "fur2"
 
+/obj/item/clothing/suit/vampire/toggled/bomber_jacket/black
+	name = "bomber jacket"
+	desc = "A fancy bomber jacket."
+	icon_state = "fur3"
+
 /obj/item/clothing/suit/vampire/toggled/plain_jacket
 	name = "plain brown jacket"
 	desc = "A plain brown jacket."
@@ -30,6 +35,11 @@
 	name = "plain black jacket"
 	desc = "A plain black jacket."
 	icon_state = "plain2"
+
+/obj/item/clothing/suit/vampire/toggled/plain_jacket/tan
+	name = "plain tan jacket"
+	desc = "A plain tan jacket."
+	icon_state = "plain3"
 
 /obj/item/clothing/suit/vampire/toggled/military_jacket
 	name = "military jacket"
@@ -136,11 +146,13 @@
 		/obj/item/melee/baton,
 		/obj/item/restraints/handcuffs,
 		/obj/item/gun/ballistic/shotgun/vampire,
-		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun
+		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
+		/obj/item/gun/ballistic/shotgun/spas12,
+		/obj/item/gun/ballistic/shotgun/vamp_remington
 	)
 	flags_inv = HIDEJUMPSUIT
 	clothing_flags = THICKMATERIAL
-	slowdown = 0.5
+	slowdown = 0.25
 	w_class = WEIGHT_CLASS_BULKY
 	armor_type = /datum/armor/riot_suit
 
