@@ -22,12 +22,6 @@
 	description = "Underpaid, overworked, and understrength. Do your best to keep the order in " + CITY_NAME + ". Keep the officers in line."
 	minimum_masquerade = 0
 
-	known_contacts = list(
-		JOB_POLICE_SERGEANT,
-		JOB_EMERGENCY_DISPATCHER,
-		JOB_FEDERAL_INVESTIGATOR
-	)
-
 /datum/job/vampire/police_captain/after_spawn(mob/living/spawned, client/player_client)
 	. = ..()
 	spawned.add_mob_memory(/datum/memory/key/police_login)

@@ -45,6 +45,12 @@
 
 /datum/action/cooldown/power/gift/howling/IsAvailable(feedback)
 	. = ..()
+	// CRIMSON EDIT ADD START - No howling while in hard crit or asleep
+	if(owner.stat >= HARD_CRIT || IS_UNCONSCIOUS(owner))
+		if(feedback)
+			to_chat(owner, span_warning("You are not conscious enough to howl."))
+		return FALSE
+	// CRIMSON EDIT ADD END - No howling while in hard crit or asleep
 	if(istype(get_area(owner), /area/vtm/interior/penumbra))
 		if(feedback)
 			to_chat(owner, span_warning("Your howl echoes and dissipates into the Umbra, it's sound blanketed by the spiritual energy of the Velvet Shadow."))
@@ -87,7 +93,7 @@
 	var/final_message
 	for(var/mob/living/howled_at in GLOB.player_list - owner)
 		// CRIMSON EDIT ADD START - 447 - Allows howlers to be recognised if they are in Guestbook, and allow Galliards to identify Auspice and Tribe of howlers
-		var/datum/splat/werewolf/shifter/listener_splat = get_shifter_splat(howled_at) // get recipient's splat info. Was: if(get_shifter_splat(howled_at)) 
+		var/datum/splat/werewolf/shifter/listener_splat = get_shifter_splat(howled_at) // get recipient's splat info. Was: if(get_shifter_splat(howled_at))
 		if(listener_splat)
 			var/howler_name = LAZYACCESS(howled_at.mind?.guestbook?.known_names, living_mob.real_name) // directly read names from Guestbook so known howlers don't become unknown when masked
 			var/howler_message = garou_message // define this here so it isn't shared across the loop.
