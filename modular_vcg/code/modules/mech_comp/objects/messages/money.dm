@@ -94,12 +94,12 @@
 	if(istype(attacking_item, /obj/item/stack/dollar))
 		var/obj/item/stack/dollar/attacked_stack = attacking_item
 		var/total_value = attacked_stack.get_item_credit_value()
-		var/stack_amount = attacked_stack.amount
 		if(total_value < price)
 			balloon_alert(user, "needs [price] [MONEY_NAME_AUTOPURAL(price)]!")
 			return
 
-		var/amount_to_reduce = ROUND_UP(price / (total_value / stack_amount))
+		var/value_per_amount = total_value / attacked_stack.amount
+		var/amount_to_reduce = ROUND_UP(price / value_per_amount)
 		if(attacked_stack.amount <= amount_to_reduce)
 			qdel(attacked_stack)
 		else
