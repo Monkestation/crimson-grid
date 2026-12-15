@@ -14,3 +14,7 @@
 #define GET_GUESTBOOK_NAME(mob, guest) (GET_GUESTBOOK_ENTRY(mob, guest) || guest)
 /// Macro to get a STRING (never a mob) of the name we refer to them as.
 #define GET_GUESTBOOK_NAME_TRUE(mob, guest) (GET_GUESTBOOK_ENTRY(mob, guest) || guest.name)
+
+/// message_mods key: weakref to the mob whose voice this is, for magic voices that don't come out of a face.
+/// Listeners get their guestbook name for that mob, even through a mask.
+#define MODE_MAGIC_VOICE_OWNER "magic_voice_owner"
