@@ -25,15 +25,6 @@
 		/datum/job_department/gaia,
 	)
 
-	known_contacts = list(
-		JOB_GAROU_COUNCIL,
-		JOB_GAROU_TRUTHCATCHER,
-		JOB_GAROU_WARDER,
-		JOB_GAROU_WYRMFOE,
-		JOB_GAROU_GUARDIAN,
-		JOB_GAROU_KEEPER
-	)
-
 /datum/outfit/job/vampire/keeper
 	name = JOB_GAROU_KEEPER
 	jobtype = /datum/job/vampire/keeper

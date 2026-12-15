@@ -1,0 +1,14 @@
+author: "Absolucy"
+delete-after: True
+changes:
+  - bugfix: "picking \"suspicious\" no longer gives you a yellow aura, and \"confidence\" no longer gives you a blue one. they were swapped this whole time lol"
+  - bugfix: "aura of confidence is actually yellow now"
+  - bugfix: "dementation's emotion read no longer mixes up suspicious and confident people"
+  - bugfix: "auspex examine tells you what color someone's aura is again, instead of going quiet after their first emotion change"
+  - bugfix: "npcs calm back down after a fight instead of staying angry forever"
+  - bugfix: "avatar auras actually look faded now, like the examine text says"
+  - bugfix: "ghoul auras don't error out anymore if they update before the ghoul picks an emotion"
+  - bugfix: "diablerie veins and anxious static don't pile up a fresh copy on every aura update"
+  - bugfix: "fixed aura stuff possibly being jank on multi-z."
+  - code_imp: "auras of the same color share one smoke effect, so two angry people have the same smoke"
+  - code_imp: "frenzy checks look around once per check instead of four times"
