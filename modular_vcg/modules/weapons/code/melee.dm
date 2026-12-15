@@ -146,11 +146,11 @@
 	. = ..()
 	AddComponent(/datum/component/selling, 240, "rapier", FALSE)
 
-/obj/item/melee/sabre/rapier/Initialize(mapload)
+/obj/item/melee/sabre/rapier/Initialize
 	. = ..()
 	AddComponent(/datum/component/selling, 270, "rapier", FALSE)
 
-/obj/item/claymore/longsword/Initialize(mapload)
+/obj/item/claymore/longsword/Initialize
 	. = ..()
 	AddComponent(/datum/component/selling, 250, "longsword", FALSE)
 
@@ -158,7 +158,7 @@
 	. = ..()
 	AddComponent(/datum/component/selling, 400, "longsword", FALSE)
 
-/obj/item/darkpack/spear/Initialize(mapload)
+/obj/item/darkpack/spear/Initialize
 	. = ..()
 	AddComponent(/datum/component/selling, 150, "spear", FALSE)
 
