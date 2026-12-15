@@ -2206,11 +2206,8 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "Kg" = (
-/obj/effect/turf_decal/bordur,
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/turf/open/floor/plating/sidewalk,
+/obj/effect/turf_decal/bordur/inverse,
+/turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
 "Kk" = (
 /turf/closed/wall/vampwall/brick_old,
@@ -2754,16 +2751,21 @@
 /obj/ritual_rune/thaumaturgy/identification,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/sewer)
+"QE" = (
+/obj/effect/turf_decal/bordur/inverse{
+	dir = 8
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "QJ" = (
 /obj/structure/sign/flag/pride/trans/directional/north,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/techshop)
 "QK" = (
-/obj/effect/turf_decal/bordur,
-/obj/effect/turf_decal/bordur{
-	dir = 4
+/obj/effect/turf_decal/bordur/corner/inverse{
+	dir = 1
 	},
-/turf/open/floor/plating/sidewalk,
+/turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
 "QN" = (
 /obj/effect/decal/cleanable/litter,
@@ -2891,6 +2893,12 @@
 /obj/structure/barrels/rand,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights)
+"SF" = (
+/obj/effect/turf_decal/bordur/inverse{
+	dir = 1
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "SG" = (
 /obj/effect/decal/cleanable/blood/splatter,
 /turf/open/floor/plating/rough,
@@ -2973,6 +2981,12 @@
 /obj/item/gun/ballistic/automatic/pistol/darkpack/deagle,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/anarch)
+"Ub" = (
+/obj/effect/turf_decal/bordur/corner/inverse{
+	dir = 4
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "Ug" = (
 /mob/living/carbon/human/npc/shop,
 /turf/open/floor/plating/concrete,
@@ -4219,9 +4233,9 @@ rW
 xC
 UC
 UC
-UC
-UC
-UC
+Kg
+ik
+SF
 UC
 UC
 Zs
@@ -4285,13 +4299,13 @@ tF
 VQ
 ik
 Fs
-NR
-NR
-NR
-NR
-NR
-NR
-NR
+ID
+ID
+Kg
+ik
+SF
+ID
+ID
 NR
 NR
 Rj
@@ -4353,13 +4367,13 @@ ik
 VQ
 ik
 Fs
-NR
-NR
-NR
-NR
-NR
-NR
-NR
+ID
+ID
+QK
+QE
+Ub
+ID
+ID
 NR
 NR
 Rj
@@ -4421,13 +4435,13 @@ ik
 VQ
 ik
 YL
-NR
-NR
-NR
-NR
-NR
-NR
-NR
+ID
+ID
+ID
+ID
+ID
+ID
+ID
 NR
 NR
 NR
@@ -4489,13 +4503,13 @@ ik
 VQ
 ik
 Fs
-NR
-NR
-NR
-NR
-NR
-NR
-NR
+ID
+ID
+ID
+ID
+ID
+ID
+ID
 NR
 NR
 NR
@@ -9645,7 +9659,7 @@ QS
 QS
 QS
 QS
-QK
+jU
 FB
 ik
 ik
@@ -10257,7 +10271,7 @@ Zc
 Zc
 Zc
 Zc
-Kg
+ah
 ik
 ik
 Hb

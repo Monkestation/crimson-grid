@@ -1,9 +1,35 @@
+/obj/effect/decal/snow_covering
+	name = "snow"
+	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
+	icon_state = "snow1"
+	base_icon_state = "snow"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	layer = LOW_FLOOR_LAYER
+	var/sprite_states = 14
+
+/obj/effect/decal/snow_covering/Initialize(mapload)
+	. = ..()
+	var/turf/my_turf = get_turf(src)
+	layer = my_turf.layer // Replicates old behavoir
+	if(sprite_states)
+		icon_state = "[base_icon_state][rand(1, sprite_states)]"
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
+
+/obj/effect/decal/snow_covering/rail
+	icon_state = "snow_rails"
+	base_icon_state= "snow_rails"
+	sprite_states = null
+
 /obj/effect/decal/snow_overlay
 	name = "snow"
 	icon = 'modular_darkpack/modules/decor/icons/decals.dmi'
 	icon_state = "snow_overlay"
 	alpha = 200
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/obj/effect/decal/snow_overlay/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
 
 /obj/effect/decal/coastline
 	name = "water"
@@ -126,7 +152,7 @@
 /obj/effect/turf_decal/bordur/corner
 	icon_state = "border_corner"
 
-/obj/effect/turf_decal/bordur/corner/inverse // DARKPACK TODO: needs a snow sprite
+/obj/effect/turf_decal/bordur/corner/inverse
 	icon_state = "border_corner_inverse"
 
 /obj/effect/turf_decal/bordur/end
@@ -145,11 +171,25 @@
 /obj/effect/turf_decal/darkpack/dirt
 	icon_state = "vampdirt_side"
 
+/obj/effect/turf_decal/darkpack/dirt/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
+
 /obj/effect/turf_decal/darkpack/dirt/corner
 	icon_state = "vampdirt_corner"
 
 /obj/effect/turf_decal/darkpack/sand
 	icon_state = "vampbeach_side"
+
+/obj/effect/turf_decal/darkpack/sand/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
 
 /obj/effect/turf_decal/darkpack/sand/corner
 	icon_state = "vampbeach_corner"
@@ -157,17 +197,38 @@
 /obj/effect/turf_decal/darkpack/grass
 	icon_state = "vampgrass_side"
 
+/obj/effect/turf_decal/darkpack/grass/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
+
 /obj/effect/turf_decal/darkpack/grass/corner
 	icon_state = "vampgrass_corner"
 
 /obj/effect/turf_decal/darkpack/rough
 	icon_state = "rough_side"
 
+/obj/effect/turf_decal/darkpack/rough/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
+
 /obj/effect/turf_decal/darkpack/rough/corner
 	icon_state = "rough_corner"
 
 /obj/effect/turf_decal/darkpack/cave
 	icon_state = "cave_side"
+
+/obj/effect/turf_decal/darkpack/cave/Initialize(mapload)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	. = ..()
 
 /obj/effect/turf_decal/darkpack/cave/corner
 	icon_state = "cave_corner"
