@@ -4,7 +4,7 @@
 	desc = "Used to access bank money."
 	icon = 'modular_darkpack/modules/deprecated/icons/items.dmi'
 	icon_state = "card1"
-	item_flags = NOBLUDGEON
+	// item_flags = NOBLUDGEON
 	w_class = WEIGHT_CLASS_SMALL
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/deprecated/icons/onfloor.dmi')

@@ -13,15 +13,15 @@
 	var/collected = 0
 
 	///the string displayed after the payment threshold has been reached
-	var/output_string = ""
+	var/output_string = "Payment processed"
 
 	///CAN_BE_HIT required to allow payments of credits and accounts
 	obj_flags = CAN_BE_HIT
 
 /obj/item/mcobject/messaging/payment/examine(updates)
 	. = ..()
-	. += "<b>Collected Money</b>: [collected] credits"
 	. += "<b>Current Price</b>: [price] credits"
+	. += "<b>Collected Money</b>: [collected] credits"
 
 /obj/item/mcobject/messaging/payment/Initialize(mapload)
 	. = ..()
@@ -30,6 +30,7 @@
 	MC_ADD_CONFIG("Set Code", set_code)
 	MC_ADD_CONFIG("Set Output String", set_string)
 	MC_ADD_CONFIG("Eject Money", check_eject)
+	AddComponent(/datum/component/payment, 0, null, null)
 
 /obj/item/mcobject/messaging/payment/proc/empty(datum/mcmessage/input)
 	if(!anchored || !input)
@@ -45,7 +46,7 @@
 	if(!new_code)
 		return
 	code = new_code
-	say("SUCCESS:Code set to [code]")
+	say("SUCCESS: Code set to [code]")
 	return TRUE
 
 /obj/item/mcobject/messaging/payment/proc/code_check(mob/user)
@@ -62,8 +63,8 @@
 	var/new_price = tgui_input_number(user, "Set new price", "Payment Component", min_value = 0)
 	if(!new_price)
 		return
-	price = new_price
-	say("SUCCESS:Price has been set to [price]")
+	price = ROUND_UP(new_price)
+	say("SUCCESS: Price has been set to [price]")
 	return TRUE
 
 /obj/item/mcobject/messaging/payment/proc/set_string(mob/user, obj/item/tool)
@@ -73,7 +74,7 @@
 	if(!new_string)
 		return
 	output_string = new_string
-	say("SUCCESS:Thank you message has been set to: [new_string]")
+	say("SUCCESS: Thank you message has been set to: [new_string]")
 	return TRUE
 
 /obj/item/mcobject/messaging/payment/proc/check_eject(mob/user, obj/item/tool)
@@ -94,17 +95,24 @@
 	if(istype(attacking_item, /obj/item/stack/dollar))
 		var/obj/item/stack/dollar/attacked_stack = attacking_item
 		var/total_value = attacked_stack.get_item_credit_value()
-		var/individual_value = attacked_stack.amount
-		if(total_value >= price)
-			var/amount_to_reduce = ROUND_UP(price / individual_value)
-			var/actual_input = amount_to_reduce * attacked_stack.amount
-			if(amount_to_reduce == attacked_stack.amount)
-				qdel(attacked_stack)
-			else
-				attacked_stack.amount -= amount_to_reduce
-			collected += actual_input
-			say("[output_string]")
-			fire(stored_message) // required to signal other components something happened.
-		else
-			collected += total_value
+		var/stack_amount = attacked_stack.amount
+		if(total_value < price)
+			say("Not enough money!")
+			return
+
+		var/amount_to_reduce = ROUND_UP(price / (total_value / stack_amount))
+		if(attacked_stack.amount <= amount_to_reduce)
 			qdel(attacked_stack)
+		else
+			attacked_stack.add(-1 * amount_to_reduce)
+		collected += price
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/atom/movable, say), "[output_string]")
+		fire(stored_message) // required to signal other components something happened.
+
+	if(istype(attacking_item, /obj/item/card/credit))
+		if(attempt_charge(src, user, price) & COMPONENT_OBJ_CANCEL_CHARGE)
+			say("Not enough money!")
+			return
+		collected += price
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/atom/movable, say), "[output_string]")
+		fire(stored_message) // required to signal other components something happened.
