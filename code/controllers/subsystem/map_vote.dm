@@ -76,6 +76,7 @@ SUBSYSTEM_DEF(map_vote)
 		winner = pick(map_vote.choices)
 
 	if(!set_next_map(config.maplist[winner]))
+		already_voted = FALSE
 		return
 
 	var/total_votes = 0
