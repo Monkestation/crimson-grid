@@ -13,7 +13,7 @@
 	)
 
 	alt_titles = list(
-		"Police Officer",
+		JOB_POLICE_OFFICER,
 		"Police Cadet",
 		"Senior Police Officer",
 	)
@@ -25,12 +25,6 @@
 
 	description = "Enforce the Law."
 	minimum_masquerade = 0
-
-	known_contacts = list(
-		JOB_POLICE_CAPTAIN,
-		JOB_POLICE_SERGEANT,
-		JOB_EMERGENCY_DISPATCHER
-	)
 
 /datum/job/vampire/police_officer/after_spawn(mob/living/spawned, client/player_client)
 	. = ..()

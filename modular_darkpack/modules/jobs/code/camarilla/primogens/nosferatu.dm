@@ -27,18 +27,6 @@
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_NOSFERATU)
 
-	known_contacts = list(
-		JOB_PRINCE,
-		JOB_SHERIFF,
-		JOB_SENESCHAL,
-		JOB_HARPY,
-		JOB_PRIMOGEN_BANU_HAQIM,
-		JOB_PRIMOGEN_TOREADOR,
-		JOB_PRIMOGEN_LASOMBRA,
-		JOB_PRIMOGEN_MALKAVIAN,
-		JOB_PRIMOGEN_VENTRUE
-	)
-
 /datum/job/vampire/primogen_nosferatu/after_spawn(mob/living/spawned, client/player_client)
 	. = ..()
 	var/datum/pc_network/schrecknet/net = GLOB.schrecknet
