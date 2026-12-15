@@ -84,7 +84,7 @@
 
 /obj/item/mcobject/messaging/payment/proc/eject_money()
 	if(collected)
-		var/obj/item/stack/dollar/money = new(drop_location(), collected)
+		new /obj/item/stack/dollar(drop_location(), collected)
 		collected = 0
 		update_appearance()
 	return
