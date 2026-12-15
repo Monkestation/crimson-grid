@@ -75,8 +75,17 @@ SUBSYSTEM_DEF(map_vote)
 	if(!winner)
 		winner = pick(map_vote.choices)
 
-	set_next_map(config.maplist[winner])
-	send_map_vote_notice("Map Selected - [span_bold(next_map_config.map_name)]")
+	if(!set_next_map(config.maplist[winner]))
+		return
+
+	var/total_votes = 0
+	for(var/map_id in map_vote.choices)
+		total_votes += map_vote.choices[map_id]
+
+	if(!total_votes && length(map_vote.choices) > 1)
+		send_map_vote_notice("No votes were cast. Randomly selected - [span_bold(next_map_config.map_name)]")
+	else
+		send_map_vote_notice("Map Selected - [span_bold(next_map_config.map_name)]")
 	// CRIMSON EDIT ADDITION END
 
 	// CRIMSON EDIT REMOVAL START
