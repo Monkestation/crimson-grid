@@ -130,3 +130,11 @@
 		var/mob/living/victim = target
 		victim.adjust_fire_stacks(1)
 		fuel -= 1 MINUTES
+
+// TG Weapon Changes Cause i wanna use these
+
+/obj/item/vorpalscythe
+	force = 3 LETHAL_TTRPG_DAMAGE
+
+/obj/item/cursed_katana
+	force = 2 LETHAL_TTRPG_DAMAGE

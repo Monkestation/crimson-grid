@@ -103,6 +103,7 @@
 		TRAIT_FERA_RENOWN,
 		TRAIT_FRENETIC_AURA,
 		TRAIT_SILVER_WEAKNESS,
+		TRAIT_RITE_OF_TALISMAN_DEDICATION, // CRIMSON GRID ADDITION - Fera have the Rite active by default because it's honestly stranger if they don't, lore-wise.
 	)
 	// id = SPLAT_FERA
 	incompatible_splats = list(
@@ -274,6 +275,7 @@
 		TRAIT_FRENETIC_AURA,
 		TRAIT_GOLD_WEAKNESS,
 		TRAIT_TRUE_NIGHT_VISION, // CRIMSON GRID ADDITION - allow corax to see in the dark, so they can snoop on people better
+		TRAIT_RITE_OF_TALISMAN_DEDICATION, // CRIMSON GRID ADDITION - Fera have the Rite active by default because it's honestly stranger if they don't, lore-wise.
 	)
 	transformation_list = list(
 		/datum/species/human/shifter/homid,

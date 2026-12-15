@@ -15,13 +15,8 @@
 
 	tgui_icon = FA_ICON_COCKTAIL
 
-	known_contacts = list(
-		JOB_CLUB_WORKER,
-		JOB_PRIMOGEN_TOREADOR
-	)
-
 	alt_titles = list(
-		"Club Worker",
+		JOB_CLUB_WORKER,
 		"Stripper",
 		"Club Bouncer",
 		"Club Bartender",
@@ -40,5 +35,5 @@
 	jobtype = /datum/job/vampire/citizen
 	l_pocket = /obj/item/smartphone/club_worker
 	r_pocket = /obj/item/vamp/keys/strip
-	backpack_contents = list(/obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/card/credit = 1)
 	uses_default_clan_clothes = TRUE
