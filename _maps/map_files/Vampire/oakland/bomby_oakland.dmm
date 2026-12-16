@@ -67452,6 +67452,9 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/door/access/clinmalk,
+/obj/effect/mapping_helpers/door/bash_difficulty/six,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
 "oOi" = (
@@ -78798,6 +78801,19 @@
 /obj/machinery/status_display/evac/directional/east,
 /turf/open/floor/mineral/plastitanium,
 /area/vtm/interior/millennium_tower/f2)
+"roe" = (
+/obj/structure/vampdoor/glass{
+	name = "Hospital Entrance"
+	},
+/obj/effect/mapping_helpers/door/bash_difficulty/six,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
+/obj/effect/turf_decal/siding/grey,
+/obj/effect/turf_decal/siding/grey{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/door/access/clinmalk,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/clinic)
 "roi" = (
 /obj/structure/vampdoor/old{
 	dir = 4
@@ -184797,7 +184813,7 @@ kpL
 tZu
 vOg
 mJb
-gEG
+roe
 fzy
 rpZ
 adJ
