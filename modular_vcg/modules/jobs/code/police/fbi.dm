@@ -1,5 +1,5 @@
 /datum/job/vampire/fbi
-	total_positions = 4 // CG Edit: Experimenting with more job slots
+	total_positions = 4 // CG Edit: Experimenting with more job slots.
 	alt_titles = list(
 		"Federal Investigator",
 		"SAD Officer",
