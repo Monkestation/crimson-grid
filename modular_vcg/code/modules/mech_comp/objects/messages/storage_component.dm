@@ -1,6 +1,6 @@
 /obj/item/mcobject/messaging/storage
 	name = "storage component"
-	desc = "acts as a one way storage device, only other components can deposit into it"
+	desc = "A storage device that can only be deposited into and withdrawn from by other components."
 
 	icon = 'modular_vcg/icons/obj/mechcomp.dmi'
 	icon_state = "comp_storage"
@@ -15,10 +15,15 @@
 /obj/item/mcobject/messaging/storage/Initialize(mapload)
 	. = ..()
 
-	MC_ADD_INPUT("fire", send_signal)
+	MC_ADD_INPUT("Send Signal", send_signal)
 	MC_ADD_CONFIG("Swap Output Signal", swap_signal)
 
-	create_storage(1000, WEIGHT_CLASS_BULKY, 1000, TRUE)
+	create_storage(50, WEIGHT_CLASS_BULKY, 50)
+
+/obj/item/mcobject/messaging/storage/set_anchored(anchorvalue)
+	. = ..()
+	if(!anchored)
+		atom_storage.remove_all(drop_location(), FALSE)
 
 /obj/item/mcobject/messaging/storage/multitool_act_secondary(mob/living/user, obj/item/tool)
 	if(multitool_set_comp_buffer(tool, src))
@@ -31,10 +36,7 @@
 	return TRUE
 
 /obj/item/mcobject/messaging/storage/proc/send_signal(datum/mcmessage/input)
-	var/output = total_weight
-	if(outputs_items)
-		output = total_items
-	fire(output)
+	fire(outputs_items ? total_items : total_weight)
 
 /obj/item/mcobject/messaging/storage/proc/attempt_insert(obj/item/inserter, obj/item/mcobject/component)
 	if(atom_storage.attempt_insert(to_insert = inserter, override = TRUE, messages = FALSE))
@@ -42,4 +44,3 @@
 		total_items++
 		say("[inserter.name] received from [component.name]")
 		return TRUE
-	return

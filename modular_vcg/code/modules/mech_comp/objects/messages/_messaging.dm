@@ -19,7 +19,7 @@
 	var/msg = input(user, "Enter new message:", "Configure Component", stored_message)
 
 	if(isnull(msg))
-		return
+		msg = initial(stored_message)
 
 	stored_message = msg
 	to_chat(user, span_notice("You set [src]'s output message to [html_encode(stored_message)]"))

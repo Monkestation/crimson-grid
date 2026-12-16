@@ -1,6 +1,6 @@
 /obj/item/mcobject/interactor
 	name = "interaction component"
-	desc = "will either right or left click with the given item."
+	desc = "A device capable of holding items, either from the floor or a storage component, and left or right clicking with them."
 
 	icon = 'modular_vcg/icons/obj/mechcomp.dmi'
 	icon_state = "comp_collector"
@@ -29,27 +29,34 @@
 	MC_ADD_CONFIG("Swap Range", set_range)
 	MC_ADD_CONFIG("Change Direction", change_dir)
 	MC_ADD_CONFIG("Reset Desired Object", reset_desired_path)
-	MC_ADD_INPUT("swap click", swap_click_input)
-	MC_ADD_INPUT("replace", replace_from_storage)
-	MC_ADD_INPUT("drop", drop)
-	MC_ADD_INPUT("change direction", change_dir_input)
-	MC_ADD_INPUT("interact", use_on)
+	MC_ADD_INPUT("Swap Click", swap_click_input)
+	MC_ADD_INPUT("Take/Add", transfer_between_storage)
+	MC_ADD_INPUT("Replace from Storage", replace_from_storage)
+	MC_ADD_INPUT("Drop", drop)
+	MC_ADD_INPUT("Interact", use_on)
+	MC_ADD_INPUT("Ranged Interact", ranged_interact)
+	MC_ADD_INPUT("Use In-hand", use_in_hand)
+
 	create_dummy()
+	setDir(stored_dir)
 
 /obj/item/mcobject/interactor/Destroy(force)
 	QDEL_NULL(dummy_human) // will automatically handle dropping held items
 	connected_storage = null
 	return ..()
 
-/obj/item/mcobject/examine(mob/user)
+/obj/item/mcobject/interactor/examine(mob/user)
 	. = ..()
 	. += span_notice("You can right-click with a multitool whilst having a storage component in your buffer to link it.")
 	. += span_notice("You can drag [src] over an object whilst you're adjacent to both [src] and the object to make it only click objects of the same type as it.")
+	. += span_info("Current held item: [held_item ? held_item : "nothing"]")
+	. += span_info("Direction: [dir2text(stored_dir)]")
 
 /obj/item/mcobject/interactor/drop_location()
 	return loc?.drop_location() || ..()
 
 /obj/item/mcobject/interactor/multitool_act_secondary(mob/living/user, obj/item/tool)
+	. = ITEM_INTERACT_SUCCESS
 	var/obj/item/mcobject/component_buffer = multitool_get_comp_buffer(tool)
 	if(!component_buffer)
 		return ..()
@@ -59,7 +66,21 @@
 		balloon_alert(user, "storage interaction disabled!")
 		return
 	connected_storage = component_buffer
+	RegisterSignal(connected_storage, COMSIG_QDELETING, PROC_REF(unset_connected_storage))
+	RegisterSignal(connected_storage, COMSIG_MOVABLE_SET_ANCHORED, PROC_REF(storage_anchored_change))
 	balloon_alert(user, "successfully linked storage component")
+
+/obj/item/mcobject/interactor/proc/unset_connected_storage(datum/source)
+	SIGNAL_HANDLER
+	if(isnull(connected_storage))
+		return
+	UnregisterSignal(connected_storage, list(COMSIG_QDELETING, COMSIG_MOVABLE_SET_ANCHORED))
+	connected_storage = null
+
+/obj/item/mcobject/interactor/proc/storage_anchored_change(datum/source, anchorvalue)
+	SIGNAL_HANDLER
+	if(!anchorvalue)
+		unset_connected_storage()
 
 /obj/item/mcobject/interactor/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	. = ..()
@@ -88,17 +109,33 @@
 /obj/item/mcobject/interactor/proc/drop_dummy_items()
 	for(var/obj/item/item as anything in dummy_human?.get_held_items())
 		dummy_human.dropItemToGround(item, force = TRUE, silent = TRUE)
-	held_item = null
 
 /obj/item/mcobject/interactor/proc/drop(datum/mcmessage/input)
 	if(!input || check_restrictions(items = TRUE, storage = TRUE))
 		return
-	if(connected_storage)
-		connected_storage.attempt_insert(held_item)
-	else
-		drop_dummy_items()
+
+	var/obj/item/cached_held_item
+	if(range)
+		cached_held_item = held_item
+	drop_dummy_items()
+	if(cached_held_item)
+		cached_held_item.safe_throw_at(get_step(src, stored_dir), 1, 1, spin = FALSE)
 	return TRUE
 
+/// Takes first item from storage if no held item, otherwise deposit held item.
+/obj/item/mcobject/interactor/proc/transfer_between_storage(datum/mcmessage/input)
+	if(check_restrictions(items = TRUE, storage = TRUE))
+		return
+	if(QDELETED(connected_storage))
+		say("ERROR: No connected storage components!")
+		return
+
+	if(held_item)
+		return connected_storage.attempt_insert(held_item, dummy_human)
+	else if(length(connected_storage.contents))
+		return pick_up_item(connected_storage.contents[1])
+
+/// Attempts to deposit held item and then take from storage. Input is list position of storage contents.
 /obj/item/mcobject/interactor/proc/replace_from_storage(datum/mcmessage/input)
 	if(check_restrictions(items = TRUE, storage = TRUE))
 		return
@@ -115,16 +152,8 @@
 	if(QDELETED(listed_item))
 		return
 	if(held_item)
-		connected_storage.attempt_insert(held_item)
-		held_item = null
+		connected_storage.attempt_insert(held_item, dummy_human)
 	return pick_up_item(listed_item)
-
-/obj/item/mcobject/interactor/proc/change_dir_input(datum/mcmessage/input)
-	var/input_number = text2num(input.cmd)
-	if(isnull(input_number) || !(input_number in GLOB.alldirs))
-		return FALSE
-	stored_dir = input_number
-	return TRUE
 
 /obj/item/mcobject/interactor/proc/set_range(mob/user, obj/item/tool)
 	range = !range
@@ -137,11 +166,14 @@
 	return TRUE
 
 /obj/item/mcobject/interactor/proc/change_dir(mob/user, obj/item/tool)
-	var/static/list/directions_listed = list("North" = NORTH, "South" = SOUTH, "East" = EAST, "West" = WEST)
-	var/direction_choice = tgui_input_list(user, "Select the direction to use", "Interactor Component", list("North", "South", "East", "West"))
+	var/static/list/directions_listed = list()
+	for(var/dir in GLOB.alldirs)
+		directions_listed[capitalize(dir2text(dir))] = dir
+	var/direction_choice = tgui_input_list(user, "Select the direction to use", "Interactor Component", directions_listed)
 	if(isnull(direction_choice) || !(direction_choice in directions_listed))
 		return FALSE
 	stored_dir = directions_listed[direction_choice]
+	setDir(stored_dir)
 	return TRUE
 
 /obj/item/mcobject/interactor/proc/reset_desired_path(mob/user, obj/item/tool)
@@ -162,13 +194,9 @@
 	if(!input)
 		return
 
-	var/turf/selected_turf = get_turf(src)
-	if(range)
-		selected_turf = get_step(src, stored_dir)
+	var/turf/selected_turf = range ? get_step(src, stored_dir) : get_turf(src)
 
-	if(!isnull(held_item) && held_item.loc != dummy_human)
-		drop_dummy_items()
-
+	var/list/filtered_list = list()
 	for(var/atom/movable/listed_atom in selected_turf)
 		if(!isnull(desired_path) && (desired_path != listed_atom.type))
 			continue
@@ -178,38 +206,65 @@
 			continue
 		if(DOING_INTERACTION_WITH_TARGET(dummy_human, listed_atom)) // don't allow potential do_after stacking
 			continue
+		filtered_list += listed_atom
+	if(!length(filtered_list))
+		return
 
-		if(isnull(held_item))
-			if(!right_clicks)
-				listed_atom.attack_hand(dummy_human)
-			else
-				listed_atom.attack_hand_secondary(dummy_human)
+	var/atom/movable/target_atom = pick(filtered_list)
+	if(isnull(held_item))
+		if(!right_clicks)
+			target_atom.attack_hand(dummy_human)
 		else
-			if(!right_clicks)
-				held_item.melee_attack_chain(dummy_human, listed_atom)
-			else
-				held_item.melee_attack_chain(dummy_human, listed_atom)
+			target_atom.attack_hand_secondary(dummy_human)
+	else
+		if(!right_clicks)
+			held_item.melee_attack_chain(dummy_human, target_atom)
+		else
+			held_item.melee_attack_chain(dummy_human, target_atom)
 
 	check_restrictions(items = TRUE) // just to make sure
-	flash()
+	return TRUE
+
+/obj/item/mcobject/interactor/proc/ranged_interact(datum/mcmessage/input)
+	set waitfor = FALSE
+	if(!input || !held_item)
+		return
+
+	var/turf/selected_turf = get_ranged_target_turf(src, stored_dir, 2)
+	if(right_clicks)
+		held_item.ranged_interact_with_atom_secondary(selected_turf, dummy_human)
+	else
+		held_item.ranged_interact_with_atom(selected_turf, dummy_human)
+	return TRUE
+
+/obj/item/mcobject/interactor/proc/use_in_hand(datum/mcmessage/input)
+	set waitfor = FALSE
+	if(!input || !held_item)
+		return
+
+	if(right_clicks)
+		held_item.attack_self_secondary(dummy_human)
+	else
+		held_item.attack_self(dummy_human)
+	return TRUE
 
 /obj/item/mcobject/interactor/proc/pick_up_item(obj/item/item)
 	if(QDELETED(src) || QDELETED(item) || item == held_item || check_restrictions(items = TRUE) || !can_interact_with(item))
-		return FALSE
+		return
 	if(!isnull(held_item))
 		dummy_human.dropItemToGround(held_item, force = TRUE, silent = TRUE)
-		held_item = null
 	if(!dummy_human.put_in_l_hand(item))
-		return FALSE
-	held_item = item
+		return
+	set_held_item(item)
 	return TRUE
 
 /obj/item/mcobject/interactor/update_overlays()
 	. = ..()
-	if(!QDELETED(held_item))
-		var/mutable_appearance/held_image = mutable_appearance(held_item.icon, held_item.icon_state, ABOVE_OBJ_LAYER, null, FLOAT_PLANE, 70)
-		held_image.color = LIGHT_COLOR_BLUE
-		. += held_image
+	if(QDELETED(held_item))
+		return
+	var/mutable_appearance/held_image = mutable_appearance(held_item.icon, held_item.icon_state, ABOVE_OBJ_LAYER, null, FLOAT_PLANE, 70)
+	held_image.color = LIGHT_COLOR_BLUE
+	. += held_image
 
 /obj/item/mcobject/interactor/attackby_secondary(obj/item/weapon, mob/user, params)
 	. = ..()
@@ -222,11 +277,7 @@
 	else if(check_restrictions(items = TRUE))
 		balloon_alert(user, "holding items is disabled!")
 		return
-	if(held_item)
-		if(connected_storage && !check_restrictions(storage = TRUE))
-			connected_storage.attempt_insert(held_item)
-		else
-			dummy_human?.dropItemToGround(held_item, force = TRUE, silent = TRUE)
+	drop_dummy_items()
 	pick_up_item(weapon)
 
 /obj/item/mcobject/interactor/proc/can_interact_with(atom/target)
@@ -239,6 +290,7 @@
 			/obj/item/mcobject,
 			/obj/item/plate,
 			/obj/item/stack/spacecash,
+			/obj/item/stack/dollar,
 		))
 
 	if(isnull(target))
@@ -271,6 +323,7 @@
 	RegisterSignal(dummy_human, COMSIG_LIVING_PICKED_UP_ITEM, PROC_REF(on_dummy_pickup))
 	RegisterSignal(dummy_human, COMSIG_QDELETING, PROC_REF(on_dummy_qdel))
 
+/// Note that this proc is not called when getting items from a storage component
 /obj/item/mcobject/interactor/proc/on_dummy_pickup(datum/source, obj/item/item)
 	SIGNAL_HANDLER
 	if(!can_interact_with(item))
@@ -282,9 +335,7 @@
 		return
 	if(held_item == item)
 		return // already holding this
-	RegisterSignals(item, list(COMSIG_ITEM_DROPPED, COMSIG_QDELETING), PROC_REF(on_held_item_dropped))
-	held_item = item
-	update_appearance(UPDATE_OVERLAYS)
+	set_held_item(item)
 
 /obj/item/mcobject/interactor/proc/on_dummy_qdel(datum/source)
 	SIGNAL_HANDLER
@@ -294,13 +345,28 @@
 	UnregisterSignal(dummy_human, list(COMSIG_LIVING_PICKED_UP_ITEM, COMSIG_QDELETING))
 	dummy_human = null
 
-/obj/item/mcobject/interactor/proc/on_held_item_dropped(obj/item/item)
-	SIGNAL_HANDLER
-	if(item != held_item)
-		return
-	UnregisterSignal(item, list(COMSIG_ITEM_DROPPED, COMSIG_QDELETING))
-	held_item = null
+/obj/item/mcobject/interactor/proc/set_held_item(obj/item/item_to_hold)
+	if(held_item)
+		UnregisterSignal(held_item, list(COMSIG_QDELETING, COMSIG_MOVABLE_MOVED))
+
+	held_item = item_to_hold
+	if(held_item)
+		RegisterSignals(held_item, COMSIG_QDELETING, PROC_REF(on_held_item_deleted))
+		RegisterSignal(held_item, COMSIG_MOVABLE_MOVED, PROC_REF(on_held_item_moved))
 	update_appearance(UPDATE_OVERLAYS)
+
+/obj/item/mcobject/interactor/proc/on_held_item_deleted(datum/source)
+	SIGNAL_HANDLER
+	if(source != held_item)
+		return
+	set_held_item()
+
+/obj/item/mcobject/interactor/proc/on_held_item_moved(obj/item/source, old_loc, movement_dir, forced, old_locs, momentum_change)
+	SIGNAL_HANDLER
+	if(source != held_item)
+		return
+	if(source.loc != dummy_human)
+		set_held_item()
 
 /// Dummy human subtype used by the interaction mechcomp component.
 /// To avoid ruining the illusion, they are unable to hear, speak, or emote,
@@ -318,6 +384,8 @@
 	real_name = src::name
 	dna?.real_name = src::name
 	ADD_TRAIT(src, TRAIT_DEAF, INNATE_TRAIT)
+	ADD_TRAIT(src, TRAIT_MUTE, INNATE_TRAIT)
+	ADD_TRAIT(src, TRAIT_EMOTEMUTE, INNATE_TRAIT)
 
 /mob/living/carbon/human/dummy/mechcomp/abstract_move(atom/destination)
 	if(!move_sanity_check(destination))
@@ -328,12 +396,6 @@
 	if(!move_sanity_check(new_loc))
 		return FALSE
 	return ..()
-
-/mob/living/carbon/human/dummy/mechcomp/can_speak(allow_mimes)
-	return FALSE
-
-/mob/living/carbon/human/dummy/mechcomp/emote(act, m_type, message, intentional, force_silence)
-	return FALSE
 
 /mob/living/carbon/human/dummy/mechcomp/proc/move_sanity_check(atom/destination)
 	if(isnull(destination) || istype(destination, /obj/item/mcobject/interactor))
