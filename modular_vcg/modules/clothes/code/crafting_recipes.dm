@@ -31,3 +31,15 @@
 	tool_behaviors = list(TOOL_KNIFE, TOOL_WIRECUTTER)
 	reqs = list(/obj/item/stack/sheet/mineral/wood = 2, /obj/item/stack/cable_coil = 5)
 	result = /obj/item/clothing/shoes/vampire/sandals
+
+/datum/crafting_recipe/vampclothing/mabelt/black
+	name = "black martial arts belt"
+	tool_behaviors = null
+	reqs = list(/obj/item/storage/belt/fannypack/mabelt = 1, /obj/item/toy/crayon/spraycan = 1)
+	result = /obj/item/storage/belt/fannypack/mabelt/black
+
+/datum/crafting_recipe/vampclothing/mabelt/green
+	name = "green martial arts belt"
+	tool_behaviors = null
+	reqs = list(/obj/item/storage/belt/fannypack/mabelt = 1, /obj/item/toy/crayon/spraycan = 1)
+	result = /obj/item/storage/belt/fannypack/mabelt/green

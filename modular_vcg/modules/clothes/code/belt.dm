@@ -7,3 +7,11 @@
 	obj_flags = UNIQUE_RENAME
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 
+/obj/item/storage/belt/fannypack/mabelt/black
+	name = "black martial arts belt"
+	icon_state = "black_belt"
+
+/obj/item/storage/belt/fannypack/mabelt/green
+	name = "green martial arts belt"
+	icon_state = "green_belt"
+
