@@ -30,7 +30,7 @@
 	)
 	color = "#8cc4ff"
 
-	/obj/item/vamp/keys/malkav/primogen
+/obj/item/vamp/keys/malkav/primogen
 	name = "really insane keys"
 	accesslocks = list(
 		LOCKACCESS_MALK_PRIMOGEN,
@@ -45,7 +45,8 @@
 		)
 
 	color = "#2c92ff"
-	/obj/item/vamp/keys/clinic
+
+/obj/item/vamp/keys/clinic
 	name = "clinic keys"
 	accesslocks = list(
 		LOCKACCESS_CLINIC,
@@ -58,13 +59,5 @@
 		LOCKACCESS_CLINIC,
 		LOCKACCESS_DIRECTOR,
 		LOCKACCESS_MALK, // CRIMSON GRID EDIT - Access to the Ward
-		LOCKACCESS_CLINMALK, // shared access between clinic and malkavians - CG edit
-	)
-
-	/obj/item/vamp/keys/clinic_guard
-	name = "clinic guard keys"
-	accesslocks = list(
-		LOCKACCESS_CLINIC,
-		LOCKACCESS_DIRECTOR,
 		LOCKACCESS_CLINMALK, // shared access between clinic and malkavians - CG edit
 	)
