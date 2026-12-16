@@ -1,7 +1,7 @@
 /datum/job/vampire/fbi
 	title = JOB_FEDERAL_INVESTIGATOR
 	faction = FACTION_CITY
-	total_positions = 2
+	total_positions = 4
 	spawn_positions = 2
 	supervisors = " the FBI"
 	config_tag = "FEDERAL_AGENT"
