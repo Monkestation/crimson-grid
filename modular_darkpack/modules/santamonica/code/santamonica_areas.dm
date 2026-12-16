@@ -169,6 +169,7 @@
 
 /area/vtm/santamonica/interior/selfstorage/yard
 	name = "Self Storage Yard"
+	outdoors = TRUE
 
 /area/vtm/santamonica/interior/gym
 	name = "Gym"
