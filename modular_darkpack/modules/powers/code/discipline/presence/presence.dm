@@ -44,6 +44,11 @@
 	if((!(owner.obscured_slots & HIDEFACE))&(HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE))) // Are we visibly disfigured?
 		theirpower += 2 // Increase the difficulty by two.
 
+	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR)
+		theirpower -= 2
+	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
+
 	if(HAS_TRAIT(owner, TRAIT_ENCHANTING_VOICE))
 		theirpower -= 2
 
@@ -207,7 +212,7 @@
 		switch(extended_action_prompt)
 			if("Yes")
 				ADD_TRAIT(owner, TRAIT_IMMOBILIZED, DISCIPLINE_TRAIT(type))
-				if(do_after(owner, 3 SECONDS))
+				if(do_after(owner, 3 SECONDS, interaction_key = disc_interaction_key))
 					to_chat(owner, span_warning("You force [target] to cower to your mere presence!"))
 					to_chat(target, span_userdanger("You are consumed with an overhwelming sense of dread, forced to cower before [owner] as even your legs betray you and your very being is rocked to its core!"))
 					target.Stun(1 TURNS)	//~5 seconds
