@@ -14,6 +14,7 @@
 		/obj/item/storage/box/petridish = 3,
 		// /obj/item/storage/box/monkeycubes = 3,
 		/obj/item/biopsy_tool = 3,
+		/obj/item/biopsy_tool/organ = 3,
 		// /obj/item/clothing/under/rank/rnd/scientist = 5,
 		/obj/item/clothing/suit/toggle/labcoat/science = 5,
 		/obj/item/clothing/suit/bio_suit/scientist = 3,

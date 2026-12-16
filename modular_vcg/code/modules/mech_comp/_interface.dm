@@ -87,8 +87,9 @@
 			return .
 		if(action == MCSEND_CANCEL) //The component wants this signal to be skipped
 			continue
-		var/obj/item/mcobject/O = I.owner
-		call(O, O.inputs[outputs[I]])(message.Copy())
+		var/obj/item/mcobject/owner_component = I.owner
+		if(call(owner_component, owner_component.inputs[outputs[I]])(message.Copy()))
+			owner_component.flash()
 		. = TRUE
 		if(action == MCSEND_RETURN_AFTER) //The component wants signal processing to stop AFTER this signal
 			return .

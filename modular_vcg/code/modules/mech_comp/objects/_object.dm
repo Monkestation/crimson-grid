@@ -14,7 +14,7 @@
 	interface = new(src)
 	configs = list()
 	inputs = list()
-	update_icon_state()
+	update_appearance(UPDATE_ICON_STATE)
 	register_context()
 
 	MC_ADD_CONFIG(MC_CFG_LINK, add_linker)
@@ -53,7 +53,7 @@
 
 /obj/item/mcobject/set_anchored(anchorvalue)
 	. = ..()
-	update_icon_state()
+	update_appearance(UPDATE_ICON_STATE)
 	if(!anchored)
 		interface.ClearConnections()
 	else
@@ -68,21 +68,22 @@
 		qdel(link)
 
 /obj/item/mcobject/multitool_act(mob/living/user, obj/item/tool)
+	. = ITEM_INTERACT_SUCCESS
 	var/datum/component/mclinker/link = tool.GetComponent(/datum/component/mclinker)
 	if(link)
 		if(!create_link(user, link.target))
 			to_chat(user, span_warning("Unsucessful link buffer cleared."))
 			qdel(link)
-			return TRUE
+			return
 		qdel(link)
-		return TRUE
+		return
 
 	var/action = tgui_input_list(user, "Select a config to modify", "Configure Component", configs)
 	if(!action)
 		return
 
 	call(src, configs[action])(user, tool)
-	return TRUE
+	return
 
 /obj/item/mcobject/multitool_act_secondary(mob/living/user, obj/item/tool)
 	var/datum/component/mclinker/link = tool.GetComponent(/datum/component/mclinker)
@@ -91,7 +92,7 @@
 		qdel(link)
 
 	add_linker(user, tool)
-	return TRUE
+	return ITEM_INTERACT_SUCCESS
 
 /obj/item/mcobject/proc/multitool_get_comp_buffer(obj/item/tool)
 	if(istype(tool, /obj/item/multitool))
@@ -179,7 +180,6 @@
 ///Called by create_link.
 /obj/item/mcobject/proc/linked_to(obj/item/mcobject/output, mob/user)
 	return
-
 
 /obj/item/mcobject/proc/flash()
 	animate(src, color = "#00FF00", time = 2)

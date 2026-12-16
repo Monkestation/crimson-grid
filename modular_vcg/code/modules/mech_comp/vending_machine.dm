@@ -13,6 +13,7 @@
 
 	products = list(
 		/obj/item/mcobject/signal_output = STANDARD_COMPONENT_SUPPLY,
+		/obj/item/mcobject/messaging/signal_receiver = STANDARD_COMPONENT_SUPPLY,
 		/obj/item/mcobject/flusher = STANDARD_COMPONENT_SUPPLY,
 		/obj/item/mcobject/messaging/arithmetic = STANDARD_COMPONENT_SUPPLY,
 		/obj/item/mcobject/messaging/association = STANDARD_COMPONENT_SUPPLY,

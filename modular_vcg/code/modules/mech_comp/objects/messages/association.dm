@@ -57,14 +57,13 @@
 					mylist[key] = "[mylist[key]],[jointext(value, ",")]"
 				animate = TRUE
 
-	if(animate)
-		flash()
+	return animate
 
 /obj/item/mcobject/messaging/association/proc/remove_element(datum/mcmessage/input)
 	if(isnull(mylist[input.cmd]))
 		return
 	mylist -= input.cmd
-	flash()
+	return TRUE
 
 /obj/item/mcobject/messaging/association/proc/push(datum/mcmessage/input)
 	var/value = mylist[input.cmd]
