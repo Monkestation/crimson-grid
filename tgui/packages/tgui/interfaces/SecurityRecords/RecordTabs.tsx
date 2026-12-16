@@ -67,7 +67,7 @@ export const SecurityRecordTabs = (props) => {
               Create
             </Button>
           </Stack.Item>
-          {/* CRIMSON KEEP REMOVAL START - Security console and records */}
+          {/* DARKPACK REMOVAL START - Security console and records */}
           {/* <Stack.Item>
             <Button.Confirm
               content="Purge"
@@ -77,7 +77,7 @@ export const SecurityRecordTabs = (props) => {
               tooltip="Wipe criminal record data."
             />
           </Stack.Item> */}
-          {/* CRIMSON KEEP REMOVAL END */}
+          {/* DARKPACK REMOVAL END */}
         </Stack>
       </Stack.Item>
     </Stack>
