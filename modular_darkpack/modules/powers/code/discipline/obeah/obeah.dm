@@ -327,3 +327,4 @@
 			else
 				target_brain.cure_trauma_type(chosen_derangement, TRAUMA_RESILIENCE_MAGIC)
 			to_chat(owner, span_notice("You succesfully alleviate [target]'s [chosen_derangement]."))
+
