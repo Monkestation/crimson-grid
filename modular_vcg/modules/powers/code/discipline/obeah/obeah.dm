@@ -28,7 +28,7 @@
 	duration_length = 1 TURNS
 	activate_sound = null
 	vitae_cost = 0
-	violates_masquerade = TRUE
+	violates_masquerade = FALSE
 
 /datum/discipline_power/obeah/sense_vitality/proc/build_vitality_report(mob/living/target)
 	var/list/report = list("Your third eye opens, gazing through [target]'s flesh and bone.")
@@ -38,7 +38,7 @@
 		splat_name = "Kindred"
 	else if(get_ghoul_splat(target))
 		splat_name = "Ghoul"
-	else if(get_werewolf_splat(target))
+	else if(get_shifter_splat(target))
 		splat_name = "Shifter"
 	else if(isavatar(target) || isobserver(target))
 		splat_name = "Wraith"
@@ -114,8 +114,11 @@
 	. = ..()
 	if(!.)
 		return FALSE
+
 	var/list/report = build_vitality_report(target)
-	to_chat(owner, custom_boxed_message("blue_box", jointext(report, "<br>")), trailing_newline = FALSE, type = MESSAGE_TYPE_INFO)
+	to_chat(owner, custom_boxed_message("blue_box", jointext(report, "<br>")), \
+		trailing_newline = FALSE, type = MESSAGE_TYPE_INFO)
+	return TRUE
 
 /datum/discipline_power/obeah/anesthetic_touch
 	name = "Anesthetic Touch"
@@ -228,6 +231,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_FREE_HAND | DISC_CHECK_IMMOBILE
 	target_type = TARGET_MOB
 	range = 1
+	vitae_cost = 1
 	frenzy_usable = FALSE
 	violates_masquerade = TRUE
 	cooldown_length = 1 TURNS
@@ -289,9 +293,12 @@
 
 /datum/discipline_power/obeah/corpore_sano/activate(atom/target)
 	. = ..()
+	if(!.)
+		return FALSE
+
 	var/mob/living/carbon/carbon_target = target
 	if(!carbon_target)
-		return
+		return FALSE
 
 	var/obj/item/bodypart/target_limb = carbon_target.get_bodypart(healing_zone, include_stumps = TRUE)
 	if(!target_limb || (target_limb.bodypart_flags & BODYPART_STUMP))
@@ -357,6 +364,8 @@
 
 /datum/discipline_power/obeah/peacemaker/activate(atom/target)
 	. = ..()
+	if(!.)
+		return FALSE
 
 	var/mob/living/carbon/human/kindred_target = target
 	if(!kindred_target || !kindred_target.has_status_effect(/datum/status_effect/frenzy/vampire_hunger))
@@ -423,6 +432,8 @@
 
 /datum/discipline_power/obeah/mens_sana/activate(atom/target)
 	. = ..()
+	if(!.)
+		return FALSE
 
 	var/mob/living/carbon/carbon_target = target
 	if(!carbon_target)
