@@ -127,3 +127,10 @@
 /datum/armor/eod_helmet
 	melee = 55
 	bullet = 55
+
+// CG Edit: Voivodate Head Gear
+
+/obj/item/clothing/head/beret/voivodate // Another subtype, should also add a little golden rope as ornament on it to further improve its uniqueness
+	name = "Voivodate Beret"
+	desc = "A ornamented beret with a gold coloured rope that drags itself over to the side. There's a crest on the beret with the symbol of a dragon."
+	color = "#232e44"
