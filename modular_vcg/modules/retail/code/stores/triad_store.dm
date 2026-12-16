@@ -39,6 +39,6 @@
 )
 
 /obj/structure/retail/triad/can_shop(mob/user)
-    var/datum/job/vampire/assigned_role = user.mind?.assigned_role
-    if(assigned_role && (/datum/job_department/triad in assigned_role.departments_list))
-        return TRUE
+	var/datum/job/vampire/assigned_role = user.mind?.assigned_role
+	if(assigned_role && (/datum/job_department/triad in assigned_role.departments_list))
+		return TRUE
