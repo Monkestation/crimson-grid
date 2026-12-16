@@ -35,11 +35,11 @@
 /obj/item/clothing/neck/robe_cape/voivodate // This is simply a subtype of cape i added in for the guards. TODO: Make a Crest Sigil in the backs of these cloaks in the future
 	name = "Voivodate Robe Cape"
 	desc = "A luxurious old-money style cloak, ornamented with a crest sigil of a dragon on its back."
-	greyscale_colors = "#232e44"
+	color = "#232e44"
 
 /obj/item/clothing/head/beret/voivodate // Another subtype, should also add a little golden rope as ornament on it to further improve its uniqueness
 	name = "Voivodate Beret"
 	desc = "A ornamented beret with a gold coloured rope that drags itself over to the side. There's a crest on the beret with the symbol of a dragon."
-	greyscale_colors = "#232e44"
+	color = "#232e44"
 
 // ============================= OLD CLAN TZIMISCE MANOR BARRIER ============================= || CG ADDITION - END
