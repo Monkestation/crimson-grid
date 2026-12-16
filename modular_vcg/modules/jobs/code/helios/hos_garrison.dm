@@ -18,12 +18,6 @@
 
 	tgui_icon = FA_ICON_CROW
 
-	known_contacts = list(
-		JOB_HOS_EXECUTIVE,
-		JOB_HOS_COORDINATOR,
-		JOB_HOS_GARRISON,
-	)
-
 	allowed_splats = list(SPLAT_CORAX, SPLAT_KINFOLK)
 	description = "You are a Garrison of Helios Overnight Services, gathering intel for clients and acting as a private investigator. It is your job to serve under your superiors, and as a family of Helios Overnight Services. Above all, you are sworn to the Nest perched atop Helios Overnight Services, and you must defend it with your life."
 	minimum_masquerade = 3

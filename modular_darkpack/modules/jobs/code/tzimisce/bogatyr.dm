@@ -21,14 +21,6 @@
 	minimal_generation = 10
 	minimum_masquerade = 2
 
-	known_contacts = list(
-		JOB_PRINCE,
-		JOB_BARON,
-		JOB_SHERIFF,
-		JOB_VOIVODE,
-		JOB_ZADRUGA
-	)
-
 /datum/outfit/job/vampire/bogatyr
 	name = JOB_BOGATYR
 	jobtype = /datum/job/vampire/bogatyr
@@ -41,4 +33,4 @@
 	suit = /obj/item/clothing/suit/vampire/bogatyr
 	belt = /obj/item/storage/belt/sheath/vamp/sword
 	l_pocket = /obj/item/smartphone/bogatyr
-	backpack_contents = list(/obj/item/vamp/keys/old_clan_tzimisce=1, /obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/vamp/keys/old_clan_tzimisce=1, /obj/item/card/credit = 1)
