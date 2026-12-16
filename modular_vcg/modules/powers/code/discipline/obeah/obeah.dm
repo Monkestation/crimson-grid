@@ -128,11 +128,6 @@
 	target_type = TARGET_LIVING
 	range = 1
 	cooldown_length = 3 TURNS
-	var/sleep_duration_length = 10 TURNS
-	var/soothe_duration_length = 1 SCENES
-	var/successes = 0
-	var/datum/storyteller_roll/anesthetic_touch/touch_roll // these are defined in valeren.dm
-	var/datum/storyteller_roll/anesthetic_touch/unwilling/touch_roll_unwilling
 	frenzy_usable = FALSE
 
 /datum/discipline_power/obeah/anesthetic_touch/pre_activation_checks(mob/living/target)
@@ -165,9 +160,9 @@
 	var/chosen_option = show_radial_menu(owner, target, choices, radius = 38, require_near = TRUE)
 	switch(chosen_option)
 		if("Soothe Pain")
-			target.add_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown) 
+			target.add_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
 			ADD_TRAIT(target, TRAIT_ANALGESIA, type)
-			addtimer(CALLBACK(src, PROC_REF(end_soothe_pain), target), (successes TURNS) + soothe_duration_length)
+			addtimer(CALLBACK(src, PROC_REF(end_soothe_pain_vcg), target), (successes TURNS) + soothe_duration_length)
 		if("Put To Sleep")
 			if(get_kindred_splat(target))
 				to_chat(owner, span_warning("You can't put a Kindred to sleep with this power!"))
@@ -213,8 +208,8 @@
 	sleeper = null
 	return ..()
 
-/datum/discipline_power/obeah/anesthetic_touch/proc/end_soothe_pain(mob/living/target)
-	target.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown) 
+/datum/discipline_power/obeah/anesthetic_touch/proc/end_soothe_pain_vcg(mob/living/target)
+	target.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
 	REMOVE_TRAIT(target, TRAIT_ANALGESIA, type)
 
 /datum/storyteller_roll/corpore_sano
@@ -421,7 +416,6 @@
 	vitae_cost = 2
 	target_type = TARGET_HUMAN
 	range = 1
-	var/datum/storyteller_roll/mens_sana/discipline_roll
 	frenzy_usable = FALSE
 
 /datum/storyteller_roll/mens_sana
@@ -453,8 +447,8 @@
 		to_chat(owner, span_notice("You fail to find any traumas."))
 		return
 
-	var/datum/storyteller_roll/mens_sana/discipline_roll = new()
-	var/success = discipline_roll.st_roll(owner, target)
+	var/datum/storyteller_roll/mens_sana/roll = new()
+	var/success = roll.st_roll(owner, target)
 
 	switch(success)
 		if(ROLL_BOTCH)
