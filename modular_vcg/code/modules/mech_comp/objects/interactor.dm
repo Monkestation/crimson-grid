@@ -20,6 +20,8 @@
 	var/stored_dir = NORTH
 	/// The interaction range defaults to ontop of itself.
 	var/range = FALSE
+	/// Whether the held item can be swapped by right-clicking the interactor with an item
+	var/locked = FALSE
 	/// Cooldown to prevent spamming admins with alerts in case something goes HORRIBLY wrong.
 	COOLDOWN_DECLARE(admin_alert_cooldown)
 
@@ -36,6 +38,7 @@
 	MC_ADD_INPUT("Interact", use_on)
 	MC_ADD_INPUT("Ranged Interact", ranged_interact)
 	MC_ADD_INPUT("Use In-hand", use_in_hand)
+	MC_ADD_INPUT("Toggle Manual Replacement", toggle_locked)
 
 	create_dummy()
 	setDir(stored_dir)
@@ -271,10 +274,13 @@
 	if(!can_interact_with(weapon))
 		balloon_alert(user, "[weapon] is incompatible!")
 		return
+	if(locked)
+		balloon_alert(user, "locked!")
+		return
 	if(HAS_TRAIT(weapon, TRAIT_NODROP))
 		to_chat(user, "[weapon] is stuck to you!")
 		return
-	else if(check_restrictions(items = TRUE))
+	if(check_restrictions(items = TRUE))
 		balloon_alert(user, "holding items is disabled!")
 		return
 	drop_dummy_items()
@@ -311,6 +317,13 @@
 	var/list/config_blacklist = CONFIG_GET(str_list/blacklist_mechcomp_interaction)
 	if(is_type_in_typecache(target, config_blacklist))
 		return FALSE
+	return TRUE
+
+/obj/item/mcobject/interactor/proc/toggle_locked(datum/mcmessage/input)
+	if(!input)
+		return
+	locked = !locked
+	say("manual replacement of held item is now [locked ? "locked" : "unlocked"]")
 	return TRUE
 
 /obj/item/mcobject/interactor/proc/create_dummy()
