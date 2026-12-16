@@ -1,4 +1,4 @@
-#define MAX_NAVIGATE_RANGE 125
+#define MAX_NAVIGATE_RANGE 210 // CRIMSON EDIT - ORIGINAL: #define MAX_NAVIGATE_RANGE 125
 
 /mob/living
 	/// Are we currently pathfinding for the navigate verb?

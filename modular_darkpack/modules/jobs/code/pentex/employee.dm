@@ -14,11 +14,11 @@
 	outfit = /datum/outfit/job/vampire/employee
 
 	alt_titles = list(
-		"Endron Employee",
+		JOB_PENTEX_EMPLOYEE,
 		"Endron Janitor",
 		"Endron Secretary",
 		"Endron Researcher",
-		"Endron Labourer"
+		"Endron Labourer",
 	)
 
 	allowed_tribes = list(TRIBE_BLACK_SPIRAL_DANCERS, TRIBE_RONIN)
@@ -32,15 +32,6 @@
 	)
 
 	tgui_icon = FA_ICON_BUSINESS_TIME
-
-	known_contacts = list(
-		JOB_PENTEX_LEAD,
-		JOB_PENTEX_EXEC,
-		JOB_PENTEX_AFFAIRS,
-		JOB_PENTEX_SEC_CHIEF,
-		JOB_PENTEX_SEC,
-		JOB_PENTEX_EMPLOYEE
-	)
 
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_SEC
@@ -58,4 +49,4 @@
 	shoes = /obj/item/clothing/shoes/vampire
 	r_pocket = /obj/item/vamp/keys/pentex
 	l_pocket = /obj/item/smartphone/endron_employee
-	backpack_contents = list(/obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/card/credit = 1)
