@@ -10,3 +10,15 @@
 	desc = "A small oval window. The view is mostly clouds and darkness."
 	icon = 'modular_vcg/modules/airplane/icons/hull_window.dmi'
 	opacity = FALSE
+
+/turf/closed/wall/vampwall/airplane/lavatory
+	name = "tiled wall"
+	desc = "Wipe-clean plastic tiles. They have seen things."
+	icon = 'modular_vcg/modules/airplane/icons/lavatory_wall.dmi'
+	frill_icon = 'modular_vcg/modules/airplane/icons/lavatory_frill.dmi'
+
+/turf/closed/wall/vampwall/airplane/wood
+	name = "wood panelled wall"
+	desc = "Real wood veneer, for the people who paid for real wood veneer."
+	icon = 'modular_vcg/modules/airplane/icons/wood_wall.dmi'
+	frill_icon = 'modular_vcg/modules/airplane/icons/wood_frill.dmi'

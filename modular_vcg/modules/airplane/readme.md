@@ -33,4 +33,4 @@ z1 is the upper deck, z2 the main deck and z3 the cargo hold.
 
 ### Credits:
 
-Siff
+Siff. The fuselage, tiled and wood walls are the tgstation Wallening walls (tgstation/tgstation#85491) cut into the darkpack wall and frill format.
