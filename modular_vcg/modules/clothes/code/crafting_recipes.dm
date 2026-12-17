@@ -8,7 +8,7 @@
 	result = /obj/item/grenade/pipebomb
 	category = CAT_CLOTHING
 	skill_dots_minimum = 1
- crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
+ 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 
 /datum/crafting_recipe/vampclothing/mabelt
 	name = "martial arts belt"
