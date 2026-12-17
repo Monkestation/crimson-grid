@@ -1,6 +1,7 @@
 /obj/item/mcobject
 	name = "mechcomp object"
 	icon = 'modular_vcg/icons/obj/goon_mechcomp.dmi'
+	w_class = WEIGHT_CLASS_SMALL
 
 	///Our interface for communicating with other mcobjects
 	var/datum/mcinterface/interface
