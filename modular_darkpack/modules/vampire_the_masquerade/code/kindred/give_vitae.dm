@@ -184,3 +184,4 @@
 		return FALSE
 
 	return clan.id == VAMPIRE_CLAN_TZIMISCE || clan.id == VAMPIRE_CLAN_OLD_CLAN_TZIMISCE
+	
