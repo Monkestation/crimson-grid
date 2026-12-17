@@ -171,6 +171,7 @@
 
 	var/turf/drop_location = target.drop_location()
 	new /obj/item/stack/sheet/meat/twenty(drop_location)
+	new /obj/item/stack/sheet/bone(drop_location, 2)
 	new /obj/item/guts(drop_location) // TODO: Make these organs
 	new /obj/item/spine(drop_location)
 
