@@ -180,4 +180,7 @@
 		return TRUE
 
 	var/datum/subsplat/vampire_clan/clan = student?.get_clan()
-	return clan && (clan.id == VAMPIRE_CLAN_TZIMISCE || clan.id == VAMPIRE_CLAN_OLD_CLAN_TZIMISCE)
+	if(!clan)
+		return FALSE
+
+	return clan.id == VAMPIRE_CLAN_TZIMISCE || clan.id == VAMPIRE_CLAN_OLD_CLAN_TZIMISCE
