@@ -163,8 +163,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
 	icon = 'modular_vcg/modules/airplane/icons/airplane_cockpit.dmi'
 	icon_state = "inst_pfd"
 	layer = TABLE_LAYER + 0.01
-	light_range = 1.3
-	light_power = 0.5
+	light_range = 2
+	light_power = 0.9
 	light_color = "#8fb4ff"
 	controls_seatbelt_sign = TRUE
 	/// Strip drawn on the rest of the desk when the desk carries on to the south

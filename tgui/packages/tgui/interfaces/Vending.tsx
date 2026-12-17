@@ -59,6 +59,7 @@ type VendingData = {
   extended_inventory: boolean;
   access: boolean;
   categories: Record<string, Category>;
+  infinite_stock?: boolean; // CRIMSON EDIT ADDITION - AIRPLANE
 };
 
 export const Vending = () => {
@@ -307,6 +308,7 @@ const Product = (props: ProductProps) => {
 };
 
 const ProductGrid = (props: any) => {
+  const { data } = useBackend<VendingData>(); // CRIMSON EDIT ADDITION - AIRPLANE
   const { product, remaining, ...baseProps } = props;
   const { ...priceProps } = props;
 
@@ -319,7 +321,10 @@ const ProductGrid = (props: any) => {
           <Stack.Item grow textAlign={'left'}>
             <ProductPrice {...priceProps} />
           </Stack.Item>
-          <Stack.Item color={'lightgray'}>x{remaining}</Stack.Item>
+          {/* CRIMSON EDIT CHANGE - AIRPLANE - ORIGINAL: always shows x{remaining} */}
+          {!data.infinite_stock && (
+            <Stack.Item color={'lightgray'}>x{remaining}</Stack.Item>
+          )}
         </Stack>
       }
     >
@@ -329,6 +334,7 @@ const ProductGrid = (props: any) => {
 };
 
 const ProductList = (props: any) => {
+  const { data } = useBackend<VendingData>(); // CRIMSON EDIT ADDITION - AIRPLANE
   const { colorable, product, remaining, ...baseProps } = props;
   const { ...priceProps } = props;
 
@@ -343,7 +349,8 @@ const ProductList = (props: any) => {
           fontSize={0.8}
           color={'rgba(255, 255, 255, 0.5)'}
         >
-          {remaining} left
+          {/* CRIMSON EDIT CHANGE - AIRPLANE - ORIGINAL: {remaining} left */}
+          {!data.infinite_stock && `${remaining} left`}
         </Stack.Item>
         <Stack.Item
           width={3.5}
