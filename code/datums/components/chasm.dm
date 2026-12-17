@@ -229,7 +229,7 @@
 		parent.visible_message(span_boldwarning("[parent] spits out [dropped_thing]!"))
 		dropped_thing.throw_at(get_edge_target_turf(parent, pick(GLOB.alldirs)), rand(1, 10), rand(1, 10))
 
-	else if(isliving(dropped_thing))
+	else if(isliving(dropped_thing) && !QDELETED(dropped_thing)) // CRIMSON EDIT CHANGE - AIRPLANE - the storage deletes mobs that fall on reserved levels - ORIGINAL: else if(isliving(dropped_thing))
 		var/mob/living/fallen_mob = dropped_thing
 		REMOVE_TRAIT(fallen_mob, TRAIT_NO_TRANSFORM, REF(src))
 		if (fallen_mob.stat != DEAD)
@@ -275,6 +275,8 @@ GLOBAL_LIST_EMPTY(chasm_fallen_mobs)
 	if(isliving(arrived))
 		//Mobs that have fallen in reserved area should be deleted to avoid fishing stuff from the deathmatch or VR.
 		if(is_reserved_level(loc.z) && !istype(get_area(loc), /area/shuttle))
+			var/mob/living/fallen = arrived // CRIMSON EDIT ADDITION - AIRPLANE - ghost them first, deleting a mob with a client is an error
+			fallen.ghostize(can_reenter_corpse = FALSE) // CRIMSON EDIT ADDITION - AIRPLANE
 			qdel(arrived)
 			return
 		RegisterSignal(arrived, COMSIG_LIVING_REVIVE, PROC_REF(on_revive))

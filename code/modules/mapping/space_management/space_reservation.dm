@@ -249,8 +249,7 @@
 
 	var/z_idx = bounds_info["z_idx"]
 	// check what z level, if its the max, then there is no turf below
-	// the length check covers a multi-z reservation that is still being made
-	if(z_idx >= z_size || z_idx >= length(bottom_left_turfs))
+	if(z_idx >= z_size || z_idx >= length(bottom_left_turfs)) // CRIMSON EDIT CHANGE - AIRPLANE - multi-z reservations can be read while still being made - ORIGINAL: if(z_idx == z_size)
 		return null
 
 	var/offset_x = bounds_info["offset_x"]
