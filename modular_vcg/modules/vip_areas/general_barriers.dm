@@ -30,6 +30,6 @@
 	suits = list(/obj/item/clothing/suit/vampire/vest)
 	glasses = list(/obj/item/clothing/glasses/vampire/blue)
 	hats = list(/obj/item/clothing/head/voivodate_beret)
-	neck = list(/obj/item/clothing/neck/robe_cape/voivodate_cape)
+	neck = list(/obj/item/clothing/neck/voivodate_cape)
 
 // ============================= OLD CLAN TZIMISCE MANOR BARRIER ============================= || CG ADDITION - END
