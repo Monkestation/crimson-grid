@@ -172,20 +172,49 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/airplane_pa/handset, 32)
 	name = "flight controls"
 	desc = "Dials, screens and levers. The autopilot is doing the actual flying, but the captain's microphone and the seatbelt sign switch are in here somewhere."
 	icon = 'modular_vcg/modules/airplane/icons/airplane_cockpit.dmi'
-	icon_state = "cockpit_pfd"
+	icon_state = "fc_pfd"
+	base_icon_state = "fc_pfd"
 	density = TRUE
+	light_range = 1.3
+	light_power = 0.5
+	light_color = "#8fb4ff"
 	pass_flags_self = PASSTABLE | LETPASSTHROW
 	from_crew = FALSE
 	controls_seatbelt_sign = TRUE
 
-/obj/structure/airplane_pa/flight_controls/overhead
-	icon_state = "cockpit_top"
+/obj/structure/airplane_pa/flight_controls/Initialize(mapload)
+	. = ..()
+	return INITIALIZE_HINT_LATELOAD
+
+/obj/structure/airplane_pa/flight_controls/LateInitialize()
+	update_join()
+
+/obj/structure/airplane_pa/flight_controls/proc/update_join()
+	var/side_one = (dir & (EAST|WEST)) ? NORTH : WEST
+	var/joins = 0
+	if(joins_with(get_step(src, side_one)))
+		joins |= 1
+	if(joins_with(get_step(src, REVERSE_DIR(side_one))))
+		joins |= 2
+	icon_state = joins ? "[base_icon_state]-[joins]" : base_icon_state
+
+/obj/structure/airplane_pa/flight_controls/proc/joins_with(turf/neighbour)
+	for(var/obj/structure/airplane_pa/flight_controls/other in neighbour)
+		if(other.dir == dir)
+			return TRUE
+	return FALSE
+
+/obj/structure/airplane_pa/flight_controls/gauges
+	icon_state = "fc_gauges"
+	base_icon_state = "fc_gauges"
 
 /obj/structure/airplane_pa/flight_controls/navigation
-	icon_state = "cockpit_nav"
+	icon_state = "fc_nav"
+	base_icon_state = "fc_nav"
 
 /obj/structure/airplane_pa/flight_controls/throttle
-	icon_state = "cockpit_bottom"
+	icon_state = "fc_throttle"
+	base_icon_state = "fc_throttle"
 
 ADMIN_VERB(airplane_turbulence, R_ADMIN, "Airplane Turbulence", "Trigger turbulence on the airplane or change how often it happens.", ADMIN_CATEGORY_EVENTS)
 	var/datum/airplane_flight/flight = GLOB.airplane_flight
