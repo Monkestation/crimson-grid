@@ -104,6 +104,15 @@
 		owner.balloon_alert(owner,"too far!")
 		return FALSE
 
+//CRIMSON EDIT KOLDUNISM UNTEACHABLE CHECK
+	var/discipline_type = disc_type[chosen]
+	if(!ispath(discipline_type))
+		return FALSE
+
+	if(!can_teach_koldunic_path(student, discipline_type))
+		to_chat(owner, span_warning("This discipline is unable to be taught to this clan."))
+		return FALSE
+//CRIMSON EDIT KOLDUNISM UNTEACHABLE CHECK
 	StartCooldown()
 	unset_click_ability(owner, refund_cooldown = FALSE)
 	owner.visible_message(
@@ -119,12 +128,16 @@
 	if(vamp.bloodpool <= 1)
 		to_chat(vamp, span_danger("You don't have enough vitae!"))
 		return FALSE
-
+//CRIMSON EDIT KOLDUNISM TEACHABILITY CHECKPOINT
+	if(!can_teach_koldunic_path(student, discipline_type))
+		to_chat(owner, span_warning("This student can no longer learn this Path."))
+		return FALSE
+//CRIMSON EDIT KOLDUNISM TEACHABILITY CHECKPOINT
 	vamp.adjust_blood_pool(-1)
 	student.reagents.add_reagent(/datum/reagent/blood/vitae, 100, list("donor" = WEAKREF(owner)))
 	student.reagents.expose(student, INGEST, 1, FALSE)
 
-	var/discipline_type = disc_type[chosen]
+	//var/discipline_type = disc_type[chosen] //Crimson Edit moved defintion earlier for use
 	var/fail_to_save_reason = student.cant_save_midround_reason()
 	if(discipline_type)
 		var/datum/splat/vampire/student_splat = student ? get_splat_with_discipline(student) : null
@@ -159,3 +172,12 @@
 		if(DISCIPLINE_TEACHING_DISABLED)
 			return FALSE
 	return FALSE
+
+
+//CRIMSON EDIT ATTEMPTS TO PREVENT KOLDUNISM SHARING SPECIFICALLY
+/datum/action/cooldown/mob_cooldown/give_vitae/proc/can_teach_koldunic_path(mob/living/student, discipline_type)
+	if(!ispath(discipline_type, /datum/discipline/path_of_earth) && !ispath(discipline_type, /datum/discipline/path_of_flames))
+		return TRUE
+
+	var/datum/subsplat/vampire_clan/clan = student?.get_clan()
+	return clan && (clan.id == VAMPIRE_CLAN_TZIMISCE || clan.id == VAMPIRE_CLAN_OLD_CLAN_TZIMISCE)
