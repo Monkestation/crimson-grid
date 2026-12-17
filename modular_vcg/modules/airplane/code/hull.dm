@@ -22,3 +22,5 @@
 	desc = "Real wood veneer, for the people who paid for real wood veneer."
 	icon = 'modular_vcg/modules/airplane/icons/wood_wall.dmi'
 	frill_icon = 'modular_vcg/modules/airplane/icons/wood_frill.dmi'
+
+LOW_WALL_HELPER(airplane, 'modular_vcg/modules/airplane/icons/hull_lowwall.dmi')
