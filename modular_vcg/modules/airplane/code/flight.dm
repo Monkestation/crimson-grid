@@ -45,7 +45,25 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 	if(remaining > 1)
 		addtimer(CALLBACK(src, PROC_REF(jolt), remaining - 1), jolt_delay)
 	else
+		turbulence_sickness()
 		addtimer(CALLBACK(src, PROC_REF(end_turbulence)), 30 SECONDS)
+
+/datum/airplane_flight/proc/turbulence_sickness()
+	for(var/mob/living/carbon/passenger in get_passengers())
+		if(passenger.stat != STABLE || HAS_TRAIT(passenger, TRAIT_NOHUNGER) || !prob(passenger.buckled ? 5 : 25))
+			continue
+		to_chat(passenger, span_warning("Your stomach lurches along with the plane. You are going to be sick!"))
+		addtimer(CALLBACK(src, PROC_REF(be_sick), WEAKREF(passenger)), 4 SECONDS)
+
+/datum/airplane_flight/proc/be_sick(datum/weakref/passenger_ref)
+	var/mob/living/carbon/passenger = passenger_ref?.resolve()
+	if(QDELETED(passenger) || passenger.stat != STABLE)
+		return
+	var/obj/item/airsickness_bag/bag = locate() in passenger.held_items
+	if(bag && !bag.used)
+		bag.catch_vomit(passenger)
+		return
+	passenger.vomit()
 
 /datum/airplane_flight/proc/end_turbulence()
 	turbulence_running = FALSE
@@ -100,6 +118,45 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 	return ..()
 
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
+
+/obj/structure/airplane_handset
+	name = "cabin handset"
+	desc = "The crew phone for the public address system. It is sticky with coffee and hand cream."
+	icon = 'modular_vcg/modules/airplane/icons/airplane_signs.dmi'
+	icon_state = "handset"
+	anchored = TRUE
+	layer = SIGN_LAYER
+	COOLDOWN_DECLARE(announce_cooldown)
+
+/obj/structure/airplane_handset/attack_hand(mob/living/user, list/modifiers)
+	. = ..()
+	if(.)
+		return
+	var/datum/airplane_flight/flight = GLOB.airplane_flight
+	if(!flight)
+		balloon_alert(user, "no dial tone")
+		return TRUE
+	var/sign_option = flight.seatbelt_sign ? "Seatbelt sign off" : "Seatbelt sign on"
+	var/choice = tgui_alert(user, "What do you want to do?", "Cabin handset", list("Announcement", sign_option))
+	if(!choice || QDELETED(src) || !user.can_perform_action(src))
+		return TRUE
+	if(choice == sign_option)
+		flight.set_seatbelt_sign(!flight.seatbelt_sign)
+		flight.cabin_announce("The fasten seatbelt sign is now [flight.seatbelt_sign ? "on" : "off"].")
+		user.log_message("turned the airplane seatbelt sign [flight.seatbelt_sign ? "on" : "off"].", LOG_GAME)
+		return TRUE
+	if(!COOLDOWN_FINISHED(src, announce_cooldown))
+		balloon_alert(user, "line is busy")
+		return TRUE
+	var/message = tgui_input_text(user, "What do you announce to the cabin?", "Cabin announcement", max_length = MAX_MESSAGE_LEN)
+	if(!message || QDELETED(src) || !user.can_perform_action(src) || !COOLDOWN_FINISHED(src, announce_cooldown))
+		return TRUE
+	COOLDOWN_START(src, announce_cooldown, 10 SECONDS)
+	user.log_talk(message, LOG_SAY, tag = "cabin announcement")
+	flight.cabin_announce(message)
+	return TRUE
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/airplane_handset, 32)
 
 ADMIN_VERB(airplane_turbulence, R_ADMIN, "Airplane Turbulence", "Trigger turbulence on the airplane or change how often it happens.", ADMIN_CATEGORY_EVENTS)
 	var/datum/airplane_flight/flight = GLOB.airplane_flight

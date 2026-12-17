@@ -9,8 +9,31 @@
 
 /obj/structure/chair/comfy/shuttle/airplane/first_class
 	name = "first class seat"
-	desc = "A plush leather throne with more legroom than most apartments. The seatbelt is still mandatory."
+	desc = "A plush leather throne with more legroom than most apartments. It folds flat into a bed, and the seatbelt is still mandatory."
 	color = "#c07070"
+	/// Folded flat into a bed
+	var/reclined = FALSE
+
+/obj/structure/chair/comfy/shuttle/airplane/MakeRotate()
+	return
+
+/obj/structure/chair/comfy/shuttle/airplane/first_class/examine(mob/user)
+	. = ..()
+	. += span_notice("<b>Alt-Click</b> to [reclined ? "raise it back into a seat" : "fold it flat into a bed"].")
+
+/obj/structure/chair/comfy/shuttle/airplane/first_class/click_alt(mob/user)
+	var/mob/living/occupant = LAZYACCESS(buckled_mobs, 1)
+	if(occupant && occupant != user)
+		balloon_alert(user, "someone is in it")
+		return CLICK_ACTION_BLOCKING
+	reclined = !reclined
+	buckle_lying = reclined ? 90 : 0
+	playsound(src, 'sound/machines/click.ogg', 30, TRUE)
+	balloon_alert(user, reclined ? "folded flat" : "raised")
+	if(occupant)
+		unbuckle_mob(occupant, force = TRUE)
+		buckle_mob(occupant, force = TRUE)
+	return CLICK_ACTION_SUCCESS
 
 /obj/structure/chair/comfy/shuttle/airplane/buckle_feedback(mob/living/being_buckled, mob/buckler)
 	if(being_buckled == buckler)

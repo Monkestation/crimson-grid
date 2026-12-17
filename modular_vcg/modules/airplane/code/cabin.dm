@@ -35,3 +35,23 @@
 		return CLICK_ACTION_BLOCKING
 	toggle_lock(user)
 	return CLICK_ACTION_SUCCESS
+
+/obj/structure/airplane_screen
+	name = "suite screen"
+	desc = "A personal entertainment screen. It is showing the flight map, and the flight map is showing a lot of nothing."
+	icon = 'modular_vcg/modules/airplane/icons/airplane_partitions.dmi'
+	icon_state = "screen"
+	anchored = TRUE
+	layer = ABOVE_OBJ_LAYER
+	light_range = 1.5
+	light_power = 0.6
+	light_color = "#6c9cff"
+
+/obj/structure/closet/crate/coffin/cargo
+	name = "shipping coffin"
+	desc = "A coffin with a freight tag stapled to it. FRAGILE. THIS SIDE UP. DO NOT OPEN BEFORE SUNSET."
+
+/obj/structure/closet/crate/coffin/cargo/PopulateContents()
+	if(prob(40))
+		new /obj/item/reagent_containers/blood/o_minus(src)
+		new /obj/item/reagent_containers/blood/o_minus(src)
