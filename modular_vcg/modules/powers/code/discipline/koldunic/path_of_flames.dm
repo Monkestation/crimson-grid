@@ -2,8 +2,8 @@
 	name = "Path of Flames"
 	desc = {"Gives Power over flames allowing one to command firey death upon ones enemies
 	● Combust: Manipulation + Occult
-	●● Magma Surge: Manipulation + Occult
-	●●● Wall of Magma: Manipulation + Occult
+	●● Firey Courage: Manipulation + Occult
+	●●● Magma Surge: Manipulation + Occult
 	●●●● Heat Wave: Manipulation + Occult
 	●●●●● Volcanic Blast: Manipulation + Occult"}
 	icon = 'modular_vcg/modules/powers/icons/koldun_icon2.dmi'
