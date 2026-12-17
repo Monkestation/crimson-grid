@@ -249,7 +249,8 @@
 
 	var/z_idx = bounds_info["z_idx"]
 	// check what z level, if its the max, then there is no turf below
-	if(z_idx == z_size)
+	// the length check covers a multi-z reservation that is still being made
+	if(z_idx >= z_size || z_idx >= length(bottom_left_turfs))
 		return null
 
 	var/offset_x = bounds_info["offset_x"]
