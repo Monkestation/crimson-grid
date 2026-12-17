@@ -191,7 +191,7 @@
 
 /datum/discipline_power/path_of_flames/volcanic_blast
 	name = "Volcanic Blast"
-	desc = "After a rumbling windup, erupts magma across a 3 by 3 area and burns those nearby make sure to get out of the way."
+	desc = "After a rumbling windup, erupts magma across a 3 by 3 area and burns those nearby. Make sure to get out of the way."
 	level = 5
 	check_flags = DISC_CHECK_CONSCIOUS
 	vitae_cost = 4//You are hitting a full ass volcano this is gonna cost abit more than normal
