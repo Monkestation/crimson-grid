@@ -172,23 +172,50 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/airplane_pa/handset, 32)
 	name = "flight controls"
 	desc = "Screens, dials and switches. The autopilot is doing the actual flying, but the captain's microphone and the seatbelt sign switch are in here somewhere."
 	icon = 'modular_vcg/modules/airplane/icons/airplane_cockpit.dmi'
-	icon_state = "inst_screens"
+	icon_state = "inst_pfd"
 	layer = TABLE_LAYER + 0.01
 	light_range = 1.3
 	light_power = 0.5
 	light_color = "#8fb4ff"
 	from_crew = FALSE
 	controls_seatbelt_sign = TRUE
+	/// Strip drawn on the rest of the desk when the desk carries on to the south
+	var/lower_state = "inst_lower_switches"
+
+/obj/structure/airplane_pa/flight_controls/Initialize(mapload)
+	. = ..()
+	return INITIALIZE_HINT_LATELOAD
+
+/obj/structure/airplane_pa/flight_controls/LateInitialize()
+	update_appearance(UPDATE_OVERLAYS)
+
+/obj/structure/airplane_pa/flight_controls/update_overlays()
+	. = ..()
+	if(locate(/obj/structure/table) in get_step(src, SOUTH))
+		. += mutable_appearance(icon, lower_state, layer)
 
 /obj/structure/airplane_pa/flight_controls/navigation
-	icon_state = "inst_screens2"
+	icon_state = "inst_nd"
+	lower_state = "inst_lower_knobs"
 
-/obj/structure/airplane_pa/flight_controls/gauges
-	icon_state = "inst_gauges"
+/obj/structure/airplane_pa/flight_controls/engines
+	icon_state = "inst_eicas"
+
+/obj/structure/airplane_pa/flight_controls/autopilot
+	icon_state = "inst_mcp"
+	lower_state = "inst_lower_knobs"
 	light_range = 0
 
 /obj/structure/airplane_pa/flight_controls/throttle
 	icon_state = "inst_throttle"
+	light_range = 0
+
+/obj/structure/airplane_pa/flight_controls/fms
+	icon_state = "inst_cdu"
+	lower_state = "inst_lower_knobs"
+
+/obj/structure/airplane_pa/flight_controls/radio
+	icon_state = "inst_radio"
 	light_range = 0
 
 ADMIN_VERB(airplane_turbulence, R_ADMIN, "Airplane Turbulence", "Trigger turbulence on the airplane or change how often it happens.", ADMIN_CATEGORY_EVENTS)
