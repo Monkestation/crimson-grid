@@ -121,16 +121,16 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
 
-/obj/structure/airplane_handset
-	name = "cabin handset"
-	desc = "The crew phone for the public address system. It is sticky with coffee and hand cream."
-	icon = 'modular_vcg/modules/airplane/icons/airplane_signs.dmi'
-	icon_state = "handset"
+/obj/structure/airplane_pa
+	abstract_type = /obj/structure/airplane_pa
 	anchored = TRUE
-	layer = SIGN_LAYER
+	/// Announcements from here are signed by the cabin crew instead of the captain
+	var/from_crew = TRUE
+	/// Whether this one also works the seatbelt sign
+	var/controls_seatbelt_sign = FALSE
 	COOLDOWN_DECLARE(announce_cooldown)
 
-/obj/structure/airplane_handset/attack_hand(mob/living/user, list/modifiers)
+/obj/structure/airplane_pa/attack_hand(mob/living/user, list/modifiers)
 	. = ..()
 	if(.)
 		return
@@ -138,27 +138,54 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
 	if(!flight)
 		balloon_alert(user, "no dial tone")
 		return TRUE
-	var/sign_option = flight.seatbelt_sign ? "Seatbelt sign off" : "Seatbelt sign on"
-	var/choice = tgui_alert(user, "What do you want to do?", "Cabin handset", list("Announcement", sign_option))
-	if(!choice || QDELETED(src) || !user.can_perform_action(src))
-		return TRUE
-	if(choice == sign_option)
-		flight.set_seatbelt_sign(!flight.seatbelt_sign)
-		flight.cabin_announce("The fasten seatbelt sign is now [flight.seatbelt_sign ? "on" : "off"].", from_crew = TRUE)
-		user.log_message("turned the airplane seatbelt sign [flight.seatbelt_sign ? "on" : "off"].", LOG_GAME)
-		return TRUE
+	if(controls_seatbelt_sign)
+		var/sign_option = flight.seatbelt_sign ? "Seatbelt sign off" : "Seatbelt sign on"
+		var/choice = tgui_alert(user, "What do you want to do?", name, list("Announcement", sign_option))
+		if(!choice || QDELETED(src) || !user.can_perform_action(src))
+			return TRUE
+		if(choice == sign_option)
+			flight.set_seatbelt_sign(!flight.seatbelt_sign)
+			flight.cabin_announce("The fasten seatbelt sign is now [flight.seatbelt_sign ? "on" : "off"].", from_crew)
+			user.log_message("turned the airplane seatbelt sign [flight.seatbelt_sign ? "on" : "off"].", LOG_GAME)
+			return TRUE
 	if(!COOLDOWN_FINISHED(src, announce_cooldown))
 		balloon_alert(user, "line is busy")
 		return TRUE
-	var/message = tgui_input_text(user, "What do you announce to the cabin?", "Cabin announcement", max_length = MAX_MESSAGE_LEN)
+	var/message = tgui_input_text(user, "What do you announce to the cabin?", name, max_length = MAX_MESSAGE_LEN)
 	if(!message || QDELETED(src) || !user.can_perform_action(src) || !COOLDOWN_FINISHED(src, announce_cooldown))
 		return TRUE
 	COOLDOWN_START(src, announce_cooldown, 10 SECONDS)
 	user.log_talk(message, LOG_SAY, tag = "cabin announcement")
-	flight.cabin_announce(message, from_crew = TRUE)
+	flight.cabin_announce(message, from_crew)
 	return TRUE
 
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/airplane_handset, 32)
+/obj/structure/airplane_pa/handset
+	name = "cabin handset"
+	desc = "The crew phone for the public address system. It is sticky with coffee and hand cream."
+	icon = 'modular_vcg/modules/airplane/icons/airplane_signs.dmi'
+	icon_state = "handset"
+	layer = SIGN_LAYER
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/airplane_pa/handset, 32)
+
+/obj/structure/airplane_pa/flight_controls
+	name = "flight controls"
+	desc = "Dials, screens and levers. The autopilot is doing the actual flying, but the captain's microphone and the seatbelt sign switch are in here somewhere."
+	icon = 'modular_vcg/modules/airplane/icons/airplane_cockpit.dmi'
+	icon_state = "cockpit_pfd"
+	density = TRUE
+	pass_flags_self = PASSTABLE | LETPASSTHROW
+	from_crew = FALSE
+	controls_seatbelt_sign = TRUE
+
+/obj/structure/airplane_pa/flight_controls/overhead
+	icon_state = "cockpit_top"
+
+/obj/structure/airplane_pa/flight_controls/navigation
+	icon_state = "cockpit_nav"
+
+/obj/structure/airplane_pa/flight_controls/throttle
+	icon_state = "cockpit_bottom"
 
 ADMIN_VERB(airplane_turbulence, R_ADMIN, "Airplane Turbulence", "Trigger turbulence on the airplane or change how often it happens.", ADMIN_CATEGORY_EVENTS)
 	var/datum/airplane_flight/flight = GLOB.airplane_flight

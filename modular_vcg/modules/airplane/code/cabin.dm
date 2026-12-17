@@ -55,3 +55,20 @@
 	if(prob(40))
 		new /obj/item/reagent_containers/blood/o_minus(src)
 		new /obj/item/reagent_containers/blood/o_minus(src)
+
+/obj/structure/vampdoor/reinf/airplane_cockpit
+	name = "cockpit door"
+	desc = "A bulletproof door with a peephole. Nobody gets in without the pilots' say so."
+
+/obj/structure/vampdoor/reinf/airplane_cockpit/examine(mob/user)
+	. = ..()
+	. += span_notice("It can be bolted from the inside with <b>Alt-Click</b>.")
+
+/obj/structure/vampdoor/reinf/airplane_cockpit/click_alt(mob/user)
+	if(door_broken || !closed)
+		return CLICK_ACTION_BLOCKING
+	if(!istype(get_area(user), /area/vtm/interior/airplane/cockpit))
+		balloon_alert(user, "bolts from the inside!")
+		return CLICK_ACTION_BLOCKING
+	toggle_lock(user)
+	return CLICK_ACTION_SUCCESS

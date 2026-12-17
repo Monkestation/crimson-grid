@@ -62,3 +62,8 @@
 			span_notice("[unbuckler] unfastens your seatbelt, standing you up from [src]."),
 			visible_message_flags = ALWAYS_SHOW_SELF_MESSAGE,
 		)
+
+/obj/structure/chair/comfy/shuttle/airplane/pilot
+	name = "pilot seat"
+	desc = "A sheepskin covered seat with a five point harness. It smells like old coffee."
+	color = "#8a7a62"
