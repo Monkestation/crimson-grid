@@ -19,6 +19,10 @@
 	MC_ADD_INPUT("change", swap_type)
 	MC_ADD_INPUT("clear", clear_type)
 
+/obj/item/mcobject/messaging/type_sensor/examine(mob/user)
+	. = ..()
+	. += span_notice("You can drag [src] over an object whilst you're adjacent to both [src] and the object to change type.")
+
 /obj/item/mcobject/messaging/type_sensor/proc/set_fire_string(mob/user, obj/item/tool)
 	var/string = tgui_input_text(user, "Set Firing Message", "Type Sensor", fire_string, encode = FALSE)
 
@@ -42,6 +46,15 @@
 	object_path = picked_atom.type
 	say("Now scanning for [picked_atom.name].")
 	return TRUE
+
+/obj/item/mcobject/messaging/type_sensor/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
+	. = ..()
+	if(!isatom(over) || QDELING(over) || !ishuman(user) || over == src)
+		return
+
+	if(Adjacent(user, src) && Adjacent(over, usr))
+		balloon_alert(usr, "now scanning for [over.name]\s")
+		object_path = over.type
 
 /obj/item/mcobject/messaging/type_sensor/proc/clear_type()
 	object_path = null
