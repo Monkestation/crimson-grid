@@ -18252,14 +18252,6 @@
 /obj/item/aquarium_kit,
 /obj/item/restraints/handcuffs,
 /obj/item/vampire_stake,
-/obj/item/vamp/keys/clinic{
-	pixel_y = 11;
-	pixel_x = 11
-	},
-/obj/item/vamp/keys/clinic{
-	pixel_y = 11;
-	pixel_x = 11
-	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/clinic/haven)
 "dgA" = (
@@ -88393,7 +88385,6 @@
 /obj/structure/vampdoor/glass{
 	name = "Hospital Entrance"
 	},
-/obj/effect/mapping_helpers/door/access/clinic,
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
 /obj/effect/mapping_helpers/door/lock_difficulty/six,
 /obj/effect/landmark/navigate_destination,
@@ -88401,6 +88392,7 @@
 /obj/effect/turf_decal/siding/grey{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/door/access/clinmalk,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
 "sxx" = (
@@ -90635,13 +90627,14 @@
 	name = "Foyer"
 	},
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
-/obj/effect/mapping_helpers/door/access/clinic,
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
 	},
 /obj/effect/turf_decal/siding/grey{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/door/access/clinmalk,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
 "sZz" = (
