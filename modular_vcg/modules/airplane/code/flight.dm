@@ -30,12 +30,12 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 	next_turbulence_timer = null
 	turbulence_running = TRUE
 	set_seatbelt_sign(TRUE)
-	cabin_announce("The captain has turned on the fasten seatbelt sign. We are expecting some turbulence, please return to your seats and fasten your seatbelts.")
+	cabin_announce("The captain has turned on the fasten seatbelt sign. We are expecting some turbulence, please return to your seats and fasten your seatbelts.", alert = TRUE)
 	addtimer(CALLBACK(src, PROC_REF(jolt), jolts), warning)
 
 /datum/airplane_flight/proc/jolt(remaining)
 	for(var/mob/living/passenger as anything in get_passengers())
-		shake_camera(passenger, 2 SECONDS, 3)
+		shake_camera(passenger, 2 SECONDS, passenger.buckled ? 1 : 3)
 		SEND_SOUND(passenger, sound('sound/effects/explosion/explosioncreak1.ogg', volume = 40))
 		if(passenger.buckled || !isturf(passenger.loc) || (passenger.movement_type & (FLYING|FLOATING)))
 			continue
@@ -82,12 +82,14 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 		if(istype(get_area(living_mob), /area/vtm/interior/airplane))
 			. += living_mob
 
-/datum/airplane_flight/proc/cabin_announce(message)
+/datum/airplane_flight/proc/cabin_announce(message, from_crew = FALSE, alert = FALSE)
+	var/list/listeners = list()
 	for(var/mob/living/passenger as anything in get_passengers())
-		if(!passenger.client)
-			continue
-		SEND_SOUND(passenger, sound('sound/machines/chime.ogg'))
-		to_chat(passenger, span_boldnotice("Cabin announcement: [message]"))
+		if(passenger.client)
+			listeners += passenger
+	if(!length(listeners))
+		return
+	minor_announce(message, from_crew ? "Message from the Cabin Crew" : "Message from the Captain", alert = alert, html_encode = FALSE, players = listeners)
 
 /obj/structure/sign/airplane_seatbelt
 	name = "seatbelt sign"
@@ -142,7 +144,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
 		return TRUE
 	if(choice == sign_option)
 		flight.set_seatbelt_sign(!flight.seatbelt_sign)
-		flight.cabin_announce("The fasten seatbelt sign is now [flight.seatbelt_sign ? "on" : "off"].")
+		flight.cabin_announce("The fasten seatbelt sign is now [flight.seatbelt_sign ? "on" : "off"].", from_crew = TRUE)
 		user.log_message("turned the airplane seatbelt sign [flight.seatbelt_sign ? "on" : "off"].", LOG_GAME)
 		return TRUE
 	if(!COOLDOWN_FINISHED(src, announce_cooldown))
@@ -153,7 +155,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
 		return TRUE
 	COOLDOWN_START(src, announce_cooldown, 10 SECONDS)
 	user.log_talk(message, LOG_SAY, tag = "cabin announcement")
-	flight.cabin_announce(message)
+	flight.cabin_announce(message, from_crew = TRUE)
 	return TRUE
 
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/airplane_handset, 32)
