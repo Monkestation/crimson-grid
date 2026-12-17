@@ -1,0 +1,37 @@
+/obj/structure/railing/airplane
+	name = "seat back"
+	desc = "The thin plastic back of the row in front. Climbing over it is ruder than it is hard."
+	icon = 'modular_vcg/modules/airplane/icons/airplane_partitions.dmi'
+	icon_state = "partition"
+	max_integrity = 75
+	custom_materials = list(/datum/material/plastic = SHEET_MATERIAL_AMOUNT)
+	item_deconstruct = /obj/item/stack/sheet/plastic
+
+/obj/structure/railing/airplane/wood
+	name = "cabin divider"
+	desc = "A low wood veneer panel that keeps the cheap seats out of sight."
+	icon_state = "partition_wood"
+	custom_materials = list(/datum/material/wood = SHEET_MATERIAL_AMOUNT)
+	item_deconstruct = /obj/item/stack/sheet/mineral/wood
+
+/obj/structure/vampdoor/lavatory
+	name = "lavatory door"
+	desc = "A folding plastic door with a little sliding sign on it."
+	icon = 'modular_vcg/modules/airplane/icons/lavatory_door.dmi'
+	icon_state = "lav-1"
+	base_icon_state = "lav"
+	lockpick_difficulty = 2
+
+/obj/structure/vampdoor/lavatory/examine(mob/user)
+	. = ..()
+	. += span_notice("The sign reads <b>[locked ? "OCCUPIED" : "VACANT"]</b>.")
+	. += span_notice("It can be latched from the inside with <b>Alt-Click</b>.")
+
+/obj/structure/vampdoor/lavatory/click_alt(mob/user)
+	if(door_broken || !closed)
+		return CLICK_ACTION_BLOCKING
+	if(!istype(get_area(user), /area/vtm/interior/airplane/lavatory))
+		balloon_alert(user, "latches from the inside!")
+		return CLICK_ACTION_BLOCKING
+	toggle_lock(user)
+	return CLICK_ACTION_SUCCESS
