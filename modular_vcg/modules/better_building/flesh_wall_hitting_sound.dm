@@ -1,4 +1,10 @@
 // Crimson Grid add - Flesh wall meat attacksas sounds
+
+/obj/structure/fleshwall/attacked_by(obj/item/attacking_item, mob/living/user, list/modifiers, list/attack_modifiers)
+	. = ..()
+	if(attacking_item && attacking_item.get_sharpness())
+
+
 /obj/structure/fleshwall/play_attack_sound(damage_amount, damage_type, damage_flag)
 	switch(damage_type)
 		if(BRUTE)
