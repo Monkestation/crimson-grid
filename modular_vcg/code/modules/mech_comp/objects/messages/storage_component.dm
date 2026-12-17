@@ -22,6 +22,8 @@
 
 /obj/item/mcobject/messaging/storage/set_anchored(anchorvalue)
 	. = ..()
+	if(!.)
+		return
 	if(!anchored)
 		atom_storage.remove_all(drop_location(), FALSE)
 
