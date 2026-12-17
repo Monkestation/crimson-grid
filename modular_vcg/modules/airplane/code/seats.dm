@@ -67,3 +67,11 @@
 	name = "pilot seat"
 	desc = "A sheepskin covered seat with a five point harness. It smells like old coffee."
 	color = "#8a7a62"
+
+/obj/structure/chair/stool/airplane_ottoman
+	name = "ottoman"
+	desc = "A padded footrest for people who paid enough to put their feet up."
+	icon = 'modular_vcg/modules/airplane/icons/airplane_items.dmi'
+	icon_state = "ottoman"
+	item_chair = null
+	anchored = TRUE
