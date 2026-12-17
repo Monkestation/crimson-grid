@@ -82,14 +82,14 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 		if(istype(get_area(living_mob), /area/vtm/interior/airplane))
 			. += living_mob
 
-/datum/airplane_flight/proc/cabin_announce(message, from_crew = FALSE, alert = FALSE)
+/datum/airplane_flight/proc/cabin_announce(message, alert = FALSE)
 	var/list/listeners = list()
 	for(var/mob/living/passenger as anything in get_passengers())
 		if(passenger.client)
 			listeners += passenger
 	if(!length(listeners))
 		return
-	minor_announce(message, from_crew ? "Message from the Cabin Crew" : "Message from the Captain", alert = alert, html_encode = FALSE, players = listeners)
+	minor_announce(message, "Message from the Captain", alert = alert, html_encode = FALSE, players = listeners)
 
 /obj/structure/sign/airplane_seatbelt
 	name = "seatbelt sign"
@@ -124,8 +124,6 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
 /obj/structure/airplane_pa
 	abstract_type = /obj/structure/airplane_pa
 	anchored = TRUE
-	/// Announcements from here are signed by the cabin crew instead of the captain
-	var/from_crew = TRUE
 	/// Whether this one also works the seatbelt sign
 	var/controls_seatbelt_sign = FALSE
 	COOLDOWN_DECLARE(announce_cooldown)
@@ -145,7 +143,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
 			return TRUE
 		if(choice == sign_option)
 			flight.set_seatbelt_sign(!flight.seatbelt_sign)
-			flight.cabin_announce("The fasten seatbelt sign is now [flight.seatbelt_sign ? "on" : "off"].", from_crew)
+			flight.cabin_announce("The fasten seatbelt sign is now [flight.seatbelt_sign ? "on" : "off"].")
 			user.log_message("turned the airplane seatbelt sign [flight.seatbelt_sign ? "on" : "off"].", LOG_GAME)
 			return TRUE
 	if(!COOLDOWN_FINISHED(src, announce_cooldown))
@@ -156,17 +154,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/airplane_seatbelt, 32)
 		return TRUE
 	COOLDOWN_START(src, announce_cooldown, 10 SECONDS)
 	user.log_talk(message, LOG_SAY, tag = "cabin announcement")
-	flight.cabin_announce(message, from_crew)
+	flight.cabin_announce(message)
 	return TRUE
-
-/obj/structure/airplane_pa/handset
-	name = "cabin handset"
-	desc = "The crew phone for the public address system. It is sticky with coffee and hand cream."
-	icon = 'modular_vcg/modules/airplane/icons/airplane_signs.dmi'
-	icon_state = "handset"
-	layer = SIGN_LAYER
-
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/airplane_pa/handset, 32)
 
 /obj/structure/airplane_pa/flight_controls
 	name = "flight controls"
@@ -177,7 +166,6 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/airplane_pa/handset, 32)
 	light_range = 1.3
 	light_power = 0.5
 	light_color = "#8fb4ff"
-	from_crew = FALSE
 	controls_seatbelt_sign = TRUE
 	/// Strip drawn on the rest of the desk when the desk carries on to the south
 	var/lower_state = "inst_lower_switches"
