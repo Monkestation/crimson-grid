@@ -56,12 +56,12 @@
 
 /obj/vampgrave/proc/randomize_appearance()
 	icon_state = "grave[rand(1, 10)]"
-	if(check_holidays(CHRISTMAS) && is_outdoors())
+	if(check_holidays(FESTIVE_SEASON) && is_outdoors()) // CRIMSON EDIT CHANGE - ORIGINAL: if(check_holidays(CHRISTMAS) && is_outdoors())
 		icon_state += "-snow"
 
 /obj/vampgrave/proc/is_outdoors()
 	var/area/my_area = get_area(src)
-	return my_area.outdoors
+	return istype(my_area) && my_area.outdoors // CRIMSON EDIT CHANGE - ORIGINAL: return my_area.outdoors
 
 // Adminbus or testing
 /obj/vampgrave/rapid

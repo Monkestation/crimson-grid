@@ -33,13 +33,15 @@
 /turf/open/floor/city/toilet/large
 	name = "plating"
 	icon_state = "toilet_large1"
-	base_icon_state = "toilet_large1"
+	base_icon_state = "toilet_large" // CRIMSON EDIT CHANGE - ORIGINAL: base_icon_state = "toilet_large1"
 
+/* // CRIMSON EDIT REMOVAL START - parent /turf/open/floor/city/toilet/Initialize already randomizes this
 /turf/open/floor/city/toilet/large/Initialize(mapload)
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "toilet_large[rand(1, 9)]"
 	base_icon_state = icon_state
+*/ // CRIMSON EDIT REMOVAL END
 
 /turf/open/floor/city/clinic
 	name = "plating"
@@ -79,27 +81,31 @@
 	icon_state = "industrial_large1"
 	base_icon_state = "industrial_large"
 
+/* // CRIMSON EDIT REMOVAL START - parent /turf/open/floor/city/industrial/Initialize already randomizes this
 /turf/open/floor/city/industrial/large/Initialize(mapload)
 	. = ..()
 	if(icon_state == src::icon_state)
 		icon_state = "[base_icon_state][rand(1, 9)]"
 	base_icon_state = icon_state
+*/ // CRIMSON EDIT REMOVAL END
 
 /turf/open/floor/city/circled
 	name = "fancy plating"
 	icon_state = "circle1"
 	base_icon_state = "circle"
+	var/variants = 8 // CRIMSON EDIT ADDITION - circle_large has no numbered variants
 
 /turf/open/floor/city/circled/Initialize(mapload)
 	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 8)]"
+	if(variants && icon_state == src::icon_state) // CRIMSON EDIT CHANGE - ORIGINAL: if(icon_state == src::icon_state)
+		icon_state = "[base_icon_state][rand(1, variants)]" // CRIMSON EDIT CHANGE - ORIGINAL: icon_state = "[base_icon_state][rand(1, 8)]"
 	base_icon_state = icon_state
 
 /turf/open/floor/city/circled/large
 	name = "fancy plating"
 	icon_state = "circle_large"
 	base_icon_state = "circle_large"
+	variants = 0 // CRIMSON EDIT ADDITION - circle_large has no numbered variants
 
 /turf/open/floor/city/church
 	name = "fancy plating"

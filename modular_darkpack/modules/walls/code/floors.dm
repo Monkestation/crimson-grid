@@ -93,10 +93,15 @@
 
 /turf/open/floor/plating/sidewalk/old/Initialize(mapload)
 	. = ..()
+	// CRIMSON EDIT ADDITION START - keep snow sprite from parent and avoid double-appending onto randomized base_icon_state
+	var/area/my_area = loc
+	if(my_area.outdoors && check_holidays(FESTIVE_SEASON))
+		return
+	// CRIMSON EDIT ADDITION END
 	if(y%2) // These are designed to tile in blocks of 4, 64x64 resolution, not random picks- causes issues with seams otherwise.
-		icon_state = "[base_icon_state][1+(x%2)]"
+		icon_state = "[initial(base_icon_state)][1+(x%2)]" // CRIMSON EDIT CHANGE - ORIGINAL: icon_state = "[base_icon_state][1+(x%2)]"
 	else
-		icon_state = "[base_icon_state][3+(x%2)]"
+		icon_state = "[initial(base_icon_state)][3+(x%2)]" // CRIMSON EDIT CHANGE - ORIGINAL: icon_state = "[base_icon_state][3+(x%2)]"
 	base_icon_state = icon_state
 
 /turf/open/floor/plating/roofwalk

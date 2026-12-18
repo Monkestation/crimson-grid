@@ -10,13 +10,21 @@
 /obj/structure/city_map/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/contextual_screentip_bare_hands, lmb_text = "Navigate", rmb_text = "Open Map")
-
-/obj/structure/city_map/attack_hand(mob/user)
-	. = ..()
+	// CRIMSON EDIT ADDITION START - apply snow sprite on init instead of on click
 	if(check_holidays(FESTIVE_SEASON))
 		var/area/my_area = get_area(src)
 		if(istype(my_area) && my_area.outdoors)
 			icon_state = "[initial(icon_state)]-snow"
+	// CRIMSON EDIT ADDITION END
+
+/obj/structure/city_map/attack_hand(mob/user)
+	. = ..()
+	/* // CRIMSON EDIT REMOVAL START - moved to Initialize
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors)
+			icon_state = "[initial(icon_state)]-snow"
+	*/ // CRIMSON EDIT REMOVAL END
 	if(!isliving(user))
 		return TRUE
 	var/mob/living/navigator = user
