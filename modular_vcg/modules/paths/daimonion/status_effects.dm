@@ -1,4 +1,4 @@
-#define STAMINA_LOSS_PER_TICK 7 // 105 Total
+#define STAMINA_LOSS_PER_TICK 8 // 120 Total // CRIMSON GRID EDIT: RE-BAAL-ANCE
 
 /datum/status_effect/daimonion_dread
 	id = "daimonion_dread"
