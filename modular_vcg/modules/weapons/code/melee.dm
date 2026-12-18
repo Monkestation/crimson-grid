@@ -138,3 +138,36 @@
 
 /obj/item/cursed_katana
 	force = 2 LETHAL_TTRPG_DAMAGE
+
+
+// Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - START
+
+/obj/item/claymore/longsword/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/selling, 250, "longsword", FALSE)
+
+/obj/item/chainsaw/vamp/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/selling, 400, "chainsaw", FALSE)
+
+/obj/item/melee/sabre/vamp/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/selling, 250, "sabre", FALSE)
+
+/obj/item/melee/sabre/rapier/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/selling, 300, "rapier", FALSE)
+
+/obj/item/darkpack/spear/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/selling, 150, "spear", FALSE)
+
+/obj/item/sledgehammer/vamp/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/selling, 200, "sledgehammer", FALSE)
+
+/obj/item/fireaxe/vamp/battle/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/selling, 250, "battle axe", FALSE)
+
+// Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - END

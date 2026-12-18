@@ -16,21 +16,13 @@
 	tgui_icon = FA_ICON_GLASS_WHISKEY
 
 	alt_titles = list(
+		JOB_TAPSTER,
 		"Bartender",
 		"Barkeeper",
-		"Tapster",
 		"Server",
 		"Soda Jerk", //I always loved this as a title and I am mad it isn't in common use anymore.
 		"Waiter",
 		"Waitress"
-	)
-
-	known_contacts = list(
-		JOB_BARON,
-		JOB_BRUISER,
-		JOB_EMISSARY,
-		JOB_SWEEPER,
-		JOB_TAPSTER
 	)
 	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL)
 	splat_slots = list(SPLAT_NONE = 2, SPLAT_GHOUL = 2)
@@ -45,7 +37,8 @@
 	uniform = /obj/item/clothing/under/vampire/bouncer
 	suit = /obj/item/clothing/suit/vampire/jacket
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
-	r_pocket = /obj/item/vamp/keys/anarch_limited
+	r_pocket = /obj/item/storage/wallet/darkpack
 	l_pocket = /obj/item/smartphone/tapster
 	r_hand = /obj/item/melee/baseball_bat/vamp
-	backpack_contents = list(/obj/item/vamp/keys/hack=1, /obj/item/card/credit=1)
+	backpack_contents = list()
+	wallet_contents = list(/obj/item/vamp/keys/anarch_limited, /obj/item/vamp/keys/hack=1, /obj/item/card/credit = 1)

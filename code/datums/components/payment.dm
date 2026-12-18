@@ -155,7 +155,7 @@
 		return FALSE
 
 	// I really want to put a pin check here but you cant sleep in signals...
-	if(!credit_card.registered_account.check_pin_async())
+	if(!credit_card.registered_account.check_pin_async(user, total_cost, credit_card))
 		return FALSE
 
 	/*
