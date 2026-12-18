@@ -102,7 +102,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 
 
 	// CRIMSON EDIT ADD START - Zulo Buffs
-	MODIFY_PHYSIOLOGY(human_who_gained_species, BRUTE, 0.5)
+	MODIFY_PHYSIOLOGY(human_who_gained_species, BRUTE, 0.7)
 	// CRIMSON EDIT ADD END - Zulo Buffs
 
 /datum/species/tzimisce_zulo_form/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
