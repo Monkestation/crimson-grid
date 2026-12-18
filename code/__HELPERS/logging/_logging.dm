@@ -142,6 +142,8 @@ GLOBAL_LIST_INIT(testing_global_profiler, list("_PROFILE_NAME" = "Global"))
 			log_mecha(log_text, data)
 		if(LOG_SHUTTLE)
 			log_shuttle(log_text, data)
+		if(LOG_MECHCOMP)
+			log_mechcomp(log_text)
 		if(LOG_SPEECH_INDICATORS)
 			log_speech_indicators(log_text, data)
 		// DARKPACK EDIT ADD START - STORYTELLER_STATS

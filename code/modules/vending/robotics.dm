@@ -8,7 +8,7 @@
 	light_mask = "robotics-light-mask"
 	products = list(
 		/obj/item/clothing/suit/toggle/labcoat = 4,
-		/obj/item/clothing/under/rank/rnd/roboticist = 4,
+		// /obj/item/clothing/under/rank/rnd/roboticist = 4,
 		/obj/item/stack/cable_coil = 4,
 		/obj/item/assembly/flash/handheld = 4,
 		/obj/item/stock_parts/power_store/cell/high = 12,

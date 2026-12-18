@@ -293,6 +293,7 @@ GLOBAL_VAR_INIT(focused_tests, focused_tests())
 		// Abstract type, controlled by turfs
 		// Literally errors on creation/deletion
 		/atom/movable/lighting_object,
+		/mob/living/carbon/human/dummy/mechcomp, // shouldn't outside of an interaction component
 	)
 
 	// Everything that follows is a typesof() check.
