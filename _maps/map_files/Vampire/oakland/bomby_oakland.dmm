@@ -2268,13 +2268,6 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
-"agB" = (
-/obj/machinery/sprinkler,
-/obj/structure/chair/wood/darkpack{
-	dir = 8
-	},
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/hos)
 "agC" = (
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
@@ -2350,10 +2343,6 @@
 /obj/structure/bookcase/random/religion,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
-"agO" = (
-/obj/structure/bookcase/random/kindred,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/hos)
 "agP" = (
 /obj/structure/closet/crate/dumpster{
 	pixel_y = 13
@@ -2364,7 +2353,10 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/interior/hotel)
 "agQ" = (
-/obj/structure/bookcase/random/lupine,
+/obj/structure/table/wood,
+/obj/machinery/computer/libraryconsole/bookmanagement/corax{
+	pixel_y = 10
+	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "agR" = (
@@ -2396,6 +2388,7 @@
 	},
 /obj/item/pen,
 /obj/structure/table/wood,
+/obj/item/barcodescanner,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "agV" = (
@@ -65311,7 +65304,7 @@
 /obj/structure/sign/painting/library{
 	pixel_y = 32
 	},
-/obj/machinery/computer/libraryconsole/bookmanagement{
+/obj/machinery/computer/libraryconsole/bookmanagement/chantry{
 	pixel_y = 10
 	},
 /turf/open/floor/wood/smooth/old,
@@ -73653,6 +73646,10 @@
 /obj/structure/roadsign/crosswalk,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
+"pXh" = (
+/obj/machinery/libraryscanner,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "pXj" = (
 /obj/structure/toilet{
 	dir = 4;
@@ -75716,6 +75713,15 @@
 	dir = 1
 	},
 /area/vtm/interior/theatre)
+"quJ" = (
+/obj/structure/table/wood,
+/obj/structure/platform/lowwall/rich/old,
+/obj/item/flashlight/lamp/green{
+	pixel_y = 9;
+	pixel_x = 3
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/interior/library)
 "quN" = (
 /obj/machinery/iv_drip,
 /obj/effect/turf_decal/siding/wood/dark{
@@ -105190,11 +105196,10 @@
 /area/vtm/interior/setite)
 "xcc" = (
 /obj/structure/table/wood,
-/obj/item/flashlight/lamp/green{
-	pixel_y = 19;
-	pixel_x = 3
-	},
 /obj/structure/platform/lowwall/rich/old,
+/obj/machinery/computer/libraryconsole/bookmanagement{
+	dir = 8
+	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/library)
 "xcd" = (
@@ -178650,7 +178655,7 @@ sgk
 sgk
 cKZ
 xcc
-cKZ
+quJ
 oJT
 jiS
 sgk
@@ -249784,10 +249789,10 @@ ahs
 ahg
 adZ
 agM
-adS
-adS
-adS
-adS
+agN
+agN
+agN
+agN
 adh
 uvs
 wUD
@@ -249987,10 +249992,10 @@ aht
 aht
 ahh
 adZ
-agN
 adS
-aew
-aew
+adS
+adS
+adS
 adS
 adh
 uvs
@@ -250191,11 +250196,11 @@ aht
 ahu
 ahh
 adZ
-agO
+aft
 adS
-agA
-aey
-afY
+adS
+aew
+aew
 adh
 uvs
 uvs
@@ -250397,9 +250402,9 @@ ahj
 adZ
 agQ
 adS
+afY
+agA
 aey
-aey
-adS
 adh
 agg
 afI
@@ -250599,11 +250604,11 @@ adS
 adS
 adS
 adZ
-aft
+pXh
 adS
-agB
-agz
-adS
+aeH
+aey
+aey
 adh
 adS
 afW
@@ -250806,8 +250811,8 @@ adZ
 agR
 adS
 adS
-adS
-adS
+agz
+agz
 adh
 agh
 afY
