@@ -48,7 +48,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 		// CRIMSON EDIT ADD START - Zulo Trait Buffs
 		TRAIT_HARDENED_SOLES,
 		//TRAIT_GRABRESISTANCE, // Crimson Grid Removal - Zulo rebalance
-		TRAIT_QUICK_CARRY,
+		//TRAIT_QUICK_CARRY, // Crimson Grid Removal - Zulo rebalance
 		//TRAIT_STRENGTH, // Crimson Grid Removal - Zulo rebalance
 		//TRAIT_NO_SLIP_WATER, // Crimson Grid Removal - Zulo rebalance
 		TRAIT_HEAD_INJURY_BLOCKED,
