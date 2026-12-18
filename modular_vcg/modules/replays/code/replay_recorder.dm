@@ -12,20 +12,6 @@
 // Read a recording with replay-dump. File format: demowriter/replay_format.md
 // in byond-re.
 
-#ifndef REPLAY_RECORDER_DLL
-#define REPLAY_RECORDER_DLL _replay_recorder_dll_name()
-#endif
-
-/proc/_replay_recorder_dll_name()
-	var/static/cached
-	if(cached)
-		return cached
-	cached = world.GetConfig("env", "REPLAY_RECORDER_DLL")
-	if(!cached)
-		// the ./ makes Linux look in the world's folder rather than the system's
-		cached = (world.system_type == MS_WINDOWS) ? "replay_recorder.dll" : "./libreplay_recorder.so"
-	return cached
-
 // `path` must not exist yet. `codebase` names the game, e.g. "tgstation": the
 // replay viewer draws a tick nobody was online for through that game's plane
 // masters. `budget_mib` (default 64) is how much may wait for the writer

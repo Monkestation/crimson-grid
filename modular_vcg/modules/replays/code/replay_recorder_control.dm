@@ -1,8 +1,6 @@
 // replay_recorder.dm and byond_tracy.dm are copied from byond-re's crates/replay-recorder and
 // crates/byond-tracy, copy them again to update
 
-#define REPLAY_RECORDER_DIR "data/replay/"
-
 GLOBAL_VAR_INIT(replay_recorder_running, FALSE)
 
 /// Hides every ckey in a recording behind an alias. The replay viewer shows them again once it is
@@ -11,6 +9,7 @@ GLOBAL_VAR_INIT(replay_recorder_running, FALSE)
 	protection = CONFIG_ENTRY_LOCKED | CONFIG_ENTRY_HIDDEN
 
 /proc/replay_recorder_begin()
+#ifndef DISABLE_REPLAYS
 	if(GLOB.replay_recorder_running)
 		return "already recording"
 	// a failed call_ext is a runtime, and one at the top of /world/New would
@@ -39,41 +38,53 @@ GLOBAL_VAR_INIT(replay_recorder_running, FALSE)
 	for(var/mob/living/carbon/human/human as anything in GLOB.human_list)
 		replay_record_mob_name(human)
 	return "recording to [path]"
+#else
+	return "replays are disabled at compile time"
+#endif
 
 /proc/replay_recorder_end()
+#ifndef DISABLE_REPLAYS
 	if(!GLOB.replay_recorder_running)
 		return "not recording"
 	GLOB.replay_recorder_running = FALSE
 	return replay_recorder_stop() || "recording written"
+#endif
 
 /// Puts `html` in the replay's feed that everyone can read, for messages that
 /// go to every player one to_chat at a time (OOC, announcements).
 /proc/replay_record_global_chat(html, type)
+#ifndef DISABLE_REPLAYS
 	if(!GLOB.replay_recorder_running)
 		return
 	replay_recorder_chat(null, type, "", html, TRUE)
+#endif
 
 /// Tells the recorder which resource an asset URL is, so chat showing it (icon2html) gets its
 /// picture in a replay. Runs whether or not anything records: most assets are registered before a
 /// recording starts.
 /proc/replay_record_asset(url, resource)
+#ifndef DISABLE_REPLAYS
 	var/static/dll_present
 	// a failed call_ext is a runtime, and assets get registered from the first ticks of init
 	if(isnull(dll_present))
 		dll_present = !!fexists(REPLAY_RECORDER_DLL)
 	if(dll_present)
 		replay_recorder_asset(url, resource)
+#endif
 
 /// `event` is "login", "logout" or "mob", which says `ckey` now controls `mob`.
 /proc/replay_record_client(event, ckey, mob/mob)
+#ifndef DISABLE_REPLAYS
 	if(!GLOB.replay_recorder_running)
 		return
 	var/failure = replay_recorder_client(event, ckey, mob)
 	if(failure)
 		CRASH("replay recorder: [failure]")
+#endif
 
 /// Makes the replay viewer show `human`'s real_name rather than the "a tall man" name they walk around with.
 /proc/replay_record_mob_name(mob/living/carbon/human/human)
+#ifndef DISABLE_REPLAYS
 	if(!GLOB.replay_recorder_running || isdummy(human))
 		return
 	// the placeholder real_name is worse than the description, so let that one through
@@ -81,7 +92,9 @@ GLOBAL_VAR_INIT(replay_recorder_running, FALSE)
 	var/failure = replay_recorder_mob_name(human, real_name)
 	if(failure)
 		CRASH("replay recorder: [failure]")
+#endif
 
+#ifndef DISABLE_REPLAYS
 ADMIN_VERB(replay_start_verb, R_DEBUG, "replay recorder: start", "Record what the map looks like every tick, plus chat, into data/replay/.", ADMIN_CATEGORY_DEBUG)
 	var/result = replay_recorder_begin()
 	message_admins("replay recorder: [key_name_admin(user)] started it - [result]")
@@ -98,5 +111,4 @@ ADMIN_VERB(replay_status_verb, R_DEBUG, "replay recorder: status", "Show whether
 		return
 	var/status = json_encode(replay_recorder_status(), JSON_PRETTY_PRINT)
 	to_chat(user, boxed_message("<pre>[html_encode(status)]</pre>"), confidential = TRUE)
-
-#undef REPLAY_RECORDER_DIR
+#endif

@@ -145,7 +145,9 @@ GLOBAL_VAR(restart_counter)
 	if(NO_INIT_PARAMETER in params)
 		return
 
+#ifndef UNIT_TESTS
 	SEND_TEXT(world.log, "replay recorder: [replay_recorder_begin()]") // CRIMSON EDIT ADDITION - REPLAYS
+#endif
 
 	Master.Initialize(10, FALSE, TRUE)
 
