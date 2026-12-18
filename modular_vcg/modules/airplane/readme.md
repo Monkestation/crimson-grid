@@ -16,7 +16,7 @@ z1 is the upper deck, z2 the main deck and z3 the cargo hold.
 
 - `code/__DEFINES/lazy_templates.dm`: `LAZY_TEMPLATE_KEY_LIST_ALL`
 - `code/modules/mapping/space_management/space_reservation.dm`: `/datum/turf_reservation/proc/get_turf_below`, `/datum/turf_reservation/proc/calculate_turf_bounds_information`
-- `code/datums/components/chasm.dm`: `/datum/component/chasm/proc/drop`, `/obj/effect/abstract/chasm_storage/Entered`
+- `code/datums/components/chasm.dm`: `forbidden_types`, `/datum/component/chasm/proc/drop`, `/obj/effect/abstract/chasm_storage/Entered`
 
 ### Modular Overrides:
 

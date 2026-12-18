@@ -26,6 +26,7 @@
 		/obj/effect/projectile,
 		/obj/effect/spectre_of_resurrection,
 		/obj/effect/temp_visual,
+		/obj/effect/wall_frill, // CRIMSON EDIT ADDITION - AIRPLANE - the top of a wall standing next to a chasm is not a falling object
 		/obj/effect/wisp,
 		/obj/energy_ball,
 		/obj/narsie,
