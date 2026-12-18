@@ -49,4 +49,5 @@
 	accesslocks = list(
 		LOCKACCESS_CLINIC,
 		LOCKACCESS_DIRECTOR,
+		LOCKACCESS_CLINMALK, // shared access between clinic and malkavians - CG edit
 	)
