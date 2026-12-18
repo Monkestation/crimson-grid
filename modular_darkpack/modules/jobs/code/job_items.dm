@@ -285,7 +285,7 @@
 	title_if_lastname_only = "Captain"
 
 /obj/item/card/police/fbi
-	name = "fbi special agent badge"
+	name = "\improper FBI special agent badge"
 	desc = "A rather ornate badge made of polished gold-like metal. It has the words \"Federal Bureau of Investigation\" engraved on it."
 
 	title_if_lastname_only = "Special Agent"
