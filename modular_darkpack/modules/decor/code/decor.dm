@@ -50,16 +50,20 @@
 
 /obj/machinery/light/floor/lamppost/Initialize(mapload)
 	. = ..()
-	var/area/vtm/my_area = get_area(src)
+	var/area/my_area = get_area(src) // CRIMSON EDIT CHANGE - ORIGINAL: var/area/vtm/my_area = get_area(src)
 	if(check_holidays(FESTIVE_SEASON))
 		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+			// CRIMSON EDIT ADDITION START - preserve snow state across update_appearance and skip base which has no -snow sprite
+			var/snow_state = "[initial(icon_state)]-snow"
+			if(icon_exists(icon, snow_state))
+				base_icon_state = snow_state
+			// CRIMSON EDIT ADDITION END
 	update_appearance()
 
 // note - change this when we get more robust lamppost sprites - for now we only have one for each lamppost type
 /obj/machinery/light/floor/lamppost/update_icon_state()
 	.=..()
-	icon_state = initial(icon_state)
+	icon_state = base_icon_state || initial(icon_state) // CRIMSON EDIT CHANGE - ORIGINAL: icon_state = initial(icon_state)
 
 /obj/machinery/light/floor/lamppost/one
 	icon_state = "one"

@@ -108,29 +108,34 @@
 	name = "sidewalk"
 	icon = 'modular_darkpack/modules/decor/icons/decals.dmi'
 	icon_state = "border"
+	var/snow_icon_state = "border_inverse-snow" // CRIMSON EDIT ADDITION - border-snow and border_inverse-snow are swapped in decals.dmi
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /obj/effect/turf_decal/bordur/inverse
 	name = "sidewalk"
 	icon = 'modular_darkpack/modules/decor/icons/decals.dmi'
 	icon_state = "border_inverse"
+	snow_icon_state = "border-snow" // CRIMSON EDIT ADDITION
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /obj/effect/turf_decal/bordur/Initialize(mapload)
-	if(check_holidays(FESTIVE_SEASON))
+	if(snow_icon_state && check_holidays(FESTIVE_SEASON)) // CRIMSON EDIT CHANGE - ORIGINAL: if(check_holidays(FESTIVE_SEASON))
 		var/area/my_area = get_area(src)
 		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+			icon_state = snow_icon_state // CRIMSON EDIT CHANGE - ORIGINAL: icon_state = "[initial(icon_state)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/bordur/corner
 	icon_state = "border_corner"
+	snow_icon_state = "border_corner_inverse-snow" // CRIMSON EDIT ADDITION - misnamed in decals.dmi
 
 /obj/effect/turf_decal/bordur/corner/inverse // DARKPACK TODO: needs a snow sprite
 	icon_state = "border_corner_inverse"
+	snow_icon_state = null // CRIMSON EDIT ADDITION
 
 /obj/effect/turf_decal/bordur/end
 	icon_state = "border_end"
+	snow_icon_state = "border_end-snow" // CRIMSON EDIT ADDITION
 
 /*/obj/effect/turf_decal/bordur/end/inverse // DARKPACK TODO: Needs a sprite and a snow sprite
 	icon_state = "border_end_inverse"*/
