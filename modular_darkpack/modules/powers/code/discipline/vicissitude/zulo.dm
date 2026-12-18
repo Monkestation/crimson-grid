@@ -34,10 +34,10 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 		TRAIT_NOHUNGER,
 		TRAIT_NOBREATH,
 		TRAIT_TOXIMMUNE,
-		//TRAIT_NOCRITDAMAGE, // Crimson Grid Removal - Zulo rebalance
+		TRAIT_NOCRITDAMAGE,
 		TRAIT_MASQUERADE_VIOLATING_FACE,
 		TRAIT_STRONG_GRABBER,
-		//TRAIT_PUSHIMMUNE, // Crimson Grid Removal - Zulo rebalance
+		TRAIT_PUSHIMMUNE,
 		TRAIT_HARDLY_WOUNDED,
 		TRAIT_RAZOR_CLAWS,
 		TRAIT_NO_UNDERWEAR,
@@ -47,13 +47,13 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 		TRAIT_MUTANT_COLORS,
 		// CRIMSON EDIT ADD START - Zulo Trait Buffs
 		TRAIT_HARDENED_SOLES,
-		//TRAIT_GRABRESISTANCE, // Crimson Grid Removal - Zulo rebalance
-		//TRAIT_QUICK_CARRY, // Crimson Grid Removal - Zulo rebalance
+		TRAIT_GRABRESISTANCE,
+		TRAIT_QUICK_CARRY,
 		//TRAIT_STRENGTH, // Crimson Grid Removal - Zulo rebalance
-		//TRAIT_NO_SLIP_WATER, // Crimson Grid Removal - Zulo rebalance
+		TRAIT_NO_SLIP_WATER,
 		TRAIT_HEAD_INJURY_BLOCKED,
 		TRAIT_BRAWLING_KNOCKDOWN_BLOCKED,
-		//TRAIT_BATON_RESISTANCE, // Crimson Grid Removal - Zulo rebalance
+		TRAIT_BATON_RESISTANCE,
 		//TRAIT_FEARLESS, // Crimson Grid Removal - Zulo rebalance
 		// CRIMSON EDIT ADD END - Zulo Trait Buffs
 	)
