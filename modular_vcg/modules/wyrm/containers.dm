@@ -1,66 +1,32 @@
-/datum/reagent/wyrmtaint
-	name = "sludge"
-	description = "unidentified sludge"
-	color = "#000000"
-	taste_mult = 0
-	chemical_flags = REAGENT_INVISIBLE
-	metabolization_rate = 0.02 * REAGENTS_METABOLISM
-	self_consuming = TRUE
-	purge_multiplier = 0
-	var/taint_cycles = 40
+/obj/item/reagent_containers/cup/bottle/wyrmtaint
+	name = "worm seasoning bottle"
+	desc = "Has a label on it saying faux." //wyrm faux
+	list_reagents = list(/datum/reagent/wyrmtaint = 30)
 
-/datum/reagent/wyrmtaint/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
-	. = ..()
-	if(current_cycle >= taint_cycles )
-		ADD_TRAIT(affected_mob, TRAIT_WYRMTAINTED, type)
+/obj/item/reagent_containers/cup/bottle/magaloft
+	name = "magaloft bottle"
+	desc = "Happy times!"
+	list_reagents = list(/datum/reagent/drug/happiness/magaloft = 30)
 
-/datum/reagent/wyrmtaint/on_mob_delete(mob/living/affected_mob)
-	. = ..()
-	REMOVE_TRAIT(affected_mob, TRAIT_WYRMTAINTED, type)
+/obj/item/reagent_containers/cup/bottle/magafinil
+	name = "magafinil bottle"
+	desc = "Used for alertness."
+	list_reagents = list(/datum/reagent/medicine/modafinil/magafinil = 30)
 
-/datum/reagent/medicine/modafinil/magafinil
-	name = "Magafinil"
+/obj/item/reagent_containers/cup/bottle/magaversidin
+	name = "magaversidin bottle"
+	desc = "Prevents memory loss in high doses."
+	list_reagents = list(/datum/reagent/medicine/neurine/magaversidin = 30)
 
-/datum/reagent/medicine/modafinil/magafinil/on_mob_metabolize(mob/living/affected_mob)
-	. = ..()
-	affected_mob.st_add_stat_mod(STAT_ALERTNESS, 1, type)
-	affected_mob.st_add_stat_mod(STAT_DEXTERITY, 1, type)
-	affected_mob.st_add_stat_mod(STAT_PERCEPTION, 1, type)
+/obj/item/reagent_containers/cup/bottle/anagath
+	name = "anagath bottle"
+	desc = "The bottle itself smells faintly of iron"
+	list_reagents = list(/datum/reagent/medicine/omnizine/anagath = 30)
 
-/datum/reagent/medicine/modafinil/magafinil/on_mob_end_metabolize(mob/living/affected_mob)
-	. = ..()
-	affected_mob.st_remove_stat_mod(STAT_ALERTNESS, type)
-	affected_mob.st_remove_stat_mod(STAT_DEXTERITY, type)
-	affected_mob.st_remove_stat_mod(STAT_PERCEPTION, type)
-
-/datum/reagent/medicine/modafinil/magafinil/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, metabolization_ratio)
-	. = ..()
-	holder.add_reagent(/datum/reagent/wyrmtaint, 0.1 * metabolization_ratio * seconds_per_tick)
-
-/datum/reagent/drug/happiness/magaloft
-	name = "Magaloft"
-
-/datum/reagent/drug/happiness/magaloft/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, metabolization_ratio)
-	. = ..()
-	if(SPT_PROB(10, seconds_per_tick))
-		holder.add_reagent(/datum/reagent/wyrmtaint, 0.1 * metabolization_ratio * seconds_per_tick)
-
-/datum/reagent/medicine/neurine/magaversidin
-	name = "magaversidin"
-	overdose_threshold = 15
-	var/forgot = FALSE
-
-/datum/reagent/medicine/neurine/magaversidin/overdose_process(mob/living/affected_mob, seconds_per_tick, metabolization_ratio)
-	. = ..()
-	if (!forgot)
-		forgot = TRUE
-		SEND_SIGNAL(affected_mob, COMSIG_ALL_MASQUERADE_REINFORCE)
-		affected_mob.visible_message(span_danger("[affected_mob] looks around and is confused at where they are"))
-		to_chat(affected_mob, span_warning("You can't seem to recall the last 20 minutes!"))
-	if(prob(10))
-		affected_mob.adjust_drowsiness(5 SECONDS)
-	if(prob(35))
-		affected_mob.adjust_dizzy_up_to(15 SECONDS, 100 SECONDS)
+/obj/item/reagent_containers/cup/bottle/maganosis
+	name = "maganosis bottle"
+	desc = "Smells of purple."
+	list_reagents = list(/datum/reagent/drug/mushroomhallucinogen/maganosis = 30)
 
 /obj/item/reagent_containers/applicator/pill/magaloft
 	name = "magaloft pill"
