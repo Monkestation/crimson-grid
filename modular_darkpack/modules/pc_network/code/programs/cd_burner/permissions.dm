@@ -37,9 +37,7 @@ GLOBAL_DATUM_INIT(cd_burn_permissions, /datum/cd_burn_permissions, new)
 /datum/cd_burn_permissions/proc/get_status(mob/user)
 	if(!user)
 		return "none"
-	if(user.client?.holder)
-		return "approved"
-	if(get_patreon_rank(user.ckey) > ACCESS_THANKS_RANK)
+	if(user.client?.holder || user.client?.persistent_client.patreon.has_access(ACCESS_THANKS_RANK))
 		return "approved"
 
 	var/key = user.ckey
