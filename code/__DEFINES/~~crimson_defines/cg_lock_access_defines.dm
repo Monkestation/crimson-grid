@@ -7,3 +7,6 @@
 #define LOCKACCESS_HOS "Helios"
 #define LOCKACCESS_HOS_LEAD "Helios Lead"
 // Helios Overnight Services Locks - Crimson Grid Addition: Helios Overnight Services Faction for the Corax - End
+
+#define LOCKACCESS_CLINMALK "Clinic Malkavian Shared"
+// Shared lock access for Clinic and Malkavians - Crimson Grid Addition
