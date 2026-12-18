@@ -61,6 +61,12 @@
 	if(HAS_TRAIT(roller, TRAIT_CALM_HEART))
 		. += 2
 // CRIMSON EDIT ADD END - Calm Heart Rotschreck
+// CRIMSON EDIT ADD START - Firey Courage
+/datum/storyteller_roll/frenzy/rotschreck/using_bonus(mob/living/roller, atom/target, bonus_added)
+	. = ..()
+	if(roller.has_status_effect(/datum/status_effect/firey_courage))
+		. += 3
+// CRIMSON EDIT ADD END - Firey Courage Rotschreck
 
 /datum/storyteller_roll/frenzy/kindred
 

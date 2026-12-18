@@ -68,7 +68,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS
 	vitae_cost = 1
 	toggled = TRUE
-	duration_length = 20 TURNS
+	duration_length = 40 TURNS
 
 /datum/discipline_power/path_of_earth/endurance_of_stone/pre_activation_checks()
 	. = ..()
@@ -88,7 +88,7 @@
 	switch(roll)
 		if(ROLL_SUCCESS)
 			active_armor = TRUE
-			owner.damage_resistance += 20
+			owner.damage_resistance += 30
 			to_chat(owner, span_green("You successfuly harness the earth armoring yourself"))
 		if(ROLL_FAILURE)
 			to_chat(owner, span_warning("You fail to harness the earth"))
