@@ -72,3 +72,12 @@
 		return CLICK_ACTION_BLOCKING
 	toggle_lock(user)
 	return CLICK_ACTION_SUCCESS
+
+/obj/structure/vampdoor/reinf/airplane_exit
+	name = "cabin door"
+	desc = "Armed and cross-checked. Opening it at this altitude would be the last thing anyone did."
+	locked = TRUE
+	lock_id = "airplane_exit"
+	lockpick_difficulty = 10
+	bash_difficulty = 10
+	bash_successes_needed = 5

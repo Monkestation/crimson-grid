@@ -222,6 +222,9 @@
 		var/tr_x = top_right.x
 		var/tr_y = top_right.y
 
+		if(target.z != bottom_left.z) // CRIMSON EDIT ADDITION - AIRPLANE - each level of a multi-z reservation can sit at a different x and y
+			continue
+
 		if(target.x < bl_x)
 			continue
 
