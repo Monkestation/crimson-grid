@@ -198,9 +198,12 @@
 	fire_controled = TRUE
 	forced_music = TRUE // need that epic theatre intro as soon as you walk in
 
+//CRIMSON GRID EDIT: Old Church music
 /area/vtm/interior/oldchurch
 	name = "Old Seaside Church"
 	icon_state = "church"
+	ambience_index = AMBIENCE_OFFICE
+	music_index = MUSIC_CHURCH
 	fire_controled = TRUE
 
 /area/vtm/interior/museum
