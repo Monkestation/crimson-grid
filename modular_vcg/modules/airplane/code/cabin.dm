@@ -39,9 +39,10 @@
 /obj/structure/airplane_screen
 	name = "suite screen"
 	desc = "A personal entertainment screen. It is showing the flight map, and the flight map is showing a lot of nothing."
-	icon = 'modular_vcg/modules/airplane/icons/airplane_partitions.dmi'
-	icon_state = "screen"
+	icon = 'modular_darkpack/modules/decor/icons/television.dmi'
+	icon_state = "tv_news"
 	anchored = TRUE
+	density = TRUE
 	layer = ABOVE_OBJ_LAYER
 	light_range = 1.5
 	light_power = 0.6
