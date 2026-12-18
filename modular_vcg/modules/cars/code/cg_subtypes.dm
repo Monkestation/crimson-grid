@@ -5,7 +5,7 @@
 	max_passengers = 6
 	dir = WEST
 	access = LOCKACCESS_MAIL
-	car_storage_type = /datum/storage/car/truck
+	car_storage_type = /datum/storage/grid/car/truck
 
 /obj/darkpack_car/retro/hos // Crimson Grid Addition: Helios Overnight Services Car
 	icon_state = "1"

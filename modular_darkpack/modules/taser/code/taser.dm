@@ -33,7 +33,6 @@
 	active_changes_inhand = FALSE // TODO: different sprites for cells?
 	custom_price = 200
 
-
 /obj/item/melee/baton/security/handtaser/turn_on(mob/user)
 	active = TRUE
 	playsound(src, 'modular_darkpack/modules/taser/sounds/electric_zap.ogg', 75, TRUE, -1)

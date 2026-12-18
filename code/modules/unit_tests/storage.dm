@@ -9,8 +9,10 @@
 
 	var/obj/item/storage/backpack/storage_item =  allocate(__IMPLIED_TYPE__, run_loc_floor_bottom_left)
 
-	storage_item.atom_storage.attempt_insert(big_thing)
-	TEST_ASSERT_NOTEQUAL(big_thing.loc, storage_item, "A bulky item should have failed to insert into a backpack")
+	//CRIMSON GRID EDIT - STORAGE (NO LONGER TRUE)
+	//storage_item.atom_storage.attempt_insert(big_thing)
+	//TEST_ASSERT_NOTEQUAL(big_thing.loc, storage_item, "A bulky item should have failed to insert into a backpack")
+	//CRIMSON GRID EDIT - STORAGE (NO LONGER TRUE)
 
 	storage_item.atom_storage.attempt_insert(small_thing)
 	TEST_ASSERT_EQUAL(small_thing.loc, storage_item, "A small item should have successfully inserted into a backpack")
@@ -18,8 +20,10 @@
 	small_thing.update_weight_class(WEIGHT_CLASS_NORMAL)
 	TEST_ASSERT_EQUAL(small_thing.loc, storage_item, "A small item changed into normal size should not have ejected from the backpack")
 
-	small_thing.update_weight_class(WEIGHT_CLASS_BULKY)
-	TEST_ASSERT_NOTEQUAL(small_thing.loc, storage_item, "A small item changed back into bulky size should have ejected from the backpack")
+	//CRIMSON GRID EDIT - STORAGE (NO LONGER TRUE)
+	//small_thing.update_weight_class(WEIGHT_CLASS_BULKY)
+	//TEST_ASSERT_NOTEQUAL(small_thing.loc, storage_item, "A small item changed back into bulky size should have ejected from the backpack")
+	//CRIMSON GRID EDIT - STORAGE (NO LONGER TRUE)
 
 /datum/unit_test/common_item_inserting
 
