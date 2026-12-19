@@ -17,14 +17,14 @@
 // eg: 10*0.5 = 5 deciseconds of delay
 // DOES NOT EFFECT THE BASE 1 DECISECOND DELAY OF NEXT_CLICK
 
-/mob/proc/changeNext_move(num)
+/mob/proc/changeNext_move(num, atom/fired_from) // CRIMSON EDIT CHANGE - add fired_from - ORIGINAL: /mob/proc/changeNext_move(num)
 	next_move = world.time + ((num+next_move_adjust)*next_move_modifier)
 
-/mob/living/changeNext_move(num)
+/mob/living/changeNext_move(num, atom/fired_from) // CRIMSON EDIT CHANGE - add fired_from - ORIGINAL: /mob/living/changeNext_move(num)
 	var/mod = next_move_modifier
 	var/adj = next_move_adjust
 	for(var/datum/status_effect/effect as anything in status_effects)
-		mod *= effect.nextmove_modifier()
+		mod *= effect.nextmove_modifier(fired_from) // CRIMSON EDIT CHANGE - add fired_from - ORIGINAL: mod *= effect.nextmove_modifier()
 		adj += effect.nextmove_adjust()
 	next_move = world.time + ((num + adj)*mod)
 	SEND_SIGNAL(src, COMSIG_LIVING_CHANGENEXT_MOVE, next_move, num)
