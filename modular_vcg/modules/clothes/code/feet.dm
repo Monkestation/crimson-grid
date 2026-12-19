@@ -11,3 +11,18 @@
 	desc = "A pair of brown leather boots with a harness."
 	icon_state = "harness2"
 
+/obj/item/clothing/shoes/vampire/brownfur/Initialize(mapload)
+	. = ..()
+	create_storage(max_slots = 1, storage_type = /datum/storage/pockets/shoes)
+
+/obj/item/clothing/shoes/vampire/blackfur/Initialize(mapload)
+	. = ..()
+	create_storage(max_slots = 1, storage_type = /datum/storage/pockets/shoes)
+
+/obj/item/clothing/shoes/vampire/jackboots/punk/Initialize(mapload)
+	. = ..()
+	create_storage(max_slots = 1, storage_type = /datum/storage/pockets/shoes)
+
+/obj/item/clothing/shoes/vampire/jackboots/high/Initialize(mapload)
+	. = ..()
+	create_storage(max_slots = 1, storage_type = /datum/storage/pockets/shoes)
