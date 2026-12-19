@@ -41,7 +41,7 @@
 	/// bar color for this clan in the roundend chart
 	var/roundend_color
 	/// text shown at roundend when this clan had the most members
-	var/roundend_flavor = "Kindred of an obscure lineage held sway over " + CITY_NAME + " tonight, and the Elders took note."
+	var/roundend_flavor = "Kindred of an obscure lineage held sway over " + CITY_NAME + " tonight."
 
 /**
  * Applies Clan-specific effects to the mob

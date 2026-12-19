@@ -37,7 +37,7 @@
 	mission = "Liquidate all hostile anomolous entities"
 	polldesc = "an elite FIRST Team"
 	supernatural_aware = TRUE
-	roundend_text = "A Pentex FIRST Team descended on " + CITY_NAME + ", as the servants of the Wyrm came to clean up the mess - somewhere, a boardroom smiles at the quarterly report..."
+	roundend_text = "A Pentex FIRST Team descended on " + CITY_NAME + ", as the servants of the Wyrm came to clean up the mess..."
 	roundend_color = "#7fb03a"
 
 /datum/ert/darkpack/pentex/budget

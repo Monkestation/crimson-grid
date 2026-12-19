@@ -42,8 +42,8 @@
 
 	roundend_section = ROUNDEND_PRIMOGEN
 	roundend_title = "Malkavian Primogen"
-	roundend_survived = "survived, and their mad counsel still echoes through the Prince's court."
-	roundend_died = "met Final Death as the Madness Network screamed when they fell."
+	roundend_survived = "survived, and their mad counsel still whispers through the Prince's court."
+	roundend_died = "met Final Death... or is that just an illusion?"
 
 /datum/outfit/job/vampire/malkav
 	name = JOB_PRIMOGEN_MALKAVIAN

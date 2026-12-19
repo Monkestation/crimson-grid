@@ -20,7 +20,7 @@
 	whitelisted = TRUE
 	clan_marks = list(/datum/bodypart_overlay/simple/clan_mark/fae_ears)
 	roundend_color = "#22334f"
-	roundend_flavor = "Strange fae-creatures emerged from the shadows - a strange sign of Gehenna."
+	roundend_flavor = "Strange fae-creatures emerged from the shadows - an odd sign of Gehenna."
 
 /datum/subsplat/vampire_clan/kiasyd/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
 	. = ..()
