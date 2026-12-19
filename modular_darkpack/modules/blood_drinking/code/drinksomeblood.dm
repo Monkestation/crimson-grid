@@ -84,7 +84,9 @@
 	var/drink_mod = calculate_drink_modifier(drunk_from)
 
 	if(drink_mod)
-		adjust_blood_pool(drink_mod*max(1, drunk_from.bloodquality-1))
+		var/blood_gained = drink_mod*max(1, drunk_from.bloodquality-1)
+		adjust_blood_pool(blood_gained)
+		mind?.add_round_stat(ROUND_STAT_BLOOD_DRUNK, blood_gained)
 		adjust_brute_loss(-10, TRUE)
 		adjust_fire_loss(-10, TRUE)
 		update_damage_overlays()

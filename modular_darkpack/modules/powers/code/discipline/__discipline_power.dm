@@ -443,6 +443,9 @@
 	if(!discipline?.owner)
 		return FALSE
 
+	if(discipline.roundend_tracked)
+		owner.mind?.add_round_stat(ROUND_STAT_DISCIPLINES_USED, 1, discipline.name)
+
 	SEND_SIGNAL(src, COMSIG_POWER_ACTIVATE, src, target)
 	SEND_SIGNAL(owner, COMSIG_POWER_ACTIVATE, src, target)
 	if (target)

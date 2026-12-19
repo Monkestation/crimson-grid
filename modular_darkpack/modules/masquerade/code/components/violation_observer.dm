@@ -31,13 +31,19 @@
 		return FALSE
 	if(breacher_area.zone_type != ZONE_MASQUERADE)
 		return FALSE
+	var/breacher_id
+	if(isliving(src) && !ismundane(src))
+		var/mob/living/living_breacher = src
+		breacher_id = REF(living_breacher.mind || living_breacher)
 	for(var/atom/movable/moving_atom in view(7, loc))
-		if(!moving_atom.violation_observer)
-			continue
 		if(istype(moving_atom, /mob/living))
 			var/mob/living/living_breach_witness = moving_atom
 			if(living_breach_witness.has_status_effect(/datum/status_effect/kissed) || living_breach_witness.has_status_effect(/datum/status_effect/delirium))
 				continue
+			if(breacher_id && living_breach_witness != src && living_breach_witness.stat < HARD_CRIT && ismundane(living_breach_witness) && !living_breach_witness.is_blind())
+				living_breach_witness.mind?.add_round_stat(ROUND_STAT_BREACHES_WITNESSED, 1, breacher_id)
+		if(!moving_atom.violation_observer)
+			continue
 		SEND_SIGNAL(moving_atom, COMSIG_SEEN_MASQUERADE_VIOLATION, src)
 	COOLDOWN_START(src, masquerade_violation_cooldown, 1 TURNS)
 	return TRUE
