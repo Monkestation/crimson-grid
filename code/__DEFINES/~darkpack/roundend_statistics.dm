@@ -1,14 +1,20 @@
 // keys for per-player stats tracked on the mind for the roundend report
 /// blood points drunk from others, a number
 #define ROUND_STAT_BLOOD_DRUNK "blood_drunk"
-/// masquerade breachers seen by a mortal, a list keyed by breacher
+/// masquerade breachers seen by a mortal, an alist of breacher -> times seen
 #define ROUND_STAT_BREACHES_WITNESSED "breaches_witnessed"
-/// discipline uses, a list keyed by discipline name
+/// discipline uses, an alist of discipline name -> uses
 #define ROUND_STAT_DISCIPLINES_USED "disciplines_used"
 /// research points gained, a number
 #define ROUND_STAT_RESEARCH_GAINED "research_gained"
 /// times entered frenzy, a number
 #define ROUND_STAT_FRENZIES "frenzies"
+/// embraced this round, the name of the clan embraced into
+#define ROUND_STAT_EMBRACED "embraced"
+/// ghouled this round, the name of the domitor's clan
+#define ROUND_STAT_GHOULED "ghouled"
+/// left the round through the matrix, TRUE if so
+#define ROUND_STAT_MATRIXED "matrixed"
 
 // headings under Whispers of the Night on the roundend report
 #define ROUNDEND_CATEGORY_DIABLERIE "The Amaranth"
