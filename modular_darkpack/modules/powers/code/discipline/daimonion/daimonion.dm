@@ -224,7 +224,6 @@
 		if(3) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: if(3 to INFINITY)
 			target.Immobilize(3 SECONDS)
 			if(target.body_position == STANDING_UP)
-			//target.adjust_temp_blindness(3 SECONDS) //CRIMSON GRID REMOVE: RE-BAAL-ANCE
 				target.toggle_resting()
 		if(4) // CRIMSON GRID ADD: RE-BAAL-ANCE
 			target.Immobilize(4 SECONDS)
@@ -367,9 +366,9 @@
 /datum/discipline_power/daimonion/condemnation/activate(mob/living/target)
 	. = ..()
 
-	// if(target.has_status_effect(/datum/status_effect/condemnation))
-		// to_chat(owner, span_warning("They are already damned!"))
-		// return // CRIMSON GRID REMOVE: RE-BAAL-ANCE: it's a feature now to stack one of each curse type
+	if(HAS_TRAIT(target, TRAIT_CONDEMNED))
+		to_chat(owner, span_warning("They are already damned!"))
+		return
 
 	var/datum/splat/vampire/kindred/kindred_splat = get_kindred_splat(owner)
 	if(!available_curses)
@@ -400,4 +399,3 @@
 
 	target.apply_status_effect(chosen_curse_datum)
 	owner.adjust_blood_pool(-chosen_curse_datum.bloodcost) // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: owner.maxbloodpool -= chosen_curse_datum.bloodcost
-	//owner.bloodpool = clamp(owner.bloodpool, 0, owner.maxbloodpool) // CRIMSON GRID REMOVE: RE-BAAL-ANCE

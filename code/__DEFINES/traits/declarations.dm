@@ -1770,5 +1770,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 #define TRAIT_AURA_OF_INFERNO "aura_of_inferno" /// CRIMSON EDIT ADD: Baali content
 
+/// Tied to daimonion condemnation curses to prevent stacking curses and applying the same curse twice
+#define TRAIT_CONDEMNED "condemned" /// CRIMSON GRID ADD: RE-BAAL-ANCE
+
 
 // END TRAIT DEFINES
