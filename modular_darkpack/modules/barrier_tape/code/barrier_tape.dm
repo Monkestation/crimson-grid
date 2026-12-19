@@ -140,7 +140,7 @@
 	var/openable = TRUE
 	var/stay_open_time = 2 SECONDS
 	var/pre_open_layer
-	var/lift_offset = 2
+	var/open_offset = 2
 	COOLDOWN_DECLARE(cooldown_open)
 	var/open_cooldown_time = 1 SECONDS
 
@@ -204,12 +204,12 @@
 		return
 	density = FALSE
 	pre_open_layer = layer
-	pixel_z += lift_offset
+	pixel_z += open_offset
 	layer = max(ABOVE_ALL_MOB_LAYER, layer)
 	addtimer(CALLBACK(src, PROC_REF(drop_tape)), stay_open_time, TIMER_UNIQUE|TIMER_DELETE_ME)
 
 /obj/structure/barrier_tape/proc/drop_tape()
 	density = TRUE
-	pixel_z -= lift_offset
+	pixel_z -= open_offset
 	layer = pre_open_layer
 	COOLDOWN_START(src, cooldown_open, open_cooldown_time)
