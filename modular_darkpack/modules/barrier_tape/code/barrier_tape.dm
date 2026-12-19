@@ -28,8 +28,10 @@
 		. += mutable_appearance(icon, "start", appearance_flags = RESET_COLOR|KEEP_APART)
 
 /obj/item/barrier_tape_creator/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
-	var/turf/target_turf = get_turf(interacting_with)
+	if(!isturf(interacting_with.loc))
+		return
 
+	var/turf/target_turf = get_turf(interacting_with)
 	if(isclosedturf(target_turf))
 		toggle_tape_trail(get_turf(user), user)
 		return ITEM_INTERACT_SUCCESS
@@ -74,7 +76,6 @@
 			layer = BELOW_MOB_LAYER,
 		)
 		RegisterSignal(tether, COMSIG_QDELETING, PROC_REF(upon_tether_deleted))
-		update_appearance(UPDATE_OVERLAYS)
 	else
 		for(var/obj/effect/ebeam as anything in tether.elements)
 			var/turf/beam_turf = get_turf(ebeam)
@@ -87,6 +88,7 @@
 		QDEL_NULL(tether)
 
 	playsound(src, 'sound/machines/click.ogg', 20, TRUE)
+	update_appearance(UPDATE_OVERLAYS)
 
 /obj/item/barrier_tape_creator/equipped(mob/user, slot, initial)
 	. = ..()
