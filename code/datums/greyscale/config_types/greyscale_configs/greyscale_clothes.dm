@@ -844,12 +844,18 @@
 
 /datum/greyscale_config/hawaiian_shirt
 	name = "Hawaiian Overshirt"
-	icon_file = 'icons/obj/clothing/suits/costume.dmi'
+	icon_file = 'modular_darkpack/modules/clothes/icons/clothing.dmi' // DARKPACK EDIT CHANGE - Icon 
 	json_config = 'code/datums/greyscale/json_configs/hawaiian_shirt.json'
 
 /datum/greyscale_config/hawaiian_shirt/worn
 	name = "Hawaiian Overshirt (Worn)"
 	icon_file = 'icons/mob/clothing/suits/costume.dmi'
+
+// DARKPACK EDIT ADD START - 'onfloor'
+/datum/greyscale_config/hawaiian_shirt/onfloor
+	name = "Hawaiian Overshirt (OnFloor)"
+	icon_file = 'modular_darkpack/modules/clothes/icons/clothing_onfloor.dmi'
+// DARKPACK EDIT ADD END
 
 /datum/greyscale_config/witch_hat
 	name = "Witch Hat"
