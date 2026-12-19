@@ -288,7 +288,7 @@ Methuselah.”
 	var/chosen_option = show_radial_menu(owner, target, choices, target, radius = 36, tooltips = TRUE)
 	if(!chosen_option)
 		return FALSE
-	if(!do_after(owner, 2 TURNS))
+	if(!do_after(owner, 2 TURNS, interaction_key = disc_interaction_key))
 		return FALSE
 
 #define OPTION_IMMORTAL_AGE "Immortal Age"
