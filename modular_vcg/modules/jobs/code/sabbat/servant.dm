@@ -19,12 +19,6 @@
 	display_order = JOB_DISPLAY_ORDER_SABBATSERVANT
 	whitelisted = TRUE
 
-	known_contacts = list(
-		JOB_SABBAT_DUCTUS,
-		JOB_SABBAT_PRIEST,
-		JOB_SABBAT_PACK
-	)
-
 /datum/outfit/job/vampire/sabbatservant
 	name = JOB_SABBAT_SERVANT
 	jobtype = /datum/job/vampire/sabbatpack
