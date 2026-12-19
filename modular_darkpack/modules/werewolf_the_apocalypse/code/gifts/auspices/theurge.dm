@@ -38,6 +38,8 @@ the scar is received and an extra Gnosis point is spent.
 		return FALSE
 	if(get_kindred_splat(living_target))
 		return FALSE
+	if(living_target.has_status_effect(/datum/status_effect/zombie))
+		return FALSE
 // CRIMSON GRID EDIT END
 	. = ..()
 // CRIMSON GRID EDIT START- Healer Buff PR (Salubri and Theurges) -- Refactored the algorithim that determines rage.
