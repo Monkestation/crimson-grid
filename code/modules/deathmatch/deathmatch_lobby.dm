@@ -102,6 +102,9 @@
 
 		// pick spawn and remove it.
 		var/picked_spawn = pick_n_take(player_spawns)
+		// DARKPACK EDIT ADD START - ROUNDEND_STATISTICS
+		GLOB.roundend_deathmatch_players[observer.key]++
+		// DARKPACK EDIT ADD END
 		spawn_observer_as_player(key, get_turf(picked_spawn))
 		qdel(picked_spawn)
 
@@ -185,6 +188,10 @@
 			winner = winner_info["mob"] //only one should remain anyway but incase of a draw
 
 	announce(span_reallybig("THE GAME HAS ENDED.<BR>THE WINNER IS: [winner ? winner.real_name : "no one"]."))
+	// DARKPACK EDIT ADD START - ROUNDEND_STATISTICS
+	if(winner?.key && length(players) == 1)
+		GLOB.roundend_deathmatch_wins[winner.key]++
+	// DARKPACK EDIT ADD END
 
 	for(var/ckey in players)
 		var/mob/loser = players[ckey]["mob"]

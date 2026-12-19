@@ -271,6 +271,11 @@
 		ert_operative.log_message("has been selected as \a [ert_antag.name].", LOG_GAME)
 		numagents--
 
+	// DARKPACK EDIT ADD START - ROUNDEND_STATISTICS
+	if(length(ert_team.members))
+		add_roundend_event(new /datum/roundend_event/ert(ertemplate))
+	// DARKPACK EDIT ADD END
+
 	//Open the Armory doors
 	if(ertemplate.opendoors)
 		for(var/obj/machinery/door/poddoor/ert/door as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/door/poddoor/ert))

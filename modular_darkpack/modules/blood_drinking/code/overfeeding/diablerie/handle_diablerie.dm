@@ -22,13 +22,16 @@
 					log_attack("[key_name(src)] tried to Diablerize [key_name(victim)] and was overtaken.")
 					kindred.set_generation(victim_generation)
 					if(victim.mind)
+						add_roundend_event(new /datum/roundend_event/diablerie/overtaken(src, victim))
 						victim.mind.transfer_to(src, TRUE)
 					else
+						add_roundend_event(new /datum/roundend_event/diablerie/destroyed(src, victim))
 						death()
 					return
 				message_admins("[ADMIN_LOOKUPFLW(src)] successfully Diablerized [ADMIN_LOOKUPFLW(victim)]")
 				log_attack("[key_name(src)] successfully Diablerized [key_name(victim)].")
 
+			add_roundend_event(new /datum/roundend_event/diablerie(src, victim))
 			bind_diablerie_victim(victim)
 			make_diablerist()
 			adjust_brute_loss(-50, TRUE)
