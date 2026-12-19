@@ -41,7 +41,7 @@
 /datum/discipline_power/serpentis/the_eyes_of_the_serpent/proc/immobilize_target(mob/living/target, duration = 5 SECONDS)
 	ADD_TRAIT(target, TRAIT_IMMOBILIZED, DISCIPLINE_TRAIT(type))
 	RegisterSignals(target, list(COMSIG_ATOM_ATTACKBY, COMSIG_MOB_ITEM_ATTACK, COMSIG_PROJECTILE_PREHIT), PROC_REF(on_target_attacked))
-	if(do_after(owner, duration, target))
+	if(do_after(owner, duration, target, interaction_key = disc_interaction_key))
 		release_target(target)
 		return TRUE
 	else
@@ -62,11 +62,12 @@
 
 /datum/discipline_power/serpentis/the_eyes_of_the_serpent/can_activate_untargeted(alert)
 	. = ..()
+	if (!.)
+		return .
 	if (owner?.is_eyes_covered())
 		if (alert)
 			to_chat(owner, span_warning("You cannot use [name] with your eyes covered!"))
-		. = FALSE
-	return .
+		return FALSE
 
 /datum/discipline_power/serpentis/the_eyes_of_the_serpent/activate(mob/living/target)
 	. = ..()
@@ -105,11 +106,12 @@
 
 /datum/discipline_power/serpentis/the_tongue_of_the_asp/can_activate_untargeted(alert)
 	. = ..()
+	if (!.)
+		return .
 	if (owner?.is_mouth_covered())
 		if (alert)
 			to_chat(owner, span_warning("You cannot use [name] with your mouth covered!"))
-		. = FALSE
-	return .
+		return FALSE
 
 /datum/discipline_power/serpentis/the_tongue_of_the_asp/pre_activation_checks(mob/living/target)
 	. = ..()
@@ -142,18 +144,21 @@
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/pre_activation_checks()
 	. = ..()
+	//this needs a sprite
+	choice = tgui_alert(owner, "How do you manifest the scales along your body?", "Scales", list("Subtle", "Obvious"))
+	if(isnull(choice))
+		return FALSE
 	owner.adjust_blood_pool(-1)
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/activate()
 	. = ..()
-	//this needs a sprite
-	choice = tgui_alert(owner, "How do you manifest the scales along your body?", "Scales", list("Subtle", "Obvious"))
-	if(choice == "Obvious")
-		owner.st_add_stat_mod(STAT_INTIMIDATION, 2, "Serpentis") // 'reduce intimidation difficulties by two' placeholder
-		owner.st_add_stat_mod(STAT_STAMINA, 3, "Serpentis") // 'reduces all soak difficulty to 5' placeholder
-		ADD_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
-	else
-		owner.st_add_stat_mod(STAT_STAMINA, 2, "Serpentis") // permanently on with no downsides according to dav20. its staying at fort one bro
+	switch(choice)
+		if("Obvious")
+			owner.st_add_stat_mod(STAT_INTIMIDATION, 2, "Serpentis") // 'reduce intimidation difficulties by two' placeholder
+			owner.st_add_stat_mod(STAT_STAMINA, 3, "Serpentis") // 'reduces all soak difficulty to 5' placeholder
+			ADD_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
+		if("Subtle")
+			owner.st_add_stat_mod(STAT_STAMINA, 2, "Serpentis") // permanently on with no downsides according to dav20. its staying at fort one bro
 	ADD_TRAIT(owner, TRAIT_SERPENTIS_SKIN, DISCIPLINE_TRAIT(type)) //ideally this would either be blatantly obvious or not so much depending on the choice. I guess masq violating face trait will work for obvious.
 	owner.st_add_stat_clamp(STAT_APPEARANCE, 0, "Serpentis")
 	/*
@@ -163,12 +168,13 @@
 
 /datum/discipline_power/serpentis/the_skin_of_the_adder/deactivate()
 	. = ..()
-	if(choice == "Obvious")
-		owner.st_remove_stat_mod(STAT_INTIMIDATION, 2, "Serpentis")
-		owner.st_remove_stat_mod(STAT_STAMINA, 3, "Serpentis")
-		REMOVE_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
-	else
-		owner.st_remove_stat_mod(STAT_STAMINA, 2, "Serpentis")
+	switch(choice)
+		if("Obvious")
+			owner.st_remove_stat_mod(STAT_INTIMIDATION, 2, "Serpentis")
+			owner.st_remove_stat_mod(STAT_STAMINA, 3, "Serpentis")
+			REMOVE_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, DISCIPLINE_TRAIT(type))
+		if("Subtle")
+			owner.st_remove_stat_mod(STAT_STAMINA, 2, "Serpentis")
 	REMOVE_TRAIT(owner, TRAIT_SERPENTIS_SKIN, DISCIPLINE_TRAIT(type))
 	owner.st_remove_stat_clamp(STAT_APPEARANCE, "Serpentis")
 
@@ -181,17 +187,20 @@
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE | DISC_CHECK_LYING
 	vitae_cost = 1
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 	cancelable = TRUE
 	toggled = TRUE
 	duration_length = 0
 	cooldown_length = 30 SECONDS
+	disc_interaction_key = DOAFTER_TRANSFORMATION
 	var/datum/action/cooldown/spell/shapeshift/cobra/cobra_form
 
 /datum/discipline_power/serpentis/the_form_of_the_cobra/pre_activation_checks()
 	. = ..()
-	if(do_after(owner, 4 SECONDS))
+	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
+		to_chat(owner, span_warning("You are unable to transform!"))
 		return FALSE
 
 /datum/discipline_power/serpentis/the_form_of_the_cobra/activate()
@@ -207,11 +216,11 @@
 
 /datum/discipline_power/serpentis/the_form_of_the_cobra/deactivate()
 	UnregisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT)
-	. = ..()
 	cobra_form.Remove(owner)
 	QDEL_NULL(cobra_form)
-	owner.Stun(1.5 SECONDS)
-	owner.do_jitter_animation(3 SECONDS)
+	. = ..()
+	owner.Immobilize(1 FAST_TURNS)
+	owner.do_jitter_animation(1 FAST_TURNS)
 
 /datum/action/cooldown/spell/shapeshift/cobra
 	name = "Cobra"
@@ -225,8 +234,11 @@
 	cooldown_time = 5 SECONDS
 	revert_on_death = TRUE
 	die_with_shapeshifted_form = FALSE
-	possible_shapes = list(/mob/living/basic/cobra,
-	/mob/living/basic/cobra/typhon)
+	owner_has_control = FALSE
+	possible_shapes = list(
+		/mob/living/basic/cobra,
+		/mob/living/basic/cobra/typhon
+	)
 
 /mob/living/basic/cobra
 	name = "cobra form"

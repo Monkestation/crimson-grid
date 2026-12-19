@@ -18,14 +18,6 @@
 
 	tgui_icon = FA_ICON_CROW
 
-	known_contacts = list(
-		JOB_HOS_GARRISON,
-		JOB_DEALER,
-		JOB_HOS_EXECUTIVE,
-		JOB_GAROU_COUNCIL,
-		JOB_HOS_COORDINATOR,
-	)
-
 	allowed_splats = list(SPLAT_CORAX)
 	description = "You are the Lead Coordinator of Helios Overnight Services. It is your job to organize all of the comings and goings at the business, making sure that everything is handled and sorted. Nothing must escape your gaze, least of all the Nest perched atop Helios Overnight Services, whose safety and secrecy rest on your watch."
 	minimum_masquerade = 3
