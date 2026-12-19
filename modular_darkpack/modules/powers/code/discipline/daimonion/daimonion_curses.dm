@@ -141,7 +141,7 @@
 /datum/status_effect/condemnation/damage_weakness // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: /datum/status_effect/condemnation/success_weakness
 	id = "damage_weakness" // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: id = "success_weakness"
 	name = "The Mark Of Doom"
-	alert_type = /atom/movable/screen/alert/status_effect/damage_weakness // CRIMSON GRID ADD: RE-BAAL-ANCE
+	alert_type = /atom/movable/screen/alert/status_effect/condemnation/damage_weakness // CRIMSON GRID ADD: RE-BAAL-ANCE
 	duration = 10 MINUTES // CRIMSON GRID ADD: RE-BAAL-ANCE
 	genrequired = 10
 	bloodcost = 6 // CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: bloodcost = 5
@@ -160,7 +160,7 @@
 	REMOVE_TRAIT(owner, TRAIT_CONDEMNED, "damage_weakness")
 	to_chat(owner, span_greentext(span_bold("You feel free from your infernal doom!")))
 
-/atom/movable/screen/alert/status_effect/damage_weakness // CRIMSON GRID ADD: RE-BAAL-ANCE
+/atom/movable/screen/alert/status_effect/condemnation/damage_weakness // CRIMSON GRID ADD: RE-BAAL-ANCE
 
 	name = "The mark of doom"
 	desc = "You've been cursed by infernal magic - Combat would undoubtably cause your doom."
