@@ -6,10 +6,13 @@
 
 
 /mob/living/carbon/human/proc/ghoulificate(mob/living/carbon/human/owner)
-	make_ghoul(owner)
+	if(!make_ghoul(owner))
+		return
 	SEND_SIGNAL(src, COMSIG_ALL_MASQUERADE_REINFORCE)
 	if(!mind)
 		return
+	if(get_ghoul_splat(src) && !mind.round_stats?[ROUND_STAT_GHOULED])
+		mind.set_round_stat(ROUND_STAT_GHOULED, owner?.get_clan()?.name || "Kindred")
 	send_ghoul_vitae_consumption_message(owner)
 
 /mob/living/carbon/human/proc/send_ghoul_vitae_consumption_message(mob/living/carbon/human/owner)
