@@ -3,6 +3,7 @@
 /obj/structure/fleshwall/attacked_by(obj/item/attacking_item, mob/living/user, list/modifiers, list/attack_modifiers)
 	. = ..()
 	if(attacking_item && attacking_item.get_sharpness())
+		playsound(src, 'sound/effects/blob/attackblob.ogg', 50, TRUE)
 
 
 /obj/structure/fleshwall/play_attack_sound(damage_amount, damage_type, damage_flag)
