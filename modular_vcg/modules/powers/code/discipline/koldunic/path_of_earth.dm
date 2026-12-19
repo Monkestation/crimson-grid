@@ -68,7 +68,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS
 	vitae_cost = 1
 	toggled = TRUE
-	duration_length = 40 TURNS
+	duration_length = 1 SCENES
 
 /datum/discipline_power/path_of_earth/endurance_of_stone/pre_activation_checks()
 	. = ..()
