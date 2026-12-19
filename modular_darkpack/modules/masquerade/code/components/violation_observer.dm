@@ -31,7 +31,7 @@
 		return FALSE
 	if(breacher_area.zone_type != ZONE_MASQUERADE)
 		return FALSE
-	for(var/atom/movable/moving_atom in view(7, loc))
+	for(var/atom/movable/moving_atom in view(DEFAULT_SIGHT_DISTANCE, loc))
 		if(!moving_atom.violation_observer)
 			continue
 		if(istype(moving_atom, /mob/living))
@@ -63,6 +63,9 @@
 		if(npc_source.stat == HARD_CRIT || IS_UNCONSCIOUS_AND_ALIVE(npc_source))
 			return FALSE
 		if(npc_source.is_blind())
+			return FALSE
+		// byond can be jank and have one-way vision at corners for some reason????? so uh. let's try to prevennt that.
+		if(!is_in_sight(npc_source, player_breacher) || !(player_breacher in view(DEFAULT_SIGHT_DISTANCE, npc_source)))
 			return FALSE
 
 	if(isliving(source))
