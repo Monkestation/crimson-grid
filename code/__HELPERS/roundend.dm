@@ -322,6 +322,8 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 	//Antagonists
 	parts += antag_report()
 
+	parts += splat_statistics_report() // DARKPACK EDIT ADD - ROUNDEND_STATISTICS
+
 	parts += hardcore_random_report()
 
 	CHECK_TICK
@@ -425,24 +427,29 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 /datum/controller/subsystem/ticker/proc/personal_report(client/C, popcount)
 	var/list/parts = list()
 	var/mob/M = C.mob
+	// DARKPACK EDIT ADD START - ROUNDEND_STATISTICS
+	var/survived_border = roundend_survived_border(M)
+	var/survived_text = roundend_survived_text(M)
+	// DARKPACK EDIT ADD END
 	if(M.mind && !isnewplayer(M))
 		if(M.stat != DEAD && !isbrain(M))
 			if(EMERGENCY_ESCAPED_OR_ENDGAMED)
 				if(!M.onCentCom() && !M.onSyndieBase())
 					parts += "<div class='panel stationborder'>"
-					parts += "<span class='marooned'>You managed to survive, but were marooned on [station_name()]...</span>"
+					parts += "<span class='marooned'>You managed to survive, but were marooned in [station_name()]...</span>" // DARKPACK EDIT CHANGE - ORIGINAL: parts += "<span class='marooned'>You managed to survive, but were marooned on [station_name()]...</span>"
 				else
-					parts += "<div class='panel greenborder'>"
-					parts += span_greentext("You managed to survive the events on [station_name()] as [M.real_name].")
+					parts += "<div class='panel [survived_border]'>" // DARKPACK EDIT CHANGE - ORIGINAL: parts += "<div class='panel greenborder'>"
+					parts += survived_text // DARKPACK EDIT CHANGE - ORIGINAL: parts += span_greentext("You managed to survive the events on [station_name()] as [M.real_name].")
 			else
-				parts += "<div class='panel greenborder'>"
-				parts += span_greentext("You managed to survive the events on [station_name()] as [M.real_name].")
+				parts += "<div class='panel [survived_border]'>" // DARKPACK EDIT CHANGE - ORIGINAL: parts += "<div class='panel greenborder'>"
+				parts += survived_text // DARKPACK EDIT CHANGE - ORIGINAL: parts += span_greentext("You managed to survive the events on [station_name()] as [M.real_name].")
 
 		else
 			parts += "<div class='panel redborder'>"
-			parts += span_redtext("You did not survive the events on [station_name()]...")
+			parts += span_redtext("You did not survive the events in [station_name()]...") // DARKPACK EDIT CHANGE - ORIGINAL: parts += span_redtext("You did not survive the events on [station_name()]...")
 	else
 		parts += "<div class='panel stationborder'>"
+	parts += personal_darkpack_report(C) // DARKPACK EDIT ADD - ROUNDEND_STATISTICS
 	parts += "<br>"
 	parts += GLOB.survivor_report
 	parts += "</div>"

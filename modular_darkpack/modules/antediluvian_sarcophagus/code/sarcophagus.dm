@@ -122,6 +122,9 @@ GLOBAL_LIST_INIT(caesar_cipher, list(
 			message += " You have no clue what that could possibly mean..."
 	. += message
 
+/// if a sarcophagus got opened this round - turns the survivor panel red for gehenna
+GLOBAL_VAR_INIT(sarcophagus_opened, FALSE)
+
 #define OPEN_SOUND 'modular_darkpack/modules/antediluvian_sarcophagus/sounds/mp_hello.ogg'
 /obj/sarcophagus/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(istype(tool, /obj/item/sarcophagus_key))
@@ -136,6 +139,7 @@ GLOBAL_LIST_INIT(caesar_cipher, list(
 			return ITEM_INTERACT_SUCCESS
 
 /obj/sarcophagus/proc/open_the_sarcophagus()
+	GLOB.sarcophagus_opened = TRUE
 	icon_state = "b_sarcophagus-open1"
 	to_chat(world, span_userdanger("<b>UNKNOWN SARCOPHAGUS HAS BEEN OPENED</b>"))
 	SEND_SOUND(world, sound('modular_darkpack/master_files/sounds/announce.ogg'))
