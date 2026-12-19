@@ -30,6 +30,7 @@
 	new /datum/data/vending_product("Gun of Great power many dead", /obj/item/gun/ballistic/automatic/darkpack/sniper, 2000),
 	new /datum/data/vending_product("Ammo of destruction", /obj/item/ammo_box/darkpack/c50, 500),
 	new /datum/data/vending_product("pyrotechnics from John Woo film", 	/obj/item/grenade/flashbang, 300),
+	new /datum/data/vending_product("Gun stolen from Govenor", 	/obj/item/gun/ballistic/shotgun/spas12/fullstock, 5000)
 
 
 
@@ -37,3 +38,7 @@
 	//Incinidary Rounds remove these from warehouse keep 5.56 and 50bmg as the triad does not have them
 )
 
+/obj/structure/retail/triad/can_shop(mob/user)
+	var/datum/job/vampire/assigned_role = user.mind?.assigned_role
+	if(assigned_role && (/datum/job_department/triad in assigned_role.departments_list))
+		return TRUE
