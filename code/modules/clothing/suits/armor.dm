@@ -575,7 +575,7 @@
 	icon_state = "knight_greyscale"
 	inhand_icon_state = null
 	material_flags = MATERIAL_EFFECTS | MATERIAL_ADD_PREFIX | MATERIAL_COLOR | MATERIAL_AFFECT_STATISTICS // Can change color and add prefix
-	armor_type = /datum/armor/knight_greyscale
+	armor_type = /datum/armor/bulletproof_vest // CRIMSON EDIT CHANGE - Original: armor_type = /datum/armor/knight_greyscale
 
 /datum/armor/knight_greyscale
 	melee = 35
