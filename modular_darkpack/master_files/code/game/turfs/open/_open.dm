@@ -3,3 +3,11 @@
 	var/flammability = 0.2 // TURF_FIRE
 	var/obj/effect/abstract/turf_fire/turf_fire // TURF_FIRE
 
+	var/snow_overlay // DECOR
+
+/turf/open/Initialize(mapload)
+	. = ..()
+	// DECOR
+	var/area/my_area = astype(loc)
+	if(snow_overlay && my_area?.outdoors && check_holidays(FESTIVE_SEASON))
+		new snow_overlay(src) // MERRRRRRRRRRY CHRISTMAS
