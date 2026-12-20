@@ -28,8 +28,12 @@
 		. += mutable_appearance(icon, "start", appearance_flags = RESET_COLOR|KEEP_APART)
 
 /obj/item/barrier_tape_creator/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
-	if(!isturf(interacting_with.loc))
+	if(ismob(interacting_with.loc))
 		return
+	if(isitem(interacting_with))
+		var/obj/item/item_target = interacting_with
+		if(item_target.item_flags & IN_STORAGE)
+			return
 
 	var/turf/target_turf = get_turf(interacting_with)
 	if(isclosedturf(target_turf))
