@@ -15,10 +15,6 @@
 
 	tgui_icon = FA_ICON_CAR
 
-	known_contacts = list(
-		JOB_TAXI_DRIVER
-	)
-
 	description = "Drive people in the city."
 	minimum_masquerade = 0
 	//Not including a max generation for reasons of Caine.
@@ -32,4 +28,4 @@
 	shoes = /obj/item/clothing/shoes/vampire
 	l_pocket = /obj/item/smartphone/taxi
 	r_pocket = /obj/item/vamp/keys/taxi
-	backpack_contents = list(/obj/item/card/credit=1, /obj/item/melee/vamp/tire=1)
+	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/melee/vamp/tire=1)

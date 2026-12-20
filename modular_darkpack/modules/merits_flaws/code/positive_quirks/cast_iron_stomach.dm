@@ -2,7 +2,7 @@
 	name = "Cast-Iron Stomach"
 	desc = {"You can eat anything remotely similar to food and
 			gain nourishment from it. Carrion, straw, bones; it's all dinner.
-			As for the smell, well, you get used to it... "}
+			As for the smell, well, you get used to it..."}
 	value = 1
 	icon = FA_ICON_FACE_GRIN_BEAM_SWEAT
 	gain_text = span_notice("You feel like you could eat anything!")

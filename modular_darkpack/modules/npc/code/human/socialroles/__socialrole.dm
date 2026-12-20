@@ -250,6 +250,17 @@
 
 	var/is_criminal = FALSE
 
+	//CG Edit Start: Introduces a weight to NPC age rolls to cut down on the ammount of old people out on town in the middle of the night
+/mob/living/carbon/human/npc/proc/rollnormalizedage()
+	if(socialrole.max_age < 50)	// No need to normalize if the roll already does not include old people
+		return rand(socialrole.min_age, socialrole.max_age)
+	if(prob(20))
+		return rand(50,socialrole.max_age)
+	else
+		return rand(socialrole.min_age,49)
+
+	//CG Edit End: Introduces a weight to NPC age rolls to cut down on the ammount of old people out on town in the middle of the night
+
 /mob/living/carbon/human/npc/proc/AssignSocialRole(datum/socialrole/S, dont_random)
 	socialrole = GLOB.npc_social_roles[S]
 
@@ -283,7 +294,9 @@
 			s_names = socialrole.surnames
 		else
 			s_names = GLOB.last_names
-		age = rand(socialrole.min_age, socialrole.max_age)
+	//CG Edit Start: Introduces a weight to NPC age rolls to cut down on the ammount of old people out on town in the middle of the night
+		age = rollnormalizedage()
+	//CG Edit End: Introduces a weight to NPC age rolls to cut down on the ammount of old people out on town in the middle of the night
 		skin_tone = pick(socialrole.s_tones)
 
 		if (age >= 55)
@@ -349,18 +362,18 @@
 
 	if (check_holidays(FESTIVE_SEASON))
 		if (!length(O.suit))
-			O.suit = list(
+			O.suit = pick(list(
 				/obj/item/clothing/suit/vampire/coat/winter,
 				/obj/item/clothing/suit/vampire/coat/winter/alt
-			)
+			))
 		if (!length(O.neck) && prob(50))
-			O.neck = list(
+			O.neck = pick(list(
 				/obj/item/clothing/neck/vampire/scarf/red,
 				/obj/item/clothing/neck/vampire/scarf,
 				/obj/item/clothing/neck/vampire/scarf/blue,
 				/obj/item/clothing/neck/vampire/scarf/green,
 				/obj/item/clothing/neck/vampire/scarf/white
-			)
+			))
 
 	if(socialrole.id_type)
 		O.id = socialrole.id_type

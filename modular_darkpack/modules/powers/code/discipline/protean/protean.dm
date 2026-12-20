@@ -79,10 +79,10 @@
 
 /datum/discipline_power/protean/feral_claws/pre_activation_checks(atom/target)
 	. = ..()
-	if(do_after(owner, 1 SECONDS, timed_action_flags = IGNORE_USER_LOC_CHANGE)) // CRIMSON GRID EDIT - 5-> 1 seconds ORIGINAL: if(do_after(owner, 1 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
+	if(do_after(owner, 1 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
-		to_chat(owner, span_warning("You are rendered unable to transform!"))
+		to_chat(owner, span_warning("You are unable to transform!"))
 		return FALSE
 
 /datum/discipline_power/protean/feral_claws/activate()
@@ -106,6 +106,7 @@
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
 
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 
 	cancelable = TRUE
 	duration_length = 1 SCENES
@@ -160,10 +161,12 @@
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
 
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 	toggled = TRUE
 	cancelable = TRUE
 	duration_length = 0
 	cooldown_length = 1 TURNS
+	disc_interaction_key = DOAFTER_TRANSFORMATION
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/earth_meld,
@@ -174,10 +177,10 @@
 
 /datum/discipline_power/protean/shape_of_the_beast/pre_activation_checks(atom/target)
 	. = ..()
-	if(do_after(owner, 3 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
+	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
-		to_chat(owner, span_warning("You are rendered unable to transform!"))
+		to_chat(owner, span_warning("You are unable to transform!"))
 		return FALSE
 
 //CG Edit - Block Non-Protean Powers During Shapeshift
@@ -185,6 +188,7 @@
 	. = ..()
 	if(gangy_form)
 		CRASH("[src] somehow already has a spell?")
+
 	owner.drop_all_held_items()
 	gangy_form = new(owner.mind)
 	gangy_form.Grant(owner)
@@ -222,10 +226,12 @@
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
 
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 
 	cancelable = TRUE
 	duration_length = 1 SCENES
 	cooldown_length = 1 TURNS
+	disc_interaction_key = DOAFTER_TRANSFORMATION
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/earth_meld,
@@ -236,10 +242,10 @@
 
 /datum/discipline_power/protean/mist_form/pre_activation_checks(atom/target)
 	. = ..()
-	if(do_after(owner, 3 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
+	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
-		to_chat(owner, span_warning("You are rendered unable to transform!"))
+		to_chat(owner, span_warning("You are unable to transform!"))
 		return FALSE
 
 /datum/discipline_power/protean/mist_form/activate()
@@ -271,7 +277,7 @@
 	cooldown_time = 5 SECONDS
 	revert_on_death = TRUE
 	die_with_shapeshifted_form = FALSE
-	owner_has_control = FALSE //CG Edit - Origional: TRUE
+	owner_has_control = FALSE
 
 /* CRIMSON GRID REMOVAL START - this is stupid and also stops me from meowing
 // Prevent Gangrel from speaking while shapeshifted

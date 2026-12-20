@@ -44,6 +44,11 @@
 	if((!(owner.obscured_slots & HIDEFACE))&(HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE))) // Are we visibly disfigured?
 		theirpower += 2 // Increase the difficulty by two.
 
+	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR)
+		theirpower -= 2
+	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
+
 	if(HAS_TRAIT(owner, TRAIT_ENCHANTING_VOICE))
 		theirpower -= 2
 
@@ -207,7 +212,7 @@
 		switch(extended_action_prompt)
 			if("Yes")
 				ADD_TRAIT(owner, TRAIT_IMMOBILIZED, DISCIPLINE_TRAIT(type))
-				if(do_after(owner, 3 SECONDS))
+				if(do_after(owner, 3 SECONDS, interaction_key = disc_interaction_key))
 					to_chat(owner, span_warning("You force [target] to cower to your mere presence!"))
 					to_chat(target, span_userdanger("You are consumed with an overhwelming sense of dread, forced to cower before [owner] as even your legs betray you and your very being is rocked to its core!"))
 					target.Stun(1 TURNS)	//~5 seconds
@@ -291,14 +296,15 @@
 	frenzy_usable = FALSE
 
 /datum/discipline_power/presence/summon/pre_activation_checks(mob/living/target)
-	var/mob/living/summon_target = owner?.mind?.guestbook.pick_known_guy(owner)
-	if(!istype(summon_target))
+	var/mob/living/carbon/human/chosen = owner?.mind?.guestbook.pick_known_guy(owner)
+	if(!ishuman(chosen))
 		return FALSE
 
 	//this ability has a difficulty of 4 or 5 or something for people the summoner has met, and 8 for those they've only met briefly.
 	//i thought that was too low and the ability for the misuse of this disc caused me to raise it to 7 difficulty
-	successes = presence_check(owner, summon_target, list(STAT_CHARISMA, STAT_SUBTERFUGE), 7)
+	successes = presence_check(owner, chosen, list(STAT_CHARISMA, STAT_SUBTERFUGE), 7)
 	if(successes > 0)
+		summon_target = chosen // actually store it on the datum
 		return TRUE
 
 	do_cooldown(cooldown_length)
@@ -310,7 +316,7 @@
 		to_chat(owner, span_warning("Your summons failed to reach [summon_target ? summon_target.real_name : "your target"]."))
 		return
 
-	apply_presence_overlay(summon_target, 5 MINUTES)
+	apply_presence_overlay(summon_target)
 
 	var/turf/owner_turf = get_turf(owner)
 	var/location_info = "[get_area_name(owner_turf)], X:[owner_turf.x] Y:[owner_turf.y] Z:[owner_turf.z]"
@@ -334,6 +340,7 @@
 /datum/discipline_power/presence/summon/deactivate(mob/living/carbon/human/target)
 	. = ..()
 	summon_target?.remove_overlay(POWERS_LAYER)
+	summon_target = null
 
 // MAJESTY
 /datum/discipline_power/presence/majesty

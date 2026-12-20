@@ -1,9 +1,4 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"aa" = (
-/obj/effect/turf_decal/asphaltline,
-/obj/effect/landmark/ert_shuttle_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "ad" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -312,11 +307,6 @@
 /obj/effect/spawner/random/trash/hobo_squat,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
-"gb" = (
-/obj/effect/decal/cleanable/cardboard,
-/obj/structure/closet/cardboard,
-/turf/open/misc/beach/vamp,
-/area/vtm/outside/pacificheights)
 "gc" = (
 /mob/living/carbon/human/npc/shop,
 /turf/open/floor/plating/concrete,
@@ -640,6 +630,12 @@
 /obj/item/molotov,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
+"kv" = (
+/obj/effect/decal/cleanable/cardboard,
+/obj/structure/closet/cardboard,
+/obj/item/laptop,
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
 "kG" = (
 /mob/living/carbon/human/npc/shop,
 /turf/open/floor/city/toilet,
@@ -712,10 +708,6 @@
 /obj/structure/lattice/grate,
 /turf/open/openspace,
 /area/vtm/interior/techshop)
-"lD" = (
-/obj/effect/landmark/ert_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "lM" = (
 /obj/effect/decal/cleanable/trash,
 /turf/open/floor/wood/smooth/old,
@@ -861,6 +853,15 @@
 	},
 /turf/open/misc/beach/vamp,
 /area/vtm/outside/pacificheights)
+"nF" = (
+/obj/effect/decal/cleanable/litter,
+/obj/machinery/camera/autoname/directional/east,
+/obj/effect/mapping_helpers/networked/network_id{
+	network_id = "SewerNet"
+	},
+/obj/effect/landmark/latejoin_masquerade,
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
 "nT" = (
 /obj/structure/vampfence/rich,
 /turf/open/misc/grass,
@@ -992,13 +993,6 @@
 /area/vtm/outside/ghetto)
 "qc" = (
 /turf/open/floor/iron/smooth_large,
-/area/vtm/outside/pacificheights)
-"qk" = (
-/obj/effect/turf_decal/asphaltline{
-	dir = 8;
-	pixel_y = 12
-	},
-/turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
 "qn" = (
 /obj/effect/turf_decal/bordur{
@@ -1188,6 +1182,12 @@
 /obj/effect/decal/pallet,
 /turf/open/misc/dirt,
 /area/vtm/outside/supply)
+"sS" = (
+/obj/effect/turf_decal/bordur/inverse{
+	dir = 8
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "sT" = (
 /obj/effect/gibspawner/human,
 /obj/machinery/light/directional/west,
@@ -1315,6 +1315,10 @@
 "uQ" = (
 /turf/open/floor/city/toilet,
 /area/vtm/interior/shop/gummaguts)
+"uR" = (
+/obj/effect/landmark/ert_spawn,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "uX" = (
 /obj/effect/landmark/navigate_destination,
 /turf/open/floor/plating/rough,
@@ -1418,6 +1422,12 @@
 	},
 /turf/open/misc/dirt/rails,
 /area/vtm/outside/supply)
+"wp" = (
+/obj/effect/turf_decal/bordur/inverse{
+	dir = 1
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "wr" = (
 /obj/structure/table/wood,
 /obj/item/occult_artifact/vampire/odious_chalice{
@@ -1441,6 +1451,11 @@
 /obj/structure/table/countertop/green,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
+"wK" = (
+/obj/effect/turf_decal/asphaltline,
+/obj/effect/landmark/ert_shuttle_spawn,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "wO" = (
 /obj/effect/decal/cleanable/trash,
 /turf/open/misc/beach/vamp,
@@ -1472,6 +1487,12 @@
 	linked_elevator_id = "DebugElevator2"
 	},
 /turf/open/floor/plating/sidewalk,
+/area/vtm/outside/pacificheights)
+"xn" = (
+/obj/effect/turf_decal/bordur/corner/inverse{
+	dir = 4
+	},
+/turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
 "xv" = (
 /obj/item/kirbyplants/random,
@@ -1506,6 +1527,10 @@
 /obj/structure/table/countertop/yellow,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/clothing_store)
+"xT" = (
+/obj/machinery/computer/pc/debug,
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
 "xU" = (
 /obj/structure/table,
 /obj/item/ammo_box/magazine/darkpackthompson,
@@ -1559,6 +1584,12 @@
 	linked_elevator_id = "DebugElevator4"
 	},
 /turf/open/misc/grass,
+/area/vtm/outside/pacificheights)
+"za" = (
+/obj/effect/turf_decal/bordur/corner/inverse{
+	dir = 1
+	},
+/turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
 "zd" = (
 /turf/open/floor/wood/smooth/old,
@@ -1629,10 +1660,6 @@
 /obj/structure/bookcase/random/adult,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop)
-"Ba" = (
-/obj/effect/landmark/ert_shuttle_brief_spawn,
-/turf/open/floor/plating/asphalt,
-/area/vtm/outside/pacificheights)
 "Be" = (
 /obj/structure/vampdoor/simple,
 /obj/effect/mapping_helpers/door/access/supply,
@@ -1914,11 +1941,6 @@
 /obj/structure/ladder/manhole,
 /turf/open/openspace,
 /area/vtm/interior/techshop)
-"FG" = (
-/obj/effect/decal/cleanable/cardboard,
-/obj/effect/decal/graffiti/large,
-/turf/open/misc/beach/vamp,
-/area/vtm/outside/pacificheights)
 "FH" = (
 /obj/structure/table/wood,
 /obj/machinery/chem_dispenser/drinks/fullupgrade{
@@ -2216,13 +2238,6 @@
 /obj/effect/landmark/npc_spawn_point,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
-"Kg" = (
-/obj/effect/turf_decal/bordur,
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "Kk" = (
 /turf/closed/wall/vampwall/brick_old,
 /area/vtm/outside/ghetto)
@@ -2365,6 +2380,15 @@
 /obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop)
+"LR" = (
+/obj/effect/decal/cleanable/cardboard,
+/obj/effect/decal/graffiti/large,
+/obj/machinery/pc_server/mapped,
+/obj/effect/mapping_helpers/pc_server/network_name{
+	network_name = "SewerNet"
+	},
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
 "LU" = (
 /obj/structure/platform/lowwall/rich/old/window,
 /turf/open/floor/plating/rough,
@@ -2769,13 +2793,6 @@
 /obj/structure/sign/flag/pride/trans/directional/north,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/techshop)
-"QK" = (
-/obj/effect/turf_decal/bordur,
-/obj/effect/turf_decal/bordur{
-	dir = 4
-	},
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "QN" = (
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/wood/smooth/old,
@@ -2858,6 +2875,10 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
+"RI" = (
+/obj/effect/landmark/ert_shuttle_brief_spawn,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "RP" = (
 /obj/effect/decal/cleanable/trash{
 	icon_state = "trash7"
@@ -2879,10 +2900,6 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/bubway)
-"Sj" = (
-/obj/effect/landmark/latejoin_masquerade,
-/turf/open/misc/beach/vamp,
-/area/vtm/outside/pacificheights)
 "Sp" = (
 /obj/structure/table,
 /obj/item/stack/medical/bone_gel,
@@ -3079,6 +3096,10 @@
 /obj/item/vamp/keys/nps,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/pacificheights)
+"VG" = (
+/obj/effect/turf_decal/bordur/inverse,
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
 "VH" = (
 /obj/structure/table/wood,
 /obj/item/occult_artifact/vampire/galdjum{
@@ -3116,6 +3137,13 @@
 "VQ" = (
 /obj/effect/turf_decal/asphaltline{
 	dir = 8
+	},
+/turf/open/floor/plating/asphalt,
+/area/vtm/outside/pacificheights)
+"VT" = (
+/obj/effect/turf_decal/asphaltline{
+	dir = 8;
+	pixel_y = 12
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
@@ -3594,7 +3622,7 @@ iJ
 lM
 VH
 Ef
-FG
+LR
 aM
 wO
 NR
@@ -3662,9 +3690,9 @@ QN
 hH
 Kz
 Ef
-Sj
-ok
-gb
+xT
+nF
+kv
 Bf
 UJ
 UJ
@@ -4026,7 +4054,7 @@ ik
 ik
 ik
 ik
-lD
+uR
 cD
 NR
 Rj
@@ -4094,7 +4122,7 @@ hi
 hi
 hi
 hi
-aa
+wK
 vA
 NR
 Rj
@@ -4162,7 +4190,7 @@ ik
 ik
 ik
 ik
-Ba
+RI
 Cg
 NR
 Rj
@@ -4226,9 +4254,9 @@ rW
 xC
 UC
 UC
-UC
-UC
-UC
+VG
+ik
+wp
 UC
 UC
 Zs
@@ -4292,13 +4320,13 @@ tF
 VQ
 ik
 Fs
-NR
-NR
-NR
-NR
-NR
-NR
-NR
+ID
+ID
+VG
+ik
+wp
+ID
+ID
 NR
 NR
 Rj
@@ -4360,13 +4388,13 @@ ik
 VQ
 ik
 Fs
-NR
-NR
-NR
-NR
-NR
-NR
-NR
+ID
+ID
+za
+sS
+xn
+ID
+ID
 NR
 NR
 Rj
@@ -4428,13 +4456,13 @@ ik
 VQ
 ik
 YL
-NR
-NR
-NR
-NR
-NR
-NR
-NR
+ID
+ID
+ID
+ID
+ID
+ID
+ID
 NR
 NR
 NR
@@ -4496,13 +4524,13 @@ ik
 VQ
 ik
 Fs
-NR
-NR
-NR
-NR
-NR
-NR
-NR
+ID
+ID
+ID
+ID
+ID
+ID
+ID
 NR
 NR
 NR
@@ -4561,7 +4589,7 @@ kb
 NR
 cj
 ik
-qk
+VT
 tW
 VD
 NR
@@ -9652,7 +9680,7 @@ QS
 QS
 QS
 QS
-QK
+jU
 FB
 ik
 ik
@@ -10264,7 +10292,7 @@ Zc
 Zc
 Zc
 Zc
-Kg
+ah
 ik
 ik
 Hb

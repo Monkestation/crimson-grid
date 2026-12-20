@@ -80,8 +80,4 @@
 			controller.clear_blackboard_key(BB_CURRENT_TARGET_HIDING_LOCATION)
 			controller.clear_blackboard_key(BB_CURRENT_PET_TARGET)
 
-			var/list/enemies = controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-			if(enemies)
-				for(var/mob/living/enemy in enemies)
-					UnregisterSignal(enemy, COMSIG_LIVING_DEATH)
-				enemies.Cut()
+			controller.clear_blackboard_key(BB_BEASTMASTER_ENEMIES_LIST)
