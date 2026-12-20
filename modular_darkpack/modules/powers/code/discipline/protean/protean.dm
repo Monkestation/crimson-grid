@@ -202,6 +202,7 @@
     return POWER_PREVENT_ACTIVATE
 
 /datum/discipline_power/protean/shape_of_the_beast/deactivate()
+// CRIMSON EDIT ADD - Disallows Protean shapeshifts from using Disciplines
     UnregisterSignal(owner, COMSIG_POWER_TRY_ACTIVATE)
     UnregisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT)
     gangy_form.Remove(owner)
@@ -209,7 +210,7 @@
     QDEL_NULL(gangy_form)
     owner.Stun(1 TURNS)
     owner.do_jitter_animation(15)
-//End of CG Edit
+// CRIMSON EDIT ADD - Disallows Protean shapeshifts from using Disciplines
 
 //MIST FORM
 /datum/discipline_power/protean/mist_form
