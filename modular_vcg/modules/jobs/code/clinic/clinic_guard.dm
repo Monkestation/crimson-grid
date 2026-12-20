@@ -29,12 +29,6 @@
 	maximal_generation = 10
 	maximum_immortal_age = 100
 
-	known_contacts = list(
-		JOB_CLINIC_DIRECTOR,
-		JOB_DOCTOR,
-		JOB_EMERGENCY_DISPATCHER
-	)
-
 	tgui_icon = FA_ICON_HELMET_UN
 
 /datum/outfit/job/vampire/clinic_guard
@@ -55,4 +49,5 @@
 	accesslocks = list(
 		LOCKACCESS_CLINIC,
 		LOCKACCESS_DIRECTOR,
+		LOCKACCESS_CLINMALK, // shared access between clinic and malkavians - CG edit
 	)
