@@ -280,7 +280,7 @@
 	desc = "Successful activation grants effect similar to Seizure, except that damage is lethal due to mass tissue and organ failire. \
 		Victim suffers +2 difficulty penalty to all actions. Caster must keep visual contact with the target to maintain the effect."
 	level = 4
-	cooldown_length = 3 TURNS
+	cooldown_length = 5 TURNS
 	target_type = TARGET_LIVING
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_TORPORED | DISC_CHECK_SEE
 	range = 8
