@@ -128,7 +128,7 @@
 	. = ..()
 	var/datum/component/regenerator/regenerator = species_fera_dire.GetComponent(/datum/component/regenerator)
 	if(!regenerator)
-		species_fera_dire.AddComponent(/datum/component/regenerator, regeneration_delay = 1 FAST_TURNS, heals_wounds = TRUE, brute_per_second = TTRPG_DAMAGE, tox_per_second = 5, oxy_per_second = 5, ignore_damage_types = list(AGGRAVATED,BURN), outline_colour =  COLOR_RED_LIGHT)
+		species_fera_dire.AddComponent(/datum/component/regenerator, regeneration_delay = 1 FAST_TURNS, heals_wounds = TRUE, brute_per_second = 1 LETHAL_TTRPG_DAMAGE, tox_per_second = 5, oxy_per_second = 5, ignore_damage_types = list(AGGRAVATED,BURN), outline_colour =  COLOR_RED_LIGHT)
 		regenerator = species_fera_dire.GetComponent(/datum/component/regenerator)
 	regenerator?.start_regenerating()
 	species_fera_dire.add_inner_armor(/datum/armor/werewolf_dire) // CRIMSON EDIT ADD - Hispo soak armour
