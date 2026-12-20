@@ -23,6 +23,6 @@
 /datum/ert/darkpack/blackwatch
 	leader_role = /datum/antagonist/ert/darkpack/blackwatch/leader
 	roles = list(/datum/antagonist/ert/darkpack/blackwatch/pmc)
-	rename_team = "Blackwatch PMC
+	rename_team = "Blackwatch PMC"
 	mission = "Assist in security and military matters for your contractor, whether that be Pentex, TransAM or another company or person."
 	polldesc = "an Blackwatch PMC Team"

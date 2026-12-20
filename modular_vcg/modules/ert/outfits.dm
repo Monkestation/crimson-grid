@@ -132,7 +132,6 @@
 
 /datum/outfit/job/vampire/blackwatch/leader
 	name = "Blackwatch Lieutenant"
-	glasses = /obj/item/clothing/glasses/vampire/sun
 	head = /obj/item/clothing/head/beret/black
 	r_hand = /obj/item/gun/ballistic/automatic/darkpack/aug
 	backpack_contents = list(
