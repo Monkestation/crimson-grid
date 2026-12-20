@@ -1,7 +1,7 @@
 /obj/item/barrier_tape_creator
 	name = "barrier tape roll"
 	icon = 'modular_darkpack/modules/barrier_tape/icons/barriertape.dmi'
-	icon_state = "tape"
+	icon_state = "tape_roll"
 	abstract_type = /obj/item/barrier_tape_creator
 	w_class = WEIGHT_CLASS_SMALL
 	throwforce = 0

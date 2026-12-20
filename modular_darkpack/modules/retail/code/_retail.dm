@@ -77,7 +77,7 @@
 
 /obj/structure/retail/ui_assets(mob/user)
 	return list(
-		get_asset_datum(/datum/asset/spritesheet_batched/vending),
+		get_asset_datum(/datum/asset/spritesheet_batched/retail),
 	)
 
 /obj/structure/retail/ui_interact(mob/user, datum/tgui/ui)

@@ -10,6 +10,7 @@ import {
   Table,
 } from 'tgui-core/components';
 
+import { classes } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -53,13 +54,19 @@ export const RetailVendor = (props) => {
                 return (
                   <Table.Row key={product.name}>
                     <Table.Cell>
-                      <DmIcon
-                        icon={product.icon}
-                        icon_state={product.icon_state}
-                        style={{
-                          'vertical-align': 'middle',
-                        }}
-                      />{' '}
+                      {product.icon ? (
+                        <DmIcon
+                          icon={product.icon}
+                          icon_state={product.icon_state}
+                          style={{ 'vertical-align': 'middle' }}
+                        />
+                      ) : (
+                        <Box
+                          inline
+                          className={classes(['retail32x32', product.path])}
+                          style={{ 'vertical-align': 'middle' }}
+                        />
+                      )}{' '}
                       <b>{product.name}</b>
                     </Table.Cell>
                     <Table.Cell>
