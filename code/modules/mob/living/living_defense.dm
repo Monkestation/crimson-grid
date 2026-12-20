@@ -313,7 +313,7 @@
 	var/mob/thrown_by = throwingdatum?.get_thrower()
 	if(thrown_by)
 		log_combat(thrown_by, src, "threw and hit", thrown_item)
-	if(nosell_hit || throwingdatum?.gentle)  // CRIMSON GRID EDIT - Gib changes
+	if(nosell_hit || throwingdatum?.gentle) // CRIMSON GRID EDIT - Gib and throwing changes
 		return ..()
 
 	visible_message(span_danger("[src] is hit by [thrown_item]!"),
