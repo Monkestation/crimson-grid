@@ -4,6 +4,7 @@
 	icon_state = "comp_synth"
 
 	COOLDOWN_DECLARE(cd)
+	var/cooldown_time = 1 SECONDS
 
 /obj/item/mcobject/synthcomp/Initialize(mapload)
 	. = ..()
@@ -13,5 +14,6 @@
 	if(!COOLDOWN_FINISHED(src, cd))
 		return
 
-	COOLDOWN_START(src, cd, 2 SECONDS)
+	COOLDOWN_START(src, cd, cooldown_time)
 	say(input.cmd)
+	flick("[base_icon_state]1", src)

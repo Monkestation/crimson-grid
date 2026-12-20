@@ -4,6 +4,7 @@
 	icon_state = "comp_mic"
 
 	var/relay_speaker = FALSE
+
 /obj/item/mcobject/messaging/microphone/Initialize(mapload)
 	. = ..()
 	configs -= MC_CFG_OUTPUT_MESSAGE
@@ -14,11 +15,11 @@
 	lose_hearing_sensitivity()
 	return ..()
 
-/obj/item/mcobject/messaging/microphone/Hear(message, atom/movable/speaker, message_language, raw_message, radio_freq, list/spans, list/message_mods, message_range, source)
+/obj/item/mcobject/messaging/microphone/Hear(atom/movable/speaker, message_language, raw_message, radio_freq, radio_freq_name, radio_freq_color, spans, message_mods, message_range, source)
 	. = ..()
 	if(!anchored || istype(speaker, /obj/item/mcobject))
 		return
-	fire("[relay_speaker ? "[speaker.get_voice()]:" : ""][html_decode(raw_message)]")
+	fire("[relay_speaker ? "[speaker.get_voice()] [message_mods[SAY_MOD_VERB]], " : ""][relay_speaker ? "\"[html_decode(raw_message)]\"" : html_decode(raw_message)]")
 
 /obj/item/mcobject/messaging/microphone/proc/toggle_source(mob/user, obj/item/tool)
 	relay_speaker = !relay_speaker

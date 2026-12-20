@@ -10,6 +10,9 @@
 	///Inputs, basically pre-set acts. use MC_ADD_INPUT() to add.
 	var/list/inputs
 
+	/// Can this component act as an input to other components? Must have some way to call interface.Send()
+	var/is_input_source = FALSE
+
 /obj/item/mcobject/Initialize(mapload)
 	. = ..()
 	interface = new(src)
@@ -29,7 +32,8 @@
 /obj/item/mcobject/examine(mob/user)
 	. = ..()
 	. += span_notice("You can left-click with a multitool to put up a list of options available for linking.")
-	. += span_notice("You can right-click with a multitool to quickly start linking the device as an output.")
+	if(is_input_source)
+		. += span_notice("You can right-click with a multitool to quickly start linking the device as an input.")
 
 /obj/item/mcobject/add_context(atom/source, list/context, obj/item/held_item, mob/user)
 	. = ..()
@@ -87,6 +91,8 @@
 	return
 
 /obj/item/mcobject/multitool_act_secondary(mob/living/user, obj/item/tool)
+	if(!is_input_source)
+		return ITEM_INTERACT_BLOCKING
 	var/datum/component/mclinker/link = tool.GetComponent(/datum/component/mclinker)
 	if(link)
 		to_chat(user, span_warning("Previous link deleted."))
@@ -182,6 +188,9 @@
 /obj/item/mcobject/proc/linked_to(obj/item/mcobject/output, mob/user)
 	return
 
+/// Current sources of flashing:
+/// 1. A proc called via input component returns TRUE
+/// 2. /obj/item/mcobject/messaging component successfully sends message to output
 /obj/item/mcobject/proc/flash()
 	animate(src, color = "#00FF00", time = 2)
 	animate(color = "#FFFFFF", time = 5, loop = 2)

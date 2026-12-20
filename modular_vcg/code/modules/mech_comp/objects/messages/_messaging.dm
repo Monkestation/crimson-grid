@@ -1,8 +1,9 @@
 ///The messaging type. Use this to pass text data around between components.
 /obj/item/mcobject/messaging
+	is_input_source = TRUE
+
 	///The message we're prepared to send
 	var/stored_message = MC_BOOL_TRUE
-
 	///The message trigger field. Use MC_ADD_TRIGGER to utilize.
 	var/trigger = MC_BOOL_TRUE
 

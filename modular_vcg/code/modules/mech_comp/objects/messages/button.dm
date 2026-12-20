@@ -33,3 +33,6 @@
 	else
 		base_icon_state = "comp_button"
 	icon_state = base_icon_state
+
+/obj/item/mcobject/messaging/button/flash()
+	return

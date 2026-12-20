@@ -80,16 +80,16 @@
 
 	message.AddSender(src)
 
-	for(var/datum/mcinterface/I as anything in outputs)
-		var/action = SEND_SIGNAL(src, MCACT_PRE_SEND_MESSAGE, I, message)
+	for(var/datum/mcinterface/output_interface as anything in outputs)
+		var/action = SEND_SIGNAL(src, MCACT_PRE_SEND_MESSAGE, output_interface, message)
 		//Note: a target not handling a signal returns 0.
 		if(action == MCSEND_RETURN) //The component wants signal processing to stop NOW
 			return .
 		if(action == MCSEND_CANCEL) //The component wants this signal to be skipped
 			continue
-		var/obj/item/mcobject/owner_component = I.owner
-		if(call(owner_component, owner_component.inputs[outputs[I]])(message.Copy()))
-			owner_component.flash()
+		var/obj/item/mcobject/output_component = output_interface.owner
+		if(call(output_component, output_component.inputs[outputs[output_interface]])(message.Copy()))
+			output_component.flash()
 		. = TRUE
 		if(action == MCSEND_RETURN_AFTER) //The component wants signal processing to stop AFTER this signal
 			return .

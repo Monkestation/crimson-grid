@@ -34,6 +34,7 @@
 		/obj/item/mcobject/messaging/signal_builder = STANDARD_COMPONENT_SUPPLY,
 		/obj/item/mcobject/messaging/signal_check = STANDARD_COMPONENT_SUPPLY,
 		/obj/item/mcobject/messaging/toggle = STANDARD_COMPONENT_SUPPLY,
+		/obj/item/mcobject/messaging/switch = STANDARD_COMPONENT_SUPPLY,
 		/obj/item/mcobject/messaging/wifi_split = STANDARD_COMPONENT_SUPPLY,
 		/obj/item/mcobject/led = STANDARD_COMPONENT_SUPPLY,
 		/obj/item/mcobject/collector = STANDARD_COMPONENT_SUPPLY,
