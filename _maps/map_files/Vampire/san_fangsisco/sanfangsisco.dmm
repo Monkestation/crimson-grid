@@ -2375,10 +2375,6 @@
 	},
 /turf/open/floor/city/church,
 /area/vtm/interior/church/staff)
-"ahz" = (
-/obj/structure/bookcase/random/nonfiction,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/hos)
 "ahA" = (
 /obj/structure/railing,
 /obj/structure/hedge,
@@ -4306,9 +4302,8 @@
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/chantry)
 "ank" = (
-/obj/item/storage/bag/books,
-/obj/structure/table/wood,
 /obj/machinery/light/directional/north,
+/obj/structure/closet/crate/bin,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "anl" = (
@@ -4332,7 +4327,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "ano" = (
-/obj/structure/bookcase/random/reference,
+/obj/machinery/libraryscanner,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "anp" = (
@@ -17547,8 +17542,10 @@
 /area/vtm/interior/house/sanfran/ph_14)
 "cXI" = (
 /obj/structure/table/wood/fancy/red,
-/obj/machinery/computer/libraryconsole/bookmanagement,
 /obj/machinery/light/prince/directional/north,
+/obj/machinery/computer/libraryconsole/bookmanagement/chantry{
+	pixel_y = 10
+	},
 /turf/open/floor/carpet/darkpack/redsilver,
 /area/vtm/interior/chantry)
 "cXK" = (
@@ -17676,6 +17673,13 @@
 /obj/structure/vampdoor/wood,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/giovanni/basement)
+"cZY" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/libraryconsole/bookmanagement/corax{
+	pixel_y = 10
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "cZZ" = (
 /obj/structure/roadsign/fourway,
 /obj/effect/turf_decal/bordur{
@@ -21901,6 +21905,13 @@
 	},
 /turf/open/floor/iron/smooth,
 /area/vtm)
+"dUq" = (
+/obj/structure/table/wood,
+/obj/item/paper_bin{
+	pixel_y = 6
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/chantry)
 "dUB" = (
 /obj/machinery/light/directional/south,
 /turf/open/floor/plating/rough,
@@ -39283,6 +39294,11 @@
 	},
 /turf/open/floor/plating/roofwalk,
 /area/vtm/interior/oldchurch)
+"hLT" = (
+/obj/structure/table/wood,
+/obj/item/storage/bag/books,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/hos)
 "hLV" = (
 /obj/lettermachine,
 /turf/open/floor/plating/concrete,
@@ -43092,14 +43108,6 @@
 /obj/item/laser_pointer/green,
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/techshop)
-"iFv" = (
-/obj/structure/table/wood,
-/obj/effect/turf_decal/siding/wood,
-/obj/machinery/computer/pc{
-	dir = 1
-	},
-/turf/open/floor/carpet/darkpack,
-/area/vtm/interior/chantry)
 "iFy" = (
 /obj/structure/table/wood,
 /obj/structure/platform/lowwall/junk/alt,
@@ -53225,6 +53233,12 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/jazzclub)
+"kSC" = (
+/obj/structure/chair/office/darkpack/black{
+	dir = 8
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/chantry)
 "kSD" = (
 /obj/effect/decal/cleanable/cardboard,
 /obj/item/clothing/head/vampire/straw_hat,
@@ -67155,7 +67169,7 @@
 /area/vtm/interior/chantry/basement)
 "nQN" = (
 /obj/structure/extinguisher_cabinet/directional/north,
-/obj/structure/filingcabinet,
+/obj/machinery/libraryscanner,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/chantry)
 "nQQ" = (
@@ -75809,6 +75823,14 @@
 	},
 /turf/open/floor/carpet/darkpack/hotel,
 /area/vtm/interior/police/fed)
+"pPt" = (
+/obj/structure/table/wood,
+/obj/item/paper_bin{
+	pixel_y = 6
+	},
+/obj/item/pen,
+/turf/open/floor/carpet/darkpack/redsilver,
+/area/vtm/interior/hos)
 "pPw" = (
 /obj/structure/vampfence/rich,
 /obj/effect/turf_decal/bordur{
@@ -76642,6 +76664,10 @@
 /obj/structure/table/wood,
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
+	},
+/obj/item/flashlight/lamp/green{
+	pixel_x = 1;
+	pixel_y = 5
 	},
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/chantry)
@@ -79612,6 +79638,10 @@
 /obj/effect/spawner/random/bedsheet/any,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/house/sanfran/fh_7)
+"qFq" = (
+/obj/machinery/photocopier/prebuilt,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/chantry)
 "qFr" = (
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/wood/herring,
@@ -84000,6 +84030,16 @@
 	},
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/carpet/darkpack/redsilver,
+/area/vtm/interior/chantry)
+"rAM" = (
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/machinery/computer/libraryconsole/bookmanagement{
+	pixel_y = 10
+	},
+/turf/open/floor/carpet/darkpack,
 /area/vtm/interior/chantry)
 "rAN" = (
 /obj/effect/decal/wallpaper/grey,
@@ -101796,7 +101836,7 @@
 /obj/structure/railing{
 	pixel_y = 25
 	},
-/obj/machinery/photocopier/prebuilt,
+/obj/machinery/bookbinder,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/chantry)
 "vAv" = (
@@ -111106,6 +111146,13 @@
 /mob/living/carbon/human/npc/bouncer/endron/endron_backdoor,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
+"xzh" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/pc{
+	dir = 4
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/interior/chantry)
 "xzm" = (
 /obj/effect/decal/wallpaper/blue/low,
 /obj/structure/platform/lowwall/painted/window,
@@ -221734,7 +221781,7 @@ hoA
 pZg
 lHs
 sEc
-gzF
+xzh
 dCq
 hoA
 lYs
@@ -221988,11 +222035,11 @@ vQz
 xtG
 tQS
 hoA
-pZg
-lNO
+rAM
+kSC
 mtJ
-lNO
-iFv
+kSC
+dCq
 hoA
 hoA
 mmE
@@ -222759,8 +222806,8 @@ wjx
 jHi
 mIx
 xtG
-iCT
-hoA
+dUq
+qFq
 glR
 hoA
 hoA
@@ -226625,7 +226672,7 @@ hoA
 ygY
 xtG
 epA
-hoA
+fzC
 hoA
 xtG
 nan
@@ -350869,7 +350916,7 @@ bTd
 aiM
 aja
 agS
-ajo
+hLT
 agq
 agq
 agF
@@ -351643,7 +351690,7 @@ agS
 ann
 ahr
 amL
-amL
+pPt
 amN
 agX
 agq
@@ -351897,13 +351944,13 @@ ajH
 aju
 aju
 agS
-ahz
+ajo
 ani
 amO
 amO
 amO
 amD
-aiM
+agq
 ago
 amo
 alX
@@ -352154,13 +352201,13 @@ ajH
 ajE
 any
 agS
-ahz
-agq
-agq
-agq
-agq
-agq
 amw
+agq
+agq
+agq
+agq
+agq
+amx
 ago
 alG
 alH
@@ -352668,7 +352715,7 @@ ajH
 agq
 agq
 agS
-ano
+cZY
 agq
 amZ
 agq
