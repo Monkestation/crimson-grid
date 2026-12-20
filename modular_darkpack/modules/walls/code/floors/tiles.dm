@@ -1,6 +1,15 @@
 /turf/open/floor/city
 	abstract_type = /turf/open/floor/city
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
+	var/turf_variations
+
+/turf/open/floor/city/Initialize(mapload)
+	. = ..()
+	if(turf_variations)
+		if(icon_state == src::icon_state)
+			icon_state = "[base_icon_state][rand(1, turf_variations)]"
+		base_icon_state = icon_state
+
 
 /turf/open/floor/city/plating
 	name = "plating"
@@ -23,83 +32,49 @@
 	name = "plating"
 	icon_state = "toilet1"
 	base_icon_state = "toilet"
-
-/turf/open/floor/city/toilet/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 9)]"
-	base_icon_state = icon_state
+	turf_variations = 9
 
 /turf/open/floor/city/toilet/large
 	name = "plating"
 	icon_state = "toilet_large1"
-	base_icon_state = "toilet_large1"
-
-/turf/open/floor/city/toilet/large/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "toilet_large[rand(1, 9)]"
-	base_icon_state = icon_state
+	base_icon_state = "toilet_large"
+	turf_variations = 9
 
 /turf/open/floor/city/clinic
 	name = "plating"
 	icon_state = "clinic1"
 	base_icon_state = "clinic"
-
-/turf/open/floor/city/clinic/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 9)]"
-	base_icon_state = icon_state
+	turf_variations = 9
 
 /turf/open/floor/city/factory
 	name = "plating"
 	icon_state = "factory1"
 	base_icon_state = "factory"
-
-/turf/open/floor/city/factory/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 9)]"
-	base_icon_state = icon_state
+	turf_variations = 9
 
 /turf/open/floor/city/industrial
 	name = "plating"
 	icon_state = "industrial1"
 	base_icon_state = "industrial"
-
-/turf/open/floor/city/industrial/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 9)]"
-	base_icon_state = icon_state
+	turf_variations = 9
 
 /turf/open/floor/city/industrial/large
 	name = "plating"
 	icon_state = "industrial_large1"
 	base_icon_state = "industrial_large"
-
-/turf/open/floor/city/industrial/large/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 9)]"
-	base_icon_state = icon_state
+	turf_variations = 9
 
 /turf/open/floor/city/circled
 	name = "fancy plating"
 	icon_state = "circle1"
 	base_icon_state = "circle"
-
-/turf/open/floor/city/circled/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 8)]"
-	base_icon_state = icon_state
+	turf_variations = 8
 
 /turf/open/floor/city/circled/large
 	name = "fancy plating"
 	icon_state = "circle_large"
 	base_icon_state = "circle_large"
+	turf_variations = null
 
 /turf/open/floor/city/church
 	name = "fancy plating"
@@ -107,12 +82,7 @@
 	base_icon_state = "church"
 	footstep = FOOTSTEP_PARKET
 	barefootstep = FOOTSTEP_PARKET
-
-/turf/open/floor/city/church/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "church[rand(1, 4)]"
-	base_icon_state = icon_state
+	turf_variations = 4
 
 /turf/open/floor/city/saint
 	name = "fancy plating"
@@ -120,34 +90,19 @@
 	base_icon_state = "saint"
 	footstep = FOOTSTEP_PARKET
 	barefootstep = FOOTSTEP_PARKET
-
-/turf/open/floor/city/saint/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 2)]"
-	base_icon_state = icon_state
+	turf_variations = 2
 
 /turf/open/floor/city/bacotell
 	name = "plating"
 	icon_state = "bacotell1"
 	base_icon_state = "bacotell"
-
-/turf/open/floor/city/bacotell/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 4)]"
-	base_icon_state = icon_state
+	turf_variations = 4
 
 /turf/open/floor/city/gummaguts
 	name = "plating"
 	icon_state = "gummaguts1"
 	base_icon_state = "gummaguts"
-
-/turf/open/floor/city/gummaguts/Initialize(mapload)
-	. = ..()
-	if(icon_state == src::icon_state)
-		icon_state = "[base_icon_state][rand(1, 4)]"
-	base_icon_state = icon_state
+	turf_variations = 4
 
 /turf/open/floor/iron/stairs/black
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'

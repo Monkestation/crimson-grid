@@ -14,13 +14,11 @@
 
 /turf/open/misc/grass/Initialize(mapload)
 	. = ..()
-	// icon_state = "grass[rand(1, 3)]"
 	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			//initial_gas_mix = WINTER_DEFAULT_ATMOS
-			//icon_state = "snow[rand(1, 14)]"
-			new /obj/effect/decal/snow_overlay(src)
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
+	if(my_area.outdoors && check_holidays(FESTIVE_SEASON))
+		layer = LOW_FLOOR_LAYER
+		smoothing_flags = null
+		smoothing_groups = null
+		canSmoothWith = null
+		smooth_broken = null
+		smooth_burnt = null
