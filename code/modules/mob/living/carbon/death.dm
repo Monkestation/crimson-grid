@@ -60,7 +60,7 @@
 			organ.Remove(src)
 			organ.forceMove(Tsec)
 			if(!QDELETED(organ))
-				organ.throw_at(get_edge_target_turf(src, pick(GLOB.alldirs)), rand(1,3), 5, gentle = !!(drop_bitflags & DROP_GENTLY)) // CRIMSON GRID EDIT - Gib and throwing changes
+				organ.throw_at(get_edge_target_turf(src, pick(GLOB.alldirs)), rand(1,3), 5, gentle = drop_bitflags & DROP_GENTLY) // CRIMSON GRID EDIT - Gib and throwing changes
 			continue
 
 		if((drop_bitflags & DROP_ORGANS) && !istype(organ, /obj/item/organ/brain))
@@ -70,7 +70,7 @@
 			organ.Remove(src)
 			organ.forceMove(Tsec)
 			if(!QDELETED(organ))
-				organ.throw_at(get_edge_target_turf(src, pick(GLOB.alldirs)), rand(1,3), 5, gentle = !!(drop_bitflags & DROP_GENTLY)) // CRIMSON GRID EDIT - Gib and throwing changes
+				organ.throw_at(get_edge_target_turf(src, pick(GLOB.alldirs)), rand(1,3), 5, gentle = drop_bitflags & DROP_GENTLY) // CRIMSON GRID EDIT - Gib and throwing changes
 			continue
 
 		qdel(organ)
@@ -87,7 +87,7 @@
 			leftover_organs += leftover
 
 		part.drop_limb(special = gibbed, dismembered = !gibbed)
-		part.throw_at(get_edge_target_turf(src, pick(GLOB.alldirs)), rand(1,3), 5, gentle = !!(drop_bitflags & DROP_GENTLY)) // CRIMSON GRID EDIT - Gib and throwing changes
+		part.throw_at(get_edge_target_turf(src, pick(GLOB.alldirs)), rand(1,3), 5, gentle = drop_bitflags & DROP_GENTLY) // CRIMSON GRID EDIT - Gib and throwing changes
 		// any organs that weren't throw out already about need to follow the bodypart out
 		for(var/obj/item/organ/leftover as anything in leftover_organs)
 			// depending on whether gibbed flag was set changes how the organs are removed,
