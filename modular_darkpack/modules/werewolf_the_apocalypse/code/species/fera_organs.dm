@@ -109,7 +109,7 @@
 /obj/item/organ/tongue/fera/get_possible_languages()
 	return ..() + list(/datum/language/garou_tongue, /datum/language/primal_tongue)
 
-//CRIMSON GRID EDIT START - Gives fera war forms powerful passive regen that is constent, does not heal aggravated damage, WTA V20 PG 256, heals one health level per turn
+//CRIMSON GRID EDIT START - Gives fera war forms powerful passive regen that is constent, does not heal aggravated damage
 
 /datum/species/human/shifter/war/on_species_gain(mob/living/carbon/human/species_fera_war, datum/species/old_species, pref_load, regenerate_icons)
 	. = ..()
