@@ -1,6 +1,6 @@
 /datum/ert/darkpack/sad
 	leader_role = /datum/antagonist/ert/darkpack/sad/leader
-	roles = list(/datum/antagonist/ert/darkpack/sad/medic, /datum/antagonist/ert/darkpack/sad/operative, /datum/outfit/job/vampire/sad/breacher)
+	roles = list(/datum/antagonist/ert/darkpack/sad/medic, /datum/antagonist/ert/darkpack/sad/operative, /datum/antagonist/ert/darkpack/sad/breacher)
 	rename_team = "Special Affairs Department"
 	mission = "Investiatigate and thwart all anomalous entities."
 	polldesc = "an SAD Team"

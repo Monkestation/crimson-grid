@@ -97,7 +97,7 @@
 	belt = /obj/item/storage/belt/sheath/vamp/rapier
 	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor/mercenary
 	head = /obj/item/clothing/head/vampire/darkpack_ert/swat_helmet/mercenary
-	r_hand = /obj/item/ammo_box/magazine/darkpack762x51fal/hk51
+	r_hand = /obj/item/gun/ballistic/automatic/darkpack/hk51
 	backpack_contents = list(
 		/obj/item/ammo_box/magazine/darkpack762x51fal/hk51 = 3,
 		/obj/item/ammo_box/darkpack/c762x51mm = 1,
@@ -118,8 +118,8 @@
 	mask = /obj/item/clothing/mask/vampire/balaclava
 	uniform = /obj/item/clothing/under/vampire/turtleneck_black
 	gloves = /obj/item/clothing/gloves/vampire/work
+	suit_store = /obj/item/storage/belt/holster/detective/darkpack/m1911
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
-	belt = /obj/item/storage/belt/holster/detective/darkpack/m1911
 	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor/mercenary
 	head = /obj/item/clothing/head/vampire/darkpack_ert/swat_helmet/mercenary
 	r_hand = /obj/item/gun/ballistic/automatic/darkpack/ar15

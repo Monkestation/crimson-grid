@@ -8,6 +8,11 @@
 	outfit = /datum/outfit/job/vampire/sad/medic
 	role = "SAD Field Medic"
 
+/datum/antagonist/ert/darkpack/sad/breacher
+	name = "SAD Breacher"
+	outfit = /datum/outfit/job/vampire/sad/breacher
+	role = "SAD Breacher"
+
 /datum/antagonist/ert/darkpack/sad/operative
 	name = "SAD Operative"
 	outfit = /datum/outfit/job/vampire/sad
