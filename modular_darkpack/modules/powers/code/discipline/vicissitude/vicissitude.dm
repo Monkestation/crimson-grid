@@ -175,7 +175,7 @@
 	new /obj/item/guts(drop_location) // TODO: Make these organs
 	new /obj/item/spine(drop_location)
 
-	target.gib(DROP_ALL_REMAINS)
+	target.gib(DROP_ALL_REMAINS|DROP_HEAD_ORGANS|DROP_GENTLY)
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
