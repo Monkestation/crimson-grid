@@ -143,7 +143,7 @@
 	. = ..()
 	var/datum/component/regenerator/regenerator = species_fera_bestial.GetComponent(/datum/component/regenerator)
 	if(!regenerator)
-		species_fera_bestial.AddComponent(/datum/component/regenerator, regeneration_delay = 1 FAST_TURNS, heals_wounds = FALSE, brute_per_second = 12.5, tox_per_second = 5, oxy_per_second = 5, ignore_damage_types = list(AGGRAVATED,BURN), outline_colour = COLOR_ALMOST_BLACK)
+		species_fera_bestial.AddComponent(/datum/component/regenerator, regeneration_delay = 1 FAST_TURNS, heals_wounds = FALSE, brute_per_second = 1 LETHAL_TTRPG_DAMAGE, tox_per_second = 5, oxy_per_second = 5, ignore_damage_types = list(AGGRAVATED,BURN), outline_colour = COLOR_ALMOST_BLACK)
 		regenerator = species_fera_bestial.GetComponent(/datum/component/regenerator)
 	regenerator?.start_regenerating()
 
