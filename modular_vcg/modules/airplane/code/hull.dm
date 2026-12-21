@@ -24,3 +24,8 @@
 	frill_icon = 'modular_vcg/modules/airplane/icons/wood_frill.dmi'
 
 LOW_WALL_HELPER(airplane, 'modular_vcg/modules/airplane/icons/hull_lowwall.dmi')
+
+/turf/closed/indestructible/grille/airplane
+	name = "cage mesh"
+	desc = "Heavy steel mesh. You can see right through it and reach none of it."
+	opacity = FALSE

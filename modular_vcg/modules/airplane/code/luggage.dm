@@ -125,15 +125,20 @@
 	desc = "Whole blood on its way to a Denver hospital. KEEP FROZEN. HUMAN BLOOD FOR TRANSFUSION."
 
 /obj/structure/closet/crate/freezer/airplane_blood/PopulateContents()
+	// one of every type, then the rest in about the proportions people have them
 	var/static/list/packs = list(
-		/obj/item/reagent_containers/blood/o_plus = 4,
-		/obj/item/reagent_containers/blood/a_plus = 3,
-		/obj/item/reagent_containers/blood/b_plus = 2,
-		/obj/item/reagent_containers/blood/o_minus = 1,
-		/obj/item/reagent_containers/blood/a_minus = 1,
-		/obj/item/reagent_containers/blood/ab_plus = 1,
+		/obj/item/reagent_containers/blood/o_plus = 36,
+		/obj/item/reagent_containers/blood/a_plus = 28,
+		/obj/item/reagent_containers/blood/b_plus = 20,
+		/obj/item/reagent_containers/blood/ab_plus = 5,
+		/obj/item/reagent_containers/blood/o_minus = 4,
+		/obj/item/reagent_containers/blood/a_minus = 3,
+		/obj/item/reagent_containers/blood/b_minus = 1,
+		/obj/item/reagent_containers/blood/ab_minus = 1,
 	)
-	for(var/i in 1 to 12)
+	for(var/pack_type in packs)
+		new pack_type(src)
+	for(var/i in 1 to 8)
 		var/pack_type = pick_weight(packs)
 		new pack_type(src)
 
@@ -142,7 +147,7 @@
 	desc = "A small cooler with no shipping label, just a wax seal and a note that says it is not to leave the hold."
 
 /obj/structure/closet/crate/freezer/airplane_vitae/PopulateContents()
-	for(var/i in 1 to 4)
+	for(var/i in 1 to 8)
 		new /obj/item/reagent_containers/blood/vitae(src)
 
 /obj/item/storage/toolbox/guncase/airplane
