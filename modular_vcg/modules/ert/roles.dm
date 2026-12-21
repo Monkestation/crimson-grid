@@ -48,7 +48,32 @@
 	outfit = /datum/outfit/job/vampire/blackwatch/leader
 	role = "Blackwatch Lieutenant"
 
-/datum/antagonist/ert/darkpack/hunter
+/datum/antagonist/ert/darkpack/inquisition/hunter
 	name = "Hunter"
 	outfit = /datum/outfit/job/vampire/hunter
 	role = "Hunter"
+
+/datum/antagonist/ert/darkpack/inquisition/leader
+	name = "Lead Hunter"
+	outfit = /datum/outfit/job/vampire/hunter/leader
+	role = "Lead Hunter"
+
+/datum/antagonist/ert/darkpack/inquisition/rifleman
+	name = "Hunter Rifleman"
+	outfit = /datum/outfit/job/vampire/hunter/reinforcement_rifleman
+	role = "Hunter Rifleman"
+
+/datum/antagonist/ert/darkpack/inquisition/swordsman
+	name = "Hunter Swordsman"
+	outfit = /datum/outfit/job/vampire/hunter/reinforcement_swordsman
+	role = "Hunter Swordsman"
+
+/datum/antagonist/ert/darkpack/inquisition/flamethrower
+	name = "Hunter Flamethrower"
+	outfit = /datum/outfit/job/vampire/hunter/flamethrower
+	role = "Hunter Flamethrower"
+
+/datum/antagonist/ert/darkpack/inquisition/leader_reinforcement
+	name = "Hunter Squad Leader"
+	outfit = /datum/outfit/job/vampire/hunter/reinforcement_rifleman/leader
+	role = "Hunter Squad Leader"

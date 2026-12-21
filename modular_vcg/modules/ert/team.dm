@@ -26,3 +26,19 @@
 	rename_team = "Blackwatch PMC"
 	mission = "Assist in security and military matters for your contractor, whether that be Pentex, TransAM or another company or person."
 	polldesc = "an Blackwatch PMC Team"
+
+/datum/ert/darkpack/inquisition
+	leader_role = /datum/antagonist/ert/darkpack/inquisition/leader
+	roles = list(/datum/antagonist/ert/darkpack/inquisition/hunter)
+	rename_team = "Inquisition Cell"
+	mission = "Assist the local inquisition in this area."
+	polldesc = "an Inquisition Cell"
+	supernatural_aware = TRUE
+	forced_splat = SPLAT_NONE
+
+/datum/ert/darkpack/inquisition/elite
+	leader_role = /datum/antagonist/ert/darkpack/inquisition/leader_reinforcement
+	roles = list(/datum/antagonist/ert/darkpack/inquisition/flamethrower, /datum/antagonist/ert/darkpack/inquisition/swordsman, /datum/antagonist/ert/darkpack/inquisition/rifleman)
+	rename_team = "Inquisition Reinforcement Team"
+	mission = "Excise and purge the unholy from this area."
+	polldesc = "an Inquisition Reinforcement Team"
