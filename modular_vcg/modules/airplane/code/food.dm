@@ -27,29 +27,3 @@
 /obj/item/storage/box/airline_cookies/PopulateContents()
 	for(var/i in 1 to 7)
 		new /obj/item/food/cookie/airline(src)
-
-/obj/item/airsickness_bag
-	name = "airsickness bag"
-	desc = "A waxed paper bag. Keep it in your hand when the plane starts shaking."
-	icon = 'modular_vcg/modules/airplane/icons/airplane_items.dmi'
-	icon_state = "sickbag"
-	w_class = WEIGHT_CLASS_TINY
-	resistance_flags = FLAMMABLE
-	/// Whether someone has already been sick into it
-	var/used = FALSE
-
-/obj/item/airsickness_bag/proc/catch_vomit(mob/living/carbon/sick)
-	used = TRUE
-	name = "used airsickness bag"
-	desc = "It is warm. Do not open it."
-	icon_state = "sickbag_used"
-	playsound(sick, 'sound/effects/splat.ogg', 30, TRUE)
-	sick.visible_message(span_warning("[sick] throws up into [src]."), span_warning("You throw up into [src]. Good thing you were holding it."))
-
-/obj/item/storage/box/airsickness_bags
-	name = "box of airsickness bags"
-	desc = "For the passengers who did not read the safety card."
-
-/obj/item/storage/box/airsickness_bags/PopulateContents()
-	for(var/i in 1 to 7)
-		new /obj/item/airsickness_bag(src)

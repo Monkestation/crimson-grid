@@ -87,7 +87,6 @@
 /obj/structure/galley_trolley/proc/populate_trolley()
 	new /obj/item/storage/box/airline_pretzels(src)
 	new /obj/item/storage/box/airline_cookies(src)
-	new /obj/item/storage/box/airsickness_bags(src)
 	for(var/i in 1 to 4)
 		new /obj/item/reagent_containers/cup/glass/waterbottle(src)
 		new /obj/item/reagent_containers/cup/glass/coffee(src)

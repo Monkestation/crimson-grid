@@ -59,10 +59,6 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 	var/mob/living/carbon/passenger = passenger_ref?.resolve()
 	if(QDELETED(passenger) || passenger.stat != STABLE)
 		return
-	var/obj/item/airsickness_bag/bag = passenger.is_holding_item_of_type(/obj/item/airsickness_bag)
-	if(bag && !bag.used)
-		bag.catch_vomit(passenger)
-		return
 	passenger.vomit()
 
 /datum/airplane_flight/proc/end_turbulence()
