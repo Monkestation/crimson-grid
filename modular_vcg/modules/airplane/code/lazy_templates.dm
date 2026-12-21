@@ -14,7 +14,3 @@
 			tile.paint("[deck]_[tile.x - corner.x]_[tile.y - corner.y]")
 	if(!GLOB.airplane_flight)
 		GLOB.airplane_flight = new
-
-/datum/lazy_template/airport_terminal
-	key = LAZY_TEMPLATE_KEY_AIRPORT_TERMINAL
-	map_name = "airport_terminal"

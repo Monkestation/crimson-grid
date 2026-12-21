@@ -50,26 +50,3 @@
 	outdoors = FALSE
 	static_lighting = FALSE
 	base_lighting_alpha = 255
-
-/area/vtm/interior/airport
-	name = "Airport Terminal"
-	icon = 'modular_vcg/modules/airplane/icons/airplane_areas.dmi'
-	icon_state = "terminal"
-
-/area/vtm/interior/airport/security
-	name = "Airport Security Checkpoint"
-	icon_state = "security"
-
-/area/vtm/interior/airport/gate
-	name = "Departure Gate"
-	icon_state = "gate"
-
-/area/vtm/interior/airport/jetbridge
-	name = "Jet Bridge"
-	icon_state = "jetbridge"
-
-/area/vtm/airport_tarmac
-	name = "Tarmac"
-	icon = 'modular_vcg/modules/airplane/icons/airplane_areas.dmi'
-	icon_state = "tarmac"
-	outdoors = TRUE
