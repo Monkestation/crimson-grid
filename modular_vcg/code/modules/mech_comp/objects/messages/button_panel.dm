@@ -88,3 +88,6 @@
 			succeeded = TRUE
 			update_appearance()
 	return succeeded
+
+/obj/item/mcobject/messaging/button_panel/successful_animation()
+	return

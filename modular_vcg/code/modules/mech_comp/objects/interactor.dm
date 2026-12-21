@@ -2,7 +2,7 @@
 	name = "interaction component"
 	desc = "A device capable of holding items, either from the floor or a storage component, and left or right clicking with them."
 
-	icon = 'modular_vcg/icons/obj/mechcomp.dmi'
+	icon = 'modular_vcg/icons/obj/mechcomp/mechcomp.dmi'
 	icon_state = "comp_collector"
 	base_icon_state = "comp_collector"
 
@@ -72,6 +72,7 @@
 	RegisterSignal(connected_storage, COMSIG_QDELETING, PROC_REF(unset_connected_storage))
 	RegisterSignal(connected_storage, COMSIG_MOVABLE_SET_ANCHORED, PROC_REF(storage_anchored_change))
 	balloon_alert(user, "successfully linked storage component")
+	multitool_set_comp_buffer(tool, null)
 
 /obj/item/mcobject/interactor/proc/unset_connected_storage(datum/source)
 	SIGNAL_HANDLER

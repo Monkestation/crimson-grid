@@ -2,9 +2,9 @@
 	name = "collector component"
 	desc = "Interacts with a linked storage component by moving items on its turf into storage or taking everything out."
 
-	icon = 'modular_vcg/icons/obj/mechcomp.dmi'
-	icon_state = "comp_collector"
-	base_icon_state = "comp_collector"
+	icon = 'modular_vcg/icons/obj/mechcomp/goon_mechcomp.dmi'
+	icon_state = "comp_flush"
+	base_icon_state = "comp_flush"
 
 	var/max_transfer = 15
 	///the linked storage object for the collector
@@ -31,6 +31,7 @@
 	RegisterSignal(linked_storage, COMSIG_QDELETING, PROC_REF(unset_linked_storage))
 	RegisterSignal(linked_storage, COMSIG_MOVABLE_SET_ANCHORED, PROC_REF(storage_anchored_change))
 	balloon_alert(user, "successfully linked storage component")
+	multitool_set_comp_buffer(tool, null)
 
 /obj/item/mcobject/collector/proc/deposit(datum/mcmessage/input)
 	if(!input || QDELETED(linked_storage))
@@ -67,3 +68,6 @@
 	SIGNAL_HANDLER
 	if(!anchorvalue)
 		unset_linked_storage()
+
+/obj/item/mcobject/collector/successful_animation()
+	flick("[base_icon_state]1", src)

@@ -2,7 +2,7 @@
 	name = "storage component"
 	desc = "A storage device that can only be deposited into and withdrawn from by other components."
 
-	icon = 'modular_vcg/icons/obj/mechcomp.dmi'
+	icon = 'modular_vcg/icons/obj/mechcomp/mechcomp.dmi'
 	icon_state = "comp_storage"
 	base_icon_state = "comp_storage"
 
@@ -18,7 +18,7 @@
 	MC_ADD_INPUT("Send Signal", send_signal)
 	MC_ADD_CONFIG("Swap Output Signal", swap_signal)
 
-	create_storage(50, WEIGHT_CLASS_BULKY, 50)
+	create_storage(storage_type = /datum/storage/storage_component)
 
 /obj/item/mcobject/messaging/storage/set_anchored(anchorvalue)
 	. = ..()
@@ -41,7 +41,7 @@
 	fire(outputs_items ? total_items : total_weight)
 
 /obj/item/mcobject/messaging/storage/proc/attempt_insert(obj/item/inserter, obj/item/mcobject/component)
-	if(atom_storage.attempt_insert(to_insert = inserter, override = TRUE, messages = FALSE))
+	if(atom_storage.attempt_insert(to_insert = inserter, override = TRUE, messages = FALSE, force = STORAGE_SOFT_LOCKED))
 		total_weight += inserter.w_class
 		total_items++
 		say("[inserter.name] received from [component.name]")

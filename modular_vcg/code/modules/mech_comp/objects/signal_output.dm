@@ -1,7 +1,7 @@
 /obj/item/mcobject/signal_output
 	name = "signal output component"
 
-	icon = 'modular_vcg/icons/obj/mechcomp.dmi'
+	icon = 'modular_vcg/icons/obj/mechcomp/mechcomp.dmi'
 	icon_state = "comp_signal"
 	base_icon_state = "comp_signal"
 

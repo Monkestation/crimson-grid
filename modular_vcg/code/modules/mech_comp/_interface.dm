@@ -89,7 +89,7 @@
 			continue
 		var/obj/item/mcobject/output_component = output_interface.owner
 		if(call(output_component, output_component.inputs[outputs[output_interface]])(message.Copy()))
-			output_component.flash()
+			output_component.successful_animation()
 		. = TRUE
 		if(action == MCSEND_RETURN_AFTER) //The component wants signal processing to stop AFTER this signal
 			return .

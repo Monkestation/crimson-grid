@@ -1,5 +1,6 @@
 /obj/item/mcobject/screen
 	name = "screen component"
+	icon = 'modular_vcg/icons/obj/mechcomp/screen.dmi'
 	base_icon_state = "comp_screen"
 	icon_state = "comp_screen"
 

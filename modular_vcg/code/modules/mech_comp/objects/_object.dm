@@ -1,6 +1,6 @@
 /obj/item/mcobject
 	name = "mechcomp object"
-	icon = 'modular_vcg/icons/obj/goon_mechcomp.dmi'
+	icon = 'modular_vcg/icons/obj/mechcomp/goon_mechcomp.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 
 	///Our interface for communicating with other mcobjects
@@ -188,9 +188,12 @@
 /obj/item/mcobject/proc/linked_to(obj/item/mcobject/output, mob/user)
 	return
 
-/// Current sources of flashing:
-/// 1. A proc called via input component returns TRUE
-/// 2. /obj/item/mcobject/messaging component successfully sends message to output
 /obj/item/mcobject/proc/flash()
 	animate(src, color = "#00FF00", time = 2)
 	animate(color = "#FFFFFF", time = 5, loop = 2)
+
+/// Current sources of this being called:
+/// 1. A proc called via input component returns TRUE
+/// 2. /obj/item/mcobject/messaging component successfully sends message to output
+/obj/item/mcobject/proc/successful_animation()
+	flash()

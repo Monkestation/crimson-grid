@@ -34,5 +34,9 @@
 		base_icon_state = "comp_button"
 	icon_state = base_icon_state
 
-/obj/item/mcobject/messaging/button/flash()
+/obj/item/mcobject/messaging/button/equipped(mob/user, slot, initial)
+	. = ..()
+	update_appearance(UPDATE_ICON_STATE)
+
+/obj/item/mcobject/messaging/button/successful_animation()
 	return

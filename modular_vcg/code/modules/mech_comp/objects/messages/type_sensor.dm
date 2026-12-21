@@ -1,7 +1,7 @@
 /obj/item/mcobject/messaging/type_sensor
 	name = "type sensor"
 
-	icon = 'modular_vcg/icons/obj/mechcomp.dmi'
+	icon = 'modular_vcg/icons/obj/mechcomp/mechcomp.dmi'
 	icon_state = "comp_collector"
 	base_icon_state = "comp_collector"
 
