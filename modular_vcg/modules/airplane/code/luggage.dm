@@ -198,6 +198,8 @@
 /obj/item/pet_carrier/airplane
 	desc = "A pet carrier with an airline tag on the handle. Something inside is very unhappy about the altitude."
 	open = FALSE
+	// unlocked, the animal just pushes the door open and wanders off down the aisle
+	locked = TRUE
 
 /obj/item/pet_carrier/airplane/Initialize(mapload)
 	. = ..()
