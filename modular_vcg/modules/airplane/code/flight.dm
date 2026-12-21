@@ -1,12 +1,16 @@
 GLOBAL_DATUM(airplane_flight, /datum/airplane_flight)
 GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 
+#define TURBULENCE_LIGHT 1
+#define TURBULENCE_MODERATE 2
+#define TURBULENCE_SEVERE 3
+
 /// Runs the turbulence of a loaded airplane: warns with the seatbelt signs, then throws everyone who is not buckled.
 /datum/airplane_flight
 	var/turbulence_interval = 30 MINUTES
 	var/warning_time = 1 MINUTES
-	var/jolts = 3
 	var/jolt_delay = 5 SECONDS
+	var/severity = TURBULENCE_MODERATE
 	var/automatic = TRUE
 	var/seatbelt_sign = FALSE
 	var/turbulence_running = FALSE
@@ -23,34 +27,78 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 		return
 	next_turbulence_timer = addtimer(CALLBACK(src, PROC_REF(start_turbulence)), max(turbulence_interval - warning_time, 1 SECONDS), TIMER_STOPPABLE)
 
-/datum/airplane_flight/proc/start_turbulence(warning = warning_time)
+/datum/airplane_flight/proc/start_turbulence(warning = warning_time, new_severity)
 	if(turbulence_running)
 		return
 	deltimer(next_turbulence_timer)
 	next_turbulence_timer = null
 	turbulence_running = TRUE
+	if(new_severity)
+		severity = new_severity
+	else
+		var/roll = rand(1, 100)
+		severity = roll <= 50 ? TURBULENCE_LIGHT : (roll <= 85 ? TURBULENCE_MODERATE : TURBULENCE_SEVERE)
 	set_seatbelt_sign(TRUE)
-	cabin_announce("The captain has turned on the fasten seatbelt sign. We are expecting some turbulence, please return to your seats and fasten your seatbelts.", alert = TRUE)
-	addtimer(CALLBACK(src, PROC_REF(jolt), jolts), warning)
+	switch(severity)
+		if(TURBULENCE_LIGHT)
+			cabin_announce("The captain has turned on the fasten seatbelt sign. We are expecting a little light chop, please return to your seats and fasten your seatbelts.")
+		if(TURBULENCE_MODERATE)
+			cabin_announce("The captain has turned on the fasten seatbelt sign. We are expecting some turbulence, please return to your seats and fasten your seatbelts.", alert = TRUE)
+		if(TURBULENCE_SEVERE)
+			cabin_announce("Cabin crew, take your seats immediately. We are flying into severe turbulence. Everyone return to your seat and fasten your seatbelt now.", alert = TRUE)
+	var/static/list/jolts_by_severity = list(2, 3, 5)
+	addtimer(CALLBACK(src, PROC_REF(jolt), jolts_by_severity[severity]), warning)
 
 /datum/airplane_flight/proc/jolt(remaining)
+	var/static/list/shake_by_severity = list(2, 3, 5)
+	var/static/list/throw_by_severity = list(2, 4, 6)
+	var/static/list/knockdown_by_severity = list(1 SECONDS, 2 SECONDS, 3 SECONDS)
+	var/static/list/loose_chance_by_severity = list(10, 25, 50)
+	var/static/list/flicker_chance_by_severity = list(15, 30, 50)
+	var/throw_range = throw_by_severity[severity]
+	var/sound/rumble = sound(pick('sound/ambience/earth_rumble/earth_rumble_distant1.ogg', 'sound/ambience/earth_rumble/earth_rumble_distant2.ogg', 'sound/ambience/earth_rumble/earth_rumble_distant3.ogg', 'sound/ambience/earth_rumble/earth_rumble_distant4.ogg'), volume = 30 + severity * 15)
+	var/sound/creak = sound(pick('sound/effects/creak/creak1.ogg', 'sound/effects/creak/creak2.ogg', 'sound/effects/creak/creak3.ogg'), volume = 25 + severity * 10)
 	for(var/mob/living/passenger as anything in get_passengers())
-		shake_camera(passenger, 2 SECONDS, passenger.buckled ? 1 : 3)
-		SEND_SOUND(passenger, sound('sound/effects/explosion/explosioncreak1.ogg', volume = 40))
+		shake_camera(passenger, 2 SECONDS, passenger.buckled ? 1 : shake_by_severity[severity])
+		SEND_SOUND(passenger, rumble)
+		SEND_SOUND(passenger, creak)
 		if(passenger.buckled || !isturf(passenger.loc) || (passenger.movement_type & (FLYING|FLOATING)))
 			continue
 		to_chat(passenger, span_userdanger("The plane lurches and you are thrown off your feet!"))
-		passenger.Knockdown(2 SECONDS)
-		passenger.throw_at(get_ranged_target_turf(passenger, pick(GLOB.alldirs), rand(2, 4)), 4, 2)
+		passenger.Knockdown(knockdown_by_severity[severity])
+		passenger.throw_at(get_ranged_target_turf(passenger, pick(GLOB.alldirs), rand(ceil(throw_range / 2), throw_range)), throw_range, 2)
+	for(var/area/vtm/interior/airplane/cabin as anything in get_cabin_areas())
+		if(!cabin.fire)
+			cabin.set_fire_effect(TRUE, AREA_FAULT_AUTOMATIC, "turbulence")
+		for(var/obj/machinery/light/lamp in cabin)
+			if(prob(flicker_chance_by_severity[severity]))
+				lamp.flicker(1)
+		// open drinks splash wherever they land, trolleys roll off down the aisle
+		for(var/obj/thing in cabin)
+			if(thing.anchored || !isturf(thing.loc) || !prob(loose_chance_by_severity[severity]))
+				continue
+			if(isitem(thing))
+				var/obj/item/loose_item = thing
+				if(loose_item.item_flags & ABSTRACT)
+					continue
+			else if(!istype(thing, /obj/structure/galley_trolley))
+				continue
+			thing.throw_at(get_ranged_target_turf(thing, pick(GLOB.alldirs), rand(1, throw_range)), throw_range, 1)
 	if(remaining > 1)
 		addtimer(CALLBACK(src, PROC_REF(jolt), remaining - 1), jolt_delay)
 	else
 		turbulence_sickness()
 		addtimer(CALLBACK(src, PROC_REF(end_turbulence)), 30 SECONDS)
 
+/datum/airplane_flight/proc/get_cabin_areas()
+	. = list()
+	for(var/area/vtm/interior/airplane/cabin in GLOB.areas)
+		. += cabin
+
 /datum/airplane_flight/proc/turbulence_sickness()
 	for(var/mob/living/carbon/passenger in get_passengers())
-		if(passenger.stat != STABLE || HAS_TRAIT(passenger, TRAIT_NOHUNGER) || !prob(passenger.buckled ? 5 : 25))
+		var/static/list/sick_chance_by_severity = list(10, 25, 40)
+		if(passenger.stat != STABLE || HAS_TRAIT(passenger, TRAIT_NOHUNGER) || !prob(passenger.buckled ? 5 : sick_chance_by_severity[severity]))
 			continue
 		to_chat(passenger, span_warning("Your stomach lurches along with the plane. You are going to be sick!"))
 		addtimer(CALLBACK(src, PROC_REF(be_sick), WEAKREF(passenger)), 4 SECONDS)
@@ -63,11 +111,16 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 
 /datum/airplane_flight/proc/end_turbulence()
 	turbulence_running = FALSE
+	for(var/area/vtm/interior/airplane/cabin as anything in get_cabin_areas())
+		cabin.set_fire_effect(FALSE, AREA_FAULT_NONE, null)
 	set_seatbelt_sign(FALSE)
 	cabin_announce("The captain has turned off the fasten seatbelt sign. You are now free to move about the cabin.")
 	schedule_turbulence()
 
 /datum/airplane_flight/proc/set_seatbelt_sign(on)
+	if(seatbelt_sign != on)
+		for(var/mob/living/passenger as anything in get_passengers())
+			SEND_SOUND(passenger, sound('sound/machines/chime.ogg', volume = 50))
 	seatbelt_sign = on
 	for(var/obj/structure/sign/airplane_seatbelt/sign as anything in GLOB.airplane_seatbelt_signs)
 		sign.set_lit(on)
@@ -216,7 +269,12 @@ ADMIN_VERB(airplane_turbulence, R_ADMIN, "Airplane Turbulence", "Trigger turbule
 			if(flight.turbulence_running)
 				to_chat(user, span_warning("Turbulence is already happening."))
 				return
-			flight.start_turbulence(10 SECONDS)
+			var/static/list/severities = list("Random" = null, "Light" = TURBULENCE_LIGHT, "Moderate" = TURBULENCE_MODERATE, "Severe" = TURBULENCE_SEVERE)
+			var/strength = tgui_input_list(user, "How bad?", "Airplane Turbulence", severities)
+			if(!strength || QDELETED(flight) || flight.turbulence_running)
+				return
+			flight.start_turbulence(10 SECONDS, severities[strength])
+			choice = "[choice] ([strength])"
 		if("Change interval")
 			var/minutes = tgui_input_number(user, "Minutes between turbulence", "Airplane Turbulence", flight.turbulence_interval / (1 MINUTES), 120, 2)
 			if(!minutes || QDELETED(flight))
@@ -230,3 +288,7 @@ ADMIN_VERB(airplane_turbulence, R_ADMIN, "Airplane Turbulence", "Trigger turbule
 				flight.schedule_turbulence()
 	log_admin("[key_name(user)] used Airplane Turbulence: [choice]")
 	message_admins("[key_name_admin(user)] used Airplane Turbulence: [choice]")
+
+#undef TURBULENCE_LIGHT
+#undef TURBULENCE_MODERATE
+#undef TURBULENCE_SEVERE
