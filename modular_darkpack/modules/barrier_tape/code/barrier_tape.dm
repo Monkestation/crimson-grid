@@ -121,7 +121,7 @@
 /obj/effect/ebeam/reacting/barrier/beam_entered(atom/movable/entered)
 	. = ..()
 	var/turf/current_turf = get_turf(src)
-	if(current_turf.is_blocked_turf(exclude_mobs = TRUE))
+	if(current_turf.is_blocked_turf(exclude_mobs = TRUE, source_atom = src))
 		QDEL_IN(owner, 1) // we do it this way to prevent runtimes in beam code
 
 /obj/structure/barrier_tape
