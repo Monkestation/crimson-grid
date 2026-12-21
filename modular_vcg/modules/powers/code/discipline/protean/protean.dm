@@ -17,7 +17,7 @@
 
 /datum/discipline_power/protean/mist_form/pre_activation_checks(atom/target)
 	. = ..()
-		//1 fast turn is 3 seconds
+	//1 fast turn is 3 seconds
 	if(do_after(owner, 2 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key)) //Was 3 lowered by 1 fast turn to 6 seconds but should still be longer then beast form
 		return TRUE
 	else
