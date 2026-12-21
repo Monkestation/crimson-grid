@@ -77,6 +77,9 @@
 /obj/structure/vampdoor/reinf/airplane_exit
 	name = "cabin door"
 	desc = "Armed and cross-checked. Opening it at this altitude would be the last thing anyone did."
+	icon = 'modular_vcg/modules/airplane/icons/exit_door.dmi'
+	icon_state = "exit-1"
+	base_icon_state = "exit"
 	locked = TRUE
 	lock_id = "airplane_exit"
 	lockpick_difficulty = 10

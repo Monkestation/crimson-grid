@@ -14,3 +14,10 @@
 
 /turf/open/airplane_sky/can_cross_safely(atom/movable/crossing)
 	return HAS_TRAIT(src, TRAIT_CHASM_STOPPED) || HAS_TRAIT(crossing, TRAIT_MOVE_FLYING)
+
+/turf/open/airplane_sky/skin
+	name = "airframe"
+	desc = "The outside of the plane, from a lot closer than anyone should be seeing it."
+
+/turf/open/airplane_sky/skin/proc/paint(piece)
+	add_overlay(mutable_appearance('modular_vcg/modules/airplane/icons/airplane_skin.dmi', piece))
