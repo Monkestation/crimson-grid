@@ -151,11 +151,11 @@
 	glasses = /obj/item/clothing/glasses/vampire/sun
 	l_pocket = /obj/item/vamp/keys/camarilla
 	backpack_contents = list(
-		/obj/item/vampire_stake=2,
+		/obj/item/vampire_stake=1,
 		/obj/item/intel_report=1,
 		/obj/item/vampirebook/bible=1,
 		/obj/item/storage/medkit/darkpack/ifak = 1,
-		/obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff = 1,
+		/obj/item/gun/ballistic/shotgun/vampire/sawnoff = 1,
 		/obj/item/claymore/machete = 1,
 		/obj/item/ammo_box/darkpack/c12g/buck = 1,
 		)
