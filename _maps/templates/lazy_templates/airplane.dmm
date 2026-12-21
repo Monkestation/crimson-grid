@@ -1076,20 +1076,20 @@
 /turf/open/floor/plating,
 /area/vtm/interior/airplane/cargo)
 "dF" = (
-/obj/structure/closet/crate/coffin/cargo,
+/obj/structure/closet/crate/critter/airplane_pet,
 /turf/open/floor/plating,
 /area/vtm/interior/airplane/cargo)
 "dG" = (
-/obj/structure/closet/crate/critter,
-/obj/machinery/light/directional/north,
+/obj/structure/closet/crate/coffin/cargo,
 /turf/open/floor/plating,
 /area/vtm/interior/airplane/cargo)
 "dH" = (
-/obj/structure/closet/crate/freezer/airplane_vitae,
+/obj/structure/closet/crate/critter/airplane_pet,
+/obj/machinery/light/directional/north,
 /turf/open/floor/plating,
 /area/vtm/interior/airplane/cargo)
 "dI" = (
-/obj/structure/closet/crate/critter,
+/obj/structure/closet/crate/freezer/airplane_vitae,
 /turf/open/floor/plating,
 /area/vtm/interior/airplane/cargo)
 "dJ" = (
@@ -1171,23 +1171,113 @@
 /area/vtm/interior/airplane/avionics)
 "ea" = (
 /obj/structure/rack,
+/obj/item/storage/medkit/darkpack/brute,
+/obj/item/storage/medkit/darkpack/burn,
+/obj/item/storage/medkit/darkpack/oxy,
+/obj/item/storage/medkit/darkpack/tox,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/airplane/avionics)
 "eb" = (
-/obj/structure/ladder,
+/obj/structure/rack,
+/obj/item/storage/pill_bottle/epinephrine,
+/obj/item/storage/pill_bottle/iron,
+/obj/item/stack/medical/wrap/gauze/twelve,
+/obj/item/stack/medical/wrap/gauze/twelve,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/airplane/avionics)
 "ec" = (
-/obj/structure/table,
+/obj/structure/rack,
+/obj/item/reagent_containers/cup/glass/waterbottle,
+/obj/item/reagent_containers/cup/glass/waterbottle,
+/obj/item/reagent_containers/cup/glass/waterbottle,
+/obj/item/reagent_containers/cup/glass/waterbottle,
+/obj/item/reagent_containers/cup/glass/waterbottle,
+/obj/item/reagent_containers/cup/glass/waterbottle,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/airplane/avionics)
 "ed" = (
 /obj/structure/rack,
-/obj/machinery/light/directional/east,
+/obj/item/storage/box/gloves,
+/obj/item/storage/box/masks,
+/obj/item/storage/box/syringes,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/airplane/avionics)
 "ee" = (
+/obj/structure/ladder,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"ef" = (
+/obj/structure/rack,
+/obj/item/storage/medkit/darkpack/standard,
+/obj/item/storage/medkit/darkpack/standard,
+/obj/item/storage/medkit/darkpack/advanced,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"eg" = (
+/obj/structure/rack,
+/obj/item/storage/pill_bottle/psicodine,
+/obj/item/storage/pill_bottle/psicodine,
+/obj/item/storage/pill_bottle/multiver,
+/obj/item/storage/pill_bottle/multiver,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"eh" = (
+/obj/structure/table,
+/obj/item/healthanalyzer/simple,
+/obj/item/clothing/neck/stethoscope,
+/obj/item/storage/medkit/darkpack/doctor,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"ei" = (
+/obj/structure/rack,
+/obj/item/pillow/random,
+/obj/item/pillow/random,
+/obj/item/pillow/random,
+/obj/item/pillow/random,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"ej" = (
+/obj/structure/rack,
+/obj/item/stack/medical/bandage,
+/obj/item/stack/medical/bandage,
+/obj/item/stack/medical/bandage,
+/obj/item/stack/medical/ointment,
+/obj/item/stack/medical/ointment,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"ek" = (
+/obj/structure/rack,
+/obj/item/storage/medkit/darkpack/standard,
+/obj/item/storage/medkit/darkpack/standard,
+/obj/item/storage/medkit/darkpack/standard,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"el" = (
+/obj/structure/rack,
+/obj/item/storage/pill_bottle/ondansetron,
+/obj/item/storage/pill_bottle/ondansetron,
+/obj/item/storage/pill_bottle/ondansetron,
 /obj/machinery/light/directional/east,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"em" = (
+/obj/machinery/light/directional/east,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"en" = (
+/obj/structure/rack,
+/obj/item/bedsheet/blue,
+/obj/item/bedsheet/blue,
+/obj/item/bedsheet/blue,
+/obj/item/bedsheet/blue,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/airplane/avionics)
+"eo" = (
+/obj/structure/rack,
+/obj/item/stack/medical/suture,
+/obj/item/stack/medical/suture,
+/obj/item/stack/medical/mesh,
+/obj/item/stack/medical/mesh,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/airplane/avionics)
 
@@ -27750,6 +27840,7 @@ aa
 aa
 aa
 dB
+dF
 dC
 dC
 dC
@@ -27758,8 +27849,7 @@ dC
 dC
 dC
 dC
-dC
-dC
+dF
 dB
 aa
 aa
@@ -27860,16 +27950,16 @@ aa
 aa
 aa
 dB
-dC
-dC
-dC
-dC
-dC
-dC
-dC
-dC
-dC
 dF
+dC
+dC
+dC
+dC
+dC
+dC
+dC
+dC
+dG
 dB
 aa
 aa
@@ -27970,16 +28060,16 @@ aa
 aa
 aa
 dB
+dH
+dC
+dC
+dC
+dC
+dC
+dC
+dC
+dC
 dG
-dC
-dC
-dC
-dC
-dC
-dC
-dC
-dC
-dF
 dB
 aa
 aa
@@ -28080,16 +28170,16 @@ aa
 aa
 aa
 dB
+dF
+dC
+dC
+dC
+dC
+dC
+dC
 dI
 dC
-dC
-dC
-dC
-dC
-dC
-dH
-dC
-dF
+dG
 dB
 aa
 aa
@@ -28190,16 +28280,16 @@ aa
 aa
 aa
 dB
-dI
+dF
 dC
-dC
+dF
 dC
 dJ
 dC
 dC
-dF
+dG
 dC
-dF
+dG
 dB
 aa
 aa
@@ -35239,7 +35329,7 @@ dC
 dJ
 dV
 dV
-dI
+dF
 dB
 aa
 aa
@@ -35781,13 +35871,13 @@ aa
 aa
 dB
 dY
-ea
-ea
+ed
+ec
 dY
 dY
 dY
 dY
-ea
+eb
 ea
 dY
 dB
@@ -35894,7 +35984,7 @@ dY
 dY
 dY
 dY
-eb
+ee
 dY
 dY
 dY
@@ -36001,14 +36091,14 @@ aa
 aa
 dB
 dY
-ea
-ea
+ej
+ei
 dY
 dY
-ec
+eh
 dY
-ea
-ea
+eg
+ef
 dY
 dB
 aa
@@ -36111,14 +36201,14 @@ aa
 aa
 dB
 dB
-ea
-ea
+eo
+en
 dY
-ee
+em
 dY
 dY
-ed
-ea
+el
+ek
 dB
 dB
 aa
