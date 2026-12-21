@@ -109,7 +109,6 @@
 
 /datum/outfit/job/vampire/trans_am/elite/leader
 	name = "TransAM Elite Security Lead"
-	head = /obj/item/clothing/head/beret/black
 	id = /obj/item/card/sheriff/ert
 
 /datum/outfit/job/vampire/blackwatch
@@ -140,3 +139,87 @@
 		/obj/item/ammo_box/darkpack/c556 = 2,
 		/obj/item/storage/medkit/darkpack/ifak = 1,
 		)
+
+/datum/outfit/job/vampire/hunter
+	name = "Hunter"
+	id = /obj/item/card/hunter
+	head = /obj/item/clothing/head/vampire/cowboy
+	uniform = /obj/item/clothing/under/vampire/brujah
+	gloves = /obj/item/clothing/gloves/vampire/leather
+	suit = /obj/item/clothing/suit/vampire/trench/alt/armored
+	shoes = /obj/item/clothing/shoes/vampire/jackboots
+	glasses = /obj/item/clothing/glasses/vampire/sun
+	l_pocket = /obj/item/vamp/keys/camarilla
+	backpack_contents = list(
+		/obj/item/vampire_stake=2,
+		/obj/item/intel_report=1,
+		/obj/item/vampirebook/bible=1,
+		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/ammo_box/magazine/internal/vampshotgun/sawnoff = 1,
+		/obj/item/claymore/machete = 1,
+		/obj/item/ammo_box/darkpack/c12g/buck = 1,
+		)
+
+/datum/outfit/job/vampire/hunter/pre_equip(mob/living/carbon/human/H)
+	. = ..()
+	if(H.mind)
+		H.mind.set_holy_role(HOLY_ROLE_PRIEST)
+
+/datum/outfit/job/vampire/hunter/leader
+	name = "Lead Hunter"
+	belt = /obj/item/storage/belt/holster/detective/darkpack/m1911
+	suit = /obj/item/clothing/suit/vampire/vest/medieval
+	head = /obj/item/clothing/head/vampire/helmet/spain
+
+/datum/outfit/job/vampire/hunter/reinforcement_rifleman
+	name = "Hunter Rifleman"
+	suit = /obj/item/clothing/suit/armor/riot/knight
+	belt = /obj/item/storage/belt/holster/detective/darkpack/m1911
+	head = /obj/item/clothing/head/helmet/knight
+	r_hand = /obj/item/gun/ballistic/automatic/darkpack/fal/automatic
+	backpack_contents = list(
+		/obj/item/vampire_stake = 1,
+		/obj/item/intel_report = 1,
+		/obj/item/vampirebook/bible = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/claymore/machete = 1,
+		/obj/item/ammo_box/darkpack/c762x51mm = 1,
+		/obj/item/ammo_box/magazine/darkpack762x51fal = 3,
+		)
+
+/datum/outfit/job/vampire/hunter/reinforcement_swordsman
+	name = "Hunter Swordsman"
+	suit = /obj/item/clothing/suit/armor/riot/knight/blue
+	belt = /obj/item/storage/belt/sheath/vamp/sabre
+	head = /obj/item/clothing/head/helmet/knight/blue
+	l_hand = /obj/item/shield/kite
+	backpack_contents = list(
+		/obj/item/vampire_stake = 1,
+		/obj/item/intel_report = 1,
+		/obj/item/vampirebook/bible = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/gun/ballistic/revolver/darkpack/magnum = 1,
+		/obj/item/ammo_box/darkpack/c44 = 1,
+		)
+
+/datum/outfit/job/vampire/hunter/flamethrower
+	name = "Hunter Flamethrower"
+	suit = /obj/item/clothing/suit/armor/riot/knight/red
+	belt = /obj/item/storage/belt/holster/detective/darkpack/m1911
+	head = /obj/item/clothing/head/helmet/knight/red
+	r_hand = /obj/item/liquid_flamethrower
+	backpack_contents = list(
+		/obj/item/vampire_stake = 1,
+		/obj/item/intel_report = 1,
+		/obj/item/vampirebook/bible = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/claymore/machete = 1,
+		/obj/item/ammo_box/darkpack/c45acp = 1,
+		/obj/item/gas_can = 1,
+		/obj/item/extinguisher/mini = 1,
+		)
+
+/datum/outfit/job/vampire/hunter/reinforcement_rifleman/leader
+	name = "Hunter Squad Leader"
+	suit = /obj/item/clothing/suit/armor/riot/knight/yellow
+	head = /obj/item/clothing/head/helmet/knight/yellow

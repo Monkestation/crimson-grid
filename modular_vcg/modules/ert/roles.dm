@@ -47,3 +47,8 @@
 	name = "Blackwatch Lieutenant"
 	outfit = /datum/outfit/job/vampire/blackwatch/leader
 	role = "Blackwatch Lieutenant"
+
+/datum/antagonist/ert/darkpack/hunter
+	name = "Hunter"
+	outfit = /datum/outfit/job/vampire/hunter
+	role = "Hunter"
