@@ -24,15 +24,3 @@
 	frill_icon = 'modular_vcg/modules/airplane/icons/wood_frill.dmi'
 
 LOW_WALL_HELPER(airplane, 'modular_vcg/modules/airplane/icons/hull_lowwall.dmi')
-
-/turf/closed/indestructible/airplane_cage
-	name = "cage fence"
-	desc = "Chain link bolted floor to ceiling. You can see right through it and reach none of it."
-	icon = 'icons/obj/fence.dmi'
-	icon_state = "straight"
-	dir = NORTH
-	opacity = FALSE
-
-/turf/closed/indestructible/airplane_cage/Initialize(mapload)
-	. = ..()
-	underlays += mutable_appearance('icons/turf/floors.dmi', "darkfull", layer - 0.01, src)
