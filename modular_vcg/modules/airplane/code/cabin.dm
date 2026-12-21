@@ -56,6 +56,10 @@
 	if(prob(40))
 		new /obj/item/reagent_containers/blood/o_minus(src)
 		new /obj/item/reagent_containers/blood/o_minus(src)
+	// nobody x-rays a coffin
+	if(prob(30))
+		var/contraband = pick(/obj/effect/spawner/random/weapon/good_large_melee, /obj/effect/spawner/random/occult/artifact, /obj/item/gun/ballistic/automatic/pistol/darkpack/beretta)
+		new contraband(src)
 
 /obj/structure/vampdoor/reinf/airplane
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
@@ -112,7 +116,19 @@
 	lock_id = "airplane_exit"
 	tamper_message = "The cabin pressure holds it shut. It won't open until the plane is on the ground."
 
+/obj/structure/vampdoor/reinf/airplane/firearms
+	name = "firearms cage"
+	desc = "A steel mesh door with a TSA padlock. Declared weapons ride back here, away from everybody else's bags."
+	locked = TRUE
+	lock_id = "airplane_firearms"
+	tamper_message = "The padlock is the size of your fist and the mesh doesn't give at all."
+
 /obj/item/vamp/keys/airplane_pilot
 	name = "pilot's keys"
-	desc = "Keys to the cockpit and the cabin doors, on a TransAm Air lanyard."
-	accesslocks = list("airplane_cockpit", "airplane_exit")
+	desc = "Keys to the cockpit, the cabin doors and the firearms cage, on a TransAm Air lanyard."
+	accesslocks = list("airplane_cockpit", "airplane_exit", "airplane_firearms")
+
+/obj/item/vamp/keys/airplane_cargo
+	name = "cargo keys"
+	desc = "The padlock key for the firearms cage in the hold."
+	accesslocks = list("airplane_firearms")

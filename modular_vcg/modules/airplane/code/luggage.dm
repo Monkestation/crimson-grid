@@ -58,6 +58,10 @@
 	for(var/i in 1 to rand(1, 3))
 		var/extra_type = pick_weight(extras)
 		new extra_type(bag)
+	// legal to check in, just not to carry on
+	if(prob(5))
+		var/blade_type = pick(/obj/item/knife/vamp, /obj/item/switchblade/vamp, /obj/item/melee/baseball_bat/vamp, /obj/item/vampire_stake)
+		new blade_type(bag)
 
 /obj/item/storage/backpack/duffelbag/airplane_luggage
 	name = "checked duffel bag"
@@ -97,3 +101,24 @@
 /obj/structure/closet/crate/freezer/airplane_vitae/PopulateContents()
 	for(var/i in 1 to 4)
 		new /obj/item/reagent_containers/blood/vitae(src)
+
+/obj/item/storage/toolbox/guncase/airplane
+	name = "hard gun case"
+	desc = "A locking hunting case with a DECLARED FIREARM tag zip tied to the handle."
+	weapon_to_spawn = /obj/item/gun/ballistic/automatic/darkpack/huntrifle
+	extra_to_spawn = null
+	/// One box of rounds, packed separately like the airline asks
+	var/ammo_to_spawn = /obj/item/ammo_box/darkpack/c556
+
+/obj/item/storage/toolbox/guncase/airplane/PopulateContents()
+	. = ..()
+	desc += " The name on it is [pick(GLOB.last_names)]."
+	new ammo_to_spawn(src)
+
+/obj/item/storage/toolbox/guncase/airplane/lever
+	weapon_to_spawn = /obj/item/gun/ballistic/rifle/darkpack/lever
+	ammo_to_spawn = /obj/item/ammo_box/darkpack/c44
+
+/obj/item/storage/toolbox/guncase/airplane/shotgun
+	weapon_to_spawn = /obj/item/gun/ballistic/shotgun/vampire/doublebarrel
+	ammo_to_spawn = /obj/item/ammo_box/darkpack/c12g/buck
