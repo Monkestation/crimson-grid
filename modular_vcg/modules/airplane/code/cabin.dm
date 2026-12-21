@@ -57,15 +57,43 @@
 		new /obj/item/reagent_containers/blood/o_minus(src)
 		new /obj/item/reagent_containers/blood/o_minus(src)
 
-/obj/structure/vampdoor/reinf/airplane_cockpit
+/obj/structure/vampdoor/reinf/airplane
+	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
+	// above 10 so mist form can't drift through either
+	lockpick_difficulty = 11
+	/// Told to anyone who tries to force it
+	var/tamper_message = "It won't budge."
+
+/obj/structure/vampdoor/reinf/airplane/try_lockpick(mob/living/user, obj/item/tool)
+	to_chat(user, span_warning(tamper_message))
+	return FALSE
+
+/obj/structure/vampdoor/reinf/airplane/attack_hand_secondary(mob/user, list/modifiers)
+	var/mob/living/living_user = user
+	if(istype(living_user) && living_user.combat_mode && !door_broken)
+		to_chat(user, span_warning(tamper_message))
+		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
+	return ..()
+
+/obj/structure/vampdoor/reinf/airplane/break_door(mob/living/user)
+	if(user)
+		to_chat(user, span_warning(tamper_message))
+
+/obj/structure/vampdoor/reinf/airplane/on_magic_unlock(datum/source, datum/action/cooldown/spell/aoe/knock/spell, atom/caster)
+	return
+
+/obj/structure/vampdoor/reinf/airplane/cockpit
 	name = "cockpit door"
 	desc = "A bulletproof door with a peephole. Nobody gets in without the pilots' say so."
+	locked = TRUE
+	lock_id = "airplane_cockpit"
+	tamper_message = "The cockpit door is built to keep everyone out. It doesn't even rattle."
 
-/obj/structure/vampdoor/reinf/airplane_cockpit/examine(mob/user)
+/obj/structure/vampdoor/reinf/airplane/cockpit/examine(mob/user)
 	. = ..()
 	. += span_notice("It can be bolted from the inside with <b>Alt-Click</b>.")
 
-/obj/structure/vampdoor/reinf/airplane_cockpit/click_alt(mob/user)
+/obj/structure/vampdoor/reinf/airplane/cockpit/click_alt(mob/user)
 	if(door_broken || !closed)
 		return CLICK_ACTION_BLOCKING
 	if(!istype(get_area(user), /area/vtm/interior/airplane/cockpit))
@@ -74,7 +102,7 @@
 	toggle_lock(user)
 	return CLICK_ACTION_SUCCESS
 
-/obj/structure/vampdoor/reinf/airplane_exit
+/obj/structure/vampdoor/reinf/airplane/exit
 	name = "cabin door"
 	desc = "Armed and cross-checked. Opening it at this altitude would be the last thing anyone did."
 	icon = 'modular_vcg/modules/airplane/icons/exit_door.dmi'
@@ -82,6 +110,9 @@
 	base_icon_state = "exit"
 	locked = TRUE
 	lock_id = "airplane_exit"
-	lockpick_difficulty = 10
-	bash_difficulty = 10
-	bash_successes_needed = 5
+	tamper_message = "The cabin pressure holds it shut. It won't open until the plane is on the ground."
+
+/obj/item/vamp/keys/airplane_pilot
+	name = "pilot's keys"
+	desc = "Keys to the cockpit and the cabin doors, on a TransAm Air lanyard."
+	accesslocks = list("airplane_cockpit", "airplane_exit")
