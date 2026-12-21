@@ -318,7 +318,7 @@
 		to_chat(caster, span_warning("[owner] leaves your view, stopping the effects of the power!"))
 		qdel(src)
 		return
-	owner.adjust_organ_loss(pick(organs_to_kill), rand(15, 35) * seconds_between_ticks)
+	owner.adjust_organ_loss(pick(organs_to_kill), rand(5, 10) * seconds_between_ticks)
 	return ..()
 
 // Penalty applies to all actions
