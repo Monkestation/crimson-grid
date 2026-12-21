@@ -118,23 +118,23 @@
 	else if(target_turf1.baseturfs)
 		original_baseturfs1 += target_turf1.baseturfs
 
-	target_turf1.Shake(pixelshiftx = 0.3, pixelshifty = 0.3, duration = 6 SECONDS)
+	target_turf1.Shake(pixelshiftx = 0.3, pixelshifty = 0.3, duration = 2.5 SECONDS)
 
 	var/rumble_sound = pick('sound/ambience/earth_rumble/earth_rumble_distant1.ogg', 'sound/ambience/earth_rumble/earth_rumble_distant2.ogg', 'sound/ambience/earth_rumble/earth_rumble_distant3.ogg', 'sound/ambience/earth_rumble/earth_rumble_distant4.ogg')
 	for(var/mob/viewer in viewers(7, target_turf1))
-		shake_camera(viewer, 6 SECONDS, 1)
+		shake_camera(viewer, 2.5 SECONDS, 1)
 		viewer.playsound_local(viewer, rumble_sound, 75)
 
 	var/obj/effect/temp_visual/lavastaff/magma_surge/warning = new(target_turf1)
 	warning.alpha = 0
-	animate(warning, alpha = 255, time = 6 SECONDS)
+	animate(warning, alpha = 255, time = 2.5 SECONDS)
 
 	target_turf1.visible_message(span_warning("The ground glows and rumbles as magma surges beneath it!"))
 
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(magma_surge_erupt), target_turf1.x, target_turf1.y, target_turf1.z, original_turf_type, original_baseturfs1), 6 SECONDS)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(magma_surge_erupt), target_turf1.x, target_turf1.y, target_turf1.z, original_turf_type, original_baseturfs1), 2.5 SECONDS)
 
 /obj/effect/temp_visual/lavastaff/magma_surge
-	duration = 6 SECONDS
+	duration = 2.5 SECONDS
 
 /proc/magma_surge_erupt(turf_x, turf_y, turf_z, original_turf_type, list/original_baseturfs1)
 	var/turf/target_turf1 = locate(turf_x, turf_y, turf_z)
@@ -217,18 +217,18 @@
 
 	// Warn and shake all nine tiles during the five-second windup.
 	for(var/turf/area_turf as anything in RANGE_TURFS(1, target_turf))
-		area_turf.Shake(pixelshiftx = 0.3, pixelshifty = 0.3, duration = 5 SECONDS)
+		area_turf.Shake(pixelshiftx = 0.3, pixelshifty = 0.3, duration = 2.5 SECONDS)
 
 		var/obj/effect/temp_visual/lavastaff/volcanic_blast/warning = new(area_turf)
 		warning.alpha = 0
-		animate(warning, alpha = 255, time = 5 SECONDS)
+		animate(warning, alpha = 255, time = 2.5 SECONDS)
 
 	target_turf.visible_message(
 		span_warning("The ground glows and rumbles as magma surges beneath it!")
 	)
 
 	for(var/mob/viewer in viewers(13, target_turf))
-		shake_camera(viewer, 5 SECONDS, 1)
+		shake_camera(viewer, 2.5 SECONDS, 1)
 		viewer.playsound_local(
 			viewer,
 			pick(
@@ -240,7 +240,7 @@
 			75,
 		)
 
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(volcanic_blast_erupt_area), target_turf.x, target_turf.y, target_turf.z), 5 SECONDS)//This has taken so god damn long to fix please god whoever looks at this if it breaks im sorry I dont know why it hates certain tiles sometimes
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(volcanic_blast_erupt_area), target_turf.x, target_turf.y, target_turf.z), 2.5 SECONDS)//This has taken so god damn long to fix please god whoever looks at this if it breaks im sorry I dont know why it hates certain tiles sometimes
 
 /obj/effect/temp_visual/lavastaff/volcanic_blast
 	duration = 5 SECONDS
