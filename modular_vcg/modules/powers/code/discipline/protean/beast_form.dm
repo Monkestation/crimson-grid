@@ -26,8 +26,8 @@
 /mob/living/basic/bear/vampire/protean //Lowered health and randomized damage to nerf the cel bear but keep it viable and different from a wolf
 	maxHealth = 450 //both were 500
 	health = 450
-	melee_damage_lower = 60
-	melee_damage_upper = 40 //was 60
+	melee_damage_lower = 40 //was 60
+	melee_damage_upper = 60
 	melee_attack_cooldown = 10
 	speed = -0.2
 	slowed_by_drag = FALSE
