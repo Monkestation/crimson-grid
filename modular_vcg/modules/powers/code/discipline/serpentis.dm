@@ -11,6 +11,6 @@
 	cobra_form.Remove(owner)
 	QDEL_NULL(cobra_form)
 	. = ..()
-  //1 turn is 5 seconds 1 fast_turn is 3
+	//1 turn is 5 seconds 1 fast_turn is 3
 	owner.Immobilize(1 FAST_TURNS)
 	owner.do_jitter_animation(1 TURNS) //standardizing with Potence who had 15 seconds
