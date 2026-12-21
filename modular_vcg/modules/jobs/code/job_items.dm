@@ -14,7 +14,7 @@
 
 /obj/item/card/park_ranger/leader
 	name = "\improper NPS Chief Ranger badge"
-	desc = "A gold shield with the Department of the Interior seal, identifying its wearer as responsible for regional operations of the NPS."
+	desc = "A gold shield with the Department of the Interior seal, identifying its wearer as responsible for regional NPS operations."
 	title_if_lastname_only = "Chief Ranger"
 
 /obj/item/card/park_ranger/special_agent
