@@ -1,6 +1,6 @@
 /obj/item/food/cnds/pretzel/airline
 	name = "complimentary pretzels"
-	desc = "A tiny foil bag of salted pretzels. You count eleven."
+	desc = "A tiny foil bag of salted pretzels with the TransAm Air logo on it. You count eleven."
 	food_reagents = list(
 		/datum/reagent/consumable/nutriment = 2,
 		/datum/reagent/consumable/salt = 1,
@@ -10,7 +10,7 @@
 
 /obj/item/food/cookie/airline
 	name = "complimentary cookie"
-	desc = "A thin caramelised biscuit in a plastic wrapper. Somehow the best part of the flight."
+	desc = "A thin caramelised biscuit in a TransAm Air wrapper. Somehow the best part of the flight."
 
 /obj/item/storage/box/airline_pretzels
 	name = "box of complimentary pretzels"

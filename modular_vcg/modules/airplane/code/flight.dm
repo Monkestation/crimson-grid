@@ -85,7 +85,7 @@ GLOBAL_LIST_EMPTY(airplane_seatbelt_signs)
 			listeners += passenger
 	if(!length(listeners))
 		return
-	minor_announce(message, "Message from the Captain", alert = alert, html_encode = FALSE, players = listeners)
+	minor_announce(message, "TransAm Air Captain", alert = alert, html_encode = FALSE, players = listeners)
 
 /obj/structure/sign/airplane_seatbelt
 	name = "seatbelt sign"
