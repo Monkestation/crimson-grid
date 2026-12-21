@@ -1,6 +1,6 @@
 /datum/discipline_power/serpentis/the_form_of_the_cobra/pre_activation_checks()
 	. = ..()
-	if(do_after(owner, 2 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key)) //Standardizing with Protean making faster cause no isnta shift
+	if(do_after(owner, 1 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key)) //Standardizing with Protean making faster cause no isnta shift
 		return TRUE
 	else
 		to_chat(owner, span_warning("You are unable to transform!"))
