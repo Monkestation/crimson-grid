@@ -1,6 +1,6 @@
 /datum/discipline_power/protean/shape_of_the_beast/pre_activation_checks(atom/target)
 	. = ..()
-  //1 fast turn is 3 seconds
+	//1 fast turn is 3 seconds
 	if(do_after(owner, 1 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key)) //was 3 fast turns now 1
 		return TRUE
 	else
