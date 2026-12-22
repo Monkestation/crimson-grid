@@ -242,6 +242,7 @@
 
 /area/vtm/interior/house/oakland/cn_1
 	name = "Chinatown - Private Property"
+	zone_type = ZONE_NO_MASQUERADE
 
 /area/vtm/interior/house/oakland/us_1
 	name = "Union Square - Apartament 1 - North"
