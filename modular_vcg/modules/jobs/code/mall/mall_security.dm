@@ -32,6 +32,7 @@
 	gloves = /obj/item/clothing/gloves/vampire/work
 	suit = /obj/item/clothing/suit/vampire/vest
 	belt = /obj/item/melee/baton/vamp
+	id = /obj/item/card/mall
 	l_pocket = /obj/item/smartphone/mall_security
 	r_pocket = /obj/item/vamp/keys/westfield/tzim
 	backpack_contents = list(

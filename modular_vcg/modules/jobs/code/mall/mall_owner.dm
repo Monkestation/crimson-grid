@@ -32,6 +32,7 @@
 	suit = /obj/item/clothing/suit/vampire/trench/voivode/purple
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	belt = /obj/item/storage/belt/sheath/vamp/rapier
+	id = /obj/item/card/mall
 	l_pocket = /obj/item/smartphone/mall_owner
 	r_pocket = /obj/item/vamp/keys/westfield/tzim
 	backpack_contents = list(

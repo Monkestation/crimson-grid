@@ -22,6 +22,7 @@
 	jobtype = /datum/job/vampire/mall_manager
 	uniform = /obj/item/clothing/under/vampire/suit
 	shoes = /obj/item/clothing/shoes/vampire/sneakers
+	id = /obj/item/card/mall
 	l_pocket = /obj/item/smartphone/mall_manager
 	r_pocket = /obj/item/vamp/keys/westfield
 	backpack_contents = list(
