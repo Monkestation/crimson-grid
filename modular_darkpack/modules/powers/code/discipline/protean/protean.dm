@@ -177,8 +177,8 @@
 
 /datum/discipline_power/protean/shape_of_the_beast/pre_activation_checks(atom/target)
 	. = ..()
-	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
-		return TRUE
+	if(do_after(owner, 1 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key)) //was 3 fast turns now 1
+		return TRUE //1 fast turn is 3 seconds
 	else
 		to_chat(owner, span_warning("You are unable to transform!"))
 		return FALSE
@@ -199,8 +199,8 @@
 	gangy_form.Remove(owner)
 	QDEL_NULL(gangy_form)
 	. = ..()
-	owner.Stun(1 TURNS)
-	owner.do_jitter_animation(15)
+	owner.Immobilize(1 FAST_TURNS)
+	owner.do_jitter_animation(1 TURNS)
 
 //MIST FORM
 /datum/discipline_power/protean/mist_form
@@ -226,9 +226,9 @@
 
 	var/datum/action/cooldown/spell/shapeshift/gangrel/mist/mist_form
 
-/datum/discipline_power/protean/mist_form/pre_activation_checks(atom/target)
+/datum/discipline_power/protean/mist_form/pre_activation_checks(atom/target)//1 fast turn is 3 seconds
 	. = ..()
-	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
+	if(do_after(owner, 2 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))//Was 3 lowered by 1 fast turn to 6 seconds but should still be longer then beast form
 		return TRUE
 	else
 		to_chat(owner, span_warning("You are unable to transform!"))
@@ -249,8 +249,8 @@
 	. = ..()
 	mist_form.Remove(owner)
 	QDEL_NULL(mist_form)
-	owner.Stun(1 TURNS)
-	owner.do_jitter_animation(15)
+	owner.Immobilize(1 FAST_TURNS)
+	owner.do_jitter_animation(1 TURNS)
 
 /datum/action/cooldown/spell/shapeshift/gangrel
 	abstract_type = /datum/action/cooldown/spell/shapeshift/gangrel
