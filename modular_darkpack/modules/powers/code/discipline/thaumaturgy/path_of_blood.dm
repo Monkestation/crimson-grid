@@ -59,11 +59,9 @@
 	if(success_count < 0)
 		thaumaturgy_botch_effect()
 		return TRUE
-	if(success_count == 0)
+	elseif(success_count == 0)
 		to_chat(owner, span_notice("Your magic fizzles out!"))
 		return TRUE
-	if(success_count > 5)
-		success_count = 5
 	return FALSE
 
 /datum/discipline_power/thaumaturgy/proc/thaumaturgy_botch_effect()
