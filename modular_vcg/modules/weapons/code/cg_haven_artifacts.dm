@@ -28,7 +28,7 @@
 
 /obj/item/melee/baseball_bat/vamp/lucille/attack(mob/living/target, mob/living/user, list/modifiers, list/attack_modifiers)
 	. = ..()
-	if(. || HAS_TRAIT(user, TRAIT_PACIFISM))
+	if(. || QDELETED(target) || HAS_TRAIT(user, TRAIT_PACIFISM) || LAZYACCESS(attack_modifiers, DAMAGE_DONE) <= 1 TTRPG_DAMAGE)
 		return
 	target.throwing?.finalize(hit = FALSE)
 	var/atom/throw_target = get_edge_target_turf(target, user.dir)
@@ -49,7 +49,7 @@
 	car.throw_at(throw_target, rand(knockback_min, knockback_max), knockback_speed, user, gentle = TRUE, callback = CALLBACK(src, PROC_REF(wall_crater), car, user.dir))
 
 /obj/item/melee/baseball_bat/vamp/lucille/proc/wall_crater(atom/movable/thrown, throw_dir)
-	if(!get_step(thrown, throw_dir).density)
+	if(!get_step(thrown, throw_dir)?.density)
 		return
 	if(!prob(crater_chance))
 		return
