@@ -8,6 +8,20 @@
 	max_integrity = 250
 	damage_deflection = 50 // CRIMSON EDIT CHANGE - ORIGINAL: damage_deflection = 20
 
+	// CRIMSON EDIT ADDITION START - ATM ARMOR
+	armor_type = /datum/armor/atm_armor
+
+	/datum/armor/atm_armor
+	melee = 50
+	bullet = 50
+	laser = 50
+	energy = 50
+	bomb = 25
+	fire = 50
+	acid = 50
+	wound = 50
+	// CRIMSON EDIT ADDITION END
+
 	light_color = COLOR_GREEN
 	light_range = 2
 
