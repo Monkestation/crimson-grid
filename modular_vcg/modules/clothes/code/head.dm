@@ -97,12 +97,18 @@
 /obj/item/clothing/head/bio_hood/lime
 	name = "green biological containment suit"
 	desc = "A biological containment hood directly from the CDC. This one is green for an amazing reason"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
 	icon_state = "hazmat_hood_green"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 /obj/item/clothing/head/bio_hood/military
 	name = "military biological containment hood"
 	desc = "A biological containment hood directly from the CDC for military use. This one is a better green for a even better reason. This one seems particulary better protected"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
 	icon_state = "hazmat_hood_military"
 	armor_type = /datum/armor/bio_suit_military
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 
 /datum/armor/bio_suit_cdc
 	melee = 40//Big ass suit

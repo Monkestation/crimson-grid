@@ -98,6 +98,21 @@
 				)
 	crate_name = "bio suit crate"
 
+
+/datum/supply_pack/emergency/bio/green
+	name = "Biological Emergreen Crate"
+	desc = "This crate includes 2 complete bio suits, along with a box containing sterile masks and latex gloves, providing effective protection against viruses. Sent directly from the CDC. This one is green for an amazing reason"
+	cost = CARGO_CRATE_VALUE * 200
+	contains = list(/obj/item/clothing/suit/bio_suit/cdc/lime = 2,
+					/obj/item/clothing/head/bio_hood/cdc/lime = 2,
+					/obj/item/clothing/shoes/galoshes/cdc = 2,
+					/obj/item/reagent_containers/syringe/antiviral = 2,
+					/obj/item/clothing/gloves/vampire/cleaning/green = 2,
+					/obj/item/storage/box/masks,
+					/obj/item/storage/box/gloves,
+					/obj/item/tank/internals/oxygen = 4
+				)
+	crate_name = "bio suit crate"
 /* // DARKPACK EDIT REMOVAL
 /datum/supply_pack/emergency/metalfoam
 	name = "Metal Foam Grenade Crate"
