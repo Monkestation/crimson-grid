@@ -268,7 +268,7 @@
 	aggravating = TRUE
 	hostile = TRUE
 	violates_masquerade = TRUE
-	cooldown_length = 3 TURNS
+	cooldown_length = 3 TURNS // CRIMSON GRID ADD: THAUMATURGY_NERF
 
 	grouped_powers = list(
 		/datum/discipline_power/thaumaturgy/a_taste_for_blood,
@@ -318,7 +318,7 @@
 	aggravating = TRUE
 	hostile = TRUE
 	violates_masquerade = TRUE
-	cooldown_length = 2 TURNS
+	cooldown_length = 2 TURNS // CRIMSON GRID ADD: THAUMATURGY_NERF
 	var/success_multiplier_mortal = 50 // increased lethality against mortals VTM V5 pg. 274
 	var/success_multiplier_supernatural = 20
 
