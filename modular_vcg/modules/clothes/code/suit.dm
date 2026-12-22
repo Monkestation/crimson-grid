@@ -70,6 +70,16 @@
 	icon_state = "cdc_hazmat_suit_blue"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 
+/obj/item/clothing/suit/bio_suit/cdc/lime
+	name = "green biological containment suit"
+	desc = "A biological containment suit directly from the CDC. This one is green for an amazing reason"
+	icon_state = "hazmat_suit_green"
+/obj/item/clothing/suit/bio_suit/cdc/military
+	name = "military biological containment suit"
+	desc = "A biological containment suit directly from the CDC for military use. This one is a better green for a even better reason. This one seems particulary better protected"
+	icon_state = "hazmat_suit_military"
+	armor_type = /datum/armor/bio_suit_military
+
 /datum/armor/racing_jacket
 	melee = 30
 	bullet = 25

@@ -94,6 +94,12 @@
 	icon_state = "cdc_hazmat_hood_blue"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 
+/obj/item/clothing/head/bio_hood/military
+	name = "military biological containment hood"
+	desc = "A biological containment hood directly from the CDC for military use. This one is a better green for a even better reason. This one seems particulary better protected"
+	icon_state = "hazmat_suit_military"
+	armor_type = /datum/armor/bio_suit_military
+
 /datum/armor/bio_suit_cdc
 	melee = 40//Big ass suit
 	bullet = 30
@@ -102,6 +108,16 @@
 	bomb = 10
 	bio = 100
 	fire = 80//You know those zombies in left for dead 2 in the hazmat suits that are on fire taking no damage. Yeah that, also fire armor funny
+	acid = 100
+
+/datum/armor/bio_suit_military
+	melee = 60//Big ass suit
+	bullet = 60
+	laser = 25
+	energy = 65
+	bomb = 30
+	bio = 100
+	fire = 10//You know those zombies in left for dead 2 in the hazmat suits that are on fire taking no damage. Yeah that, also fire armor funny
 	acid = 100
 
 /datum/armor/bike_helmet
