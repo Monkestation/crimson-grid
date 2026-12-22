@@ -29723,6 +29723,19 @@
 "fFN" = (
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/sanfran/us_5)
+"fFP" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/pc/bank/etf{
+	pixel_x = -7;
+	pixel_y = 10
+	},
+/obj/item/paper_bin{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/effect/mapping_helpers/pc/network_id/bianchi,
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/bianchiBank)
 "fFY" = (
 /obj/effect/turf_decal/siding/wood/light{
 	dir = 5
@@ -31183,6 +31196,7 @@
 /area/vtm/interior/shop/sanfran/gh_bubway)
 "fUu" = (
 /obj/effect/decal/cleanable/trash,
+/obj/fusebox,
 /turf/open/floor/wood/herring,
 /area/vtm/interior/house/sanfran/cn_8)
 "fUx" = (
@@ -37529,10 +37543,10 @@
 	},
 /obj/structure/vampdoor/glass,
 /obj/effect/mapping_helpers/door/access/wolftech,
-/obj/effect/mapping_helpers/door/lock,
 /obj/effect/landmark/npcwall,
 /obj/effect/mapping_helpers/door/bash_difficulty/seven,
 /obj/effect/mapping_helpers/door/lock_difficulty/five,
+/obj/effect/mapping_helpers/door/unlock,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/interior/techshop)
 "hrp" = (
@@ -87932,19 +87946,10 @@
 /area/vtm/interior/house/sanfran/ph_15)
 "srg" = (
 /obj/structure/table/wood,
-/obj/item/reagent_containers/cup/glass/vampirewater,
-/obj/item/reagent_containers/cup/glass/coffee/vampire{
-	pixel_x = 5;
-	pixel_y = 10
-	},
-/obj/item/reagent_containers/cup/glass/coffee/vampire{
-	pixel_y = 10
-	},
 /obj/structure/platform/lowwall/painted,
 /obj/effect/mapping_helpers/networked/network_id/bianchi,
-/obj/machinery/pc_card_reader,
-/obj/machinery/pc_card_reader/loan{
-	pixel_y = 11
+/obj/structure/vampfence/rich{
+	pixel_y = 6
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/bianchiBank)
@@ -112104,10 +112109,22 @@
 /obj/structure/table/wood,
 /obj/item/pen/fourcolor,
 /obj/structure/platform/lowwall/painted,
-/obj/machinery/computer/pc/bank/etf{
-	dir = 8
+/obj/machinery/pc_card_reader,
+/obj/machinery/pc_card_reader/loan{
+	pixel_y = 11
 	},
-/obj/effect/mapping_helpers/pc/network_id/bianchi,
+/obj/item/reagent_containers/cup/glass/vampirewater{
+	pixel_y = 10;
+	pixel_x = 12
+	},
+/obj/item/reagent_containers/cup/glass/coffee/vampire{
+	pixel_y = 10;
+	pixel_x = -11
+	},
+/obj/item/reagent_containers/cup/glass/coffee/vampire{
+	pixel_x = -12;
+	pixel_y = 3
+	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/bianchiBank)
 "xJy" = (
@@ -132652,7 +132669,7 @@ pHv
 lro
 gHD
 aSy
-sLZ
+fFP
 sLZ
 set
 jFV
