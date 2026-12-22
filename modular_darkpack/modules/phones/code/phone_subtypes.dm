@@ -435,6 +435,27 @@
 
 // CRIMSON EDIT ADD END - Triads and Rolelocks
 
+// Crimson Grid Addition: Mall
+/obj/item/smartphone/mall_worker
+	contact_networks_pre_init = list(
+		alist(NETWORK_ID = MALL_NETWORK, OUR_ROLE = "Mall Worker", USE_JOB_TITLE = FALSE)
+		)
+
+/obj/item/smartphone/mall_security
+	contact_networks_pre_init = list(
+		alist(NETWORK_ID = MALL_NETWORK, OUR_ROLE = "Mall Security", USE_JOB_TITLE = FALSE)
+		)
+
+/obj/item/smartphone/mall_specialist
+	contact_networks_pre_init = list(
+		alist(NETWORK_ID = MALL_NETWORK, OUR_ROLE = "Mall Specialist", USE_JOB_TITLE = FALSE)
+		)
+
+/obj/item/smartphone/mall_investor
+	contact_networks_pre_init = list(
+		alist(NETWORK_ID = MALL_NETWORK, OUR_ROLE = "Mall Investor", USE_JOB_TITLE = FALSE)
+		)
+// CRIMSON EDIT ADD END - Mall
 
 #undef NETWORK_ID
 #undef OUR_ROLE
