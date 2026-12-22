@@ -94,14 +94,16 @@
 	icon_state = "cdc_hazmat_hood_blue"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 
-/obj/item/clothing/head/bio_hood/lime
+/obj/item/clothing/head/bio_hood/cdc/lime
 	name = "green biological containment suit"
 	desc = "A biological containment hood directly from the CDC. This one is green for an amazing reason"
 	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
 	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
 	icon_state = "hazmat_hood_green"
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
-/obj/item/clothing/head/bio_hood/military
+
+
+/obj/item/clothing/head/bio_hood/cdc/military
 	name = "military biological containment hood"
 	desc = "A biological containment hood directly from the CDC for military use. This one is a better green for a even better reason. This one seems particulary better protected"
 	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
