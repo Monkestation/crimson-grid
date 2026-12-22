@@ -55,6 +55,9 @@
 		return FALSE
 
 	var/mob/living/living_target = the_target
+	controller ||= living_mob.ai_controller
+	if(!controller)
+		return FALSE
 
 	// don't attack friends
 	var/list/friends = controller.blackboard[BB_FRIENDS_LIST]
