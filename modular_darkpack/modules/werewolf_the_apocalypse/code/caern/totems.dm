@@ -200,7 +200,7 @@
 /obj/structure/werewolf_totem/corax
 	desc = "Gives power to all Corax of this Nest."
 	icon_state = "corax" // This should be changed in the future for a modularized icon
-	base_icon_state = "corax_broken" // This should be changed in the future for a modularized icon
+	base_icon_state = "corax" // This should be changed in the future for a modularized icon
 	light_color = "#f7f300"
 
 /obj/structure/werewolf_totem/corax/is_friend_of_totem(mob/living/potential_friend)
