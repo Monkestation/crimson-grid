@@ -86,7 +86,7 @@
 /datum/supply_pack/emergency/bio
 	name = "Biological Emergency Crate"
 	desc = "This crate includes 2 complete bio suits, along with a box containing sterile masks and latex gloves, providing effective protection against viruses. Sent directly from the CDC"
-	cost = CARGO_CRATE_VALUE * 2
+	cost = CARGO_CRATE_VALUE * 10
 	contains = list(/obj/item/clothing/suit/bio_suit/cdc = 2,
 					/obj/item/clothing/head/bio_hood/cdc = 2,
 					/obj/item/clothing/shoes/galoshes/cdc = 2,

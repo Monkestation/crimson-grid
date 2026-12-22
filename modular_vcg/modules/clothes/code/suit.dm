@@ -63,7 +63,7 @@
 	desc = "A biological containment suit directly from the CDC. Or the surplus store"
 	slowdown = 0.10//you do not need to be as slow as a knight while wearing this small bit of slow cause its bulky tho
 	armor_type = /datum/armor/bio_suit_cdc
-	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS
+	body_parts_covered = CHEST|GROIN|LEGS|FEET
 	brand = "CDC"
 	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
 	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
