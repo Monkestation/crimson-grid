@@ -199,8 +199,8 @@
 	gangy_form.Remove(owner)
 	QDEL_NULL(gangy_form)
 	. = ..()
-	owner.Immobilize(1 FAST_TURNS)
-	owner.do_jitter_animation(1 TURNS)
+	owner.Immobilize(1 FAST_TURNS)//was stun for 1 full turn seemed excessive and out of line with setties.
+	owner.do_jitter_animation(1 TURNS)//Was 15 seconds which feels a bit long compared to setties 1 fast turn so I met it in the middle
 
 //MIST FORM
 /datum/discipline_power/protean/mist_form
