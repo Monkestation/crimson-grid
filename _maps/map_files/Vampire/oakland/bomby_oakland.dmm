@@ -11929,6 +11929,10 @@
 /area/vtm/outside/unionsquare)
 "cic" = (
 /obj/structure/vampdoor/reinf,
+/obj/effect/mapping_helpers/door/access/mall_evil,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/bash_difficulty/nine,
+/obj/effect/mapping_helpers/door/lock_difficulty/nine,
 /turf/open/floor/iron/white/textured,
 /area/vtm/interior/sewer)
 "cid" = (
@@ -12125,6 +12129,9 @@
 /area/vtm/interior/strip)
 "ckk" = (
 /obj/structure/vampdoor/old,
+/obj/effect/mapping_helpers/door/access/mall,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/sewer)
 "ckl" = (
@@ -13831,6 +13838,7 @@
 /obj/structure/curtain/bounty/start_closed{
 	pixel_y = 6
 	},
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
 "cEa" = (
@@ -17997,6 +18005,7 @@
 /obj/structure/vampdoor,
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/two,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/industrial,
 /area/vtm/westfield_mall/interior)
 "dDt" = (
@@ -37807,6 +37816,7 @@
 	dir = 4
 	},
 /obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
 "ibW" = (
@@ -39804,6 +39814,7 @@
 /obj/structure/vampdoor/glass,
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
 "ixm" = (
@@ -42406,6 +42417,10 @@
 /obj/structure/vampdoor/reinf{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/door/access/mall_evil,
+/obj/effect/mapping_helpers/door/lock_difficulty/nine,
+/obj/effect/mapping_helpers/door/bash_difficulty/nine,
+/obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/iron/white/textured,
 /area/vtm/interior/sewer)
 "jcd" = (
@@ -49046,6 +49061,9 @@
 /area/vtm/interior/millennium_tower/f3)
 "kyi" = (
 /obj/structure/vampdoor/reinf,
+/obj/effect/mapping_helpers/door/access/mall,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/sewer)
 "kyn" = (
@@ -50510,6 +50528,7 @@
 	},
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/industrial,
 /area/vtm/westfield_mall/interior)
 "kQi" = (
@@ -53230,6 +53249,7 @@
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
 /obj/structure/vampdoor/glass,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/techshop)
 "luH" = (
@@ -55890,6 +55910,10 @@
 /area/vtm/interior/house/oakland/id_8)
 "maG" = (
 /obj/structure/vampdoor/prison,
+/obj/effect/mapping_helpers/door/access/mall,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
 "maH" = (
@@ -66252,6 +66276,16 @@
 /area/vtm/interior/endron_facility)
 "okt" = (
 /obj/machinery/light/directional/north,
+/obj/structure/rack,
+/obj/item/claymore/machete{
+	pixel_x = 8
+	},
+/obj/item/claymore/machete{
+	pixel_x = 8
+	},
+/obj/item/claymore/machete{
+	pixel_x = 8
+	},
 /turf/open/floor/iron/white/textured,
 /area/vtm/interior/sewer)
 "oky" = (
@@ -71152,7 +71186,7 @@
 "pol" = (
 /obj/item/sledgehammer/vamp{
 	force_wielded = 75;
-	name = "authentic westfield sledgehammer"
+	name = "authentic westfield mall sledgehammer"
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/sewer)
@@ -77102,6 +77136,7 @@
 /obj/structure/vampdoor/glass,
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
 "qEu" = (
@@ -78535,6 +78570,7 @@
 	},
 /obj/effect/mapping_helpers/door/lock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
 "qVt" = (
@@ -79862,6 +79898,9 @@
 /obj/structure/vampdoor/old{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/door/access/mall,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "rlu" = (
@@ -87627,6 +87666,7 @@
 	},
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
 /obj/effect/mapping_helpers/door/unlock,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
 "sYH" = (
@@ -90760,6 +90800,7 @@
 /obj/effect/turf_decal/siding/beige,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
 /obj/effect/mapping_helpers/door/unlock,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
 "tLj" = (
@@ -100749,6 +100790,7 @@
 	},
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/industrial,
 /area/vtm/westfield_mall/interior)
 "wae" = (
@@ -107819,6 +107861,9 @@
 /obj/structure/vampdoor/woodglass{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/door/access/mall,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/mapping_helpers/door/lock_difficulty/six,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/sewer)
 "xyJ" = (
@@ -108083,6 +108128,7 @@
 	},
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/two,
+/obj/effect/mapping_helpers/door/access/mall,
 /turf/open/floor/city/gummaguts,
 /area/vtm/westfield_mall/interior)
 "xBG" = (
@@ -109115,6 +109161,10 @@
 /area/vtm/interior/sewer)
 "xMV" = (
 /obj/structure/vampdoor/woodglass,
+/obj/effect/mapping_helpers/door/access/mall,
+/obj/effect/mapping_helpers/door/bash_difficulty/ten,
+/obj/effect/mapping_helpers/door/lock_difficulty/ten,
+/obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/sewer)
 "xMW" = (

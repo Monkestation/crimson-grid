@@ -61,3 +61,17 @@
 		LOCKACCESS_MALK, // CRIMSON GRID EDIT - Access to the Ward
 		LOCKACCESS_CLINMALK, // shared access between clinic and malkavians - CG edit
 	)
+
+/obj/item/vamp/keys/westfield
+	name = "mall keys"
+	accesslocks = list(
+		LOCKACCESS_WEST,
+	)
+
+/obj/item/vamp/keys/westfield/malleable
+	name = "malleable mall keys"
+	accesslocks = list(
+		LOCKACCESS_WEST,
+		LOCKACCESS_WESTEVIL,
+	)
+	color = "#933824"

@@ -179,6 +179,12 @@
 /obj/effect/mapping_helpers/door/access/mail // Mail Office - Crimson Grid Addition
 	lock_id = LOCKACCESS_MAIL
 
+/obj/effect/mapping_helpers/door/access/mall
+	lock_id = LOCKACCESS_WEST
+
+/obj/effect/mapping_helpers/door/access/mall_evil
+	lock_id = LOCKACCESS_WESTEVIL
+
 /obj/effect/mapping_helpers/door/access/cleaning
 	lock_id = LOCKACCESS_CLEANING
 
