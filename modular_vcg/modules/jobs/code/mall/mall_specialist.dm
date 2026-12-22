@@ -28,10 +28,6 @@
 
 	description = "You are a specialist employee employed by Westfield Mall."
 
-	maximal_generation = 9
-	maximum_immortal_age = 200
-	minimum_masquerade = 3
-
 /datum/outfit/job/vampire/mall_specialist
 	name = JOB_MALL_SPECIALIST
 	jobtype = /datum/job/vampire/mall_specialist

@@ -14,7 +14,7 @@
 	)
 
 	tgui_icon = FA_ICON_KEY
-	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL)
+	allowed_splats = list(SPLAT_GHOUL)
 	description = "You manage the mall on behalf of the owner."
 
 /datum/outfit/job/vampire/mall_manager

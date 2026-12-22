@@ -3,7 +3,7 @@
 	faction = FACTION_CITY
 	total_positions = 1
 	spawn_positions = 1
-	supervisors = " Yourself"
+	supervisors = "Yourself"
 	config_tag = "JOB_MALL_OWNER"
 	job_flags = CITY_JOB_FLAGS
 	outfit = /datum/outfit/job/vampire/mall_owner
@@ -19,8 +19,11 @@
 	allowed_clans = list(VAMPIRE_CLAN_TZIMISCE)
 
 	desensitized_base = DESENSITIZED_THRESHOLD
-	minimal_generation = 9
-	description = "You fancy yourself the Voivode of your very own land, like the ancient Dragons of legend. Who is anyone to try to say otherwise?"
+	minimal_generation = 10
+	description = {"You fancy yourself the Voivode of your very own land, like the ancient Dragons of legend.
+	Who is anyone to try to say otherwise?
+	Pull the strings of your cover from behind the scenes,
+	let your ghoul, the manager, handle public matters."}
 
 /datum/outfit/job/vampire/mall_owner
 	name = JOB_MALL_OWNER
