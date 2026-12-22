@@ -59,9 +59,11 @@
 	if(success_count < 0)
 		thaumaturgy_botch_effect()
 		return TRUE
-	else if(success_count == 0)
+	if(success_count == 0)
 		to_chat(owner, span_notice("Your magic fizzles out!"))
 		return TRUE
+	if(success_count > 5)
+		success_count = 5
 	return FALSE
 
 /datum/discipline_power/thaumaturgy/proc/thaumaturgy_botch_effect()
@@ -268,6 +270,7 @@
 	aggravating = TRUE
 	hostile = TRUE
 	violates_masquerade = TRUE
+	cooldown_length = 3 TURNS
 
 	grouped_powers = list(
 		/datum/discipline_power/thaumaturgy/a_taste_for_blood,
@@ -317,6 +320,7 @@
 	aggravating = TRUE
 	hostile = TRUE
 	violates_masquerade = TRUE
+	cooldown_length = 2 TURNS
 	var/success_multiplier_mortal = 50 // increased lethality against mortals VTM V5 pg. 274
 	var/success_multiplier_supernatural = 20
 
