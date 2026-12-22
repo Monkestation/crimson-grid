@@ -17,10 +17,10 @@
 //Helios Overnight Services - Crimson Grid Addition - End
 
 // Mall - Crimson Grid Addition - Start
-#define JOB_MALL_INVESTOR "Mall Investor"
+#define JOB_MALL_OWNER "Mall Owner"
+#define JOB_MALL_MANAGER "Mall Manager"
 #define JOB_MALL_SECURITY "Mall Security"
 #define JOB_MALL_SPECIALIST "Mall Specialist"
-#define JOB_MALL_WORKER "Mall Worker"
 // Mall - Crimson Grid Addition - End
 
 // Clinic
@@ -41,10 +41,10 @@
 //Helios Overnight Services - Crimson Grid Addition - END
 
 //Mall - Crimson Grid Addition - START
-#define JOB_DISPLAY_ORDER_MALL_INVESTOR 1
-#define JOB_DISPLAY_ORDER_MALL_SPECIALIST 2
+#define JOB_DISPLAY_ORDER_MALL_OWNER 1
+#define JOB_DISPLAY_ORDER_MALL_MANAGER 2
 #define JOB_DISPLAY_ORDER_MALL_SECURITY 3
-#define JOB_DISPLAY_ORDER_MALL_WORKER 4
+#define JOB_DISPLAY_ORDER_MALL_SPECIALIST 4
 //Mall - Crimson Grid Addition - END
 
 #define JOB_DISPLAY_ORDER_BRUJAH 13

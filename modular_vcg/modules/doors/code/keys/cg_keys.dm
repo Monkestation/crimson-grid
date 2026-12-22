@@ -68,10 +68,11 @@
 		LOCKACCESS_WEST,
 	)
 
-/obj/item/vamp/keys/westfield/malleable
-	name = "malleable mall keys"
+/obj/item/vamp/keys/westfield/tzim
+	name = "skeleton keys"
+	desc = "These keys seem to be made from some odd ivory material. Probably recycled plastic."
 	accesslocks = list(
 		LOCKACCESS_WEST,
 		LOCKACCESS_WESTEVIL,
 	)
-	color = "#933824"
+	color = "#a39795"

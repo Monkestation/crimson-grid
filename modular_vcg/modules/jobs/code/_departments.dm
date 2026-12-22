@@ -17,7 +17,7 @@
 /datum/job_department/mall // Crimson Grid Addition: Westfield Mall
 	department_name = DEPARTMENT_MALL
 	department_bitflags = DEPARTMENT_BITFLAG_MALL
-	department_head = /datum/job/vampire/mall_investor
+	department_head = /datum/job/vampire/mall_owner
 	department_experience_type = EXP_TYPE_SERVICES
 	display_order = 19
 	ui_color = "#a92c2c"
