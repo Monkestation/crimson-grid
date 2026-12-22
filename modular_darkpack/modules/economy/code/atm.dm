@@ -13,7 +13,7 @@
 
 	/datum/armor/atm_armor
 	melee = 50
-	bullet = 50
+	bullet = 80
 	laser = 50
 	energy = 50
 	bomb = 25
