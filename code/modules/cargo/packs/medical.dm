@@ -149,7 +149,7 @@
 	crate_type = /obj/structure/closet/crate/large
 
 
-
+	//Crimson Edit adds more machines
 /datum/supply_pack/medical/chem_dispenser
 	name = "Phamecutical Grade Chemical Synthizer"
 	desc = "A crate containing a brand new Magadon medical grade chemical synthesizer"
@@ -165,6 +165,7 @@
 	contains = list(/obj/item/circuitboard/machine/chem_master = 1,/obj/item/storage/box/beakers/bluespace=2,/obj/item/stack/sheet/glass = 1,/obj/item/stock_parts/servo/femto = 1)
 	crate_name = null
 	crate_type = /obj/structure/closet/crate/deforest
+
 /datum/supply_pack/medical/booze
 	name = "Medical Grade Booze dispesner"
 	desc = "A crate containing the new King Breweries Booze o Matic!"
@@ -172,6 +173,7 @@
 	contains = list(/obj/item/circuitboard/machine/chem_dispenser/drinks/beer = 1,/obj/item/stock_parts/matter_bin/bluespace = 2,/obj/item/stock_parts/capacitor/quadratic = 1, /obj/item/stock_parts/servo/femto = 1,/obj/item/stock_parts/power_store/cell/bluespace = 1, /obj/item/stack/sheet/glass = 1)
 	crate_name = null
 	crate_type = /obj/structure/closet/crate/deforest
+
 /datum/supply_pack/medical/chem_heater
 	name = "Medical Chemical healer"
 	desc = "A crate containing the new Magadon Chemical Heating aparatus!"
@@ -179,7 +181,7 @@
 	contains = list(/obj/item/circuitboard/machine/chem_heater = 1,/obj/item/stock_parts/micro_laser/quadultra = 1, /obj/item/stack/sheet/glass = 1)
 	crate_name = null
 	crate_type = /obj/structure/closet/crate/deforest
-
+	//Crimson Edit adds more machines
 
 /* // DARKPACK EDIT REMOVAL
 /datum/supply_pack/medical/virus
