@@ -103,7 +103,10 @@
 	if(!IN_GIVEN_RANGE(owner, student, 1)) // they moved away
 		owner.balloon_alert(owner,"too far!")
 		return FALSE
-
+	var/discipline_type = disc_type[chosen]
+	if(!can_teach_raredisc(discipline_type))
+		to_chat(owner, span_warning("This discipline is unable to be taught."))
+		return FALSE
 	StartCooldown()
 	unset_click_ability(owner, refund_cooldown = FALSE)
 	owner.visible_message(
@@ -111,7 +114,6 @@
 		span_info("You start pouring blood into [student]'s mouth."))
 	if(!do_after(owner, delay = 1 MINUTES, target = student, cog_icon = 'modular_darkpack/modules/vampire_the_masquerade/icons/vitae.dmi', cog_iconstate = "vitae"))
 		return FALSE
-
 	if(IS_UNCONSCIOUS_OR_CRIT(student))
 		return FALSE
 
@@ -119,12 +121,11 @@
 	if(vamp.bloodpool <= 1)
 		to_chat(vamp, span_danger("You don't have enough vitae!"))
 		return FALSE
-
 	vamp.adjust_blood_pool(-1)
 	student.reagents.add_reagent(/datum/reagent/blood/vitae, 100, list("donor" = WEAKREF(owner)))
 	student.reagents.expose(student, INGEST, 1, FALSE)
 
-	var/discipline_type = disc_type[chosen]
+	//var/discipline_type = disc_type[chosen] CRIMSON EDIT MOVED UP HIGHER
 	var/fail_to_save_reason = student.cant_save_midround_reason()
 	if(discipline_type)
 		var/datum/splat/vampire/student_splat = student ? get_splat_with_discipline(student) : null
@@ -159,3 +160,11 @@
 		if(DISCIPLINE_TEACHING_DISABLED)
 			return FALSE
 	return FALSE
+
+//CRIMSON EDIT IF YOU WANT A DISCIPLINE TO NOT BE SHARED INCLUDE IT IN THE FOLLOWING STATEMENT THIS IS TO PREVENT CERTAIN DISCS FROM SHARING
+/datum/action/cooldown/mob_cooldown/give_vitae/proc/can_teach_raredisc(discipline_type)
+	if(ispath(discipline_type, /datum/discipline/thaumaturgy) || ispath(discipline_type, /datum/discipline/daimonion) || ispath(discipline_type, /datum/discipline/necromancy) || ispath(discipline_type, /datum/discipline/obtenebration) || ispath(discipline_type, /datum/discipline/thanatosis)|| ispath(discipline_type, /datum/discipline/obeah) || ispath(discipline_type, /datum/discipline/quietus) || ispath(discipline_type, /datum/discipline/temporis) || ispath(discipline_type, /datum/discipline/visceratika) || ispath(discipline_type, /datum/discipline/valeren) || ispath(discipline_type, /datum/discipline/serpentis) || ispath(discipline_type, /datum/discipline/dementation) || ispath(discipline_type, /datum/discipline/mytherceria) || ispath(discipline_type, /datum/discipline/melpominee))
+		return FALSE
+	else
+		return TRUE
+
