@@ -443,7 +443,7 @@
 
 /obj/item/smartphone/mall_specialist
 	contact_networks_pre_init = list(
-		alist(NETWORK_ID = MALL_NETWORK, OUR_ROLE = "Mall Specialist", USE_JOB_TITLE = TRUE)
+		alist(NETWORK_ID = MALL_NETWORK, OUR_ROLE = "Mall Specialist", USE_JOB_TITLE = FALSE)
 		)
 
 /obj/item/smartphone/mall_manager
