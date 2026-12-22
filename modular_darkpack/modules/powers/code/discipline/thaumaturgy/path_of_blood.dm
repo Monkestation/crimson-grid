@@ -59,7 +59,7 @@
 	if(success_count < 0)
 		thaumaturgy_botch_effect()
 		return TRUE
-	elseif(success_count == 0)
+	else if(success_count == 0)
 		to_chat(owner, span_notice("Your magic fizzles out!"))
 		return TRUE
 	return FALSE
