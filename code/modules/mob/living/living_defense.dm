@@ -310,9 +310,7 @@
 	if(blocked)
 		return SUCCESSFUL_BLOCK
 
-	var/mob/thrown_by = throwingdatum?.get_thrower()
-	if(thrown_by)
-		log_combat(thrown_by, src, "threw and hit", thrown_item)
+	log_hit_combat(throwingdatum?.get_thrower(), thrown_item)
 	if(nosell_hit)
 		return ..()
 	if(throwingdatum?.gentle) // CRIMSON GRID EDIT - Gib and throwing changes
