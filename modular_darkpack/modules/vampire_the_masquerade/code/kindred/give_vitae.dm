@@ -103,10 +103,12 @@
 	if(!IN_GIVEN_RANGE(owner, student, 1)) // they moved away
 		owner.balloon_alert(owner,"too far!")
 		return FALSE
+		//Crimson Edit Rare disc teaching stopper
 	var/discipline_type = disc_type[chosen]
 	if(!can_teach_raredisc(discipline_type))
 		to_chat(owner, span_warning("This discipline is unable to be taught."))
 		return FALSE
+		//Crimson Edit Rare disc teaching stopper
 	StartCooldown()
 	unset_click_ability(owner, refund_cooldown = FALSE)
 	owner.visible_message(
