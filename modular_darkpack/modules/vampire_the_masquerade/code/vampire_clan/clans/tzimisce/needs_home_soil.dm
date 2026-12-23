@@ -21,6 +21,7 @@
 
 /datum/component/needs_home_soil/Destroy(force)
 	. = ..()
+	STOP_PROCESSING(SSdcs, src)
 	soil = null
 
 /datum/component/needs_home_soil/RegisterWithParent()
