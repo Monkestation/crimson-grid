@@ -84,6 +84,7 @@
 	var/contact_name = owner_client?.prefs?.read_preference(/datum/preference/text/phone_contact_name) || owner?.real_name // Allows setting a custom contact name
 	if(LAZYLEN(contact_networks_pre_init))
 		LAZYINITLIST(contact_networks)
+		var/list/peers_to_update = list()
 		for(var/list/contact_network_info as anything in contact_networks_pre_init)
 			var/list/network_contacts = GLOB.contact_networks[contact_network_info[NETWORK_ID]]
 
@@ -95,11 +96,17 @@
 			var/datum/contact_network/contact_network = new(network_contacts, our_role)
 			contact_networks += contact_network
 
+			for(var/datum/contact/existing_contact as anything in network_contacts)
+				var/obj/item/smartphone/peer = existing_contact.phone_ref?.resolve()
+				if(peer && peer != src)
+					peers_to_update[peer] = TRUE
+
 			var/datum/contact/our_contact = new(contact_name, sim_card.phone_number, our_role, WEAKREF(src))
 			network_contacts |= our_contact
 
-	for(var/obj/item/smartphone/P as anything in GLOB.phones_list)
-		P.update_contacts()
+		update_contacts()
+		for(var/obj/item/smartphone/peer as anything in peers_to_update)
+			peer.update_contacts()
 
 	if(important_contact_of && owner && sim_card.phone_number)
 		GLOB.important_contacts[important_contact_of] = new /datum/phonecontact(contact_name, sim_card.phone_number)
