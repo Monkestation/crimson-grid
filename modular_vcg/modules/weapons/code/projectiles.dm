@@ -321,12 +321,12 @@
 	exposed_wound_bonus = 5
 	wound_bonus = 5
 	fire_stacks = 1
-	st_base_dice = 2
+	st_base_dice = 1
 
 /obj/projectile/bullet/darkpack/shotpellet
 	damage = 12
 	armour_penetration = -10
-	st_base_dice = 2
+	st_base_dice = 1
 
 /obj/projectile/bullet/darkpack/shotpellet/flech
 	damage = 8
