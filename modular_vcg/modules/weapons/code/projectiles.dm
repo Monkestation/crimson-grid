@@ -1,20 +1,21 @@
+// Comment For Reviewers - Remember that FORCE is no longer DAMAGE - It is now translated into BONUS DICE - 25 Force = 2 dice and 50% chance for a 3rd
+
 // Handgun/Compact cartridges
 
 // 9mm
 
 /obj/projectile/bullet/darkpack/vamp9mm
-	damage = 25
+	damage = 40
 	exposed_wound_bonus = 10
-	st_base_dice = 3
 
 /obj/projectile/bullet/darkpack/vamp9mm/hp
-	damage = 30
+	damage = 55
 	exposed_wound_bonus = 20
 	armour_penetration = -5
 	weak_against_armour = TRUE
 
 /obj/projectile/bullet/darkpack/vamp9mm/ap
-	damage = 20
+	damage = 30
 	exposed_wound_bonus = 0
 	wound_bonus = 5
 	armour_penetration = 25
@@ -23,20 +24,19 @@
 	exposed_wound_bonus = 10
 
 /obj/projectile/bullet/darkpack/vamp9mm/plus
-	damage = 29
+	damage = 50
 	armour_penetration = 15
 
 // 4.6mm
 
 /obj/projectile/bullet/darkpack/vamp46mm
-	damage = 25
+	damage = 35
 	armour_penetration = 35
 	exposed_wound_bonus = -5
 	wound_bonus = 0
-	st_base_dice = 2
 
 /obj/projectile/bullet/darkpack/vamp46mm/ap
-	damage = 20
+	damage = 25
 	armour_penetration = 45
 	exposed_wound_bonus = -10
 	wound_bonus = -5
@@ -44,20 +44,19 @@
 // .45 Auto
 
 /obj/projectile/bullet/darkpack/vamp45acp
-	damage = 35
+	damage = 55
 	armour_penetration = 0
-	st_base_dice = 4
 
 /obj/projectile/bullet/darkpack/vamp45acp/plus
-	damage = 40
+	damage = 65
 	armour_penetration = 10
 
 /obj/projectile/bullet/darkpack/vamp45acp/ap
-	damage = 30
+	damage = 48
 	armour_penetration = 30
 
 /obj/projectile/bullet/darkpack/vamp45acp/wp
-	damage = 40
+	damage = 50
 	armour_penetration = -10
 	var/fire_stacks = 2
 
@@ -73,7 +72,7 @@
 	armour_penetration = 0
 
 /obj/projectile/bullet/darkpack/vamp45acp/hp
-	damage = 40
+	damage = 68
 	armour_penetration = -10
 	exposed_wound_bonus = 25
 	wound_bonus = 10
@@ -82,27 +81,26 @@
 // .44 Magnum
 
 /obj/projectile/bullet/darkpack/vamp44
-	damage = 45
+	damage = 60
 	armour_penetration = 25
 	exposed_wound_bonus = 0
 	wound_bonus = 10
-	st_base_dice = 5
 
 /obj/projectile/bullet/darkpack/vamp44/ep
-	damage = 33
+	damage = 44
 	armour_penetration = 65
 	exposed_wound_bonus = -10
 	wound_bonus = 10
 
 /obj/projectile/bullet/darkpack/vamp44/hp
-	damage = 50
+	damage = 75
 	armour_penetration = 0
 	exposed_wound_bonus = 20
 	wound_bonus = 15
 	weak_against_armour = TRUE
 
 /obj/projectile/bullet/darkpack/vamp44/wp
-	damage = 50
+	damage = 55
 	armour_penetration = 10
 	exposed_wound_bonus = 5
 	wound_bonus = 10
@@ -122,26 +120,25 @@
 // .50 Action Express
 
 /obj/projectile/bullet/darkpack/vamp50ae
-	damage = 60
+	damage = 80
 	armour_penetration = 10
 	exposed_wound_bonus = 10
 	wound_bonus = 10
-	st_base_dice = 8
 
 /obj/projectile/bullet/darkpack/vamp50ae/ap
-	damage = 50
+	damage = 65
 	armour_penetration = 50
 	exposed_wound_bonus = 0
 	wound_bonus = 15
 
 /obj/projectile/bullet/darkpack/vamp50ae/hp
-	damage = 70
+	damage = 95
 	armour_penetration = 0
 	exposed_wound_bonus = 30
 	wound_bonus = 20
 
 /obj/projectile/bullet/darkpack/vamp50ae/wp
-	damage = 70
+	damage = 75
 	armour_penetration = -10
 	exposed_wound_bonus = 10
 	wound_bonus = 15
@@ -156,7 +153,7 @@
 		M.ignite_mob()
 
 /obj/projectile/bullet/darkpack/vamp50ae/he
-	damage = 75
+	damage = 120
 	armour_penetration = 50
 	exposed_wound_bonus = 20
 	wound_bonus = 25
@@ -166,20 +163,19 @@
 // 5.56mm
 
 /obj/projectile/bullet/darkpack/vamp556mm
-	damage = 33
+	damage = 40
 	armour_penetration = 33
 	exposed_wound_bonus = -10
 	wound_bonus = 5
-	st_base_dice = 3
 
 /obj/projectile/bullet/darkpack/vamp556mm/ap
-	damage = 28
+	damage = 30
 	armour_penetration = 50
 	exposed_wound_bonus = -20
 	wound_bonus = 0
 
 /obj/projectile/bullet/darkpack/vamp556mm/hp
-	damage = 40
+	damage = 55
 	armour_penetration = 10
 	exposed_wound_bonus = 20
 	wound_bonus = 15
@@ -196,20 +192,19 @@
 // 5.45mm
 
 /obj/projectile/bullet/darkpack/vamp545mm
-	damage = 30
+	damage = 35
 	armour_penetration = 40
 	exposed_wound_bonus = -10
 	wound_bonus = 10
-	st_base_dice = 2
 
 /obj/projectile/bullet/darkpack/vamp545mm/ap
-	damage = 25
+	damage = 30
 	armour_penetration = 50
 	exposed_wound_bonus = -20
 	wound_bonus = 5
 
 /obj/projectile/bullet/darkpack/vamp545mm/hp
-	damage = 35
+	damage = 38
 	armour_penetration = 5
 	exposed_wound_bonus = 15
 	wound_bonus = 15
@@ -233,13 +228,13 @@
 // 7.62x51mm
 
 /obj/projectile/bullet/darkpack/vamp762x51mm
+	damage = 44
 	armour_penetration = 45
 	exposed_wound_bonus = -5
 	wound_bonus = 10
-	st_base_dice = 4
 
 /obj/projectile/bullet/darkpack/vamp762x51mm/ap
-	damage = 38
+	damage = 35
 	armour_penetration = 55
 	exposed_wound_bonus = -15
 	wound_bonus = 5
@@ -266,14 +261,13 @@
 
 // .50 BMG
 /obj/projectile/bullet/darkpack/vamp50
-	damage = 100
+	damage = 150
 	armour_penetration = 50
 	exposed_wound_bonus = -10
 	wound_bonus = 20
-	st_base_dice = 10
 
 /obj/projectile/bullet/darkpack/vamp50/du
-	damage = 100
+	damage = 120
 	armour_penetration = 65
 	exposed_wound_bonus = 0
 	wound_bonus = 15
@@ -281,16 +275,15 @@
 	max_pierces = 2
 
 /obj/projectile/bullet/darkpack/vamp50/rauf
-	damage = 150
+	damage = 240
 	armour_penetration = 50
 	exposed_wound_bonus = 20
 	wound_bonus = 25
 	dismemberment = 50
 	catastropic_dismemberment = TRUE
-	st_base_dice = 15
 
 /obj/projectile/bullet/darkpack/vamp50/ratshot
-	damage = 12
+	damage = 15
 	armour_penetration = -10
 	exposed_wound_bonus = 5
 	wound_bonus = 5
@@ -299,7 +292,7 @@
 	weak_against_armour = TRUE
 
 /obj/projectile/bullet/darkpack/vamp50/api
-	damage = 100
+	damage = 120
 	armour_penetration = 50
 	exposed_wound_bonus = 20
 	wound_bonus = 30
@@ -329,7 +322,7 @@
 	st_base_dice = 1
 
 /obj/projectile/bullet/darkpack/shotpellet/flech
-	damage = 8
+	damage = 7
 	armour_penetration = 40
 	exposed_wound_bonus = 0
 	wound_bonus = 5
@@ -342,28 +335,27 @@
 	fera_silver_damage(target, 1)
 
 /obj/projectile/bullet/shotgun_slug/vamp
+	damage = 85
 	exposed_wound_bonus = 10
-	st_base_dice = 6
 
 /obj/projectile/bullet/shotgun_slug/vamp/ap
-	damage = 70
+	damage = 72
 	armour_penetration = 50
 	exposed_wound_bonus = 5
 	wound_bonus = 10
 
 /obj/projectile/bullet/shotgun_slug/vamp/hp
-	damage = 80
+	damage = 95
 	armour_penetration = -10
 	exposed_wound_bonus = 15
 	wound_bonus = 20
 	weak_against_armour = TRUE
 
 /obj/projectile/bullet/shotgun_slug/vamp/he
-	damage = 90
+	damage = 125
 	armour_penetration = 50
 	exposed_wound_bonus = 20
 	wound_bonus = 25
-	st_base_dice = 9
 
 /obj/projectile/bullet/shotgun_slug/vamp/silver
 	exposed_wound_bonus = 5
@@ -378,11 +370,10 @@
 	st_base_dice = 1
 
 /obj/projectile/bullet/crossbow_bolt
-	damage = 45
+	damage = 55
 	armour_penetration = 75
 	exposed_wound_bonus = 30
 	wound_bonus = 30
-	st_base_dice = 5
 
 /obj/projectile/bullet/crossbow_bolt/bodkin
 	damage = 40
@@ -391,7 +382,7 @@
 	wound_bonus = 15
 
 /obj/projectile/bullet/crossbow_bolt/broadhead
-	damage = 60
+	damage = 75
 	armour_penetration = 30
 	exposed_wound_bonus = 40
 	wound_bonus = 40
@@ -427,7 +418,6 @@
 	armour_penetration = 0
 	exposed_wound_bonus = 15
 	wound_bonus = 15
-	st_base_dice = 8
 
 /obj/projectile/bullet/darkpack/vamp75/phosphorus
 	damage = 90
