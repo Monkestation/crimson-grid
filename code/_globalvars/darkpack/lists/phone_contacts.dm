@@ -46,7 +46,7 @@ GLOBAL_LIST_EMPTY(law_enforcement_liaison_network) // PR - Rangers/Police/FBI le
 // CRIMSON EDIT ADD - Triads / Liaison
 #define TRIAD_NETWORK 16
 // CRIMSON EDIT END - Triads
-#define HELIOS_NETWORK 18 // CRIMSON EDIT ADD - Helios Overnight Services
+#define HOS_NETWORK 18 // CRIMSON EDIT ADD - Helios Overnight Services
 #define MAIL_NETWORK 19 // CRIMSON EDIT ADD - City Services: CG Edition
 #define LAW_ENFORCEMENT_LIAISON_NETWORK 17
 // CRIMSON EDIT END - Triads / Liaison

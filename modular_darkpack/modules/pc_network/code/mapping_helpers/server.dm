@@ -3,7 +3,7 @@
 	layer = DOOR_HELPER_LAYER
 	// TODO: new sprites
 	icon = 'modular_darkpack/modules/doors/icons/mapping_helpers.dmi'
-	icon_state = "locklevel_easy"
+	icon_state = "six"
 
 /obj/effect/mapping_helpers/pc_server/Initialize(mapload)
 	. = ..()
@@ -43,46 +43,46 @@
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty
 	name = "pc server hack difficulty helper"
-	icon_state = "locklevel_easy"
+	icon_state = "six"
 	var/hack_difficulty = 6
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/payload(obj/machinery/pc_server/mapped/payload)
 	payload.mapped_hack_difficulty = clamp(hack_difficulty, 1, 10)
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/two
-	icon_state = "locklevel_trivial"
+	icon_state = "two"
 	hack_difficulty = 2
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/three
-	icon_state = "locklevel_trivial"
+	icon_state = "three"
 	hack_difficulty = 3
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/four
-	icon_state = "locklevel_trivial"
+	icon_state = "four"
 	hack_difficulty = 4
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/five
-	icon_state = "locklevel_trivial"
+	icon_state = "five"
 	hack_difficulty = 5
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/six
-	icon_state = "locklevel_easy"
+	icon_state = "six"
 	hack_difficulty = 6
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/seven
-	icon_state = "locklevel_medium"
+	icon_state = "seven"
 	hack_difficulty = 7
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/eight
-	icon_state = "locklevel_hard"
+	icon_state = "eight"
 	hack_difficulty = 8
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/nine
-	icon_state = "locklevel_harder"
+	icon_state = "nine"
 	hack_difficulty = 9
 
 /obj/effect/mapping_helpers/pc_server/hack_difficulty/ten
-	icon_state = "locklevel_hardest"
+	icon_state = "ten"
 	hack_difficulty = 10
 
 /obj/effect/mapping_helpers/pc_server/network_name/endron
