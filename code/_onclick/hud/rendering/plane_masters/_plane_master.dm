@@ -108,9 +108,10 @@
 	SET_PLANE_W_SCALAR(updated, real_plane, offset)
 	for(var/i in 1 to length(render_relay_planes))
 		render_relay_planes[i] = GET_NEW_PLANE(render_relay_planes[i], offset)
-	if(initial(render_target))
-		updated.render_target = OFFSET_RENDER_TARGET(initial(render_target), offset)
 	appearance = updated
+	// DO NOT SET THIS ON THE APPEARANCE, SET THIS *DIRECTLY*, ELSE EVERYTHING BREAKS BECAUSE OF BYOND REFCOUNTING BUGS
+	if(initial(render_target))
+		render_target = OFFSET_RENDER_TARGET(initial(render_target), offset)
 	offset_already_updated = TRUE
 
 /atom/movable/screen/plane_master/proc/set_alpha(new_alpha)
