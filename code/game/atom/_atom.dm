@@ -882,9 +882,11 @@
 	if(!active_hud)
 		return
 
+	var/atom/movable/screen/screentip/screentip = active_hud.screentip_text
 	var/screentips_enabled = active_hud.screentips_enabled
 	if(screentips_enabled == SCREENTIP_PREFERENCE_DISABLED || flags_1 & NO_SCREENTIPS_1)
-		active_hud.screentip_text.maptext = ""
+		if(screentip.maptext != "")
+			screentip.maptext = ""
 		return
 
 	var/lmb_rmb_line = ""
@@ -972,20 +974,41 @@
 		//We inline a MAPTEXT() here, because there's no good way to statically add to a string like this
 		new_maptext = "<span class='context' style='text-align: center; color: [active_hud.screentip_color]'>[used_name][extra_context]</span>"
 
-	if (length(used_name) * 10 > active_hud.screentip_text.maptext_width)
+	if (length(used_name) * 10 > screentip.maptext_width)
 		INVOKE_ASYNC(src, PROC_REF(set_hover_maptext), client, active_hud, new_maptext)
 		return
 
-	active_hud.screentip_text.maptext = new_maptext
-	active_hud.screentip_text.maptext_y = 10 - (extra_lines > 0 ? 11 + 9 * (extra_lines - 1): 0)
+	var/new_maptext_y = 10 - (extra_lines > 0 ? 11 + 9 * (extra_lines - 1) : 0)
+	var/maptext_changed = screentip.maptext != new_maptext
+	var/maptext_y_changed = screentip.maptext_y != new_maptext_y
+	if (maptext_changed && maptext_y_changed)
+		var/mutable_appearance/updated = new /mutable_appearance(screentip.appearance)
+		updated.maptext = new_maptext
+		updated.maptext_y = new_maptext_y
+		screentip.appearance = updated
+	else if (maptext_changed)
+		screentip.maptext = new_maptext
+	else if (maptext_y_changed)
+		screentip.maptext_y = new_maptext_y
 
 /atom/proc/set_hover_maptext(client/client, datum/hud/active_hud, new_maptext)
 	usr = null // we are sticking `usr = null` on anything with MeasureText now.
 
 	var/map_height
 	WXH_TO_HEIGHT(client.MeasureText(new_maptext, null, active_hud.screentip_text.maptext_width), map_height)
-	active_hud.screentip_text.maptext = new_maptext
-	active_hud.screentip_text.maptext_y = 26 - map_height
+	var/atom/movable/screen/screentip/screentip = active_hud.screentip_text
+	var/new_maptext_y = 26 - map_height
+	var/maptext_changed = screentip.maptext != new_maptext
+	var/maptext_y_changed = screentip.maptext_y != new_maptext_y
+	if (maptext_changed && maptext_y_changed)
+		var/mutable_appearance/updated = new /mutable_appearance(screentip.appearance)
+		updated.maptext = new_maptext
+		updated.maptext_y = new_maptext_y
+		screentip.appearance = updated
+	else if (maptext_changed)
+		screentip.maptext = new_maptext
+	else if (maptext_y_changed)
+		screentip.maptext_y = new_maptext_y
 
 /**
  * This proc is used for telling whether something can pass by this atom in a given direction, for use by the pathfinding system.

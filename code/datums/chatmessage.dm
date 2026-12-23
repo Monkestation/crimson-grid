@@ -271,17 +271,21 @@
 	if (current_z_idx >= CHAT_LAYER_MAX_Z)
 		current_z_idx = 0
 
-	// Build message image
-	message = image(loc = message_loc, layer = CHAT_LAYER + CHAT_LAYER_Z_STEP * current_z_idx++)
-	SET_PLANE_EXPLICIT(message, RUNECHAT_PLANE, message_loc)
-	message.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA | KEEP_APART
-	message.alpha = 0
-	message.pixel_z = starting_height
-	message.pixel_w = -message_loc.base_pixel_w
-	message.maptext_width = CHAT_MESSAGE_WIDTH
-	message.maptext_height = mheight * 1.25 // We add extra because some characters are superscript, like actions
-	message.maptext_x = (CHAT_MESSAGE_WIDTH - owner.bound_width) * -0.5
-	message.maptext = MAPTEXT(complete_text)
+	// Build message image in one mutable_appearance pass so we only intern and notify clients once
+	var/mutable_appearance/message_appearance = new /mutable_appearance()
+	message_appearance.layer = CHAT_LAYER + CHAT_LAYER_Z_STEP * current_z_idx++
+	SET_PLANE_EXPLICIT(message_appearance, RUNECHAT_PLANE, message_loc)
+	message_appearance.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA | KEEP_APART
+	message_appearance.alpha = 0
+	message_appearance.pixel_z = starting_height
+	message_appearance.pixel_w = -message_loc.base_pixel_w
+	message_appearance.maptext_width = CHAT_MESSAGE_WIDTH
+	message_appearance.maptext_height = mheight * 1.25 // We add extra because some characters are superscript, like actions
+	message_appearance.maptext_x = (CHAT_MESSAGE_WIDTH - owner.bound_width) * -0.5
+	message_appearance.maptext = MAPTEXT(complete_text)
+
+	message = image(loc = message_loc)
+	message.appearance = message_appearance
 
 	animate_start = rough_time
 	animate_lifespan = lifespan
