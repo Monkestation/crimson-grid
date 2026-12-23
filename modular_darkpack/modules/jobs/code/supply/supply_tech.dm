@@ -21,11 +21,6 @@
 	maximum_immortal_age = 200
 	minimum_masquerade = 0
 
-	known_contacts = list(
-		JOB_DEALER,
-		JOB_CITY_MAILMAN, // Crimson Grid Addition - Mail Office
-	)
-
 /datum/outfit/job/vampire/supply_tech
 	name = JOB_SUPPLY_TECH
 	jobtype = /datum/job/vampire/supply

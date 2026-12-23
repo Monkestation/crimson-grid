@@ -31,15 +31,15 @@ the scar is received and an extra Gnosis point is spent.
 	if(!(target in range(1, owner)))
 		return FALSE
 
-// CRIMSON GRID EDIT START- Healer Buff PR (Salubri and Theurges) - (Made it so you can't heal yourself and vampires that aren't Humanity 7+)
+// CRIMSON GRID EDIT START- Healer Buff PR (Salubri and Theurges) - (Made it so you can't heal yourself.)
 	var/mob/living/living_target = target
 
 	if(living_target == owner)
 		return FALSE
 	if(get_kindred_splat(living_target))
-		var/datum/st_stat/morality_path/morality/stat_morality = living_target?.storyteller_stats[STAT_MORALITY]
-		if((stat_morality?.morality_path?.alignment != MORALITY_HUMANITY || stat_morality?.get_score() < 7) && !HAS_TRAIT(src, TRAIT_HIDDEN_WYRMTAINT))
-			return FALSE
+		return FALSE
+	if(living_target.has_status_effect(/datum/status_effect/zombie))
+		return FALSE
 // CRIMSON GRID EDIT END
 	. = ..()
 // CRIMSON GRID EDIT START- Healer Buff PR (Salubri and Theurges) -- Refactored the algorithim that determines rage.
