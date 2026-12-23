@@ -12,7 +12,7 @@
 	var/area/my_area = get_area(src)
 	if(istype(my_area) && my_area.outdoors)
 		if(check_holidays(FESTIVE_SEASON))
-			icon_state = "[initial(icon_state)][rand(1, 11)]-snow"
+			icon_state = "[icon_state]-snow"
 
 		AddElement(/datum/element/swaying, sway_angle = 4, sway_time = 4 SECONDS, pivot_offset = 48)
 
