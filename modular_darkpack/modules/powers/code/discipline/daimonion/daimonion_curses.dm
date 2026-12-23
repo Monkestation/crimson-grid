@@ -22,18 +22,12 @@
 
 /datum/status_effect/condemnation/lying_weakness/on_apply()
 	. = ..()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/human_owner = owner
-		human_owner.gain_trauma(/datum/brain_trauma/mild/mind_echo, TRAUMA_RESILIENCE_ABSOLUTE)
 	owner.st_add_stat_mod(STAT_MANIPULATION, -1, "lying_weakness") // CRIMSON GRID ADD: RE-BAAL-ANCE
 	to_chat(owner, span_redtext(span_bold("You can not tell a lie!")))// CRIMSON GRID EDIT: RE-BAAL-ANCE - ORIGINAL: to_chat(owner, span_userdanger(span_bold("You feel like a great curse was placed on you!")))
 	ADD_TRAIT(owner, TRAIT_CONDEMNED, "lying_weakness")
 
 /datum/status_effect/condemnation/lying_weakness/on_remove() // CRIMSON GRID ADD: RE-BAAL-ANCE
 	. = ..()
-	if(ishuman(owner))
-		var/mob/living/carbon/human/human_owner = owner
-		human_owner.cure_trauma_type(/datum/brain_trauma/mild/mind_echo, TRAUMA_RESILIENCE_ABSOLUTE)
 	owner.st_remove_stat_mod(STAT_MANIPULATION, "lying_weakness")
 	to_chat(owner, span_greentext(span_bold("You feel able to lie again!")))
 	REMOVE_TRAIT(owner, TRAIT_CONDEMNED, "lying_weakness")
