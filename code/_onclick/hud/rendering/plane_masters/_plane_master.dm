@@ -103,12 +103,14 @@
 /// Top is 0, goes up as you go down
 /// It's taken into account by render targets and relays, so we gotta make sure they're on the same page
 /atom/movable/screen/plane_master/proc/update_offset()
-	name = "[initial(name)] #[offset]"
-	SET_PLANE_W_SCALAR(src, real_plane, offset)
+	var/mutable_appearance/updated = new(src)
+	updated.name = "[initial(name)] #[offset]"
+	SET_PLANE_W_SCALAR(updated, real_plane, offset)
 	for(var/i in 1 to length(render_relay_planes))
 		render_relay_planes[i] = GET_NEW_PLANE(render_relay_planes[i], offset)
 	if(initial(render_target))
-		render_target = OFFSET_RENDER_TARGET(initial(render_target), offset)
+		updated.render_target = OFFSET_RENDER_TARGET(initial(render_target), offset)
+	appearance = updated
 	offset_already_updated = TRUE
 
 /atom/movable/screen/plane_master/proc/set_alpha(new_alpha)
