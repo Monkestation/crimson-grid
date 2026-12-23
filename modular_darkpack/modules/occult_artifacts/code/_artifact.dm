@@ -54,7 +54,7 @@
 		if(true_desc)
 			desc = true_desc
 		identified = TRUE
-		if(!artifact_identifier?.contains(src))
+		if(artifact_identifier?.contains(src))
 			bind(artifact_identifier)
 
 /obj/item/occult_artifact/proc/can_be_used_by(mob/living/user)
@@ -81,7 +81,7 @@
 	grant_powers()
 
 /obj/item/occult_artifact/proc/unbind(mob/user)
-	if(!owner?.contains(src)) // dont unbind if the user has just placed the artifact in their bag - which counts as dropping it
+	if(owner?.contains(src)) // dont unbind if the user has just placed the artifact in their bag - which counts as dropping it
 		return
 	var/datum/controller/subsystem/processing/subsystem = locate(subsystem_type) in Master.subsystems
 	STOP_PROCESSING(subsystem, src)
