@@ -8,19 +8,7 @@
 	max_integrity = 250
 	damage_deflection = 50 // CRIMSON EDIT CHANGE - ORIGINAL: damage_deflection = 20
 
-	// CRIMSON EDIT ADDITION START - ATM ARMOR
-	armor_type = /datum/armor/atm_armor
-
-	/datum/armor/atm_armor
-	melee = 50
-	bullet = 80
-	laser = 50
-	energy = 50
-	bomb = 25
-	fire = 50
-	acid = 50
-	wound = 50
-	// CRIMSON EDIT ADDITION END
+	armor_type = /datum/armor/atm_armor	// CRIMSON EDIT ADDITION - ATM ARMOR
 
 	light_color = COLOR_GREEN
 	light_range = 2
@@ -32,6 +20,18 @@
 	var/inserted_cash = 0
 	// Just because there is account selected does not nesicarrly indicate logged_in is true. (you still have to enter your pin)
 	var/datum/bank_account/logged_account
+
+// CRIMSON EDIT ADDITION START - ATM ARMOR
+/datum/armor/atm_armor
+		melee = 50
+		bullet = 80
+		laser = 50
+		energy = 50
+		bomb = 25
+		fire = 50
+		acid = 50
+		wound = 50
+// CRIMSON EDIT ADDITION END
 
 /obj/machinery/atm/Initialize(mapload)
 	. = ..()
