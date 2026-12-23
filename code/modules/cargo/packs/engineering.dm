@@ -97,6 +97,28 @@
 	contains = list(/obj/item/stock_parts/power_store/cell/high = 3)
 	crate_name = "power cell crate"
 	crate_type = /obj/structure/closet/crate/engineering/electrical
+	//Crimson Edit adds more machines
+/datum/supply_pack/engineering/booze
+	name = "Medical Grade Booze dispesner"
+	desc = "A crate containing the new King Breweries Booze o Matic!"
+	cost = 2500
+	contains = list(/obj/item/circuitboard/machine/chem_dispenser/drinks/beer = 1,/obj/item/stock_parts/matter_bin/bluespace = 2,/obj/item/stock_parts/capacitor/quadratic = 1, /obj/item/stock_parts/servo/femto = 1,/obj/item/stock_parts/power_store/cell/bluespace = 1, /obj/item/stack/sheet/glass = 1)
+	crate_name = null
+
+/datum/supply_pack/engineering/microwave
+	name = "Microwave some assembly required"
+	desc = "A Microwave what did you expect."
+	cost = 250
+	contains = list(/obj/item/circuitboard/machine/microwave = 1,/obj/item/stock_parts/micro_laser = 1, /obj/item/stock_parts/matter_bin = 1, /obj/item/stack/sheet/glass = 2)
+	crate_name = "Microwave"
+
+/datum/supply_pack/engineering/range
+	name = "Range some assembly required"
+	desc = "A Range what did you expect."
+	cost = 250
+	contains = list(/obj/item/circuitboard/machine/range = 1)
+	crate_name = "range"
+	//Crimson Edit adds more machines
 
 /* // DARKPACK EDIT REMOVAL
 /datum/supply_pack/engineering/shuttle_engine

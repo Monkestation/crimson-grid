@@ -84,6 +84,54 @@
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 	custom_price = 200
 
+/obj/item/clothing/head/bio_hood/cdc
+	name = "CDC biological containment hood"
+	desc = "A biological containment hood directly from the CDC. Or the surplus store"
+	armor_type = /datum/armor/bio_suit_cdc
+	brand = "CDC"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "cdc_hazmat_hood_blue"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+
+/obj/item/clothing/head/bio_hood/cdc/lime
+	name = "green biological containment suit"
+	desc = "A biological containment hood directly from the CDC. This one is green for an amazing reason"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "hazmat_hood_green"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+
+
+/obj/item/clothing/head/bio_hood/cdc/military
+	name = "military biological containment hood"
+	desc = "A biological containment hood directly from the CDC for military use. This one is a better green for a even better reason. This one seems particulary better protected"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "hazmat_hood_military"
+	armor_type = /datum/armor/bio_suit_military
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+
+/datum/armor/bio_suit_cdc
+	melee = 40//Big ass suit
+	bullet = 30
+	laser = 25
+	energy = 35
+	bomb = 10
+	bio = 100
+	fire = 80//You know those zombies in left for dead 2 in the hazmat suits that are on fire taking no damage. Yeah that, also fire armor funny
+	acid = 100
+
+/datum/armor/bio_suit_military
+	melee = 60//Big ass suit
+	bullet = 60
+	laser = 25
+	energy = 65
+	bomb = 30
+	bio = 100
+	fire = 10//You know those zombies in left for dead 2 in the hazmat suits that are on fire taking no damage. Yeah that, also fire armor funny
+	acid = 100
+
 /datum/armor/bike_helmet
 	melee = 30
 	bullet = 20

@@ -58,6 +58,28 @@
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
 	armor_type = /datum/armor/racing_jacket
 
+/obj/item/clothing/suit/bio_suit/cdc
+	name = "CDC biological containment suit"
+	desc = "A biological containment suit directly from the CDC. Or the surplus store"
+	slowdown = 0.10//you do not need to be as slow as a knight while wearing this small bit of slow cause its bulky tho
+	armor_type = /datum/armor/bio_suit_cdc
+	body_parts_covered = CHEST|GROIN|LEGS|FEET
+	brand = "CDC"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "cdc_hazmat_suit_blue"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+
+/obj/item/clothing/suit/bio_suit/cdc/lime
+	name = "green biological containment suit"
+	desc = "A biological containment suit directly from the CDC. This one is green for an amazing reason"
+	icon_state = "hazmat_suit_green"
+/obj/item/clothing/suit/bio_suit/cdc/military
+	name = "military biological containment suit"
+	desc = "A biological containment suit directly from the CDC for military use. This one is a better green for a even better reason. This one seems particulary better protected"
+	icon_state = "hazmat_suit_military"
+	armor_type = /datum/armor/bio_suit_military
+
 /datum/armor/racing_jacket
 	melee = 30
 	bullet = 25
