@@ -20,7 +20,7 @@
 	attack_verb_continuous = list("slashes", "cuts")
 	attack_verb_simple = list("slash", "cut")
 	force = 1.5 LETHAL_TTRPG_DAMAGE
-	damtype = BRUTE//Changed to brute blood stealer 9000 still works tho for shankin
+	damtype = AGGRAVATED//Feedback asked for this to be changed back. Still basically suicidal to try to fight in melee with this
 	research_value = 0
 	attack_speed = 0.4 SECONDS //Increases attack speed to increase use cases from crusader sword also speed shanking
 
@@ -30,7 +30,7 @@
 		return
 
 	var/mob/living/victim = target
-	if(victim.stat == DEAD || victim.bloodpool <= 1)
+	if(victim.stat == DEAD || victim.bloodpool <= 0)//I didnt want this originally but at this point it seems nessesary to make this pick of a item useful
 		return
 
 	victim.adjust_blood_pool(-1)
