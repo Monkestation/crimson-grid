@@ -19,18 +19,24 @@
 
 	RegisterSignal(soil, COMSIG_QDELETING, PROC_REF(handle_soil_destroyed))
 
+/datum/component/needs_home_soil/Destroy(force)
+	. = ..()
+	soil = null
+
 /datum/component/needs_home_soil/RegisterWithParent()
 	if (!isliving(parent))
 		return COMPONENT_INCOMPATIBLE
 
 	RegisterSignal(soil, COMSIG_MOVABLE_MOVED, PROC_REF(handle_soil_moved))
 
+/datum/component/needs_home_soil/UnregisterFromParent()
+	UnregisterSignal(soil, COMSIG_MOVABLE_MOVED)
+
 /datum/component/needs_home_soil/proc/handle_soil_moved(obj/item/ground_heir/source, atom/OldLoc, dir)
 	SIGNAL_HANDLER
 
 	var/mob/living/needs_soil = parent
-	var/list/atom/movable/mob_contents = needs_soil.get_all_contents()
-	if (mob_contents.Find(source))
+	if (needs_soil.contains(source))
 		STOP_PROCESSING(SSdcs, src)
 	else
 		START_PROCESSING(SSdcs, src)
