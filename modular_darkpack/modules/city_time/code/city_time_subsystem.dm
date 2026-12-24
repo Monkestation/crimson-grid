@@ -35,7 +35,7 @@ SUBSYSTEM_DEF(city_time)
 	if(time_passed > time_till_daytime - 30 MINUTES && !first_warning && !shifting_colors)
 		first_warning = TRUE
 		shifting_colors = TRUE
-		transition_light("#584d88")
+		transition_light("#584d88", end_power = 0.45) // CRIMSON EDIT CHANGE - CITY_TIME - this purple is darker than moonlight, so it needs more power to not dim the map - ORIGINAL: transition_light("#584d88")
 		to_chat(world, span_ghostalert("The night is ending..."))
 		if(CONFIG_GET(number/night_extension_voting) == EXTEND_NIGHT_TIME)
 			INVOKE_ASYNC(SSvote, TYPE_PROC_REF(/datum/controller/subsystem/vote, initiate_vote), /datum/vote/extend_night, vote_initiator_name = "Extend Night", forced = TRUE)
@@ -43,7 +43,7 @@ SUBSYSTEM_DEF(city_time)
 	if(time_passed > time_till_daytime - 15 MINUTES && !second_warning && !shifting_colors)
 		second_warning = TRUE
 		shifting_colors = TRUE
-		transition_light("#dd80b0")
+		transition_light("#dd80b0", end_power = 0.4) // CRIMSON EDIT CHANGE - CITY_TIME - ORIGINAL: transition_light("#dd80b0")
 		to_chat(world, span_ghostalert("First rays of the sun illuminate the sky..."))
 
 	if(time_passed > time_till_daytime && !daytime_started && !shifting_colors)
@@ -99,6 +99,10 @@ SUBSYSTEM_DEF(city_time)
 /proc/set_starlight_over_ticks(star_color, range, power)
 	var/old_star_color = GLOB.starlight_color
 	GLOB.starlight_color = star_color
+	// CRIMSON EDIT ADDITION START - CITY_TIME - the next transition starts from these, without them every dawn stage would dip back to night first
+	GLOB.starlight_range = range
+	GLOB.starlight_power = power
+	// CRIMSON EDIT ADDITION END
 	for(var/turf/lit as anything in GLOB.starlight)
 		lit.set_light(l_range = range, l_power = power, l_color = star_color)
 		CHECK_TICK
