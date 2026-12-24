@@ -171,3 +171,24 @@
 	AddComponent(/datum/component/selling, 250, "battle axe", FALSE)
 
 // Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - END
+
+/obj/item/katana/vamp/fake
+	force = 1.5 LETHAL_TTRPG_DAMAGE
+
+/obj/item/storage/belt/sheath/vamp/rapier/fake
+	stored_blade = /obj/item/melee/sabre/rapier/fake
+
+/obj/item/melee/sabre/rapier/fake
+	force = 1.5 LETHAL_TTRPG_DAMAGE
+
+/obj/item/storage/belt/sheath/vamp/sabre/fake
+	stored_blade = /obj/item/melee/sabre/vamp/fake
+
+/obj/item/melee/sabre/vamp
+	force = 1.5 LETHAL_TTRPG_DAMAGE
+
+/obj/item/storage/belt/sheath/vamp/sword/fake
+	stored_blade = /obj/item/claymore/longsword/fake
+
+/obj/item/claymore/longsword/fake
+	force = 1.5 LETHAL_TTRPG_DAMAGE
