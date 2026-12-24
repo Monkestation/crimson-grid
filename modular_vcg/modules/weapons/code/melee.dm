@@ -184,7 +184,7 @@
 /obj/item/storage/belt/sheath/vamp/sabre/fake
 	stored_blade = /obj/item/melee/sabre/vamp/fake
 
-/obj/item/melee/sabre/vamp
+/obj/item/melee/sabre/vamp/fake
 	force = 1.5 LETHAL_TTRPG_DAMAGE
 
 /obj/item/storage/belt/sheath/vamp/sword/fake
