@@ -116,15 +116,6 @@
 		lore = "This tool seems to be sold and promoted by the salesman at Westfield Mall \
 		that also sells scooters." \
 	)
-/datum/crafting_recipe/torch
-	name = "Torch"
-	time = 50
-	reqs = list(/obj/item/stack/sheet/mineral/wood = 5, /obj/item/stack/sheet/mineral/coal = 1)
-	result = /obj/item/flashlight/flare/torch
-	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
-	category = CAT_WEAPON_MELEE
-	skill_required_for_use = STAT_CRAFTS
-	skill_dots_minimum = 2
 
 /obj/item/flashlight/flare/torch/attack_self(mob/user)
 	. = ..()
@@ -138,6 +129,20 @@
 		var/mob/living/victim = target
 		victim.adjust_fire_stacks(1)
 		fuel -= 1 MINUTES
+
+/obj/item/melee/baseball_bat/vamp/spiked
+	name = "spiked baseball bat"
+	desc = "A baseball bat with a few nails hammered into it. It looks like it could do some serious damage. The weapon of a madman."
+	icon = 'modular_vcg/modules/weapons/icons/weapons.dmi'
+	icon_state = "nailbat"
+	inhand_icon_state = "nailbat"
+	worn_icon_state = "nailbat"
+	lefthand_file = 'modular_vcg/modules/weapons/icons/melee_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/melee_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/worn_melee.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
+	force = 2 LETHAL_TTRPG_DAMAGE
+	sharpness = SHARP_POINTY
 
 // TG Weapon Changes Cause i wanna use these
 
