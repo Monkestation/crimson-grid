@@ -50,9 +50,17 @@
 	name = "flubuster"
 	desc = "Very effective cold and flu relief product containing a broad and wide spectrum of all medicine and drugs from cold medicine to stimulants to painkillers."
 	brand = "magadon"
-	list_reagents = list(/datum/reagent/medicine/stimulants = 20, /datum/reagent/medicine/omnizine = 10, /datum/reagent/wyrmtaint = 10, /datum/reagent/medicine/morphine = 5, /datum/reagent/drug/happiness/magaloft = 5)
+	list_reagents = list(
+		/datum/reagent/medicine/stimulants = 20,
+		/datum/reagent/medicine/omnizine = 10,
+		/datum/reagent/medicine/modafinil/magafinil = 5,
+		/datum/reagent/medicine/morphine = 5,
+		/datum/reagent/drug/happiness/magaloft = 5,
+		/datum/reagent/wyrmtaint = 5
+		)
 	volume = 50
 	amount_per_transfer_from_this = 50
+	label_examine = FALSE
 
 /obj/item/reagent_containers/hypospray/medipen/amnestics
 	name = "amnestics"
@@ -60,6 +68,7 @@
 	list_reagents = list(/datum/reagent/medicine/neurine/magaversidin = 20)
 	volume = 20
 	amount_per_transfer_from_this = 20
+	label_examine = FALSE
 
 /obj/item/storage/pill_bottle/magaloft
 	name = "bottle of magaloft antidepressants"
