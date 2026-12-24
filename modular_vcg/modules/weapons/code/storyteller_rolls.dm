@@ -50,7 +50,7 @@
 	var/difficulty = isitem(weapon) ? weapon.attack_difficulty : null
 
 	if(SSroll.storyteller_roll_datum(shooter, src, /datum/storyteller_roll/attack/firearm, difficulty = difficulty) != ROLL_SUCCESS)
-		return 1 TTRPG_DAMAGE
+		return 0.5 TTRPG_DAMAGE
 
 	var/dice = FORCE_TO_DICE_POOL(proj.damage) + proj.st_base_dice
 	if(prob(LEFTOVER_FORCE_TO_PERCENT(proj.damage)))

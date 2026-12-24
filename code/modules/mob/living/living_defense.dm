@@ -188,7 +188,7 @@
 
 /mob/living/proc/apply_projectile_effects(obj/projectile/proj, def_zone, armor_check)
 	var/damage_dealt = apply_damage(
-		damage = roll_projectile_damage(proj), // CRIMSON EDIT CHANGE - STORYTELLER_ROLLS
+		damage = roll_projectile_damage(proj), // CRIMSON EDIT CHANGE - STORYTELLER_ROLLS - Was proj.damage,
 		damagetype = proj.damage_type,
 		def_zone = def_zone,
 		blocked = min(ARMOR_MAX_BLOCK, armor_check),  //cap damage reduction at 90%
