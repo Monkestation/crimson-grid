@@ -460,6 +460,11 @@ GLOBAL_VAR_INIT(last_maptick_time, 0)
 			new_status += "<br>Starting: <b>Now</b>"
 		else if(SSticker.IsRoundInProgress())
 			new_status += "<br>Time: <b>[round_timestamp("hh:mm")]</b>"
+			// DARKPACK EDIT ADD START - CITY_TIME
+			var/sunrise = SScity_time.sunrise_text("hh:mm")
+			if(sunrise)
+				new_status += " | Sunrise: <b>[sunrise]</b>"
+			// DARKPACK EDIT ADD END
 			if(SSshuttle?.emergency && SSshuttle?.emergency?.mode != (SHUTTLE_IDLE || SHUTTLE_ENDGAME))
 				new_status += " | Shuttle: <b>[SSshuttle.emergency.getModeStr()] [SSshuttle.emergency.getTimerStr()]</b>"
 		else if(SSticker.current_state == GAME_STATE_FINISHED)
