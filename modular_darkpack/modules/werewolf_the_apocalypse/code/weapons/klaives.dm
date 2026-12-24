@@ -12,6 +12,10 @@
 	obj_flags = CONDUCTS_ELECTRICITY
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_BACK
 	w_class = WEIGHT_CLASS_NORMAL
+	// CRIMSON EDIT ADDITION START - Klaive Adjust
+	block_chance = 25
+	armour_penetration = 25
+	// CRIMSON EDIT ADDITION END
 	attack_verb_continuous = list("attacks", "slashes", "slices", "tears", "lacerates", "rips", "dices", "cuts")
 	attack_verb_simple = list("attack", "slash", "slice", "tear", "lacerate", "rip", "dice", "cut")
 	sharpness = SHARP_EDGED
@@ -83,9 +87,13 @@
 	desc = "A ritual weapon crafted by the Garou out of silver. This one is HUGE!."
 	icon = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/weapons/48x32weapons.dmi'
 	icon_state = "klaive_grand"
-	force = 5 LETHAL_TTRPG_DAMAGE
+	force = 3.5 LETHAL_TTRPG_DAMAGE // CRIMSON EDIT CHANGE - ORIGINAL: force = 5 LETHAL_TTRPG_DAMAGE
 	attack_difficulty = 7
 	w_class = WEIGHT_CLASS_HUGE
+	// CRIMSON EDIT ADDITION START - Klaive Adjust
+	block_chance = 50
+	armour_penetration = 50
+	// CRIMSON EDIT ADDITION END
 	custom_materials = list(/datum/material/silver = (4 * SHEET_MATERIAL_AMOUNT))
 	rank = 5
 	silver_damage = 3

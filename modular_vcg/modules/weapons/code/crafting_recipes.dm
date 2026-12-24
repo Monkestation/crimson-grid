@@ -89,8 +89,21 @@
 	. = ..()
 	return get_kinfolk_splat(user)
 
+/datum/crafting_recipe/klaive/curved
+	name = "Curved Klaive"
+	result = /obj/item/occult_artifact/werewolf/klaive/karambit
+
 /datum/crafting_recipe/klaive/sword
 	name = "sword Klaive"
 	reqs = list(/obj/item/stack/rods = 5, /obj/item/stack/sheet/mineral/silver = 50)
 	result = /obj/item/occult_artifact/werewolf/klaive/grand
 	skill_dots_minimum = 5
+
+/datum/crafting_recipe/klaive/wyrm
+	name = "Tainted Klaive"
+	result = /obj/item/occult_artifact/werewolf/klaive/bane
+
+/datum/crafting_recipe/klaive/wyrm/is_recipe_available(mob/user)
+	. = ..()
+	return (HAS_TRAIT(user, TRAIT_WYRMTAINTED))
+
