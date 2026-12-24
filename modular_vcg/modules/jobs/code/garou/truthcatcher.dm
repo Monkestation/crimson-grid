@@ -1,5 +1,5 @@
 /datum/outfit/job/vampire/truthcatcher
-	id = /obj/item/card/police/ranger/special_agent
+	id = /obj/item/card/park_ranger/special_agent
 	ears = /obj/item/radio/headset/darkpack/nps_rangers
 	uniform = /obj/item/clothing/under/vampire/turtleneck_black/ranger
 	suit = /obj/item/clothing/suit/vampire/vest/police/ranger

@@ -4,7 +4,7 @@
 	allowed_auspice = list(AUSPICE_RAGABASH, AUSPICE_THEURGE, AUSPICE_PHILODOX, AUSPICE_AHROUN, AUSPICE_GALLIARD)
 
 /datum/outfit/job/vampire/guardian
-	id = /obj/item/card/police/ranger
+	id = /obj/item/card/park_ranger
 	ears = /obj/item/radio/headset/darkpack/nps_rangers
 	uniform = /obj/item/clothing/under/vampire/turtleneck_black/ranger
 	suit = /obj/item/clothing/suit/vampire/vest/police/ranger

@@ -381,10 +381,10 @@
 	name = "park ranger lanyard"
 	desc = "Only you can prevent forest fires."
 	icon = 'modular_darkpack/modules/jobs/icons/id_items.dmi'
-	icon_state = "grey_id"
+	icon_state = "ranger_badge"
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/jobs/icons/id_onfloors.dmi')
 	worn_icon = 'modular_darkpack/modules/jobs/icons/id_worn.dmi'
-	worn_icon_state = "grey_id"
+	worn_icon_state = "ranger_badge"
 
 	shows_name = TRUE
 	title_if_lastname_only = "Ranger"
