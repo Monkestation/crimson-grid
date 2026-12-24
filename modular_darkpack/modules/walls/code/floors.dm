@@ -18,17 +18,10 @@
 	base_icon_state = "asphalt"
 	footstep = FOOTSTEP_ASPHALT
 	barefootstep = FOOTSTEP_ASPHALT
+	snow_overlay = /obj/effect/decal/snow_overlay
 
 /turf/open/floor/plating/asphalt/Initialize(mapload)
 	. = ..()
-	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			//initial_gas_mix = WINTER_DEFAULT_ATMOS
-			new /obj/effect/decal/snow_overlay(src)
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
 	if(prob(50))
 		icon_state = "[base_icon_state][rand(1, 3)]"
 	if(prob(25))
@@ -43,18 +36,6 @@
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
 
-/turf/open/floor/plating/sidewalkalt/Initialize(mapload)
-	. = ..()
-	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			//initial_gas_mix = WINTER_DEFAULT_ATMOS
-			icon_state = "snow[rand(1, 14)]"
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
-	base_icon_state = icon_state
-
 /turf/open/floor/plating/sidewalk
 	name = "sidewalk"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
@@ -67,14 +48,6 @@
 /turf/open/floor/plating/sidewalk/Initialize(mapload)
 	. = ..()
 	icon_state = "[base_icon_state][rand(1, number_of_variations)]"
-	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			//initial_gas_mix = WINTER_DEFAULT_ATMOS
-			icon_state = "snow[rand(1, 14)]"
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
 	base_icon_state = icon_state
 
 /turf/open/floor/plating/sidewalk/poor
@@ -94,9 +67,9 @@
 /turf/open/floor/plating/sidewalk/old/Initialize(mapload)
 	. = ..()
 	if(y%2) // These are designed to tile in blocks of 4, 64x64 resolution, not random picks- causes issues with seams otherwise.
-		icon_state = "[base_icon_state][1+(x%2)]"
+		icon_state = "sidewalk_old[1+(x%2)]"
 	else
-		icon_state = "[base_icon_state][3+(x%2)]"
+		icon_state = "sidewalk_old[3+(x%2)]"
 	base_icon_state = icon_state
 
 /turf/open/floor/plating/roofwalk
@@ -105,18 +78,6 @@
 	icon_state = "roof"
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
-
-/turf/open/floor/plating/roofwalk/Initialize(mapload)
-	. = ..()
-	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			//initial_gas_mix = WINTER_DEFAULT_ATMOS
-			icon_state = "snow[rand(1, 14)]"
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
-	base_icon_state = icon_state
 
 //Airless version of this because they are used as a z-level 4 roof on a z-level 3 building, and since they aren't meant to be reached...
 /turf/open/floor/plating/roofwalk/no_air
@@ -202,34 +163,11 @@
 	if(prob(33))
 		new autodecor(src)
 
-/turf/open/misc/dirt/Initialize(mapload)
-	. = ..()
-	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			//initial_gas_mix = WINTER_DEFAULT_ATMOS
-			icon_state = "snow[rand(1, 14)]"
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
-	base_icon_state = icon_state
-
 /turf/open/misc/dirt/rails
 	name = "rails"
 	icon_state = "dirt_rails"
 	base_icon_state = "dirt_rails"
-
-/turf/open/misc/dirt/rails/Initialize(mapload)
-	. = ..()
-	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			//initial_gas_mix = WINTER_DEFAULT_ATMOS
-			icon_state = "snow_rails"
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
-	base_icon_state = icon_state
+	snow_overlay = /obj/effect/decal/snow_covering/rail
 
 /turf/open/misc/beach/vamp
 	name = "sand"
@@ -245,13 +183,6 @@
 /turf/open/misc/beach/vamp/Initialize(mapload)
 	. = ..()
 	icon_state = "[base_icon_state][rand(1, 4)]"
-	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			icon_state = "snow[rand(1, 14)]"
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
 	base_icon_state = icon_state
 
 /turf/closed/indestructible/elevatorshaft
