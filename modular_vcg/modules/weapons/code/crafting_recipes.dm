@@ -73,3 +73,24 @@
 	category = CAT_WEAPON_MELEE
 	skill_required_for_use = STAT_CRAFTS
 	skill_dots_minimum = 3 // Not hard to make a knif
+
+/datum/crafting_recipe/klaive
+	name = "Klaive"
+	time = 50 SECONDS
+	tool_behaviors = list(TOOL_WIRECUTTER, TOOL_WELDER, TOOL_CROWBAR, TOOL_KNIFE, TOOL_SCREWDRIVER)
+	reqs = list(/obj/item/stack/rods = 5, /obj/item/stack/sheet/mineral/silver = 20)
+	result = /obj/item/occult_artifact/werewolf/klaive
+	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
+	category = CAT_WEAPON_MELEE
+	skill_required_for_use = STAT_CRAFTS
+	skill_dots_minimum = 4
+
+/datum/crafting_recipe/klaive/is_recipe_available(mob/user)
+	. = ..()
+	return get_kinfolk_splat(user)
+
+/datum/crafting_recipe/klaive/sword
+	name = "sword Klaive"
+	reqs = list(/obj/item/stack/rods = 5, /obj/item/stack/sheet/mineral/silver = 50)
+	result = /obj/item/occult_artifact/werewolf/klaive/grand
+	skill_dots_minimum = 5
