@@ -1,7 +1,7 @@
 /obj/structure/retail/antique
 	desc = "A store where antique weapons are sold. Fedoras not included."
 	products_list = list(
-		new /datum/data/vending_product("real katana", /obj/item/katana/vamp/fake),
+		new /datum/data/vending_product("katana", /obj/item/katana/vamp),
 		new /datum/data/vending_product("real rapier", /obj/item/storage/belt/sheath/vamp/rapier/fake),
 		new /datum/data/vending_product("spear", /obj/item/darkpack/spear),
 		new /datum/data/vending_product("real sabre", /obj/item/storage/belt/sheath/vamp/sabre/fake),

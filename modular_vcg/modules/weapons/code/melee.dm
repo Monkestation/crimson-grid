@@ -172,9 +172,6 @@
 
 // Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - END
 
-/obj/item/katana/vamp/fake
-	force = 1.5 LETHAL_TTRPG_DAMAGE
-
 /obj/item/storage/belt/sheath/vamp/rapier/fake
 	stored_blade = /obj/item/melee/sabre/rapier/fake
 
