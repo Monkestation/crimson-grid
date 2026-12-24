@@ -87,7 +87,10 @@
 
 /datum/crafting_recipe/klaive/is_recipe_available(mob/user)
 	. = ..()
-	return get_kinfolk_splat(user)
+	if(!.)
+		return FALSE
+	if(!get_kinfolk_splat(user))
+		return FALSE
 
 /datum/crafting_recipe/klaive/curved
 	name = "Curved Klaive"
@@ -105,5 +108,8 @@
 
 /datum/crafting_recipe/klaive/wyrm/is_recipe_available(mob/user)
 	. = ..()
-	return (HAS_TRAIT(user, TRAIT_WYRMTAINTED))
+	if(!.)
+		return FALSE
+	if(!HAS_TRAIT(user, TRAIT_WYRMTAINTED))
+		return FALSE
 
