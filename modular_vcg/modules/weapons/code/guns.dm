@@ -1,16 +1,18 @@
 /obj/item/gun/ballistic/automatic/darkpack
 	recoil = 3
+	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack
 	recoil = 2
+	attack_difficulty = 6
 
 /obj/item/gun/ballistic/revolver/darkpack
 	recoil = 2
+	attack_difficulty = 6
 
 // Revolvers
 /obj/item/gun/ballistic/revolver/darkpack/snub
 	recoil = 1
-	attack_difficulty = 6
 
 // Pistols
 /obj/item/gun/ballistic/automatic/pistol/darkpack/deagle
@@ -23,24 +25,24 @@
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack/glock21
 	recoil = 2
-	attack_difficulty = 6
+	attack_difficulty = 7
 
 // SMGs
 /obj/item/gun/ballistic/automatic/darkpack/uzi
-	recoil = 3
+	recoil = 2
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/darkpack/mp5
-	recoil = 2
+	recoil = 1
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/darkpack/mac10
 	name = "\improper Braddock 9mm"
-	recoil = 4
+	recoil = 2
 	attack_difficulty = 8
 
 /obj/item/gun/ballistic/automatic/darkpack/mac10/super
-	recoil = 3
+	recoil = 2
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/darkpack/mp7
@@ -49,11 +51,11 @@
 
 // Rifles
 /obj/item/gun/ballistic/automatic/darkpack/ar15
-	recoil = 3
+	recoil = 2
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/darkpack/fal
-	recoil = 3
+	recoil = 2
 	attack_difficulty = 8
 
 /obj/item/gun/ballistic/automatic/darkpack/huntrifle
@@ -65,15 +67,15 @@
 	AddComponent(/datum/component/scope, range_modifier = 1.5)
 
 /obj/item/gun/ballistic/automatic/darkpack/ak74
-	recoil = 3
+	recoil = 2
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/darkpack/ak74/sawn
-	recoil = 4
+	recoil = 3
 	attack_difficulty = 8
 
 /obj/item/gun/ballistic/automatic/darkpack/aug
-	recoil = 3
+	recoil = 2
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/darkpack/aug/Initialize(mapload)
@@ -81,7 +83,7 @@
 	AddComponent(/datum/component/scope, range_modifier = 1.2)
 
 /obj/item/gun/ballistic/automatic/darkpack/thompson
-	recoil = 3
+	recoil = 2
 	attack_difficulty = 6
 
 /obj/item/gun/ballistic/rifle/darkpack/lever
@@ -98,7 +100,7 @@
 
 // Sniper
 /obj/item/gun/ballistic/automatic/darkpack/sniper
-	recoil = 6
+	recoil = 3
 	item_flags = SLOWS_WHILE_IN_HAND
 	slowdown = 1
 	attack_difficulty = 8
@@ -108,7 +110,7 @@
 	AddComponent(/datum/component/scope, range_modifier = 4)
 
 /obj/item/gun/ballistic/automatic/darkpack/autosniper
-	recoil = 4
+	recoil = 1
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/darkpack/autosniper/Initialize(mapload)
@@ -117,27 +119,27 @@
 
 // Shotguns
 /obj/item/gun/ballistic/shotgun/vampire
-	recoil = 4
+	recoil = 1
 	attack_difficulty = 6
 
 /obj/item/gun/ballistic/shotgun/vampire/sawnoff
-	recoil = 6
+	recoil = 2
 	attack_difficulty = 8
 
 /obj/item/gun/ballistic/shotgun/vampire/doublebarrel
-	recoil = 3
+	recoil = 1
 	attack_difficulty = 6
 
 /obj/item/gun/ballistic/automatic/darkpack/autoshotgun
-	recoil = 4
+	recoil = 1
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/shotgun/vamp_remington
-	recoil = 4
+	recoil = 1
 	attack_difficulty = 7
 
 /obj/item/gun/ballistic/shotgun/vamp_remington/sawnoff
-	recoil = 6
+	recoil = 2
 	attack_difficulty = 8
 
 // Magazine Modifications
@@ -183,7 +185,7 @@
 	inhand_icon_state = "gov121"
 	worn_icon_state = "gov121"
 	can_suppress = FALSE
-	recoil = 7
+	recoil = 2
 	attack_difficulty = 7
 	fire_delay = 4
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/spas12
@@ -203,7 +205,7 @@
 
 	// Starts unfolded.
 	w_class = WEIGHT_CLASS_BULKY
-	recoil = 6
+	recoil = 2
 	attack_difficulty = 7
 	icon_state = "gov122"
 	inhand_icon_state = "gov122"
@@ -245,7 +247,7 @@
 /obj/item/gun/ballistic/shotgun/spas12/fullstock
 	name = "Governator 12 with extended mags"
 	desc = "A true weapon from the governor himself. Designed for longer ranged shooting with a extended magazine capacity and full stock"
-	recoil = 3
+	recoil = 1
 	attack_difficulty = 6
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/spas12/stedos
 	custom_price = 2500//Premium pricing
