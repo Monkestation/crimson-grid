@@ -117,7 +117,7 @@
 			if(1)
 				to_chat(owner, span_purple("[victim] smells mundane."))
 			if(2 to 3)
-				if(get_kindred_splat(victim))
+				if(get_kindred_splat(victim) && !HAS_TRAIT(victim, TRAIT_GOLCONDA))
 					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
 				if(get_shifter_splat(victim) && !get_garou_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED))
 					to_chat(owner, span_purple("They smell of kin, but not Garou."))
@@ -132,7 +132,7 @@
 				else
 					to_chat(owner, span_purple("[victim] smells mundane."))
 			if(4)
-				if(get_kindred_splat(victim))
+				if(get_kindred_splat(victim) && !HAS_TRAIT(victim, TRAIT_GOLCONDA))
 					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
 				if(get_ghoul_splat(victim))
 					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))

@@ -10,7 +10,10 @@
 	if(CONFIG_GET(flag/passive_bp_drain))
 		if(COOLDOWN_FINISHED(src, passive_bp_drain_cooldown))
 			owner.adjust_blood_pool(-1)
-			COOLDOWN_START(src, passive_bp_drain_cooldown, CONFIG_GET(number/passive_bp_drain_timer))
+			if(HAS_TRAIT(owner, TRAIT_GOLCONDA))
+				COOLDOWN_START(src, passive_bp_drain_cooldown, (CONFIG_GET(number/passive_bp_drain_timer) * 7))
+			else
+				COOLDOWN_START(src, passive_bp_drain_cooldown, CONFIG_GET(number/passive_bp_drain_timer))
 
 	if(COOLDOWN_FINISHED(src, check_masq_violating_cooldown))
 		if(HAS_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE) && (iscarbon(owner) ? !(owner.obscured_slots & HIDEFACE) : TRUE))
