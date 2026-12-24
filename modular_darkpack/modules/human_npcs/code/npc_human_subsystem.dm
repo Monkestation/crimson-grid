@@ -39,3 +39,13 @@ SUBSYSTEM_DEF(humannpcpool)
 			/mob/living/carbon/human/npc/bandit,
 		)
 		new creating_npc(get_turf(chosen_spawn_point))
+
+/datum/controller/subsystem/humannpcpool/proc/register_wanted(mob/living/carbon/human/criminal)
+	if(QDELETED(criminal) || (criminal in GLOB.wanted_humans))
+		return
+	GLOB.wanted_humans += criminal
+	RegisterSignal(criminal, COMSIG_QDELETING, PROC_REF(on_wanted_qdeleting), override = TRUE)
+
+/datum/controller/subsystem/humannpcpool/proc/on_wanted_qdeleting(datum/source)
+	SIGNAL_HANDLER
+	GLOB.wanted_humans -= source

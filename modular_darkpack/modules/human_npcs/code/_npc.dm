@@ -77,3 +77,26 @@
 /mob/living/carbon/human/npc/death(gibbed)
 	. = ..()
 	GLOB.alive_human_npc_list -= src
+
+/mob/living/carbon/human/npc/Life(seconds_per_tick = SSMOBS_DT)
+	if(can_skip_life())
+		return stat != DEAD
+	return ..()
+
+/// Skip full human biology ticks when no living client is watching and the NPC has no active medical or environmental state.
+/mob/living/carbon/human/npc/proc/can_skip_life()
+	if(client || !ai_controller || ai_controller.ai_status == AI_STATUS_ON)
+		return FALSE
+	if(stat != STABLE || IS_UNCONSCIOUS(src) || !isturf(loc))
+		return FALSE
+	if(health < maxHealth || staminaloss > 0 || on_fire || fire_stacks || blood_volume < BLOOD_VOLUME_NORMAL)
+		return FALSE
+	if(length(all_wounds) || length(reagents?.reagent_list) || length(status_effects) || length(splats))
+		return FALSE
+	if(failed_last_breath || losebreath || damageoverlaytemp || (living_flags & (QUEUE_NUTRITION_UPDATE | BLOOD_UPDATE_QUEUED)))
+		return FALSE
+	if(abs(bodytemperature - BODYTEMP_NORMAL) > 5)
+		return FALSE
+	if(HAS_TRAIT(src, TRAIT_STASIS) || HAS_TRAIT(src, TRAIT_INCAPACITATED))
+		return FALSE
+	return TRUE

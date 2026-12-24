@@ -10,9 +10,18 @@
 	typecache = typecacheof(list(/mob/living/carbon/human, /obj/effect/abstract/turf_fire))
 
 /datum/target_source/oview_typed/npc_fire/collect_candidates(mob/living/pawn, datum/ai_controller/controller, range)
-	if(!SSturf_fire.fire_counts_by_z[pawn.z])
+	var/list/z_fires = SSturf_fire.fires_by_z[pawn.z]
+	if(!length(z_fires))
 		return list()
-	return ..()
+	var/pawn_x = pawn.x
+	var/pawn_y = pawn.y
+	var/list/candidates = list()
+	for(var/atom/fire as anything in z_fires)
+		if(fire == pawn || !isturf(fire.loc) || abs(fire.x - pawn_x) > range || abs(fire.y - pawn_y) > range)
+			continue
+		if(can_see(pawn, fire, range))
+			candidates += fire
+	return candidates
 
 /datum/targeting_strategy/find_flee_target
 

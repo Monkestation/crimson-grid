@@ -1,6 +1,30 @@
+/datum/target_source/npc_criminals
+
+/datum/target_source/npc_criminals/collect_candidates(mob/living/pawn, datum/ai_controller/controller, range)
+	var/list/candidates = list()
+	var/pawn_z = pawn.z
+	var/pawn_x = pawn.x
+	var/pawn_y = pawn.y
+	// Check nearby players via spatial grid (catches admin-VV'd warrants too) and globally wanted humans
+	for(var/mob/living/carbon/human/candidate in SSspatial_grid.orthogonal_range_search(pawn, SPATIAL_GRID_CONTENTS_TYPE_CLIENTS, range))
+		if(!candidate.warrant || candidate == pawn || !isturf(candidate.loc))
+			continue
+		if(abs(candidate.x - pawn_x) > range || abs(candidate.y - pawn_y) > range)
+			continue
+		if(can_see(pawn, candidate, range))
+			candidates |= candidate
+	for(var/mob/living/carbon/human/wanted as anything in GLOB.wanted_humans)
+		if(!wanted.warrant || wanted == pawn || !isturf(wanted.loc) || wanted.z != pawn_z)
+			continue
+		if(abs(wanted.x - pawn_x) > range || abs(wanted.y - pawn_y) > range)
+			continue
+		if(can_see(pawn, wanted, range))
+			candidates |= wanted
+	return candidates
+
 /datum/bt_node/ai_behavior/acquire_target/find_criminals
 	target_key = BB_CURRENT_TARGET
-	target_source = /datum/target_source/oview_single_type/human_mob
+	target_source = /datum/target_source/npc_criminals
 	targeting_strategy = /datum/targeting_strategy/find_criminals
 	time_between_perform = 1 SECONDS
 	target_loss_distance = 0

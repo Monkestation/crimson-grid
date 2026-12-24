@@ -14,25 +14,46 @@
 /obj/effect/landmark/npcbeacon
 	name = "NPC landmark"
 	icon_state = "x3"
+	var/beacon_z
+	var/beacon_bucket
 
 /obj/effect/landmark/npcbeacon/Initialize(mapload)
 	. = ..()
-	if(z)
-		LAZYADD(GLOB.npc_beacons[z], src)
+	register_beacon_bucket(get_turf(src))
 
 /obj/effect/landmark/npcbeacon/Destroy(force)
-	glob_lists_deregister()
+	unregister_beacon_bucket()
 	. = ..()
 
-/obj/effect/landmark/npcbeacon/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents)
-	if(old_turf)
-		LAZYREMOVE(GLOB.npc_beacons[old_turf.z], src)
-	if(new_turf && !QDELETED(src))
-		LAZYADD(GLOB.npc_beacons[new_turf.z], src)
-	return ..()
+/obj/effect/landmark/npcbeacon/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
+	. = ..()
+	if(!QDELETED(src))
+		register_beacon_bucket(get_turf(src))
 
-/obj/effect/landmark/npcbeacon/proc/glob_lists_deregister()
-	LAZYREMOVE(GLOB.npc_beacons[z], src)
+/obj/effect/landmark/npcbeacon/proc/register_beacon_bucket(turf/tile)
+	if(!tile)
+		unregister_beacon_bucket()
+		return
+	var/new_bucket = (round(tile.x / AI_MAX_PATH_LENGTH) * 1024) + round(tile.y / AI_MAX_PATH_LENGTH)
+	if(beacon_z == tile.z && beacon_bucket == new_bucket)
+		return
+	unregister_beacon_bucket()
+	var/alist/z_buckets = GLOB.npc_beacons[tile.z]
+	if(!z_buckets)
+		z_buckets = alist()
+		GLOB.npc_beacons[tile.z] = z_buckets
+	LAZYADD(z_buckets[new_bucket], src)
+	beacon_z = tile.z
+	beacon_bucket = new_bucket
+
+/obj/effect/landmark/npcbeacon/proc/unregister_beacon_bucket()
+	if(!beacon_z)
+		return
+	var/alist/z_buckets = GLOB.npc_beacons[beacon_z]
+	if(z_buckets)
+		LAZYREMOVE(z_buckets[beacon_bucket], src)
+	beacon_z = null
+	beacon_bucket = null
 
 /obj/effect/landmark/ai_avoid_turf
 	name = "AI avoidant turf landmark"

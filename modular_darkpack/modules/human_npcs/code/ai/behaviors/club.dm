@@ -8,8 +8,11 @@
 		return async_flags
 
 
+	var/atom/pawn = controller.pawn
 	var/hasjukebox = FALSE
-	for(var/obj/machinery/jukebox/jukebox in range(search_range, controller.pawn))
+	for(var/obj/machinery/jukebox/jukebox as anything in GLOB.active_jukeboxes)
+		if(jukebox.z != pawn.z || abs(jukebox.x - pawn.x) > search_range || abs(jukebox.y - pawn.y) > search_range)
+			continue
 		if(!jukebox.music_player?.active_song_sound)
 			continue
 		hasjukebox = TRUE

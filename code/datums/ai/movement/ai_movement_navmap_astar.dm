@@ -5,6 +5,8 @@
 	max_pathing_attempts = 20
 	var/maximum_length = AI_MAX_PATH_LENGTH
 	var/allow_multiz = FALSE
+	/// Minimum delay between automatic repath attempts
+	var/repath_delay = 0.1 SECONDS
 	///how we deal with diagonal movement, whether we try to avoid them or follow through with them
 	var/diagonal_flags = DIAGONAL_REMOVE_CLUNKY
 
@@ -28,7 +30,7 @@
 	var/datum/move_loop/has_target/navmap_astar/loop = GLOB.move_manager.navmap_astar_move(moving,
 		current_movement_target,
 		delay,
-		repath_delay = 0.1 SECONDS,
+		repath_delay = repath_delay,
 		simulated_only = !HAS_TRAIT(controller.pawn, TRAIT_SPACEWALK),
 		max_path_length = maximum_length,
 		minimum_distance = min_distance,

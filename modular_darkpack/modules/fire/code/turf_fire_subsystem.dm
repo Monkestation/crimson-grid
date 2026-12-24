@@ -5,6 +5,7 @@ PROCESSING_SUBSYSTEM_DEF(turf_fire)
 
 	/// Turf fires and burning humans visible to NPC searches on each level.
 	var/alist/fire_counts_by_z = alist()
+	var/alist/fires_by_z = alist()
 	var/alist/fire_levels = alist()
 
 /datum/controller/subsystem/processing/turf_fire/proc/track_fire(atom/movable/source)
@@ -22,8 +23,10 @@ PROCESSING_SUBSYSTEM_DEF(turf_fire)
 	var/previous_level = fire_levels[source]
 	if(previous_level)
 		fire_counts_by_z[previous_level] -= 1
+		LAZYREMOVE(fires_by_z[previous_level], source)
 	if(new_turf)
 		fire_levels[source] = new_turf.z
 		fire_counts_by_z[new_turf.z] += 1
+		LAZYADD(fires_by_z[new_turf.z], source)
 	else
 		fire_levels -= source

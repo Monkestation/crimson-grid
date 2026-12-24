@@ -1,5 +1,6 @@
 /// Sets a cooldown to inform we have been away from a given turf for too long
 /datum/bt_node/ai_behavior/check_away_from_turf
+	time_between_perform = 2 SECONDS
 	var/turf_key // = BB_CURRENT_HOME
 	var/cooldown_key // = BB_YEARN_FOR_HOME_COOLDOWN
 	var/cooldown_length // = 30 SECONDS

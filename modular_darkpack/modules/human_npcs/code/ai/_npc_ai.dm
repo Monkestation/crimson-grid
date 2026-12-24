@@ -2,8 +2,6 @@
 	ai_movement = /datum/ai_movement/basic_avoidance
 	movement_delay = 0.8 SECONDS
 
-	ai_traits = parent_type::ai_traits | RUN_WHILE_UNWATCHED
-
 	behavior_tree_json = "modular_darkpack/modules/human_npcs/code/ai/npc.bt.json"
 	blackboard = list(
 		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
@@ -313,6 +311,7 @@
 	if(!killer.warrant && !killer.ignores_warrant)
 		if(killer.killed_count >= 5)
 			killer.warrant = TRUE
+			SShumannpcpool.register_wanted(killer)
 			SEND_SOUND(killer, sound('modular_darkpack/modules/deprecated/sounds/suspect.ogg', volume = 75))
 			to_chat(killer, span_userdanger("<b>POLICE ASSAULT IN PROGRESS</b>"))
 		else

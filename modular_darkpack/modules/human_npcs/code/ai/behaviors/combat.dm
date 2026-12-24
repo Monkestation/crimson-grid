@@ -182,7 +182,7 @@
 /datum/bt_node/ai_behavior/human_stow_weapon/perform(seconds_per_tick, datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
 	if(!living_pawn.is_holding_items())
-		return AI_BEHAVIOR_FAILED
+		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
 	for(var/index in 1 to living_pawn.get_num_hand_slots())
 		var/obj/item/held_item = living_pawn.get_item_for_held_index(index)
