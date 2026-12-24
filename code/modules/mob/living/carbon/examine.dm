@@ -266,10 +266,12 @@
 			. += "[t_He] [t_has] a stupid expression on [t_his] face."
 
 		var/obj/item/organ/brain/brain = get_organ_by_type(/obj/item/organ/brain)
-		if(brain && isnull(ai_controller))
+		if(brain && (isnull(ai_controller) || isnpc(src)))
 			var/npc_message = ""
 			if(HAS_TRAIT(brain, TRAIT_GHOSTROLE_ON_REVIVE) || HAS_TRAIT(src, TRAIT_GHOSTROLE_ON_REVIVE))
 				npc_message = "Soul is pending..."
+			else if(isnpc(src) && !key) // DARKPACK EDIT ADD START
+				npc_message = "[t_He] looks busy. Probably wise not to bother [t_him]." // DARKPACK EDIT ADD END
 			else if(!key)
 				npc_message = "[t_He] [t_is] totally catatonic. The horrors of this place must have been too much for [t_him]. Any recovery is unlikely." // DARKPACK EDIT CHANGE
 			else if(!client)
