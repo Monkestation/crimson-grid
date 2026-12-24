@@ -16,7 +16,6 @@
 /obj/item/knife/butcher/odd_cleaver
     desc = "A huge thing used for chopping and chopping up meat. This includes clowns and clown by-products. Looks a little odd."
     hitsound = null
-    item_flags = SILENT
 
 /obj/item/knife/butcher/odd_cleaver/attack(mob/living/target, mob/living/user, params)
     if(ishuman(target) && !target.mind && !target.ckey && !target.client)
