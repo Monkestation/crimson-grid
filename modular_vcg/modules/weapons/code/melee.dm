@@ -10,10 +10,6 @@
 	throwforce = 1 LETHAL_TTRPG_DAMAGE
 	embed_type = /datum/embedding/combat_knife/weak
 
-/obj/item/melee/baton/security/cattleprod
-	force = 1 LETHAL_TTRPG_DAMAGE//Zap the crap out of them Leland coyle style remember this weapon has a slow attack
-	damtype = BURN//YOU WANT TO OVERTURN JUSTICE WITH EVIDENCE?
-
 /obj/item/melee/baton/security/handtaser
 	cooldown = (1 SECONDS)
 	preload_cell_type = /obj/item/stock_parts/power_store/cell/super
