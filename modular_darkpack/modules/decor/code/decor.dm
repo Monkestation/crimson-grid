@@ -397,6 +397,19 @@
 	. = ..()
 	icon_state = "under[rand(1, 2)]"
 
+//CRIMSON GRID EDIT
+/obj/effect/decal/pallet/crowbar_act(mob/living/user, obj/item/tool)
+	user.visible_message(span_notice("[user] pries \the [src] apart."), \
+						span_notice("You pry apart \the [src]."), \
+						span_hear("You hear splitting wood."))
+	playsound(src.loc, 'sound/items/weapons/slashmiss.ogg', 75, TRUE)
+
+	new /obj/item/stack/sheet/mineral/wood(drop_location(), 1)
+
+	qdel(src)
+	return ITEM_INTERACT_SUCCESS
+//CRIMSON GRID EDIT END
+
 /obj/cargotrain
 	name = "cargocrate"
 	desc = "It delivers a lot of things."
@@ -683,6 +696,19 @@
 	pixel_z = -16
 	icon = 'modular_darkpack/modules/decor/icons/rugs64x64.dmi'
 	icon_state = "kover"
+
+//CRIMSON GRID EDIT
+/obj/effect/decal/carpet/wirecutter_act(mob/living/user, obj/item/tool)
+	user.visible_message(span_notice("[user] cuts \the [src] apart."), \
+						span_notice("You cut apart \the [src]."), \
+						span_hear("You hear cutting."))
+	playsound(src.loc, 'sound/items/tools/wirecutter.ogg', 75, TRUE)
+
+	new /obj/item/stack/tile/carpet(drop_location(), 4)
+
+	qdel(src)
+	return ITEM_INTERACT_SUCCESS
+//CRIMSON GRID EDIT END
 
 /obj/structure/bury_pit
 	name = "bury pit"
