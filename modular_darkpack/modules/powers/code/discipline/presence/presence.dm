@@ -41,7 +41,7 @@
 	var/theirpower = difficulty || target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
 
 	// Do we have traits to modify our difficulties?
-	if((!(owner.obscured_slots & HIDEFACE))&(HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE))) // Are we visibly disfigured?
+	if((!(owner.obscured_slots & HIDEFACE)) && HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE)) // Are we visibly disfigured?
 		theirpower += 2 // Increase the difficulty by two.
 
 	if(HAS_TRAIT(owner, TRAIT_ENCHANTING_VOICE))
