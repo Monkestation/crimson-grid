@@ -127,3 +127,21 @@
 /datum/armor/eod_helmet
 	melee = 55
 	bullet = 55
+
+/obj/item/clothing/head/vampire/cervelliere
+	name = "cervelliere"
+	desc = "A mass produced steel helmet, corrosive resistant but not covering much. Will save you if you're lucky."
+	armor_type = /datum/armor/cervelliere
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "cervelliere"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+	custom_price = 50
+
+/datum/armor/cervelliere
+	melee = 25
+	bullet = 25
+	bomb = 15
+	fire = 15
+	acid = 40
+	wound = 15
