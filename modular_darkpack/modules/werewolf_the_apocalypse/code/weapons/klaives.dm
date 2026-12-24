@@ -61,7 +61,7 @@
 		stirred_spirit = TRUE
 		force = awakened_force
 		silver_damage += awakened_bonus_silver_damage
-		addtimer(CALLBACK(src, PROC_REF(slumber), user), 1 TURNS)
+		addtimer(CALLBACK(src, PROC_REF(slumber), user), 1 SCENES) // CRIMSON GRID EDIT - ORIGINAL: addtimer(CALLBACK(src, PROC_REF(slumber), user), 1 TURNS)
 	else
 		to_chat(user, span_notice("You beckon [src]'s spirit, but all that answers is silence and indifference."))
 
