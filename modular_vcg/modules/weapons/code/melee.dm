@@ -11,7 +11,7 @@
 	embed_type = /datum/embedding/combat_knife/weak
 
 /obj/item/melee/baton/security/cattleprod
-	force = 1.25 LETHAL_TTRPG_DAMAGE//Zap the crap out of them Leland coyle style remember this weapon has a slow attack
+	force = 1 LETHAL_TTRPG_DAMAGE//Zap the crap out of them Leland coyle style remember this weapon has a slow attack
 	damtype = BURN//YOU WANT TO OVERTURN JUSTICE WITH EVIDENCE?
 
 /obj/item/melee/baton/security/handtaser
