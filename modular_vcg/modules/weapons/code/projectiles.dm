@@ -431,3 +431,21 @@
 /obj/projectile/bullet/darkpack/vamp75/silver
 	armour_penetration = 2
 
+//Junk Ammo Modifications these things are terrible and at the cost of crafting 4 to make this gun better preform atleast slightly well
+/obj/projectile/bullet/junk
+	damage = 80
+/obj/projectile/bullet/junk/shock
+	damage = 65
+/obj/projectile/bullet/incendiary/fire/junk
+	damage = 80//Hits like a frieght train but you better be lucky
+	damage_type = BURN//Yes its dangerous
+/obj/projectile/bullet/junk/reaper
+	damage = 130//This originally was a hitscan round but as that does nothing might as well make it the "crit" round
+/obj/projectile/bullet/dart/ants
+	damage = 70
+/obj/projectile/bullet/junk/hunter//This one does nothing but why not play with the name a bit and make it a "hunter" round?
+	extra_damage_mob_biotypes = MOB_ROBOTIC | MOB_BEAST | MOB_SPECIAL | MOB_MINING | MOB_UNDEAD
+/obj/projectile/bullet/junk/ripper
+	damage = 70
+/obj/projectile/bullet/rebar
+	damage = 90//A slower firing bigger crossbow whats not to like about some high burst damage with a slow draw speed for combat?

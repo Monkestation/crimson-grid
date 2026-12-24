@@ -1,7 +1,7 @@
 /datum/crafting_recipe/shutters
 	name = "Shutters"
 	reqs = list(
-		/obj/item/stack/sheet/plasteel = 5,
+		/obj/item/stack/sheet/iron = 50,//Crimson Edit Changes plasteel cost to iron to make it actually craftable
 		/obj/item/stack/cable_coil = 5,
 		/obj/item/electronics/airlock = 1,
 	)
@@ -15,7 +15,7 @@
 /datum/crafting_recipe/blast_doors
 	name = "Blast Door"
 	reqs = list(
-		/obj/item/stack/sheet/plasteel = 15,
+		/obj/item/stack/sheet/iron = 150,//Crimson Edit Changes plasteel cost to iron to make it actually craftable
 		/obj/item/stack/cable_coil = 15,
 		/obj/item/electronics/airlock = 1,
 	)

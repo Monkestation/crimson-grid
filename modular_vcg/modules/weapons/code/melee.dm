@@ -10,6 +10,14 @@
 	throwforce = 1 LETHAL_TTRPG_DAMAGE
 	embed_type = /datum/embedding/combat_knife/weak
 
+/obj/item/melee/baton/security/cattleprod
+	force = 1.25 LETHAL_TTRPG_DAMAGE//Zap the crap out of them Leland coyle style remember this weapon has a slow attack
+	damtype = BURN//YOU WANT TO OVERTURN JUSTICE WITH EVIDENCE?
+
+/obj/item/melee/baton/security/handtaser
+	cooldown = (1 SECONDS)
+	preload_cell_type = /obj/item/stock_parts/power_store/cell/super
+
 /obj/item/melee/vamp/tire
 	force = 1 LETHAL_TTRPG_DAMAGE
 
@@ -171,3 +179,14 @@
 	AddComponent(/datum/component/selling, 250, "battle axe", FALSE)
 
 // Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - END
+
+
+
+
+//Updates base CRAFTING WEAPONS!!!!
+/obj/item/spear
+	force = 35//ITS EQUIVLANt NOW!!!
+	force_wielded = 45//Two handed spear is real and can hurt you
+/obj/item/spear/bonespear
+	force = 35//Updates alongside normal spear even you can be cool too
+	force_wielded = 45//Two handed spear is real and in bone this time
