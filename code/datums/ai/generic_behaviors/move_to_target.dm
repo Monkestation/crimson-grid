@@ -15,7 +15,7 @@
 	/// If true, repath when a movable target moves. This only works with navmap movement.
 	var/update_movement_for_moving_target = FALSE
 	/// Tracks the last atom we started moving toward so we can retarget when the key changes.
-	VAR_PRIVATE/atom/tracked_target
+	VAR_PROTECTED/atom/tracked_target // DARKPACK EDIT CHANGE - HUMAN_NPC
 	/// Movable target whose movement signal we are following.
 	VAR_PRIVATE/atom/movable/tracked_movable_target
 

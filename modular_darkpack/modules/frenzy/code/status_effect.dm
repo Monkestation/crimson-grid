@@ -56,11 +56,12 @@
 /datum/status_effect/frenzy/tick(seconds_between_ticks)
 	. = ..()
 
-	// If left alone for an extended time, frenzies can end on their own
-	if(locate(/mob/living/carbon/human) in oview(DEFAULT_SIGHT_DISTANCE, owner))
-		seconds_alone = 0
-	// If our target is nearby, keep frenzying (a human or even a fire)
-	else if(frenzy_target_ref?.resolve() in view(DEFAULT_SIGHT_DISTANCE, owner))
+	if(HAS_TRAIT(owner, TRAIT_PERMANENT_FRENZY))
+		return .
+
+	var/list/in_view = oview(DEFAULT_SIGHT_DISTANCE, owner)
+	// If left alone for an extended time, and not near the target, frenzies can end on their own
+	if((locate(/mob/living/carbon/human) in in_view) || (frenzy_target_ref?.resolve() in in_view))
 		seconds_alone = 0
 	else
 		seconds_alone += seconds_between_ticks

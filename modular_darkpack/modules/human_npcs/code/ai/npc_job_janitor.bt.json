@@ -1,0 +1,32 @@
+{
+	"dm_type": "/datum/bt_node/subtree/npc_job_janitor",
+	"type": "decorator",
+	"decorator": "/datum/bt_node/decorator/bb_key_set",
+	"vars": {
+		"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+		"key": "BB_CURRENT_CLEAN_TARGET"
+	},
+	"child": {
+		"type": "sequence",
+		"children": [
+			{
+				"type": "leaf",
+				"behavior": "/datum/bt_node/ai_behavior/move_to_target/npc_interaction",
+				"vars": {
+					"target_key": "BB_CURRENT_CLEAN_TARGET"
+				}
+			},
+			{
+				"type": "leaf",
+				"behavior": "/datum/bt_node/ai_behavior/execute_clean",
+				"vars": {
+					"target_key": "BB_CURRENT_CLEAN_TARGET"
+				}
+			},
+			{
+				"type": "leaf",
+				"behavior": "/datum/bt_node/ai_behavior/wait_for_cleaning"
+			}
+		]
+	}
+}

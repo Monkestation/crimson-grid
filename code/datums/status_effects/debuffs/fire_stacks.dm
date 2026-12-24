@@ -117,6 +117,13 @@
 		if(our_fire.on_fire)
 			owner.on_fire = TRUE
 
+	// DARKPACK EDIT ADD START
+	if(was_on_fire != owner.on_fire && ishuman(owner) && !QDELETED(owner))
+		if(owner.on_fire)
+			SSturf_fire.track_fire(owner)
+		else
+			SSturf_fire.untrack_fire(owner)
+	// DARKPACK EDIT ADD END
 	if(was_on_fire && !owner.on_fire)
 		owner.clear_alert(ALERT_FIRE)
 	else if(!was_on_fire && owner.on_fire)

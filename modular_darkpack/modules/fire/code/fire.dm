@@ -111,6 +111,7 @@
 
 	open_turf.turf_fire = src
 	START_PROCESSING(SSturf_fire, src)
+	SSturf_fire.track_fire(src)
 	if(power)
 		fire_power = min(TURF_FIRE_MAX_POWER, power)
 	UpdateFireState()

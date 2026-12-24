@@ -1,0 +1,245 @@
+{
+	"dm_type": "/datum/ai_controller/npc",
+	"type": "parallel",
+	"failure_policy": "BT_PARALLEL_FAILURE_CHILD_ONE",
+	"success_policy": "BT_PARALLEL_SUCCESS_CHILD_ONE",
+	"repeat_secondary": true,
+	"repeat_secondary_delay": "BASIC_MOB_FIND_TARGET_RATE",
+	"finish_on_primary": false,
+	"children": [
+		{
+			"type": "selector",
+			"children": [
+				{
+					"type": "subtree",
+					"subtype": "/datum/bt_node/subtree/escape_captivity"
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+						"key": "BB_INCOMING_CAR"
+					},
+					"child": {
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/dodge_car"
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"observer_abort": "BT_ABORT_BOTH",
+						"key": "BB_CURRENT_FLEE_TARGET"
+					},
+					"child": {
+						"type": "selector",
+						"children": [
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/random_chance",
+								"vars": {
+									"chance": 0.1
+								},
+								"child": {
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/perform_emote",
+									"vars": {
+										"emote": "\"scream\""
+									}
+								}
+							},
+							{
+								"type": "subtree",
+								"subtype": "/datum/bt_node/subtree/npc_flee",
+								"bindings": {
+									"byk9gqj4": "BB_CURRENT_FLEE_TARGET"
+								}
+							}
+						]
+					}
+				},
+				{
+					"type": "subtree",
+					"subtype": "/datum/bt_node/subtree/npc_combat"
+				},
+				{
+					"type": "leaf",
+					"behavior": "/datum/bt_node/ai_behavior/human_stow_weapon"
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+						"key": "BB_WITNESSED_CRIME"
+					},
+					"child": {
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/human_report_crime"
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+						"key": "BB_CURRENT_ANNOYER"
+					},
+					"child": {
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/human_react_annoyed"
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/override_id_set",
+					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+						"override_id": "SUBPLAN_ID_JOB"
+					},
+					"child": {
+						"type": "subtree",
+						"subtype": "/datum/bt_node/subtree",
+						"override_id": "SUBPLAN_ID_JOB"
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+						"key": "BB_CURRENT_HOME"
+					},
+					"child": {
+						"type": "selector",
+						"children": [
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/is_at_distance",
+								"vars": {
+									"target_key": "BB_CURRENT_HOME",
+									"maximum_distance": 0
+								},
+								"child": {
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/succeed"
+								}
+							},
+							{
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/move_to_target/npc_home",
+								"vars": {
+									"target_key": "BB_CURRENT_HOME",
+									"required_dist": 0,
+									"finish_on_arrival": true
+								}
+							},
+							{
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/succeed"
+							}
+						]
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"key": "BB_TRAVEL_DESTINATION"
+					},
+					"child": {
+						"type": "decorator",
+						"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+						"vars": {
+							"invert": false,
+							"key": "BB_HUMAN_ATTRIBUTE_ENERGY",
+							"minimum": "NPC_PATROL_MIN_ENERGY"
+						},
+						"child": {
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/move_to_target/npcbeacon"
+						}
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+					"vars": {
+						"invert": false,
+						"key": "BB_HUMAN_ATTRIBUTE_ENERGY",
+						"minimum": 5
+					},
+					"child": {
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/idle_random_walk"
+					}
+				}
+			]
+		},
+		{
+			"type": "parallel",
+			"failure_policy": "BT_PARALLEL_FAILURE_CHILD_ONE",
+			"success_policy": "BT_PARALLEL_SUCCESS_CHILD_ONE",
+			"repeat_secondary": false,
+			"finish_on_primary": false,
+			"children": [
+				{
+					"type": "subtree",
+					"subtype": "/datum/bt_node/subtree",
+					"override_id": "SUBPLAN_ID_JOB_PARALLEL_SEARCH"
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"invert": true,
+						"key": "BB_CURRENT_HOME"
+					},
+					"child": {
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/find_npcbeacon",
+						"vars": {
+							"time_between_perform": "5 SECONDS"
+						}
+					}
+				},
+				{
+					"type": "selector",
+					"children": [
+						{
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/acquire_target/npc_flee_target"
+						},
+						{
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list/npc",
+							"vars": {
+								"target_key": "BB_CURRENT_TARGET",
+								"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
+							}
+						},
+						{
+							"type": "decorator",
+							"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+							"vars": {
+								"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
+								"minimum": 100
+							},
+							"child": {
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
+								"vars": {
+									"target_key": "BB_CURRENT_TARGET",
+									"target_loss_distance": 0,
+									"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

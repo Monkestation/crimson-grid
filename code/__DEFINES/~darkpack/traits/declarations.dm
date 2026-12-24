@@ -116,6 +116,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_HARDENED_SOLES "hardened_soles"
 
 #define TRAIT_IN_FRENZY "in_frenzy"
+#define TRAIT_PERMANENT_FRENZY "permanent_frenzy"
 
 // Can't examine people
 #define TRAIT_CANNOT_FOCUS "cannot_focus"

@@ -54,5 +54,6 @@ OVIEW_TARGET_SOURCE(cat_house, obj/structure/cat_house)
 OVIEW_TARGET_SOURCE(honeycomb, obj/item/food/honeycomb)
 OVIEW_TARGET_SOURCE(kitten, mob/living/basic/pet/cat/kitten)
 OVIEW_TARGET_SOURCE(deer_animals, mob/living/basic/deer)
+OVIEW_TARGET_SOURCE(pole, obj/structure/pole) // DARKPACK EDIT ADD - HUMAN_NPC
 
 #undef OVIEW_TARGET_SOURCE

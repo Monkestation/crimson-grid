@@ -62,13 +62,13 @@
 	living_pawn.UnarmedAttack(target, proximity_flag = TRUE)
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
-/datum/bt_node/ai_behavior/execute_clean/finish_action(datum/ai_controller/basic_controller/bot/controller, succeeded)
+/datum/bt_node/ai_behavior/execute_clean/finish_action(datum/ai_controller/controller, succeeded) // DARKPACK EDIT CHANGE - HUMAN_NPC
 	. = ..()
 	controller.set_blackboard_key(BB_POST_CLEAN_COOLDOWN, POST_CLEAN_COOLDOWN + world.time)
 	var/atom/target = controller.blackboard[target_key]
 	if(!succeeded && !isnull(target))
 		controller.clear_blackboard_key(target_key)
-		controller.add_to_blacklist(target)
+		controller.note_unreachable_target(target) // DARKPACK EDIT CHANGE - HUMAN_NPC
 		return
 	if(QDELETED(target) || is_type_in_typecache(target, controller.blackboard[BB_HUNTABLE_TRASH]))
 		return

@@ -415,11 +415,8 @@
 
 /obj/cargotrain/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 	for(var/mob/living/L in get_step(src, movement_dir))
-		if(isnpc(L))
-			if(starter)
-				if(ishuman(starter))
-					var/mob/living/carbon/human/H = starter
-					SEND_SIGNAL(H, COMSIG_PATH_HIT, -1, 0, FALSE)
+		if(isnpc(L) && starter)
+			SEND_SIGNAL(starter, COMSIG_PATH_HIT, -1, 0, FALSE)
 		L.gib()
 	. = ..()
 
@@ -511,8 +508,12 @@
 		to_chat(user, "It's already in use - wait a bit.")
 		return
 
-	if(user.dancing)
+	if (user.loc != src.loc)
 		return
+
+	if(HAS_TRAIT_FROM(user, TRAIT_NO_TRANSFORM, REF(src)))
+		return
+	ADD_TRAIT(user, TRAIT_NO_TRANSFORM, REF(src))
 
 	pole_in_use = TRUE
 	user.setDir(SOUTH)
@@ -525,13 +526,9 @@
 	user.pixel_y = 0
 	icon_state = initial(icon_state)
 
+	REMOVE_TRAIT(user, TRAIT_NO_TRANSFORM, REF(src))
+
 /obj/structure/pole/proc/animatepole(mob/living/user)
-	return
-
-/obj/structure/pole/animatepole(mob/living/user)
-
-	if (user.loc != src.loc)
-		return
 	animate(user,pixel_x = -6, pixel_y = 0, time = 10)
 	sleep(20)
 	user.dir = 4

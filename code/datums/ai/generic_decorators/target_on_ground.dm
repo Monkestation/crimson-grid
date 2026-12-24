@@ -1,4 +1,4 @@
-///Check fi target is still on a turf
+///Check if target is still on a turf
 /datum/bt_node/decorator/validate_target_on_turf
 	var/key
 
