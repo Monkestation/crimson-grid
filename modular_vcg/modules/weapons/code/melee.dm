@@ -13,6 +13,19 @@
 /obj/item/melee/vamp/tire
 	force = 1 LETHAL_TTRPG_DAMAGE
 
+/obj/item/knife/butcher/odd_cleaver
+    desc = "A huge thing used for chopping and chopping up meat. This includes clowns and clown by-products. Looks a little odd."
+    hitsound = null
+    item_flags = SILENT
+
+/obj/item/knife/butcher/odd_cleaver/attack(mob/living/target, mob/living/user, params)
+    if(ishuman(target) && !target.mind && !target.ckey && !target.client)
+        force = 50
+        wound_bonus = 40
+    . = ..()
+    force = 15
+    wound_bonus = 15
+
 /obj/item/fireaxe/vamp
 	force_wielded = 2 LETHAL_TTRPG_DAMAGE
 	block_chance = 15
