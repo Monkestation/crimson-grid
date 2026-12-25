@@ -19,6 +19,8 @@
 	attack_verb_continuous = list("slashes", "cuts")
 	attack_verb_simple = list("slash", "cut")
 	research_value = 0
+	block_chance = 30//Yea I Kinda overestimated how strong this sword was on release. This is kinda needed to make using the actual sword in melee viable?
+	armour_penetration = 40// Garou used to not have armor meaning this sword would excel at fighting them. It has done horrifically in this as of recently.
 
 	// Inactive damage.
 	force = 1 LETHAL_TTRPG_DAMAGE
@@ -54,7 +56,7 @@
 	damtype = AGGRAVATED
 
 	empowered_wielder = wielder
-	empowered_wielder.st_add_stat_mod(STAT_STRENGTH, 1, src)
+	empowered_wielder.st_add_stat_mod(STAT_STRENGTH, 2, src)
 	empowered_wielder.st_add_stat_mod(STAT_PERMANENT_WILLPOWER, 3, src)
 
 /obj/item/occult_artifact/holy/crusader_sword/equipped(mob/user, slot, initial = FALSE)
@@ -100,7 +102,7 @@
 	if(!COOLDOWN_FINISHED(src, holy_flash_timer))
 		return
 
-	COOLDOWN_START(src, holy_flash_timer, 60 SECONDS)
+	COOLDOWN_START(src, holy_flash_timer, 40 SECONDS)//Reducing for short while as lack of original flash pushes this to more relevance
 
 	do_sparks(rand(5, 9), FALSE, user)
 	playsound(
@@ -127,5 +129,5 @@
 
 	var/distance = max(1, get_dist(src, victim))
 	victim.flash_act(affect_silicon = TRUE)
-	victim.Paralyze(max(10 / distance, 5))
+	victim.Paralyze(max(15 / distance, 5))
 	victim.Knockdown(max(100 / distance, 40))
