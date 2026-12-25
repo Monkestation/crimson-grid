@@ -1,122 +1,125 @@
 /datum/action/cooldown/power/gift/sidestep
 	name = "Sidestep"
-	desc = "The Fera may Enter The Penumbra through a Reflective surface "
+	desc = "The Fera steps through a reflective surface into the Umbra."
 	button_icon_state = "call_of_the_wyld"
-	rage_cost = 1 //Check if Rage or Gnosis is Required
-	check_flags = null
+	rage_cost = 1
+	cooldown_time = 1 TURNS
 	innate_ability = TRUE
 
-	/// The time it takes to enter the mirror / phase out / enter jaunt.
+	/// The time it takes to enter the Umbra.
 	var/phase_out_time = 1.5 SECONDS
-	/// The time it takes to exit a mirror / phase in / exit jaunt.
-	var/phase_in_time = 2 SECONDS
 	/// Static typecache of types that are counted as reflective.
 	var/static/list/special_reflective_surfaces = typecacheof(list(
 		/obj/structure/window,
 		/obj/structure/mirror,
 	))
 
-/datum/action/cooldown/Gift/jaunt/sidestep/can_cast_spell(feedback = TRUE)
+/datum/action/cooldown/power/gift/sidestep/IsAvailable(feedback)
 	. = ..()
 	if(!.)
 		return FALSE
 
-	var/we_are_phasing = is_jaunting(owner)
-	var/turf/owner_turf = get_turf(owner)
-	if(!is_reflection_nearby(get_turf(owner_turf)))
+	if(is_in_umbra(owner))
 		if(feedback)
-			to_chat(owner, span_warning("There are no reflective surfaces nearby to [we_are_phasing ? "exit":"enter"] the mirror's realm here!"))
+			to_chat(owner, span_warning("Sidestep can only be used to enter the Umbra."))
 		return FALSE
 
-	if(owner_turf.is_blocked_turf(exclude_mobs = TRUE))
+	if(!is_reflection_nearby(owner))
 		if(feedback)
-			to_chat(owner, span_warning("Something is blocking you from [we_are_phasing ? "exiting":"entering"] the mirror's realm here!"))
+			to_chat(owner, span_warning("There are no reflective surfaces nearby to enter the Umbra!"))
+		return FALSE
+
+	var/obj/transfer_point_vamp/umbral/exit/nearby_exit = find_nearest_umbral_exit(owner)
+	if(!nearby_exit?.exit)
+		if(feedback)
+			to_chat(owner, span_warning("There is no matching Umbra portal for this location!"))
 		return FALSE
 
 	return TRUE
 
-/datum/action/cooldown/Gift/jaunt/sidestep/cast(mob/living/cast_on)
+/datum/action/cooldown/power/gift/sidestep/Activate(atom/target)
+	if(is_in_umbra(owner))
+		to_chat(owner, span_warning("Sidestep can only be used to enter the Umbra."))
+		return FALSE
+
 	. = ..()
-	if(is_jaunting(cast_on))
-		return exit_jaunt(cast_on)
-	else
-		return enter_jaunt(cast_on)
+	return enter_umbra(owner)
 
-/datum/action/cooldown/Gift/jaunt/sidestep/enter_jaunt(mob/living/jaunter, turf/loc_override)
-	var/atom/nearby_reflection = is_reflection_nearby(jaunter)
+/datum/action/cooldown/power/gift/sidestep/proc/is_in_umbra(mob/living/user)
+	var/turf/user_turf = get_turf(user)
+	return user_turf && SSmapping.level_trait(user_turf.z, ZTRAIT_BASETURF) == /turf/open/umbra
+
+/datum/action/cooldown/power/gift/sidestep/proc/enter_umbra(mob/living/user)
+	var/atom/nearby_reflection = is_reflection_nearby(user)
 	if(!nearby_reflection)
-		to_chat(jaunter, span_warning("There are no reflective surfaces nearby to enter the mirror's realm!"))
-		return
+		to_chat(user, span_warning("There are no reflective surfaces nearby to enter the Umbra!"))
+		return FALSE
 
-	jaunter.Beam(nearby_reflection, icon_state = "light_beam", time = phase_out_time)
+	var/obj/transfer_point_vamp/umbral/exit/nearby_exit = find_nearest_umbral_exit(user)
+	if(!nearby_exit?.exit)
+		to_chat(user, span_warning("There is no matching Umbra portal for this location!"))
+		return FALSE
+
+	var/turf/destination_turf = get_umbra_destination(user, nearby_exit)
+	if(!destination_turf)
+		to_chat(user, span_warning("The matching Umbra portal is blocked!"))
+		return FALSE
+
+	user.Beam(nearby_reflection, icon_state = "light_beam", time = phase_out_time)
 	nearby_reflection.visible_message(span_warning("[nearby_reflection] begins to shimmer and shake slightly!"))
-	if(!do_after(jaunter, phase_out_time, nearby_reflection, IGNORE_USER_LOC_CHANGE|IGNORE_INCAPACITATED, cog_icon = null))
-		return
 
-	playsound(jaunter, 'sound/effects/magic/ethereal_enter.ogg', 50, TRUE, -1)
-	jaunter.visible_message(
-		span_boldwarning("[jaunter] phases out of reality, vanishing before your very eyes!"),
-		span_notice("You jump into the reflection coming off of [nearby_reflection], entering the mirror's realm."),
+	if(!do_after(user, phase_out_time, nearby_reflection))
+		return FALSE
+
+	playsound(user, 'sound/effects/magic/ethereal_enter.ogg', 50, TRUE, -1)
+	user.visible_message(
+		span_boldwarning("[user] phases out of reality, vanishing before your very eyes!"),
+		span_notice("You step through [nearby_reflection] and enter the Umbra."),
 	)
 
-	// Pass the turf of the nearby reflection to the parent call
-	// as that's the location we're actually jaunting into
-	var/obj/effect/dummy/phased_mob/jaunt = ..(jaunter, get_turf(nearby_reflection))
-	if (!jaunt)
-		return FALSE
-	RegisterSignal(jaunt, COMSIG_MOVABLE_MOVED, PROC_REF(update_status_on_signal))
-	return jaunt
+	user.forceMove(destination_turf)
 
-/datum/action/cooldown/Gift/jaunt/sidestep/exit_jaunt(mob/living/unjaunter, turf/loc_override)
-	var/turf/phase_turf = get_turf(unjaunter)
-	var/atom/nearby_reflection = is_reflection_nearby(phase_turf)
-	if(!nearby_reflection)
-		to_chat(unjaunter, span_warning("There are no reflective surfaces nearby to exit from the mirror's realm!"))
-		return FALSE
+	playsound(destination_turf, 'modular_darkpack/modules/deprecated/sounds/portal_enter.ogg', 75, FALSE)
+	return TRUE
 
-	// It would likely be a bad idea to teleport into an ai monitored area (ai sat)
-	var/area/phase_area = get_area(phase_turf)
-	if(phase_area.motion_monitored)
-		to_chat(unjaunter, span_warning("It's probably not a very wise idea to exit the mirror's realm here."))
-		return FALSE
+/datum/action/cooldown/power/gift/sidestep/proc/find_nearest_umbral_exit(mob/living/user)
+	var/turf/user_turf = get_turf(user)
+	if(!user_turf)
+		return null
 
-	nearby_reflection.Beam(phase_turf, icon_state = "light_beam", time = phase_in_time)
-	nearby_reflection.visible_message(span_warning("[nearby_reflection] begins to shimmer and shake slightly!"))
-	if(!do_after(unjaunter, phase_in_time, nearby_reflection, cog_icon = null))
-		return FALSE
+	var/obj/transfer_point_vamp/umbral/exit/nearest
+	var/nearest_distance = INFINITY
 
-	// We can move around while phasing in, but we'll always end up where we started it.
-	// Pass the jaunter's turf at the start of the proc back to the parent call.
-	return ..(unjaunter, phase_turf)
+	for(var/obj/transfer_point_vamp/umbral/exit/candidate in world)
+		if(candidate.z != user_turf.z || !candidate.exit)
+			continue
 
-// Play a spooky noise, provide textual feedback, and make the turf colder.
-/datum/action/cooldown/Gift/jaunt/sidestep/on_jaunt_exited(obj/effect/dummy/phased_mob/jaunt, mob/living/unjaunter)
-	. = ..()
-	UnregisterSignal(jaunt, COMSIG_MOVABLE_MOVED)
-	playsound(unjaunter, 'sound/effects/magic/ethereal_exit.ogg', 50, TRUE, -1)
-	var/turf/phase_turf = get_turf(unjaunter)
+		var/distance = get_dist(user_turf, candidate)
+		if(distance < nearest_distance)
+			nearest = candidate
+			nearest_distance = distance
 
-	// Chilly!
-	if (isopenturf(phase_turf))
-		phase_turf.TakeTemperature(-20)
+	return nearest
 
-	var/atom/nearby_reflection = is_reflection_nearby(phase_turf)
-	if (!nearby_reflection) // Should only be true if you're forced out somehow, like by having the spell removed
-		return
-	unjaunter.visible_message(
-		span_boldwarning("[unjaunter] phases into reality before your very eyes!"),
-		span_notice("You jump out of the reflection coming off of [nearby_reflection], exiting the mirror's realm."),
-	)
+/datum/action/cooldown/power/gift/sidestep/proc/get_umbra_destination(mob/living/user, obj/transfer_point_vamp/umbral/exit/nearby_exit)
+	var/turf/exit_turf = get_turf(nearby_exit.exit)
+	if(!exit_turf)
+		return null
+
+	var/moved_dir = get_dir(user, nearby_exit)
+	var/turf/destination_turf = get_open_turf_in_dir(nearby_exit.exit, moved_dir)
+	if(!destination_turf)
+		destination_turf = exit_turf
+
+	if(destination_turf.is_blocked_turf(exclude_mobs = TRUE))
+		return null
+
+	return destination_turf
 
 /**
- * Goes through all nearby atoms in sight of the
- * passed caster and determines if they are "reflective"
- * for the purpose of us being able to utilize it to enter or exit.
- *
- * Returns an object reference to a "reflective" object in view if one was found,
- * or null if no object was found that was determined to be "reflective".
+ * Goes through nearby atoms and determines if one is reflective.
  */
-/datum/action/cooldown/Gift/jaunt/sidestep/proc/is_reflection_nearby(atom/caster)
+/datum/action/cooldown/power/gift/sidestep/proc/is_reflection_nearby(atom/caster)
 	for(var/atom/thing as anything in view(2, caster))
 		if(isitem(thing))
 			var/obj/item/item_thing = thing
@@ -138,18 +141,4 @@
 		if(is_type_in_typecache(thing, special_reflective_surfaces))
 			return thing
 
-	return null
-
-/obj/effect/dummy/phased_mob/sidestep
-	name = "reflection"
-
-/obj/effect/dummy/phased_mob/sidestep/Initialize(mapload, atom/movable/jaunter)
-	. = ..()
-	START_PROCESSING(SSobj, src)
-
-/obj/effect/dummy/phased_mob/sidestep/process(seconds_per_tick)
-	if(!isliving(jaunter))
-		STOP_PROCESSING(SSobj, src)
-		return ..()
-	var/mob/living/living_jaunter = jaunter
-	living_jaunter.heal_overall_damage(5 * seconds_per_tick)
+    	return null
