@@ -15,7 +15,7 @@
 	if(living_user?.get_discipline(/datum/discipline/vicissitude))
 		. += span_cult_italic("You can build a <b>[capitalize("guts floor")]</b> by <b>right clicking</b> on an empty floor.")
 
-// flesh wall building sounds
+// guts floor building sounds
 /datum/sound_effect/gutsfloor_building
 	file_paths = list(
 		'sound/mobs/non-humanoids/alien/alien_organ_cut.ogg',
