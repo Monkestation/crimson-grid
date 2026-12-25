@@ -116,7 +116,7 @@
 	target_turf.visible_message(span_warning("A cloud of darkness erupts from the shadows!"))
 
 	do_smoke(
-		7,
+		4,
 		owner,
 		target_turf,
 		effect_type = /obj/effect/particle_effect/fluid/smoke/bad/black
