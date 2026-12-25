@@ -378,7 +378,7 @@
 		return
 
 	victim.grabbedby(user)
-	victim.grippedby(user, instant = TRUE) //instant aggro grab
+	//victim.grippedby(user, instant = TRUE) //instant aggro grab Crimson Edit removes aggro grab from tentacles This is intended to remove obtens tentacles grabs as its a subtype of this
 
 	for(var/obj/item/weapon as anything in user.get_held_items())
 		if(weapon.get_sharpness())

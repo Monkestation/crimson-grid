@@ -2,7 +2,7 @@
 	name = "Obtenebration"
 	desc = {"Controls the darkness around you.
 ● Shadow Play: Passive
-●● Shroud of Night: Manipulation + Occult (difficulty 7)
+●● Shroud of Night: Passive
 ●●● Arms of the Abyss: Manipulation + Occult (difficulty 7)
 ●●●● Black Metamorphosis: Manipulation + Courage (difficulty 7)
 ●●●●● Tenebrous Form: Passive"}
@@ -90,12 +90,46 @@
 
 /datum/discipline_power/obtenebration/shroud_of_night
 	name = "Shroud of Night"
-	desc = "Turn the shadows into appendages to pull your enemies."
+	desc = "Manipulate shadows to create a cloud of true darkness."
 
 	level = 2
+	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_IMMOBILE
+	target_type = TARGET_TURF | TARGET_MOB | TARGET_OBJ | TARGET_SELF
+	range = 7
+	vitae_cost = 1
+
+	multi_activate = TRUE
+	duration_override = TRUE
+	cooldown_length = 1 TURNS
+	frenzy_usable = FALSE
+	violates_masquerade = TRUE
+
+/datum/discipline_power/obtenebration/shroud_of_night/activate(atom/target)
+	var/turf/target_turf = get_turf(target)
+	if(!target_turf)
+		return FALSE
+
+	. = ..()
+	if(!.)
+		return FALSE
+
+	target_turf.visible_message(span_warning("A cloud of darkness erupts from the shadows!"))
+
+	do_smoke(
+		4,
+		owner,
+		target_turf,
+		effect_type = /obj/effect/particle_effect/fluid/smoke/bad/black
+	)
+
+/datum/discipline_power/obtenebration/arms_of_the_abyss
+	name = "Arms of the Abyss"
+	desc = "Turn the shadows into appendages to pull your enemies."
+
+	level = 3
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_LYING | DISC_CHECK_IMMOBILE
 	target_type = TARGET_MOB
-	range = 7
+	range = 3//Crimson Edit reduces range from 7 to 3
 	vitae_cost = 0
 
 	aggravating = TRUE
@@ -103,17 +137,19 @@
 
 	cooldown_length = 5 SECONDS
 
-/datum/discipline_power/obtenebration/shroud_of_night/pre_activation_checks(atom/target)
+/datum/discipline_power/obtenebration/arms_of_the_abyss/pre_activation_checks(atom/target)
 	if(SSroll.storyteller_roll_datum(owner, difficulty = 7, applic_stats = list(STAT_MANIPULATION, STAT_OCCULT)))
 		return TRUE
 	return FALSE
 
-/datum/discipline_power/obtenebration/shroud_of_night/activate(mob/living/target)
+/datum/discipline_power/obtenebration/arms_of_the_abyss/activate(mob/living/target)
 	. = ..()
-	target.Stun(1 SECONDS)
+	//target.Stun(1 SECONDS) Crimson Edit removes the stun making this undodgeable who did this
 	var/obj/item/ammo_casing/magic/tentacle/lasombra/casing = new (owner.loc)
 	casing.fire_casing(target, owner, null, null, null, ran_zone(), 0,  owner)
 
+
+/* CRIMSON EDIT REPLACING OBTEN 3 WITH OBTEN 2 GRAB AND REPLACES OBTEN 2 WITH SMOKE EFFECT
 /datum/discipline_power/obtenebration/arms_of_the_abyss
 	name = "Arms of the Abyss"
 	desc = "Use shadows as your arms to harm and grab others from afar."
@@ -171,6 +207,7 @@
 		to_chat(usr, span_warning("The area is too bright for the shadows to manifest!"))
 		return FALSE
 
+*/
 /datum/discipline_power/obtenebration/black_metamorphosis
 	name = "Black Metamorphosis"
 	desc = "Fuse with your inner darkness, gaining shadowy armor."
@@ -316,6 +353,7 @@
 //ACTIONS
 
 // Aggro mode control for Arms of the Abyss
+/*
 /datum/action/aggro_mode
 	name = "Tentacle Control"
 	desc = "Switches the aggro mode of your Arms of the Abyss"
@@ -381,7 +419,7 @@
 		if(ABYSS_TENTACLE_MODE_PASSIVE)
 			button_icon_state = "disarm"
 	build_all_button_icons()
-
+*/
 // Shadow removal button for Shadow Play
 /datum/action/clear_shadows
 	name = "Clear Shadows"
