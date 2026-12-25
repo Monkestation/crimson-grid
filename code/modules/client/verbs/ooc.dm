@@ -87,7 +87,7 @@ GAME_VERB(/client, ooc, VERB_OOC, "OOC")
 		LAZYADD(key_tags, "byond_member")
 
 	// CRIMSON EDIT ADD START - donator
-	if(persistent_client.patreon.access_rank > 0 && prefs.read_preference(/datum/preference/toggle/patreon_public))
+	if(persistent_client.patreon_access > 0 && prefs.read_preference(/datum/preference/toggle/patreon_public))
 		LAZYADD(key_tags, "emoji-patreon")
 
 	if(persistent_client.twitch.access_rank > 0 && prefs.read_preference(/datum/preference/toggle/twitch_public))
