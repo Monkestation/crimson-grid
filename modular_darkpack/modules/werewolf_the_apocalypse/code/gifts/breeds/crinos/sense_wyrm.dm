@@ -68,3 +68,8 @@
 		if(!target.is_enlightenment() && target.st_get_stat(STAT_MORALITY) >= 7)
 			return
 		. = 6
+
+	// CRIMSON EDIT ADD START - Wyrm Taint Modification
+	if(target.wyrm_taint_mod)
+		. = 10 - target.wyrm_taint_mod
+	// CRIMSON EDIT ADD END - Wyrm Taint Modification
