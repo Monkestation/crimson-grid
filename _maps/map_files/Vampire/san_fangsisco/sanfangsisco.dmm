@@ -33033,6 +33033,12 @@
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/giovanni/courtyard)
 "grM" = (
+/obj/structure/table/wood/fancy/black,
+/obj/item/card/hunter,
+/obj/item/card/hunter,
+/obj/item/card/hunter,
+/obj/item/card/hunter,
+/obj/structure/stone_tile/slab,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/oldchurch)
 "grN" = (
@@ -34421,11 +34427,17 @@
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/millennium_tower/f4)
 "gId" = (
-/obj/structure/table/wood/fancy/black,
-/obj/item/storage/fancy/candle_box,
-/obj/item/storage/fancy/candle_box,
 /obj/machinery/light/dim/directional/east,
-/turf/open/floor/city/church,
+/obj/structure/closet/cabinet,
+/obj/item/clothing/suit/vampire/vest,
+/obj/item/clothing/glasses/night,
+/obj/item/clothing/glasses/night,
+/obj/item/clothing/suit/vampire/vest,
+/obj/structure/stone_tile/slab,
+/obj/item/clothing/mask/gas/vampire,
+/obj/item/clothing/mask/gas/darkpack/tactical,
+/obj/item/clothing/mask/gas/darkpack/tactical,
+/turf/open/floor/plating/rough/cave,
 /area/vtm/interior/oldchurch)
 "gIe" = (
 /obj/effect/turf_decal/bordur{
@@ -52027,6 +52039,13 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
+"kEm" = (
+/obj/structure/table/wood/fancy/black,
+/obj/item/storage/fancy/candle_box,
+/obj/item/storage/fancy/candle_box,
+/obj/structure/stone_tile/slab,
+/turf/open/floor/plating/rough/cave,
+/area/vtm/interior/oldchurch)
 "kEr" = (
 /obj/structure/vampipe{
 	icon_state = "piping38"
@@ -55336,10 +55355,17 @@
 /turf/open/floor/carpet/darkpack/bluesilver,
 /area/vtm/interior/salubri)
 "lpp" = (
-/obj/structure/table/wood/fancy/black,
-/obj/item/book/bible,
-/obj/item/vampirebook/bible,
-/turf/open/floor/city/church,
+/obj/structure/closet/cabinet,
+/obj/item/clothing/suit/vampire/vest,
+/obj/item/clothing/glasses/night,
+/obj/item/clothing/glasses/night,
+/obj/item/clothing/suit/vampire/vest,
+/obj/structure/stone_tile/slab,
+/obj/item/clothing/mask/gas/vampire,
+/obj/item/clothing/mask/gas/vampire,
+/obj/item/clothing/mask/gas/darkpack/tactical,
+/obj/item/clothing/mask/gas/darkpack/tactical,
+/turf/open/floor/plating/rough/cave,
 /area/vtm/interior/oldchurch)
 "lpq" = (
 /obj/effect/turf_decal/siding/wideplating/dark{
@@ -55547,8 +55573,6 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer/nosferatu_town)
 "lrY" = (
-/obj/structure/hedge,
-/obj/structure/flora/bush/flowers_yw/style_random,
 /obj/structure/railing{
 	dir = 4
 	},
@@ -55558,7 +55582,8 @@
 /obj/structure/railing{
 	pixel_y = -2
 	},
-/turf/open/floor/plating/roofwalk,
+/obj/structure/vampstatue,
+/turf/open/floor/plating/rough/cave,
 /area/vtm/interior/oldchurch)
 "lrZ" = (
 /obj/effect/decal/cleanable/trash,
@@ -58835,6 +58860,13 @@
 /obj/item/kirbyplants/random,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/vjanitor)
+"mce" = (
+/obj/structure/table/wood/fancy/black,
+/obj/item/book/bible,
+/obj/item/vampirebook/bible,
+/obj/structure/stone_tile/slab,
+/turf/open/floor/plating/rough/cave,
+/area/vtm/interior/oldchurch)
 "mch" = (
 /obj/effect/decal/pallet,
 /obj/effect/turf_decal/siding/white{
@@ -59847,10 +59879,11 @@
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/fishermanswharf/ghetto)
 "mok" = (
-/obj/structure/vampstatue,
 /obj/structure/railing{
 	dir = 4
 	},
+/obj/structure/hedge,
+/obj/structure/flora/bush/flowers_yw/style_random,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/oldchurch)
 "mol" = (
@@ -70366,12 +70399,8 @@
 /turf/closed/wall/vampwall/junk,
 /area/vtm/interior/shop/sanfran/ph_camp)
 "oBi" = (
-/obj/structure/table/wood/fancy/black,
-/obj/item/card/hunter,
-/obj/item/card/hunter,
-/obj/item/card/hunter,
-/obj/item/card/hunter,
-/turf/open/floor/city/church,
+/obj/structure/stone_tile/slab/cracked,
+/turf/open/floor/plating/rough/cave,
 /area/vtm/interior/oldchurch)
 "oBm" = (
 /obj/structure/railing{
@@ -74162,6 +74191,15 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
+/obj/structure/vampdoor/simple{
+	lock_id = "hunter";
+	locked = 1;
+	lockpick_difficulty = 20
+	},
+/obj/effect/mapping_helpers/door/access/hunter,
+/obj/effect/mapping_helpers/door/lock_difficulty/five,
+/obj/effect/mapping_helpers/door/bash_difficulty/six,
+/obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/city/church,
 /area/vtm/interior/oldchurch)
 "pxN" = (
@@ -81720,6 +81758,18 @@
 /obj/item/vampire_stake,
 /obj/item/vampire_stake,
 /obj/item/vampire_stake,
+/obj/item/grenade/smokebomb{
+	pixel_x = -13;
+	pixel_y = 12
+	},
+/obj/item/grenade/smokebomb{
+	pixel_x = -13;
+	pixel_y = 7
+	},
+/obj/item/grenade/smokebomb{
+	pixel_x = -13;
+	pixel_y = 2
+	},
 /turf/open/floor/city/saint,
 /area/vtm/interior/oldchurch)
 "rcX" = (
@@ -263694,9 +263744,9 @@ fYI
 fYI
 ruY
 bYr
-fYI
-grM
 lrr
+grM
+mce
 mok
 lrY
 jpH
@@ -263951,10 +264001,10 @@ mgf
 rGw
 rGw
 hiZ
-fYI
-grM
 lrr
-lpp
+kEm
+oBi
+tJn
 tJn
 tJn
 tJn
@@ -264208,9 +264258,9 @@ cWI
 rGw
 uOf
 hLS
-fYI
-grM
 lrr
+lpp
+oBi
 oBi
 tJn
 tJn
@@ -264465,14 +264515,14 @@ cWI
 rGw
 fYI
 fYI
-fYI
-grM
 lrr
+lpp
+lpp
 gId
 tJn
 tJn
 tJn
-hhW
+tJn
 tJn
 tJn
 tJn
@@ -264727,7 +264777,7 @@ fYI
 fYI
 lrr
 pxG
-pxG
+hhW
 fYI
 lrr
 tJn
