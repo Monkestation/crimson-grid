@@ -3,13 +3,14 @@
 	desc = "Undead predators that have been feeding on humanity since stone was first turned into tools. \
 			They use the powers of their stolen blood to control human societies."
 	id = SPLAT_KINDRED
-	
+
 	splat_traits = list(
 		TRAIT_LIMBATTACHMENT,
 		TRAIT_NOHUNGER,
 		TRAIT_NOBREATH,
 		TRAIT_NOCRITDAMAGE,
 		TRAIT_LIVERLESS_METABOLISM,
+		TRAIT_FED_CHEM_PROCESSING, // CRIMSON EDIT ADD - bloodstream
 		TRAIT_RADIMMUNE,
 		TRAIT_CAN_ENTER_TORPOR,
 		TRAIT_VTM_MORALITY,
