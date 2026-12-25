@@ -51,7 +51,7 @@
 		user.balloon_alert(user, "need [cost] meat!")
 		return ITEM_INTERACT_BLOCKING
 	user.balloon_alert(user, pick(phrases_for_flesh_wall_building))
-	playsound(get_turf(user), /datum/sound_effect/fleshwall_building, 20, TRUE)
+	playsound(get_turf(user), /datum/sound_effect/fleshwall_building, 7, TRUE)
 	if(!do_after(user, time, build_on))
 		return ITEM_INTERACT_BLOCKING
 	if(build_on.is_blocked_turf())
