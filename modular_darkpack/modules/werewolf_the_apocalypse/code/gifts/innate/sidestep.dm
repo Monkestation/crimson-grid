@@ -140,5 +140,4 @@
 
 		if(is_type_in_typecache(thing, special_reflective_surfaces))
 			return thing
-
-    	return null
+	return null
