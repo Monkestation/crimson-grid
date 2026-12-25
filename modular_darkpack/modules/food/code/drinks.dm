@@ -30,6 +30,7 @@
 	icon_state = "beer_blue"
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer/light = 25, /datum/reagent/toxin/amatoxin = 5)
 	brand = "king"
+	custom_price = 3
 
 // DARKPACK TODO - (Typhon's Beer needs an audit of its handling. This looks ass.)
 /obj/item/reagent_containers/cup/glass/bottle/beer/vampire/typhon
