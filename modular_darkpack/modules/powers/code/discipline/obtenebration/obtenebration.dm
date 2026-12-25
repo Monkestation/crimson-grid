@@ -95,7 +95,7 @@
 	level = 2
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_LYING | DISC_CHECK_IMMOBILE
 	target_type = TARGET_MOB
-	range = 7
+	range = 3//Crimson Edit reduces range from 7 to 3
 	vitae_cost = 0
 
 	aggravating = TRUE
