@@ -12,8 +12,8 @@
 /datum/outfit/job/vampire/harpy
 	ears = null
 
-/datum/outfit/job/vampire/banuprim // Banu have police radios in their haven, which is fine as infiltrators/consultants.
-	ears = null
+/datum/outfit/job/vampire/banuprim // Gives them a police radio, one mapped police radio is removed from the Banu haven in exchange.
+	ears = /obj/item/radio/headset/darkpack/police
 
 /datum/outfit/job/vampire/lasombraprim
 	ears = null
@@ -29,9 +29,9 @@
 
 // Brujah Primogen is a CG addition and is changed in modular_vcg/modules/jobs/code/camarilla/primogens/brujah.dm.
 
-// Anarchs - Only Sweepers and Bruisers get radios.
+// Anarchs - Only Baron and Bruisers get radios. Anarchs is a smaller faction and there is no intermediate leadership role; the Baron tends to lead directly.
 
-/datum/outfit/job/vampire/baron
+/datum/outfit/job/vampire/sweeper
 	ears = null
 
 /datum/outfit/job/vampire/emissary
