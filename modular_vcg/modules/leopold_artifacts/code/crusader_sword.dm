@@ -56,7 +56,7 @@
 	damtype = AGGRAVATED
 
 	empowered_wielder = wielder
-	empowered_wielder.st_add_stat_mod(STAT_STRENGTH, 3, src)//moved to 3 its below garou still
+	empowered_wielder.st_add_stat_mod(STAT_STRENGTH, 2, src)
 	empowered_wielder.st_add_stat_mod(STAT_PERMANENT_WILLPOWER, 3, src)
 
 /obj/item/occult_artifact/holy/crusader_sword/equipped(mob/user, slot, initial = FALSE)
