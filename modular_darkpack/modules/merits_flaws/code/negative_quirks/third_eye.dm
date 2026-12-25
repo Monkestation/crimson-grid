@@ -1,6 +1,14 @@
 /datum/quirk/darkpack/permanent_third_eye
 	name = "Permanent Third Eye"
-	desc = "While most third eyes can be closed and appear on the forehead as if it were a scar of some sort, your third eye is almost always wide-open on your forehead. For Salubri, this is a dangerous proposition, exposing you to Kindred who believe the Tremere's stories of your clan being rife with infernal diablerists. For Tremere, this flaw manifests as a miraculous inheritance of the Diablerie of Saulot, almost certainly dooming your standing in Clan Tremere to be mistrusted at best, and immediately killed at worse. Your permanent third eye can be covered with a hat. This flaw is only available to Tremere and Salubri."
+	desc = {"While most third eyes can be closed and appear on the forehead as if it
+			were a scar of some sort, your third eye is almost always wide-open on your
+			forehead. For Salubri, this is a dangerous proposition, exposing you to Kindred
+			who believe the Tremere's stories of your clan being rife with infernal diablerists.
+			For Tremere, this flaw manifests as a miraculous inheritance of the Diablerie of Saulot,
+			almost certainly dooming your standing in Clan Tremere to be mistrusted at best, and
+			immediately killed at worse. Your permanent third eye can be covered with a hat. This
+			flaw is only available to Tremere."}
+			// + "and Salubri" if ever relevant.
 	value = -2
 	mob_trait = TRAIT_THIRD_EYE
 	gain_text = span_notice("Saulot curses you for your forefather's crime. Your third eye opens to never close again.")

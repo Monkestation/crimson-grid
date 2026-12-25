@@ -1,9 +1,9 @@
 // VTM pg. 481
 /datum/quirk/darkpack/short
 	name = "Short"
-	desc = {"You are well below average height.
-You have difficulty reaching or manipulating objects designed for normal adult size,
-and your running speed is one-half that of an average human."}
+	desc = {"You are well below average height. You have difficulty reaching or manipulating
+			objects designed for normal adult size and your running speed is one-half that
+			of an average human."}
 	icon = FA_ICON_ARROW_DOWN
 	value = -4 // Higher than in the ttrpg because it's a round-lasting debuff that'll be painful.
 	mob_trait = TRAIT_DWARF // Grants passtable too, but it seems like the simplest way to lock them into being short?
