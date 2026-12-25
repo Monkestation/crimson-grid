@@ -95,13 +95,13 @@
 	level = 2
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_LYING | DISC_CHECK_IMMOBILE
 	target_type = TARGET_MOB
-	range = 2//Crimson edit originally was 7 tiles reduced to 2
+	range = 7
 	vitae_cost = 0
 
 	aggravating = TRUE
 	violates_masquerade = TRUE
 
-	cooldown_length = 10 SECONDS
+	cooldown_length = 5 SECONDS
 
 /datum/discipline_power/obtenebration/shroud_of_night/pre_activation_checks(atom/target)
 	if(SSroll.storyteller_roll_datum(owner, difficulty = 7, applic_stats = list(STAT_MANIPULATION, STAT_OCCULT)))
@@ -110,7 +110,7 @@
 
 /datum/discipline_power/obtenebration/shroud_of_night/activate(mob/living/target)
 	. = ..()
-	//target.Stun(1 SECONDS) Crimson edit removes the stun on the grab: Why was this their specifically to just make the stun unable to be reacted to
+	//target.Stun(1 SECONDS) Crimson Edit removes the stun making this undodgeable who did this
 	var/obj/item/ammo_casing/magic/tentacle/lasombra/casing = new (owner.loc)
 	casing.fire_casing(target, owner, null, null, null, ran_zone(), 0,  owner)
 
