@@ -40,6 +40,7 @@ export type ServerState = {
   admins: PlayerInfo[];
   mentors: PlayerInfo[]; // DARKPACK EDIT CHANGE - MENTORS
   isMentor: boolean; // DARKPACK EDIT CHANGE - MENTORS
+  sunrise: string | null; // DARKPACK EDIT ADD - CITY_TIME
   players: PlayerInfo[];
   ignoredOffline: string[];
   suicideIcon: string | null;
@@ -218,6 +219,9 @@ function Details({ serverState }: { serverState: ServerState }) {
       <div>Round ID: {serverState.roundId || 'Unset'}</div>
       <div>Server Time: {serverState.serverTime}</div>
       <div>Round Time: {serverState.shiftTime}</div> {/* DARKPACK EDIT CHANGE */}
+      {/* DARKPACK EDIT ADD START - CITY_TIME */}
+      {!!serverState.sunrise && <div>Sunrise: {serverState.sunrise}</div>}
+      {/* DARKPACK EDIT ADD END */}
       <div>
         Map:{' '}
         {serverState.mapFeedbackLink ? (

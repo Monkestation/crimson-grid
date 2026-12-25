@@ -311,18 +311,7 @@
 	var/list/cumulative_list = list()
 	var/list/cumulative_our_power = list()
 	var/turns_left = 4
-	var/list/datum/weakref/permanently_deranged = list() // crimson edit add? plz upstream!
-
-
-/datum/discipline_power/melpominee/sirens_beckoning/can_activate_untargeted(alert)
-	. = ..()
-	if (!.)
-		return .
-
-	if(HAS_TRAIT(owner, TRAIT_VIRTUOSA))
-		target_type = NONE
-	else
-		target_type = TARGET_LIVING
+	var/list/datum/weakref/permanently_deranged = list()
 
 /datum/discipline_power/melpominee/sirens_beckoning/activate(mob/living/target) // TODO: sliding difficulty for willpower
 	. = ..()

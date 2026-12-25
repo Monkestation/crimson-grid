@@ -4,6 +4,7 @@
 	send_update(list(
 		"isMentor" = client.is_mentor(),
 		"mentors" = build_mentor_list(),
+		"sunrise" = SScity_time.sunrise_text(),
 	))
 
 /datum/escape_menu/proc/build_mentor_list()

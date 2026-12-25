@@ -2,7 +2,7 @@
 
 // Fleeing is used for either fox frenzies, or rotschreck
 /mob/living/proc/enter_frenzy_mode(atom/target, fleeing = FALSE, source = "Unknown cause", duration = 1 SCENES)
-	if(HAS_TRAIT(src, TRAIT_IN_FRENZY))
+	if(HAS_TRAIT(src, TRAIT_IN_FRENZY) || HAS_TRAIT(src, TRAIT_FRENZY_IMMUNE))
 		return
 	if(IS_UNCONSCIOUS(src))
 		return
@@ -86,7 +86,7 @@
 
 
 /mob/living/proc/trigger_rotschreck(atom/fire, difficulty = 6, successes = 0)
-	if(IS_UNCONSCIOUS(src))
+	if(IS_UNCONSCIOUS(src) || HAS_TRAIT(src, TRAIT_FRENZY_IMMUNE))
 		return
 	if(!get_kindred_splat(src))
 		return
@@ -111,7 +111,7 @@
 
 
 /mob/living/proc/trigger_kindred_frenzy(atom/target, difficulty = 6, successes = 0, flavor_text = "Something")
-	if(IS_UNCONSCIOUS(src))
+	if(IS_UNCONSCIOUS(src) || HAS_TRAIT(src, TRAIT_FRENZY_IMMUNE))
 		return
 	if(!get_kindred_splat(src))
 		return

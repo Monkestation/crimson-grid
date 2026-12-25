@@ -57,6 +57,11 @@ SUBSYSTEM_DEF(statpanels)
 			"Canon: [GLOB.canon_event ? "Yes" : "No"]", // DARKPACK EDIT ADD
 			"Masquerade: [SSmasquerade.get_description()]", // DARKPACK EDIT ADD
 		)
+		// DARKPACK EDIT ADD START - CITY_TIME
+		var/sunrise = SScity_time.sunrise_text()
+		if(sunrise)
+			global_data += "Sunrise: [sunrise]"
+		// DARKPACK EDIT ADD END
 
 		if(SSshuttle.emergency)
 			var/ETA = SSshuttle.emergency.getModeStr()

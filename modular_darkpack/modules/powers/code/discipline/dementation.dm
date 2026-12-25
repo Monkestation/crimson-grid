@@ -356,6 +356,7 @@ Methuselah.”
 #define OPTION_VIRTUOSA "Virtuosa" // Melpominee 5
 #define OPTION_STAKE_RESISTANCE "Stake Resistance" // Stake Resistance or Stake Immunity
 #define OPTION_FANGS "Fangs" // Dulled or Prominent Fangs
+#define OPTIONS_GOLCONDA "Golconda" // Whether they've attained Golconda
 
 	// Add options to the master list if conditions are met. "Information" will draw from "available_options".
 	var/list/available_options = list(OPTION_BIOLOGICAL_AGE, OPTION_WILLPOWER, OPTION_SPLAT, OPTION_CHARACTER_NAME)
@@ -363,119 +364,121 @@ Methuselah.”
 
 	if (target_kindred) // Vampire
 		if (!isnull(target_kindred.sire))
-			available_options += list(OPTION_HAS_SIRE)
+			available_options += OPTION_HAS_SIRE
 		available_options += list(OPTION_DISCIPLINES, OPTION_GENERATION, OPTION_MORALITY_PATH, OPTION_HUMANITY, OPTION_CLAN)
 	if (get_ghoul_splat(target)) // Ghoul
-		available_options += list(OPTION_DISCIPLINES)
+		available_options += OPTION_DISCIPLINES
 	if (get_garou_splat(target)) // Garou
 		available_options += list(OPTION_TRIBE, OPTION_BREED, OPTION_AUSPICE)
 	if (get_corax_splat(target)) // Corax
-		available_options += list(OPTION_BREED)
+		available_options += OPTION_BREED
 	if (target.client?.prefs) // If preferences (avoid issues with NPCs)
-		available_options += list(OPTION_COUNTRY_OF_ORIGIN)
-	if (target.client?.prefs && target_kindred) // (Literally just for Immortal Age)
-		available_options += list(OPTION_IMMORTAL_AGE)
-	if (HAS_TRAIT(target, TRAIT_POSSIBLE_WYRM) || (target_kindred && target.st_get_stat(STAT_MORALITY) <= 7 && (!HAS_TRAIT(target, TRAIT_HIDDEN_WYRMTAINT))))
-		available_options += list(OPTION_WYRM_TAINTED)
+		available_options += OPTION_COUNTRY_OF_ORIGIN
+		if (target_kindred) // (Literally just for Immortal Age)
+			available_options += OPTION_IMMORTAL_AGE
+	if (HAS_TRAIT(target, TRAIT_GOLCONDA))
+		available_options += OPTIONS_GOLCONDA
+	else if (HAS_TRAIT(target, TRAIT_POSSIBLE_WYRM) || (target_kindred && target.st_get_stat(STAT_MORALITY) <= 7 && (!HAS_TRAIT(target, TRAIT_HIDDEN_WYRMTAINT))))
+		available_options += OPTION_WYRM_TAINTED
 	if (length(target.get_traumas()))
 		if (target.has_trauma_type(/datum/brain_trauma/severe/split_personality) || target.has_trauma_type(/datum/brain_trauma/special/imaginary_friend))
-			available_options += list(OPTION_SECOND_PRESENCE)
+			available_options += OPTION_SECOND_PRESENCE
 		else
-			available_options += list(OPTION_BRAIN_TRAUMA)
+			available_options += OPTION_BRAIN_TRAUMA
 	if (HAS_TRAIT(target, TRAIT_DIABLERIE))
-		available_options += list(OPTION_DIABLERIE)
+		available_options += OPTION_DIABLERIE
 	if (target.has_status_effect(/datum/status_effect/blood_bond) || HAS_TRAIT(target, TRAIT_UNBONDABLE))
-		available_options += list(OPTION_BLOOD_BONDED)
+		available_options += OPTION_BLOOD_BONDED
 	if (target.current_emotion != initial(target.current_emotion))
-		available_options += list(OPTION_EMOTION)
+		available_options += OPTION_EMOTION
 	if (HAS_TRAIT(target, TRAIT_FORCED_EMOTION) || target.has_status_effect(/datum/status_effect/awe) || target.has_status_effect(/datum/status_effect/dread_gaze)) // DARKPACK TODO Presence 3-5 do not have tied status effects currently, cannot nicely check for them until that
-		available_options += list(OPTION_IS_INFLUENCED)
+		available_options += OPTION_IS_INFLUENCED
 	if (target.possessed == TRUE || target.conditioner)
-		available_options += list(OPTION_IS_DOMINATED)
+		available_options += OPTION_IS_DOMINATED
 	if (target.killed_count > 0)
-		available_options += list(OPTION_HAS_KILLED)
+		available_options += OPTION_HAS_KILLED
 	if (HAS_TRAIT(target, TRAIT_ORGANOVORE) || HAS_TRAIT(target, TRAIT_ANTHROPIC_TASTE) || HAS_TRAIT(target, TRAIT_THIRST_OF_AGES) || HAS_TRAIT(target, TRAIT_EAT_FOOD))
-		available_options += list(OPTION_FEEDING_SPECIFICATIONS)
+		available_options += OPTION_FEEDING_SPECIFICATIONS
 	if (HAS_TRAIT(target, TRAIT_IRON_WILL) || HAS_TRAIT(target, TRAIT_WEAK_WILLED) || HAS_TRAIT(target, TRAIT_WEAK_TO_DOMINATE) || HAS_TRAIT(target, TRAIT_MERIT_UNTAMABLE))
-		available_options += list(OPTION_WILL)
+		available_options += OPTION_WILL
 	if (HAS_TRAIT(target, TRAIT_BEACON_OF_THE_UNHOLY) || HAS_TRAIT(target, TRAIT_BETRAYERS_MARK) || HAS_TRAIT(target, TRAIT_AURA_OF_CONFIDENCE))
-		available_options += list(OPTION_SPIRIT_MARKS)
+		available_options += OPTION_SPIRIT_MARKS
 	if (HAS_TRAIT(target, TRAIT_IRRESISTIBLE_VITAE) || HAS_TRAIT(target, TRAIT_DEFICIENT_VITAE) || target.has_quirk(/datum/quirk/darkpack/mage_blood))
-		available_options += list(OPTION_VITAE)
+		available_options += OPTION_VITAE
 	if (HAS_TRAIT(target, TRAIT_DIFFICULT_RAGE) || HAS_TRAIT(target, TRAIT_DIFFICULT_FRENZY) || HAS_TRAIT(target, TRAIT_CALM_HEART) || HAS_TRAIT(target, TRAIT_UNCONTROLLABLE) || target.has_quirk(/datum/quirk/darkpack/beserker))
-		available_options += list(OPTION_RAGE_FRENZY)
+		available_options += OPTION_RAGE_FRENZY
 	if (HAS_TRAIT(target, TRAIT_GHOST_VISION) || HAS_TRAIT(target, TRAIT_LOCAL_SIXTHSENSE))
-		available_options += list(OPTION_SEE_GHOSTS)
+		available_options += OPTION_SEE_GHOSTS
 	if (HAS_TRAIT(target, TRAIT_NEEDS_BLOOD))
-		available_options += list(OPTION_BLOOD_HUNGRY)
+		available_options += OPTION_BLOOD_HUNGRY
 	if (HAS_TRAIT(target, TRAIT_BANNED_TRANSFORMATION) || HAS_TRAIT(target, TRAIT_METAMORPH))
-		available_options += list(OPTION_SHAPESHIFTING_MODIFIERS)
+		available_options += OPTION_SHAPESHIFTING_MODIFIERS
 	if (HAS_TRAIT(target, TRAIT_PROMETHEAN_CLAY))
-		available_options += list(OPTION_PROMETHEAN_CLAY)
+		available_options += OPTION_PROMETHEAN_CLAY
 	if (HAS_TRAIT(target, TRAIT_SANGUINE_INCONGRUITY))
-		available_options += list(OPTION_SANGUINE_INCONGRUITY)
+		available_options += OPTION_SANGUINE_INCONGRUITY
 	if (HAS_TRAIT(target, TRAIT_THE_LARGEST_MAW))
-		available_options += list(OPTION_THE_LARGEST_MAW)
+		available_options += OPTION_THE_LARGEST_MAW
 	if (HAS_TRAIT(target, TRAIT_PIERCED_VEIL))
-		available_options += list(OPTION_PIERCED_VEIL)
+		available_options += OPTION_PIERCED_VEIL
 	if (HAS_TRAIT(target, TRAIT_STRONG_STOMACH) || target.has_quirk(/datum/quirk/darkpack/cast_iron_stomach))
-		available_options += list(OPTION_STOMACH)
+		available_options += OPTION_STOMACH
 	if (HAS_TRAIT(target, TRAIT_ENCHANTING_VOICE))
-		available_options += list(OPTION_ENCHANTING_VOICE)
+		available_options += OPTION_ENCHANTING_VOICE
 	if (target.has_quirk(/datum/quirk/darkpack/derangement))
-		available_options += list(OPTION_DERANGEMENT)
+		available_options += OPTION_DERANGEMENT
 	if (HAS_TRAIT(target, TRAIT_FAIR_GLABRO))
-		available_options += list(OPTION_GLABRO)
+		available_options += OPTION_GLABRO
 	if (HAS_TRAIT(target, TRAIT_COLDLY_LOGICAL))
-		available_options += list(OPTION_LOGICAL)
+		available_options += OPTION_LOGICAL
 	if (target.has_quirk(/datum/quirk/darkpack/acute_sense))
-		available_options += list(OPTION_ACUTE_SENSES)
+		available_options += OPTION_ACUTE_SENSES
 	if (target.has_quirk(/datum/quirk/darkpack/seizures))
-		available_options += list(OPTION_SEIZURES)
+		available_options += OPTION_SEIZURES
 	if (HAS_TRAIT(target, TRAIT_HORRIFIC_APPEARANCE) || HAS_TRAIT(target, TRAIT_DISFIGURED_APPEARANCE) || HAS_TRAIT(target, TRAIT_MONSTROUS) || HAS_TRAIT(target, TRAIT_MASQUERADE_VIOLATING_FACE))
-		available_options += list(OPTION_APPEARANCE)
+		available_options += OPTION_APPEARANCE
 	if (HAS_TRAIT(target, TRAIT_EASYBLEED))
-		available_options += list(OPTION_HEMOPHILIAC)
+		available_options += OPTION_HEMOPHILIAC
 	if (HAS_TRAIT(target, TRAIT_ILLITERATE))
-		available_options += list(OPTION_ILLITERATE)
+		available_options += OPTION_ILLITERATE
 	if (target.has_quirk(/datum/quirk/darkpack/amnesia))
-		available_options += list(OPTION_AMNESIA)
+		available_options += OPTION_AMNESIA
 	if (target.has_quirk(/datum/quirk/darkpack/vengeful))
-		available_options += list(OPTION_VENGEFUL)
+		available_options += OPTION_VENGEFUL
 	if (HAS_TRAIT(target, TRAIT_NO_MIRROR_REFLECTION))
-		available_options += list(OPTION_NO_REFLECTION)
+		available_options += OPTION_NO_REFLECTION
 	if (HAS_TRAIT(target, TRAIT_VICTIM_OF_THE_MASQUERADE))
-		available_options += list(OPTION_MASQUERADE_VICTIM)
+		available_options += OPTION_MASQUERADE_VICTIM
 	if (HAS_TRAIT(target, TRAIT_PAINFUL_VAMPIRE_KISS))
-		available_options += list(OPTION_DAMNED_GRIP)
+		available_options += OPTION_DAMNED_GRIP
 	if (target.has_quirk(/datum/quirk/darkpack/thaumaturgically_inept))
-		available_options += list(OPTION_THAUMATURGICALLY_INEPT)
+		available_options += OPTION_THAUMATURGICALLY_INEPT
 	if (HAS_TRAIT(target, TRAIT_VAMPIRE_TERRITORIAL))
-		available_options += list(OPTION_TERRITORIAL)
+		available_options += OPTION_TERRITORIAL
 	if (HAS_TRAIT(target, TRAIT_LIGHT_WEAKNESS))
-		available_options += list(OPTION_LIGHT_SENSITIVE)
+		available_options += OPTION_LIGHT_SENSITIVE
 	if (HAS_TRAIT(target, TRAIT_MUTE))
-		available_options += list(OPTION_MUTE)
+		available_options += OPTION_MUTE
 	if (target.has_quirk(/datum/quirk/item_quirk/blindness))
-		available_options += list(OPTION_BLIND)
+		available_options += OPTION_BLIND
 	if (HAS_TRAIT(target, TRAIT_DEAF))
-		available_options += list(OPTION_DEAF)
+		available_options += OPTION_DEAF
 	if (HAS_TRAIT(target, TRAIT_DECEPTIVE_AURA))
-		available_options += list(OPTION_DECEPTIVE_AURA)
+		available_options += OPTION_DECEPTIVE_AURA
 	if (target.has_quirk(/datum/quirk/darkpack/pale_aura)) // Needs quirk not trait specifically
-		available_options += list(OPTION_PALE_AURA)
+		available_options += OPTION_PALE_AURA
 	if (HAS_TRAIT(target, TRAIT_STILLNESS_OF_DEATH))
-		available_options += list(OPTION_DEATH_STILLNESS)
+		available_options += OPTION_DEATH_STILLNESS
 	if (HAS_TRAIT(target, TRAIT_SENSITIVE_HUMANITY))
-		available_options += list(OPTION_SENSITIVE_HUMANITY)
+		available_options += OPTION_SENSITIVE_HUMANITY
 	if (HAS_TRAIT(target, TRAIT_TIME_SENSE))
-		available_options += list(OPTION_TIME_SENSE)
+		available_options += OPTION_TIME_SENSE
 	if (HAS_TRAIT(target, TRAIT_VIRTUOSA))
-		available_options += list(OPTION_VIRTUOSA)
+		available_options += OPTION_VIRTUOSA
 	if (HAS_TRAIT(target, TRAIT_STAKE_RESISTANT) || HAS_TRAIT(target, TRAIT_STAKE_IMMUNE))
-		available_options += list(OPTION_STAKE_RESISTANCE)
-	if (HAS_TRAIT(target, TRAIT_DULLFANGS || TRAIT_PERMAFANGS))
-		available_options += list(OPTION_FANGS)
+		available_options += OPTION_STAKE_RESISTANCE
+	if (HAS_TRAIT(target, TRAIT_DULLFANGS) || HAS_TRAIT(target, TRAIT_PERMAFANGS))
+		available_options += OPTION_FANGS
 
 	switch (chosen_option)
 		if ("Secrets")
@@ -587,6 +590,8 @@ Methuselah.”
 						else
 							var/datum/status_effect/blood_bond/target_blood_bond = target.has_status_effect(/datum/status_effect/blood_bond) // Lets us access regnant_name here
 							message = "Chains interlock [target]'s blood — binding them to another. the call of [target_blood_bond.regnant_name.real_name] beckons them in some way or form."
+					if (OPTIONS_GOLCONDA)
+						message = "Something strange sits within [target]'s blood, it seems Kindred, but it does not seem to bear the mark of the beast."
 					if (OPTION_WYRM_TAINTED)
 						if (target_kindred) // Vampire with no Hidden Wyrmtaint
 							message = "The Beast of this vampire still gnaws at some recess of their mind, an entropic taint is noticable."
@@ -963,6 +968,7 @@ Methuselah.”
 #undef OPTION_VIRTUOSA
 #undef OPTION_STAKE_RESISTANCE
 #undef OPTION_FANGS
+#undef OPTIONS_GOLCONDA
 
 /datum/discipline_power/dementation/eyes_of_chaos/pre_activation_checks(mob/living/carbon/human/target)
 	var/mypower = SSroll.storyteller_roll_datum(owner, target, difficulty = 7, applic_stats = list(STAT_PERCEPTION, STAT_OCCULT), numerical = FALSE)

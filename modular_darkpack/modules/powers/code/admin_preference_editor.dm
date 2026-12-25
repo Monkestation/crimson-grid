@@ -37,6 +37,7 @@
 	data["immortal_age"] = null
 	data["clan_name"] = null
 	data["splat_name"] = null
+	data["golconda"] = null
 	data["generation"] = null
 	data["flavor_text"] = null
 	data["headshot"] = null
@@ -94,6 +95,8 @@
 							var/disc_str = "[disc_type]"
 							data["clan_disciplines"] += disc_str
 							clan_discs += disc_str
+
+			data["golconda"] = target_prefs.read_preference(/datum/preference/toggle/golconda)
 
 			data["discipline_validation"] = validate_discipline_sheet(target_prefs.discipline_levels, clan_discs, target_prefs.has_whitelist(WHITELIST_TRUSTED))
 
@@ -193,6 +196,17 @@
 			target_prefs.save_character()
 			message_admins("[key_name_admin(ui.user)] set [disc_path] to level [new_level] for [ADMIN_LOOKUPFLW(target_ckey)]'s character [character_name]).")
 			log_admin("[key_name_admin(ui.user)] set [disc_path] to level [new_level] for [ADMIN_LOOKUPFLW(target_ckey)]'s character [character_name]).")
+			return TRUE
+
+		if("toggle_golconda")
+			var/new_value = !target_prefs.read_preference(/datum/preference/toggle/golconda)
+			var/client/target_client = GLOB.directory[target_ckey]
+			var/mob/living/living_target = target_client.mob
+			if(istype(living_target))
+				if(!living_target.can_set_golconda())
+					to_chat(ui.user, span_notice("Unable to set [living_target] to Golconda as they are missing Humanity/Conscience score."))
+					return TRUE
+				living_target.set_golconda(new_value, target_prefs)
 			return TRUE
 
 		if("set_generation")
