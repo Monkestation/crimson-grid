@@ -2,6 +2,19 @@
 	// you can build 4 guts floor from 1 guts
 	var/guts_length = 4
 
+/obj/item/guts/examine(mob/user)
+	. = ..()
+	if(src.guts_length < 4)
+		if(src.guts_length < 2)
+			. += span_notice("You can see just a small amout of guts...")
+		else
+			. += span_notice("You can see some guts... Not so much...")
+	else
+		. += span_notice("You can see here many guts...")
+	var/mob/living/living_user = astype(user)
+	if(living_user?.get_discipline(/datum/discipline/vicissitude))
+		. += span_cult_italic("You can build a <b>[capitalize("guts floor")]</b> by <b>right clicking</b> on an empty floor.")
+
 // flesh wall building sounds
 /datum/sound_effect/gutsfloor_building
 	file_paths = list(
