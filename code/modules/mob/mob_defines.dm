@@ -147,6 +147,8 @@
 
 	/// Storage component (for mob inventory)
 	var/datum/storage/active_storage
+	/// Every storage UI this mob currently has open. active_storage is just the last one focused.
+	var/list/datum/storage/open_storages //crimson grid edit -STORAGE
 	/// Active hud
 	var/datum/hud/hud_used = null
 

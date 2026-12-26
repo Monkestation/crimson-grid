@@ -208,6 +208,8 @@
 	w_class = stock_folded ? WEIGHT_CLASS_NORMAL : WEIGHT_CLASS_BULKY
 	recoil = stock_folded ? folded_recoil : unfolded_recoil
 
+	grid_width = stock_folded ? 4 GRID_BOXES : 6 GRID_BOXES //CRIMSON GRID EDIT - Storage
+
 	update_appearance()
 	balloon_alert_to_viewers("[stock_folded ? "folded" : "unfolded"] stock")
 	return CLICK_ACTION_SUCCESS
