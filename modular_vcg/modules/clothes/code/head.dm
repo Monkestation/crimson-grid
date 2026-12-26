@@ -128,6 +128,19 @@
 	melee = 55
 	bullet = 55
 
+// CG Edit: Voivodate Head Gear
+/obj/item/clothing/head/voivodate_beret // Another subtype, should also add a little golden rope as ornament on it to further improve its uniqueness
+	name = "Voivodate Beret"
+	desc = "A ornamented beret with a gold coloured rope that drags itself over to the side. There's a crest on the beret with the symbol of a dragon."
+	dog_fashion = /datum/dog_fashion/head/beret
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	icon_state = "voivodate_beret"
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	worn_icon_state = "voivodate_beret"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+	hair_mask = /datum/hair_mask/standard_hat_middle
+
+
 /obj/item/clothing/head/vampire/cervelliere
 	name = "cervelliere"
 	desc = "A mass produced steel helmet, corrosive resistant but not covering much. Will save you if you're lucky."
