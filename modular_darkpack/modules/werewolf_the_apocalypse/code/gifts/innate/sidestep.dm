@@ -2,7 +2,7 @@
 	name = "Sidestep"
 	desc = "The Fera steps through a reflective surface into the Umbra."
 	button_icon_state = "call_of_the_wyld"
-	rage_cost = 1
+	rage_cost = null
 	cooldown_time = 1 TURNS
 	innate_ability = TRUE
 
