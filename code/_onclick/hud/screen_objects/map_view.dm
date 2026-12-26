@@ -15,6 +15,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/map_view)
 	var/list/datum/weakref/viewers_to_huds = list()
 	// Weakref to the location we are displaying "from", if any
 	var/datum/weakref/display_ref
+	/// The plane master group type each viewer gets
+	var/plane_group_type = /datum/plane_master_group/popup
 
 /atom/movable/screen/map_view/Destroy()
 	for(var/datum/weakref/client_ref in viewers_to_huds)
@@ -101,16 +103,17 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/map_view)
 		return our_hud.get_plane_group(PLANE_GROUP_POPUP_WINDOW(src))
 
 	// Generate a new plane group for this case
-	var/datum/plane_master_group/popup/pop_planes = new(PLANE_GROUP_POPUP_WINDOW(src), assigned_map)
-	var/atom/displaying_from = display_ref?.resolve()
+	var/datum/plane_master_group/popup/pop_planes = new plane_group_type(PLANE_GROUP_POPUP_WINDOW(src), assigned_map)
+	viewers_to_huds[client_ref] = WEAKREF(show_to.mob.hud_used)
+	// Attach before setting the perspective, offsetting planes without a hud runtimes
+	pop_planes.attach_to(show_to.mob.hud_used)
 
+	var/atom/displaying_from = display_ref?.resolve()
 	if(displaying_from)
 		var/atom/movable/screen/parallax_home/working_parallax = show_to.create_parallax(assigned_map)
 		working_parallax.set_perspective(displaying_from)
 		pop_planes.set_perspective(displaying_from)
 
-	viewers_to_huds[client_ref] = WEAKREF(show_to.mob.hud_used)
-	pop_planes.attach_to(show_to.mob.hud_used)
 	return pop_planes
 
 /atom/movable/screen/map_view/proc/hide_from(mob/hide_from)
