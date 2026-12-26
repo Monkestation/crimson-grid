@@ -94,22 +94,36 @@
 		GLOB.deathmatch_game.modifiers[modifier_path].on_start_game(src)
 
 	for (var/key in players)
-		var/mob/dead/observer/observer = players[key]["mob"]
-		if (isnull(observer) || !observer.client)
+		if (QDELETED(src) || !location)
+			return FALSE
+		var/list/player_info = players[key]
+		if (!islist(player_info))
+			continue
+		var/mob/dead/observer/observer = player_info["mob"]
+		if (QDELETED(observer) || !observer.client)
 			log_game("Removed player [key] from deathmatch lobby [host], as they couldn't be found.")
 			remove_ckey_from_play(key)
 			continue
 
+		if (!length(player_spawns))
+			break
 		// pick spawn and remove it.
 		var/picked_spawn = pick_n_take(player_spawns)
 		spawn_observer_as_player(key, get_turf(picked_spawn))
 		qdel(picked_spawn)
+		CHECK_TICK
+
+	if (QDELETED(src) || !location)
+		return FALSE
 
 	// Remove rest of spawns.
 	QDEL_LIST(player_spawns)
 
 	for (var/observer_key in observers)
-		var/mob/observer = observers[observer_key]["mob"]
+		var/list/observer_info = observers[observer_key]
+		var/mob/observer = observer_info?["mob"]
+		if (QDELETED(observer))
+			continue
 		observer.forceMove(pick(location.reserved_turfs))
 
 	playing = DEATHMATCH_PLAYING
@@ -329,10 +343,8 @@
 /datum/deathmatch_lobby/proc/clear_reservation()
 	if(isnull(location) || isnull(map))
 		return
-	for(var/turf/victimized_turf as anything in location.reserved_turfs) //remove this once clearing turf reservations is actually reliable
-		victimized_turf.empty()
 	map.reservations -= location
-	qdel(location)
+	QDEL_NULL(location)
 
 /datum/deathmatch_lobby/Topic(href, href_list) //This handles the chat Join button href, supposedly
 	var/mob/dead/observer/ghost = usr

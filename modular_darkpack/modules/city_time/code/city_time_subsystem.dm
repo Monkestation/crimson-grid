@@ -35,7 +35,7 @@ SUBSYSTEM_DEF(city_time)
 	if(time_passed > time_till_daytime - 30 MINUTES && !first_warning && !shifting_colors)
 		first_warning = TRUE
 		shifting_colors = TRUE
-		transition_light("#584d88")
+		transition_light("#584d88", end_power = 0.45) // CRIMSON EDIT CHANGE - CITY_TIME - this purple is darker than moonlight, so it needs more power to not dim the map - ORIGINAL: transition_light("#584d88")
 		to_chat(world, span_ghostalert("The night is ending..."))
 		if(CONFIG_GET(number/night_extension_voting) == EXTEND_NIGHT_TIME)
 			INVOKE_ASYNC(SSvote, TYPE_PROC_REF(/datum/controller/subsystem/vote, initiate_vote), /datum/vote/extend_night, vote_initiator_name = "Extend Night", forced = TRUE)
@@ -43,7 +43,7 @@ SUBSYSTEM_DEF(city_time)
 	if(time_passed > time_till_daytime - 15 MINUTES && !second_warning && !shifting_colors)
 		second_warning = TRUE
 		shifting_colors = TRUE
-		transition_light("#dd80b0")
+		transition_light("#dd80b0", end_power = 0.4) // CRIMSON EDIT CHANGE - CITY_TIME - ORIGINAL: transition_light("#dd80b0")
 		to_chat(world, span_ghostalert("First rays of the sun illuminate the sky..."))
 
 	if(time_passed > time_till_daytime && !daytime_started && !shifting_colors)
@@ -75,23 +75,44 @@ SUBSYSTEM_DEF(city_time)
 /// Full length of time it takes to transition the lights
 #define TRANSITION_TIME 2.5 MINUTES
 /// How many cycles the transition is broken up into. Expensive to increase but makes the transition smoother
-#define COLOR_CYCLES 15
+#define COLOR_CYCLES 3
 /datum/controller/subsystem/city_time/proc/transition_light(end_color = GLOB.base_starlight_color, end_range = GLOB.starlight_range, end_power = GLOB.starlight_power)
 	set waitfor = FALSE
 	var/start_color = GLOB.base_starlight_color
 	var/start_range = GLOB.starlight_range
 	var/start_power = GLOB.starlight_power
 
-	for(var/i in 1 to COLOR_CYCLES)
+	for(var/i in 1 to COLOR_CYCLES - 1)
 		var/walked_color = hsl_gradient(i/COLOR_CYCLES, 0, start_color, 1, end_color)
 		var/walked_range = LERP(start_range, end_range, i/COLOR_CYCLES)
 		var/walked_power = LERP(start_power, end_power, i/COLOR_CYCLES)
-		set_starlight(walked_color, walked_range, walked_power)
+		set_starlight_over_ticks(walked_color, walked_range, walked_power)
 		sleep(TRANSITION_TIME/COLOR_CYCLES)
-	set_base_starlight(end_color, end_range, end_power)
+	GLOB.base_starlight_color = end_color
+	set_starlight_over_ticks(end_color, end_range, end_power)
+	sleep(TRANSITION_TIME/COLOR_CYCLES)
 	shifting_colors = FALSE
 #undef COLOR_CYCLES
 #undef TRANSITION_TIME
+
+/// set_starlight() but with CHECK_TICK. every outdoor turf is a light, so doing them all in one go froze the server for half a second
+/proc/set_starlight_over_ticks(star_color, range, power)
+	var/old_star_color = GLOB.starlight_color
+	GLOB.starlight_color = star_color
+	// CRIMSON EDIT ADDITION START - CITY_TIME - the next transition starts from these, without them every dawn stage would dip back to night first
+	GLOB.starlight_range = range
+	GLOB.starlight_power = power
+	// CRIMSON EDIT ADDITION END
+	for(var/turf/lit as anything in GLOB.starlight)
+		lit.set_light(l_range = range, l_power = power, l_color = star_color)
+		CHECK_TICK
+
+	if(star_color == old_star_color)
+		return
+
+	for(var/obj/light as anything in GLOB.starlight_objects)
+		light.color = star_color
+	SEND_GLOBAL_SIGNAL(COMSIG_STARLIGHT_COLOR_CHANGED, old_star_color, star_color)
 
 /datum/controller/subsystem/city_time/proc/on_world_status(datum/source, list/entries)
 	SIGNAL_HANDLER
