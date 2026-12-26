@@ -12,7 +12,11 @@
 	. = ..()
 	. += span_notice("You are currently [user.visible_to_sky() ? "visible" : "not visible"] to the sun.")
 	if(get_kindred_splat(user))
-		. += span_warning("The sun will sear your flesh and bring final death.")
+		var/mob/living/kindred = user
+		if(HAS_TRAIT(src, TRAIT_GOLCONDA) || (CONFIG_GET(flag/humanity_sunlight_resistance) && !kindred.is_enlightenment() && (kindred.st_get_stat(STAT_MORALITY) >= 10)))
+			. += span_green("Your dedication perserves you, the sun will not sear you.")
+		else
+			. += span_warning("The sun will sear your flesh and bring final death.")
 
 /datum/status_effect/sunlight_burning
 	id = "sunlight_burning"
