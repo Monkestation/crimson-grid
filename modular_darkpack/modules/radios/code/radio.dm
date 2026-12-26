@@ -34,6 +34,14 @@
 	icon_state = "pp25"
 	COOLDOWN_DECLARE(emergency_cooldown)
 	custom_price = 50
+	maptext_width = 40
+	maptext_x = -4
+
+/obj/item/radio/headset/darkpack/police/Destroy(force)
+	. = ..()
+	if(ismob(loc))
+		UnregisterSignal(loc, COMSIG_MOVABLE_MOVED)
+	maptext = null
 
 /obj/item/radio/headset/darkpack/police/examine(mob/user)
 	. = ..()
@@ -46,6 +54,23 @@
 	if(isnull(held_item))
 		context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = "Activate Emergency Backup Call"
 		return CONTEXTUAL_SCREENTIP_SET
+
+/obj/item/radio/headset/darkpack/police/MouseEntered(location, control, params)
+	. = ..()
+	if(((get(src, /mob) == usr) || loc?.atom_storage || (item_flags & IN_STORAGE)) && !QDELETED(src)) //nullspace exists.
+		update_maptext()
+		RegisterSignal(usr, COMSIG_MOVABLE_MOVED, PROC_REF(update_maptext))
+
+/obj/item/radio/headset/darkpack/police/MouseExited()
+	. = ..()
+	UnregisterSignal(usr, COMSIG_MOVABLE_MOVED)
+	maptext = null
+
+/obj/item/radio/headset/darkpack/police/proc/update_maptext(atom/old_loc, dir, forced)
+	SIGNAL_HANDLER
+
+	var/turf/current_turf = get_turf(src)
+	maptext = MAPTEXT("<div align='center' valign='bottom'>[current_turf.x], [current_turf.y], [current_turf.z]</div>")
 
 /obj/item/radio/headset/darkpack/police/click_ctrl_shift(mob/user)
 	var/confirmation_popup = tgui_alert(user, "Are you sure you want to send an emergency backup call?", "Emergency Backup Call", list("Cancel", "Confirm"))
