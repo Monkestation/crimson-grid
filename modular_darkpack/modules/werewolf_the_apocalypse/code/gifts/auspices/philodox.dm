@@ -50,6 +50,7 @@
 	button_icon_state = "scent_of_the_true_form"
 	click_to_activate = TRUE
 	rank = 1
+	/* CRIMSON GRID Edit
 	var/static/list/wyld_descriptors = list(
 		"ozone",
 		"euphoria",
@@ -81,6 +82,7 @@
 		"pain",
 		"lengethening shadows"
 	)
+	*/
 
 /datum/action/cooldown/power/gift/scent_of_the_true_form/set_click_ability(mob/on_who)
 	. = ..()
@@ -97,18 +99,19 @@
 
 	var/mob/living/victim = target
 	var/mob/living/caster = owner
-	var/datum/splat/werewolf/target_splat = !HAS_TRAIT(victim, TRAIT_UNSCENTED) && get_werewolf_splat(victim) // CRIMSON EDIT CHANGE - Original: var/datum/splat/werewolf/target_splat = get_werewolf_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED)
+	var/datum/splat/werewolf/target_splat = get_werewolf_splat(victim) // CRIMSON EDIT CHANGE - Original: var/datum/splat/werewolf/target_splat = get_werewolf_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED)
 
 	if(istype(target_splat))
-		var/secondary_descriptor = "[pick(wyld_descriptors)]"
-		switch(target_splat.tribe?.name)
-			if(TRIBE_GLASS_WALKERS)
-				secondary_descriptor = "[pick(weaver_descriptors)]"
-			if(TRIBE_BONE_GNAWERS)
-				secondary_descriptor = "[pick(weaver_descriptors)]"
-			if(TRIBE_BLACK_SPIRAL_DANCERS)
-				secondary_descriptor = "[pick(wyrm_descriptors)]"
-		to_chat(owner, span_purple("[victim] smells like kin[secondary_descriptor ? "...<br>...and of [secondary_descriptor]." : "."]"))
+// CRIMSON GRID Edit
+//		var/secondary_descriptor = "[pick(wyld_descriptors)]"
+//		switch(target_splat.tribe?.name)
+//			if(TRIBE_GLASS_WALKERS)
+//				secondary_descriptor = "[pick(weaver_descriptors)]"
+//			if(TRIBE_BONE_GNAWERS)
+//				secondary_descriptor = "[pick(weaver_descriptors)]"
+//			if(TRIBE_BLACK_SPIRAL_DANCERS)
+//				secondary_descriptor = "[pick(wyrm_descriptors)]"
+		to_chat(owner, span_purple("[victim] smells like kin.")) //CRIMSON GRID Edit, Was to_chat(owner, span_purple("[victim] smells like kin[secondary_descriptor ? "...<br>...and of [secondary_descriptor]." : "."]"))
 	else
 		var/successes = SSroll.storyteller_roll_datum(owner, null, /datum/storyteller_roll/gift/scent_of_the_true_form, bonus = PRIMAL_URGE_PLACEHOLDER)
 		// CRIMSON EDIT ADD START - true_form oversuccess fix
@@ -122,8 +125,8 @@
 				to_chat(owner, span_purple("[victim] smells mundane."))
 			if(2 to 3)
 				if(get_kindred_splat(victim))
-					to_chat(owner, span_purple("[victim] smells of [HAS_TRAIT(victim, TRAIT_HIDDEN_WYRMTAINT) ? pick(wyld_descriptors) : pick(wyrm_descriptors)]")) // CRIMSON EDIT CHANGE - ORIGINAL: to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
-				if(get_shifter_splat(victim) && !get_garou_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED))
+					to_chat(owner, span_purple("[victim] smells of death")) // CRIMSON EDIT CHANGE - ORIGINAL: to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
+				if(get_shifter_splat(victim) && !get_garou_splat(victim)) //CRIMSON GRID Edit, Was if(get_shifter_splat(victim) && !get_garou_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED))
 					to_chat(owner, span_purple("They smell of kin, but not Garou."))
 //				if(ishungrydead(victim))
 //					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
@@ -133,14 +136,14 @@
 //					to_chat(owner, span_purple("[victim] smells of brimstone."))
 //				if(ismummy(victim))
 //					to_chat(owner, span_purple("[victim] smells of [pick(wyld_descriptors)]"))
-				else
+				if(ismundane(victim)) // CRIMSON EDIT CHANGE - ORIGINAL: else
 					to_chat(owner, span_purple("[victim] smells mundane."))
 			if(4)
 				if(get_kindred_splat(victim))
-					to_chat(owner, span_purple("[victim] smells of [HAS_TRAIT(victim, TRAIT_HIDDEN_WYRMTAINT) ? pick(wyld_descriptors) : pick(wyrm_descriptors)]")) // CRIMSON EDIT CHANGE - ORIGINAL: to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
+					to_chat(owner, span_purple("[victim] smells of death")) // CRIMSON EDIT CHANGE - ORIGINAL: to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
 				if(get_ghoul_splat(victim))
-					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
-				if(get_shifter_splat(victim) && !get_garou_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED))
+					to_chat(owner, span_purple("[victim] smells of lengethening shadows")) // CRIMSON EDIT CHANGE - ORIGINAL: to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
+				if(get_shifter_splat(victim) && !get_garou_splat(victim)) // CRIMSON EDIT CHANGE - ORIGINAL: if(get_shifter_splat(victim) && !get_garou_splat(victim) && !HAS_TRAIT(victim, TRAIT_UNSCENTED))
 					to_chat(owner, span_purple("They smell of kin, but not Garou."))
 //				if(isfomor(victim))
 //					to_chat(owner, span_purple("[victim] smells of [pick(wyrm_descriptors)]"))
@@ -152,7 +155,7 @@
 //					to_chat(owner, span_purple("[victim] smells of [pick(wyld_descriptors)]"))
 //				if(ismage(victim))
 //					to_chat(owner, span_purple("[victim] smells of pure energy."))
-				else
+				if(ismundane(victim)) // CRIMSON EDIT CHANGE - ORIGINAL: else
 					to_chat(owner, span_purple("[victim] smells mundane."))
 
 	caster.emote("sniff")
