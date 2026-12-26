@@ -213,6 +213,17 @@
 
 	chosen_icon_state = colors[picked_color]
 
+/datum/discipline_power/protean/shape_of_the_beast
+	violates_masquerade = FALSE // do_shapeshift() sends it instead, so just opening the radial isn't a breach
+
+/datum/discipline_power/protean/shape_of_the_beast/deactivate()
+	deactivcation_violates_masquerade = !isnull(gangy_form.shapeshift_type)
+	return ..()
+
+/datum/action/cooldown/spell/shapeshift/gangrel/beast_form/do_shapeshift(mob/living/caster)
+	SEND_SIGNAL(caster, COMSIG_MASQUERADE_VIOLATION)
+	return ..()
+
 /datum/action/cooldown/spell/shapeshift/gangrel/beast_form/create_shapeshift_mob(atom/loc)
 	var/mob/living/basic/new_shape = ..()
 	if(!chosen_icon_state)
