@@ -144,6 +144,10 @@
 /obj/item/cursed_katana
 	force = 2 LETHAL_TTRPG_DAMAGE
 
+/obj/item/cultivator/rake/pitchfork
+	force = 1.5 LETHAL_TTRPG_DAMAGE
+	reach = 2
+	custom_price = 350
 
 // Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - START
 

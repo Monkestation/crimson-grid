@@ -43,6 +43,7 @@
 		new /datum/data/vending_product("orange glowstick", /obj/item/flashlight/glowstick/orange, 10),
 		new /datum/data/vending_product("yellow glowstick", /obj/item/flashlight/glowstick/yellow,, 10),
 		new /datum/data/vending_product("pink glowstick", /obj/item/flashlight/glowstick/pink, 10),
+		new /datum/data/vending_product("bear trap", /obj/item/restraints/legcuffs/beartrap, 100),
 		// CRIMSON GRID ADDITION END - Misc additions
 	)
 	product_types = list(
