@@ -14,6 +14,7 @@
 		new /datum/data/vending_product("Spade", /obj/item/shovel/spade, 100),
 		new /datum/data/vending_product("Wooden Bucket", /obj/item/reagent_containers/cup/bucket/wooden, 100),
 		new /datum/data/vending_product("Secateurs", /obj/item/secateurs, 100),
+		new /datum/data/vending_product("Hatchet", /obj/item/hatchet, 100),//Crimson edit adds hatchet why wasnt this here
 		new /datum/data/vending_product("Garden Rake", /obj/item/cultivator/rake, 100),
 		new /datum/data/vending_product("Cultivator", /obj/item/cultivator, 100),
 		new /datum/data/vending_product("Poppy seeds", /obj/item/seeds/poppy, 50),

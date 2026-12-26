@@ -8,7 +8,7 @@
 	)
 	time = 4 SECONDS
 	category = CAT_WEAPON_MELEE
-	skill_dots_minimum = 2 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 2 // DARKPACK EDIT ADD - STORYTELER_STATS CRIMSON EDIT AS WELL TO RAISE SKILL TO 4 as a higher tier melee
 /* // DARKPACK EDIT REMOVAL
 /datum/crafting_recipe/teleprod
 	name = "Teleprod"
