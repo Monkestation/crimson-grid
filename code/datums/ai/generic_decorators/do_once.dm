@@ -4,8 +4,14 @@
 	var/lock_key
 	/// Whether a child FAILURE should leave this decorator available for another attempt.
 	var/only_lock_if_succeeded = FALSE
+	var/start_locked = FALSE // DARKPACK EDIT ADD
 
 /datum/bt_node/decorator/do_once/check_condition(datum/ai_controller/controller)
+	// DARKPACK EDIT ADD START
+	if(start_locked)
+		start_locked = FALSE
+		controller.set_blackboard_key(lock_key, TRUE)
+	// DARKPACK EDIT ADD END
 	return !controller.blackboard_key_exists(lock_key)
 
 /datum/bt_node/decorator/do_once/on_child_complete(datum/ai_controller/controller, result)

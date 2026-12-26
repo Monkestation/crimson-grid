@@ -28,6 +28,9 @@
 	var/masquerade_score = 5
 
 	var/killed_count = 0
+	COOLDOWN_DECLARE(gunshot_report_cooldown)
+
+	/// Cops will beat the shit out of you.
 	var/warrant = FALSE
 	var/ignores_warrant = FALSE
 
@@ -37,9 +40,6 @@
 	var/thaum_damage_plus = 0
 
 	var/resistant_to_disciplines = FALSE
-
-	// dogshit.
-	var/dancing = FALSE
 
 	//beastmaster
 	var/list/beastmaster_minions = list()

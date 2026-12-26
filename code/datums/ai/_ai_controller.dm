@@ -16,6 +16,8 @@ multiple modular subtrees with behaviors
 	 * Use the setters, this is important for reference handing.
 	 */
 	var/alist/blackboard = alist()
+	/// Each controller owns one deletion listener per target, shared across its keys.
+	VAR_PRIVATE/list/tracked_blackboard_keys // DARKPACK EDIT ADD - HUMAN_NPC
 
 	///Bitfield of traits for this AI to handle extra behavior
 	var/ai_traits = DEFAULT_AI_FLAGS
@@ -90,6 +92,7 @@ multiple modular subtrees with behaviors
 	if(ai_movement.moving_controllers[src])
 		ai_movement.stop_moving_towards(src)
 	QDEL_LIST(behavior_nodes)
+	tracked_blackboard_keys = null // DARKPACK EDIT ADD - HUMAN_NPC
 	return ..()
 
 ///Overrides the current ai_movement of this controller with a new one
@@ -359,20 +362,24 @@ multiple modular subtrees with behaviors
 		return
 
 	var/turf/our_turf = get_turf(pawn)
-
 	if(isnull(our_turf))
+		reset_ai_status()
 		return
 
 	var/list/cell_collections = our_cells.recalculate_cells(our_turf)
+	var/list/new_cells = cell_collections[1]
+	var/list/old_cells = cell_collections[2]
+	if(!length(new_cells) && !length(old_cells))
+		return
 
-	for(var/datum/old_grid as anything in cell_collections[2])
+	for(var/datum/old_grid as anything in old_cells)
 		UnregisterSignal(old_grid, list(SPATIAL_GRID_CELL_ENTERED(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS), SPATIAL_GRID_CELL_EXITED(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS)))
 
-	for(var/datum/spatial_grid_cell/new_grid as anything in cell_collections[1])
+	for(var/datum/spatial_grid_cell/new_grid as anything in new_cells)
 		RegisterSignal(new_grid, SPATIAL_GRID_CELL_ENTERED(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS), PROC_REF(on_client_enter))
 		RegisterSignal(new_grid, SPATIAL_GRID_CELL_EXITED(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS), PROC_REF(on_client_exit))
 
-	recalculate_idle()
+	reset_ai_status()
 
 ///Returns TRUE if a living mob with a client is in one of our tracked spatial grid cells
 /datum/ai_controller/proc/has_nearby_client()
@@ -388,15 +395,16 @@ multiple modular subtrees with behaviors
 	if(ai_status == AI_STATUS_OFF)
 		return
 
-	var/distance = INFINITY
+	var/mob/living/exited_living
 	if(islist(exited))
 		var/list/exited_list = exited
-		distance = get_dist(pawn, exited_list[1])
-	else if(isatom(exited))
-		var/atom/exited_atom = exited
-		distance = get_dist(pawn, exited_atom)
+		exited_living = locate(/mob/living) in exited_list
+	else if(isliving(exited))
+		exited_living = exited
 
-	if(distance <= interesting_dist) //is our target in between interesting cells?
+	// exit_cell fires right before enter_cell when a client steps across a cell border;
+	// skip resetting mid-step if that living client is still nearby, otherwise always recheck.
+	if(exited_living && !QDELETED(exited_living) && exited_living.client && exited_living.z == pawn?.z && get_dist(pawn, exited_living) <= interesting_dist)
 		return
 
 	reset_ai_status()
@@ -526,7 +534,11 @@ multiple modular subtrees with behaviors
 	SEND_SIGNAL(src, COMSIG_AI_CONTROLLER_UNPOSSESSED_PAWN)
 	reset_bt_tick_states()
 	set_ai_status(AI_STATUS_OFF)
-	UnregisterSignal(pawn, list(COMSIG_MOVABLE_Z_CHANGED, COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT, COMSIG_MOB_STATCHANGE, COMSIG_QDELETING, COMSIG_EVLOGGING_ENABLED))
+	UnregisterSignal(pawn, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_Z_CHANGED, COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT, COMSIG_MOB_STATCHANGE, COMSIG_QDELETING, COMSIG_EVLOGGING_ENABLED, COMSIG_EVLOGGING_DISABLED))
+	if(our_cells)
+		for(var/datum/spatial_grid_cell/grid as anything in our_cells.member_cells)
+			UnregisterSignal(grid, list(SPATIAL_GRID_CELL_ENTERED(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS), SPATIAL_GRID_CELL_EXITED(SPATIAL_GRID_CONTENTS_TYPE_CLIENTS)))
+		our_cells = null
 	clear_able_to_run()
 	if(ai_movement.moving_controllers[src])
 		ai_movement.stop_moving_towards(src)
@@ -742,10 +754,14 @@ multiple modular subtrees with behaviors
 				Please ensure that we are not doing this by adding handling where necessary."); \
 			return; \
 		}; \
-		else if(!HAS_TRAIT_FROM(_tracked_datum, TRAIT_AI_TRACKING, "[REF(src)]_[key]")) { \
-			RegisterSignal(_tracked_datum, COMSIG_QDELETING, PROC_REF(sig_remove_from_blackboard), override = TRUE); \
-			ADD_TRAIT(_tracked_datum, TRAIT_AI_TRACKING, "[REF(src)]_[key]"); \
+		/* DARKPACK EDIT CHANGE START - HUMAN_NPC */ \
+		else if(_tracked_datum != pawn) { \
+			if(!tracked_blackboard_keys?[_tracked_datum]) { \
+				RegisterSignal(_tracked_datum, COMSIG_QDELETING, PROC_REF(sig_remove_from_blackboard), override = TRUE); \
+			}; \
+			LAZYORASSOCLIST(tracked_blackboard_keys, _tracked_datum, key); \
 		}; \
+		/* DARKPACK EDIT CHANGE END */ \
 	}; \
 } while(FALSE)
 
@@ -755,18 +771,17 @@ multiple modular subtrees with behaviors
  * * tracked_datum - something being removed from an ai blackboard
  * * key - the associated key
  */
+// DARKPACK EDIT CHANGE START - HUMAN_NPC
 #define CLEAR_AI_DATUM_TARGET(tracked_datum, key) do { \
-	if(isdatum(tracked_datum)) { \
+	if(isdatum(tracked_datum) && tracked_blackboard_keys?[tracked_datum]) { \
 		var/datum/_tracked_datum = tracked_datum; \
-		REMOVE_TRAIT(_tracked_datum, TRAIT_AI_TRACKING, "[REF(src)]_[key]"); \
-		if(!HAS_TRAIT(_tracked_datum, TRAIT_AI_TRACKING)) { \
+		LAZYREMOVEASSOC(tracked_blackboard_keys, _tracked_datum, key); \
+		if(!tracked_blackboard_keys?[_tracked_datum]) { \
 			UnregisterSignal(_tracked_datum, COMSIG_QDELETING); \
 		}; \
 	}; \
 } while(FALSE)
-
-/// Used for above to track all the keys that have registered a signal
-#define TRAIT_AI_TRACKING "tracked_by_ai"
+// DARKPACK EDIT CHANGE END
 
 /**
  * Sets the key to the passed "thing".
@@ -950,7 +965,14 @@ multiple modular subtrees with behaviors
 		return
 	if(pawn && (SEND_SIGNAL(pawn, COMSIG_AI_BLACKBOARD_KEY_PRECLEAR(key))))
 		return
-	CLEAR_AI_DATUM_TARGET(blackboard[key], key)
+	// DARKPACK EDIT CHANGE START - HUMAN_NPC
+	if(islist(blackboard[key]) && length(blackboard[key]))
+		for(var/datum/target as anything in tracked_blackboard_keys)
+			if(key in tracked_blackboard_keys[target])
+				CLEAR_AI_DATUM_TARGET(target, key)
+	else
+		CLEAR_AI_DATUM_TARGET(blackboard[key], key)
+	// DARKPACK EDIT CHANGE END
 	blackboard[key] = null
 	if(isnull(pawn))
 		return
@@ -1008,6 +1030,7 @@ multiple modular subtrees with behaviors
 /// Signal proc to go through every key and remove the datum from all keys it finds
 /datum/ai_controller/proc/sig_remove_from_blackboard(datum/source)
 	SIGNAL_HANDLER
+	LAZYREMOVE(tracked_blackboard_keys, source) // DARKPACK EDIT ADD - HUMAN_NPC
 
 	var/list/list/remove_queue = list(blackboard)
 	var/index = 1
@@ -1105,4 +1128,3 @@ multiple modular subtrees with behaviors
 
 #undef TRACK_AI_DATUM_TARGET
 #undef CLEAR_AI_DATUM_TARGET
-#undef TRAIT_AI_TRACKING

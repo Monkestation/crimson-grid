@@ -25,6 +25,16 @@
 	var/outer_window_x_radius
 	/// The width (x radius) of our outer window
 	var/outer_window_y_radius
+	/// Cached cell-index bounds from the last recalculate_cells() so same-window moves skip list work
+	var/last_z
+	var/last_inner_min_x
+	var/last_inner_max_x
+	var/last_inner_min_y
+	var/last_inner_max_y
+	var/last_outer_min_x
+	var/last_outer_max_x
+	var/last_outer_min_y
+	var/last_outer_max_y
 
 /// Accepts a width and height to use for this tracker
 /// Also accepts the ratio to use between inner and outer window. Optional, defaults to 2
@@ -49,6 +59,7 @@
 
 	outer_window_x_radius = x_radius * ratio
 	outer_window_y_radius = y_radius * ratio
+	last_z = null
 
 /// Returns a list of newly and formerly joined spatial grid managed objects of type [type] in the form list(new, old)
 /// Takes the center of our window as input
@@ -82,17 +93,48 @@
 /datum/cell_tracker/proc/recalculate_cells(turf/center)
 	if(!center)
 		CRASH("/datum/cell_tracker had an invalid location on refresh, ya done fucked")
-	// This is a mild waste of cpu time. Consider optimizing by adding a new helper function to get just the space between two bounds
-	// Assuming it ever becomes a real problem
+
+	var/center_x = center.x
+	var/center_y = center.y
+	var/center_z = center.z
+	var/cells_x = SSspatial_grid.cells_on_x_axis
+	var/cells_y = SSspatial_grid.cells_on_y_axis
+
+	var/inner_min_x = max(GET_SPATIAL_INDEX(center_x - inner_window_x_radius), 1)
+	var/inner_max_x = min(GET_SPATIAL_INDEX(center_x + inner_window_x_radius), cells_x)
+	var/inner_min_y = max(GET_SPATIAL_INDEX(center_y - inner_window_y_radius), 1)
+	var/inner_max_y = min(GET_SPATIAL_INDEX(center_y + inner_window_y_radius), cells_y)
+
+	var/same_window = (inner_window_x_radius == outer_window_x_radius && inner_window_y_radius == outer_window_y_radius)
+	var/outer_min_x = same_window ? inner_min_x : max(GET_SPATIAL_INDEX(center_x - outer_window_x_radius), 1)
+	var/outer_max_x = same_window ? inner_max_x : min(GET_SPATIAL_INDEX(center_x + outer_window_x_radius), cells_x)
+	var/outer_min_y = same_window ? inner_min_y : max(GET_SPATIAL_INDEX(center_y - outer_window_y_radius), 1)
+	var/outer_max_y = same_window ? inner_max_y : min(GET_SPATIAL_INDEX(center_y + outer_window_y_radius), cells_y)
+
+	if(center_z == last_z \
+		&& inner_min_x == last_inner_min_x && inner_max_x == last_inner_max_x \
+		&& inner_min_y == last_inner_min_y && inner_max_y == last_inner_max_y \
+		&& outer_min_x == last_outer_min_x && outer_max_x == last_outer_max_x \
+		&& outer_min_y == last_outer_min_y && outer_max_y == last_outer_max_y)
+		return list(null, null)
+
+	last_z = center_z
+	last_inner_min_x = inner_min_x
+	last_inner_max_x = inner_max_x
+	last_inner_min_y = inner_min_y
+	last_inner_max_y = inner_max_y
+	last_outer_min_x = outer_min_x
+	last_outer_max_x = outer_max_x
+	last_outer_min_y = outer_min_y
+	last_outer_max_y = outer_max_y
+
 	var/list/datum/spatial_grid_cell/inner_window = SSspatial_grid.get_cells_in_bounds(center, inner_window_x_radius, inner_window_y_radius)
-	var/list/datum/spatial_grid_cell/outer_window = SSspatial_grid.get_cells_in_bounds(center, outer_window_x_radius, outer_window_y_radius)
+	var/list/datum/spatial_grid_cell/outer_window = same_window ? inner_window : SSspatial_grid.get_cells_in_bounds(center, outer_window_x_radius, outer_window_y_radius)
 
 	var/list/datum/spatial_grid_cell/new_cells = inner_window - member_cells
 	// The outer window may contain cells we don't actually have, so we do it like this
 	var/list/datum/spatial_grid_cell/old_cells = member_cells - outer_window
 
-	// This whole thing is a naive implementation,
-	// if it turns out to be expensive because of all the list operations I'll look closer at it
 	member_cells -= old_cells
 	member_cells += new_cells
 

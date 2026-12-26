@@ -1,0 +1,12 @@
+{
+	"dm_type": "/datum/bt_node/subtree/npc_job_clubbing",
+	"type": "decorator",
+	"decorator": "/datum/bt_node/decorator/random_chance",
+	"vars": {
+		"chance": 0.5
+	},
+	"child": {
+		"type": "leaf",
+		"behavior": "/datum/bt_node/ai_behavior/dance_at_jukebox"
+	}
+}

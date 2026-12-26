@@ -110,3 +110,14 @@ cp -f target/i686-unknown-linux-gnu/release/libmemorystats.so "$1/libmemorystats
 cd ..
 
 # CRIMSON EDIT ADDITION END
+
+cd "$original_dir"
+NAVMAP_SO="libnavmap_pathfinder-$NAVMAP_PATHFINDER_VERSION.so"
+if [ ! -f "$NAVMAP_SO" ]; then
+	echo "Downloading navmap_pathfinder $NAVMAP_PATHFINDER_VERSION..."
+	curl -fsSL -o "$NAVMAP_SO.tmp" "https://github.com/$NAVMAP_PATHFINDER_REPO/releases/download/$NAVMAP_PATHFINDER_VERSION/libnavmap_pathfinder.so"
+	mv -f "$NAVMAP_SO.tmp" "$NAVMAP_SO"
+fi
+echo "Deploying navmap_pathfinder..."
+cp -f "$NAVMAP_SO" "$1/libnavmap_pathfinder.so"
+chmod +x "$1/libnavmap_pathfinder.so"

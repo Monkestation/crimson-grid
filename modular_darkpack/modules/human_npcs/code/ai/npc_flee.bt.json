@@ -1,0 +1,32 @@
+{
+	"dm_type": "/datum/bt_node/subtree/npc_flee",
+	"bindings": {
+		"byk9gqj4": {
+			"label": "target_key",
+			"default": "BB_CURRENT_TARGET"
+		}
+	},
+	"type": "decorator",
+	"decorator": "/datum/bt_node/decorator/bb_key_set",
+	"vars": {
+		"key": "$byk9gqj4",
+		"observer_abort": "BT_ABORT_SELF"
+	},
+	"child": {
+		"type": "sequence",
+		"children": [
+			{
+				"type": "leaf",
+				"behavior": "/datum/bt_node/ai_behavior/find_flee_location",
+				"vars": {
+					"target_key": "$byk9gqj4",
+					"destination_key": "BB_FLEE_LOCATION"
+				}
+			},
+			{
+				"type": "leaf",
+				"behavior": "/datum/bt_node/ai_behavior/move_to_target/npc_flee"
+			}
+		]
+	}
+}

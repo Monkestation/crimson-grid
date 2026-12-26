@@ -1,0 +1,396 @@
+{
+	"dm_type": "/datum/bt_node/subtree/npc_combat",
+	"type": "selector",
+	"children": [
+		{
+			"type": "decorator",
+			"decorator": "/datum/bt_node/decorator/bb_key_set",
+			"vars": {
+				"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+				"invert": true,
+				"key": "BB_IN_COMBAT"
+			},
+			"child": {
+				"type": "selector",
+				"children": [
+					{
+						"type": "decorator",
+						"decorator": "/datum/bt_node/decorator/do_once",
+						"vars": {
+							"lock_key": "BB_EXITED_COMBAT",
+							"start_locked": true
+						},
+						"child": {
+							"type": "sequence",
+							"children": [
+								{
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
+									"vars": {
+										"target_key": "BB_ENTERED_COMBAT",
+										"value": false
+									}
+								},
+								{
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/set_combat_mode",
+									"vars": {
+										"combat_bool": false
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "decorator",
+						"decorator": "/datum/bt_node/decorator/bb_key_set",
+						"vars": {
+							"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+							"key": "BB_CURRENT_TARGET"
+						},
+						"child": {
+							"type": "sequence",
+							"children": [
+								{
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
+									"vars": {
+										"target_key": "BB_IN_COMBAT",
+										"value": true
+									}
+								},
+								{
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/set_bb_cooldown",
+									"vars": {
+										"cooldown_key": "BB_COMBAT_LEAVE_COOLDOWN",
+										"cooldown_duration": "10 SECONDS"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"type": "decorator",
+			"decorator": "/datum/bt_node/decorator/bb_key_set",
+			"vars": {
+				"key": "BB_IN_COMBAT"
+			},
+			"child": {
+				"type": "decorator",
+				"decorator": "/datum/bt_node/decorator/key_off_cooldown",
+				"vars": {
+					"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+					"polling_rate": "1 SECONDS",
+					"cooldown_key": "BB_COMBAT_LEAVE_COOLDOWN"
+				},
+				"child": {
+					"type": "leaf",
+					"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
+					"vars": {
+						"target_key": "BB_IN_COMBAT",
+						"value": false
+					}
+				}
+			}
+		},
+		{
+			"type": "decorator",
+			"decorator": "/datum/bt_node/decorator/bb_key_set",
+			"vars": {
+				"observer_abort": "BT_ABORT_BOTH",
+				"key": "BB_IN_COMBAT"
+			},
+			"child": {
+				"type": "parallel",
+				"failure_policy": "BT_PARALLEL_FAILURE_CHILD_ONE",
+				"success_policy": "BT_PARALLEL_SUCCESS_CHILD_ONE",
+				"repeat_secondary": true,
+				"repeat_secondary_delay": "0.2 SECONDS",
+				"finish_on_primary": true,
+				"children": [
+					{
+						"type": "selector",
+						"children": [
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/do_once",
+								"vars": {
+									"lock_key": "BB_ENTERED_COMBAT",
+									"start_locked": false
+								},
+								"child": {
+									"type": "sequence",
+									"children": [
+										{
+											"type": "leaf",
+											"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
+											"vars": {
+												"target_key": "BB_EXITED_COMBAT",
+												"value": false
+											}
+										},
+										{
+											"type": "leaf",
+											"behavior": "/datum/bt_node/ai_behavior/set_combat_mode"
+										},
+										{
+											"type": "decorator",
+											"decorator": "/datum/bt_node/decorator/random_chance",
+											"vars": {
+												"chance": 0.5
+											},
+											"child": {
+												"type": "selector",
+												"children": [
+													{
+														"type": "decorator",
+														"decorator": "/datum/bt_node/decorator/random_chance",
+														"vars": {
+															"chance": 0.5
+														},
+														"child": {
+															"type": "leaf",
+															"behavior": "/datum/bt_node/ai_behavior/realistic_speech",
+															"vars": {
+																"speech_chance": 100,
+																"speech_type": "\"help_phrases\""
+															}
+														}
+													},
+													{
+														"type": "leaf",
+														"behavior": "/datum/bt_node/ai_behavior/perform_emote",
+														"vars": {
+															"emote": "\"scream\""
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							},
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/bb_key_set",
+								"vars": {
+									"key": "BB_CURRENT_TARGET"
+								},
+								"child": {
+									"type": "decorator",
+									"decorator": "/datum/bt_node/decorator/is_at_distance",
+									"vars": {
+										"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+										"polling_rate": "0.5 SECONDS",
+										"invert": true,
+										"target_key": "BB_CURRENT_TARGET",
+										"maximum_distance": "DEFAULT_BASIC_FLEE_DISTANCE",
+										"require_reach": false
+									},
+									"child": {
+										"type": "leaf",
+										"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
+										"vars": {
+											"target_key": "BB_CURRENT_TARGET"
+										}
+									}
+								}
+							},
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/pawn_health_below",
+								"vars": {
+									"observer_abort": "BT_ABORT_BOTH",
+									"health_threshold": 40
+								},
+								"child": {
+									"type": "subtree",
+									"subtype": "/datum/bt_node/subtree/npc_flee"
+								}
+							},
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+								"vars": {
+									"invert": true,
+									"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
+									"minimum": 11
+								},
+								"child": {
+									"type": "subtree",
+									"subtype": "/datum/bt_node/subtree/npc_flee"
+								}
+							},
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/bb_key_set",
+								"vars": {
+									"observer_abort": "BT_ABORT_BOTH",
+									"key": "BB_ITEM_PICKUP_TARGET"
+								},
+								"child": {
+									"type": "sequence",
+									"children": [
+										{
+											"type": "leaf",
+											"behavior": "/datum/bt_node/ai_behavior/move_to_target/npc_interaction",
+											"vars": {
+												"target_key": "BB_ITEM_PICKUP_TARGET",
+												"required_dist": 1,
+												"finish_on_arrival": true,
+												"movement_type": "/datum/ai_movement/navmap_astar/npc_pickup"
+											}
+										},
+										{
+											"type": "selector",
+											"children": [
+												{
+													"type": "leaf",
+													"behavior": "/datum/bt_node/ai_behavior/human_equip/ground_or_self",
+													"vars": {
+														"target_key": "BB_ITEM_PICKUP_TARGET"
+													}
+												}
+											]
+										}
+									]
+								}
+							},
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/bb_key_set",
+								"vars": {
+									"observer_abort": "BT_ABORT_BOTH",
+									"key": "BB_CURRENT_TARGET"
+								},
+								"child": {
+									"type": "parallel",
+									"failure_policy": "BT_PARALLEL_FAILURE_CHILD_ONE",
+									"success_policy": "BT_PARALLEL_SUCCESS_CHILD_ONE",
+									"repeat_secondary": true,
+									"finish_on_primary": true,
+									"children": [
+										{
+											"type": "subplan",
+											"success_policy": "BT_SUBPLAN_LOOP_ON_SUCCESS",
+											"failure_policy": "BT_SUBPLAN_LOOP_ON_FAILURE",
+											"children": [
+												{
+													"type": "selector",
+													"children": [
+														{
+															"type": "decorator",
+															"decorator": "/datum/bt_node/decorator/target_can_be_shove_stunned",
+															"vars": {
+																"target_key": "BB_CURRENT_TARGET"
+															},
+															"child": {
+																"type": "leaf",
+																"behavior": "/datum/bt_node/ai_behavior/shove_target",
+																"vars": {
+																	"target_key": "BB_CURRENT_TARGET"
+																}
+															}
+														},
+														{
+															"type": "leaf",
+															"behavior": "/datum/bt_node/ai_behavior/human_ready_weapon"
+														},
+														{
+															"type": "leaf",
+															"behavior": "/datum/bt_node/ai_behavior/human_attack_mob",
+															"vars": {
+																"target_key": "BB_CURRENT_TARGET"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "leaf",
+											"behavior": "/datum/bt_node/ai_behavior/agile_melee_movement",
+											"vars": {
+												"target_key": "BB_CURRENT_TARGET",
+												"standoff_max": 4
+											}
+										}
+									]
+								}
+							},
+							{
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/idle_random_walk",
+								"vars": {
+									"walk_chance": 50
+								}
+							},
+							{
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/succeed"
+							}
+						]
+					},
+					{
+						"type": "subplan",
+						"success_policy": "BT_SUBPLAN_LOOP_ON_SUCCESS",
+						"failure_policy": "BT_SUBPLAN_LOOP_ON_FAILURE",
+						"loop_delay": "1 SECONDS",
+						"children": [
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/cooldown",
+								"vars": {
+									"cooldown_key": "BB_BATTLE_SCREECH_COOLDOWN",
+									"cooldown_duration": "5 SECONDS"
+								},
+								"child": {
+									"type": "decorator",
+									"decorator": "/datum/bt_node/decorator/random_chance",
+									"vars": {
+										"chance": 0.1
+									},
+									"child": {
+										"type": "leaf",
+										"behavior": "/datum/bt_node/ai_behavior/realistic_speech",
+										"vars": {
+											"speech_chance": 100,
+											"speech_type": "\"help_phrases\""
+										}
+									}
+								}
+							}
+						]
+					},
+					{
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_interaction_target/human_find_weapon",
+						"vars": {
+							"target_key": "BB_ITEM_PICKUP_TARGET",
+							"vision_range": 5
+						}
+					},
+					{
+						"type": "decorator",
+						"decorator": "/datum/bt_node/decorator/bb_key_set",
+						"vars": {
+							"key": "BB_CURRENT_TARGET"
+						},
+						"child": {
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/set_bb_cooldown",
+							"vars": {
+								"cooldown_key": "BB_COMBAT_LEAVE_COOLDOWN",
+								"cooldown_duration": "10 SECONDS"
+							}
+						}
+					}
+				]
+			}
+		}
+	]
+}

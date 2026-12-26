@@ -667,7 +667,7 @@
 "abU" = (
 /obj/structure/vampdoor/old,
 /obj/effect/mapping_helpers/door/unlock,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
 /obj/effect/mapping_helpers/door/access/mail,
 /obj/effect/mapping_helpers/door/bash_difficulty/four,
@@ -1121,7 +1121,7 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/hos)
 "ade" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "adf" = (
@@ -1275,7 +1275,7 @@
 "adD" = (
 /obj/structure/vampdoor/glass,
 /obj/effect/mapping_helpers/door/unlock,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /obj/effect/mapping_helpers/door/lock_difficulty/eight,
 /obj/effect/mapping_helpers/door/bash_difficulty/eight,
 /obj/effect/mapping_helpers/door/access/hos,
@@ -1284,7 +1284,7 @@
 /area/vtm/interior/hos)
 "adE" = (
 /obj/effect/mapping_helpers/door/unlock,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /obj/effect/mapping_helpers/door/lock_difficulty/eight,
 /obj/effect/mapping_helpers/door/bash_difficulty/eight,
 /obj/effect/mapping_helpers/door/access/hos,
@@ -2119,7 +2119,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hos)
 "agb" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/closed/wall/vampwall/rustbad{
 	density = 0;
 	color = "#BBBBBB"
@@ -2681,7 +2681,7 @@
 	dir = 8
 	},
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "ahM" = (
@@ -3875,7 +3875,7 @@
 /obj/structure/arc/add{
 	dir = 4
 	},
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
 "atM" = (
@@ -4028,7 +4028,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/plating/sidewalkalt,
@@ -4615,13 +4615,6 @@
 "aBn" = (
 /turf/open/floor/city/circled,
 /area/vtm/interior/house/oakland/us_1)
-"aBq" = (
-/obj/effect/turf_decal/bordur{
-	dir = 5
-	},
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/culture/italy)
 "aBs" = (
 /obj/structure/table/wood/fancy,
 /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{
@@ -4664,7 +4657,7 @@
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer/nosferatu_warren)
 "aCx" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /mob/living/carbon/human/npc/bandit,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -5392,7 +5385,7 @@
 /area/vtm/interior/millennium_tower/f3)
 "aJL" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -5420,7 +5413,7 @@
 /area/vtm/interior/house/oakland/fr_4)
 "aJW" = (
 /obj/effect/decal/cleanable/trash,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "aJX" = (
@@ -5666,10 +5659,6 @@
 	color = "#c2c0bc"
 	},
 /area/vtm/outside/culture)
-"aNO" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/baywalk)
 "aNW" = (
 /obj/effect/turf_decal/siding/grey,
 /obj/machinery/light/directional/north,
@@ -6419,7 +6408,7 @@
 	name = "Parking Shutter";
 	dir = 8
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/police)
 "aXv" = (
@@ -6500,7 +6489,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
@@ -6672,7 +6661,7 @@
 /area/vtm/interior/sewer)
 "bag" = (
 /obj/effect/decal/pallet,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "bal" = (
@@ -6714,7 +6703,9 @@
 /obj/structure/railing{
 	dir = 5
 	},
-/mob/living/carbon/human/npc/bouncer/endron/endron_backdoor,
+/mob/living/carbon/human/npc/bouncer/endron{
+	protected_zone_id = "endron_backdoor"
+	},
 /obj/effect/turf_decal/bordur/corner{
 	dir = 1
 	},
@@ -6819,7 +6810,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/iron/stairs/black/medium,
 /area/vtm/outside/unionsquare)
 "bbL" = (
@@ -6844,7 +6835,7 @@
 /obj/structure/lattice/grate{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/openspace,
 /area/vtm/outside/ghetto)
@@ -6863,7 +6854,7 @@
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
 "bcf" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/chinatown)
@@ -7253,7 +7244,7 @@
 "bgM" = (
 /obj/effect/turf_decal/bordur,
 /obj/structure/roadsign/noparking,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -7491,7 +7482,7 @@
 /area/vtm/interior/apartment)
 "bjT" = (
 /obj/structure/flora/bush/flowers_br/style_random,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "bjV" = (
@@ -7576,7 +7567,7 @@
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "blk" = (
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /obj/effect/decal/cleanable/blood,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/tzimisce_sanctum)
@@ -7659,7 +7650,7 @@
 /obj/structure/fence/cut/large{
 	dir = 4
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/dirt,
 /area/vtm/outside/pacificheights/forest)
 "bms" = (
@@ -7905,7 +7896,7 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "bpz" = (
@@ -8119,7 +8110,7 @@
 /area/vtm/outside/pacificheights/community)
 "brP" = (
 /obj/structure/chair/plastic/darkpack,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/dirt,
 /area/vtm/outside/forest)
 "brR" = (
@@ -8442,7 +8433,7 @@
 	},
 /area/vtm/interior/strip)
 "buU" = (
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -8804,7 +8795,7 @@
 /obj/effect/turf_decal/trimline/purple/corner{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/endronexecsecurity,
+/mob/living/carbon/human/npc/bouncer/endron/exec,
 /turf/open/floor/iron/dark/small,
 /area/vtm/interior/endron_facility/restricted)
 "byB" = (
@@ -9002,7 +8993,7 @@
 /turf/open/floor/wood/rough,
 /area/vtm/interior/house/oakland/fr_3)
 "bAv" = (
-/mob/living/carbon/human/npc/endronsecurity,
+/mob/living/carbon/human/npc/bouncer/endron,
 /turf/open/floor/plating/concrete,
 /area/vtm)
 "bAM" = (
@@ -9499,7 +9490,7 @@
 /obj/machinery/light/floor/lamppost/sidewalk/chinese{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
@@ -9615,7 +9606,7 @@
 /obj/structure/fence/cut/large{
 	dir = 4
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "bGM" = (
@@ -10107,7 +10098,7 @@
 /turf/open/floor/wood/herring,
 /area/vtm/interior/house/oakland/cn_1)
 "bNj" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/dirt,
 /area/vtm/outside/forest)
 "bNq" = (
@@ -10137,7 +10128,7 @@
 /area/vtm/outside/pacificheights)
 "bNM" = (
 /obj/effect/decal/cleanable/trash,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "bNR" = (
@@ -10433,7 +10424,7 @@
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights/industrial)
 "bSf" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "bSk" = (
@@ -10954,10 +10945,6 @@
 /obj/structure/railing/corner,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/endron_facility/plant)
-"bYY" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk/rich,
-/area/vtm/outside/financialdistrict)
 "bZb" = (
 /obj/effect/turf_decal/bordur/corner{
 	dir = 1
@@ -11524,7 +11511,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
 "ceD" = (
@@ -11698,7 +11685,7 @@
 /obj/structure/bed/maint{
 	pixel_y = 2
 	},
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
 "cgy" = (
@@ -11917,14 +11904,6 @@
 /obj/item/storage/ashtray,
 /turf/open/floor/plating/concrete,
 /area/vtm)
-"cij" = (
-/obj/effect/turf_decal/bordur{
-	dir = 1
-	},
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/unionsquare)
 "cin" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/table/wood,
@@ -11992,9 +11971,9 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
 "cjv" = (
@@ -12252,7 +12231,7 @@
 /area/vtm/interior/anarch)
 "clt" = (
 /obj/structure/chair/plastic/darkpack,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "clz" = (
@@ -12530,7 +12509,7 @@
 /area/vtm/interior/subway)
 "coW" = (
 /obj/structure/bed/maint,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "coY" = (
@@ -12980,7 +12959,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "ctU" = (
@@ -13296,7 +13275,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
@@ -13337,14 +13316,14 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "cxI" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/financialdistrict)
 "cxK" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "cxQ" = (
@@ -13832,7 +13811,7 @@
 	icon_state = "piping24";
 	pixel_y = 32
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
 "cEt" = (
@@ -14758,7 +14737,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/clinic)
 "cRa" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "cRe" = (
@@ -15198,10 +15177,6 @@
 "cVZ" = (
 /turf/open/openspace,
 /area/vtm/interior/hotel)
-"cWc" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "cWq" = (
 /turf/closed/indestructible/the_matrix,
 /area/vtm/interior/subway)
@@ -15229,10 +15204,6 @@
 /obj/effect/decal/coastline,
 /turf/open/misc/beach/vamp,
 /area/vtm/outside/northbeach)
-"cWF" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalkalt,
-/area/vtm/outside/unionsquare)
 "cWS" = (
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 8
@@ -15271,7 +15242,7 @@
 /turf/open/floor/city/circled,
 /area/vtm/interior/house/oakland/gh_1)
 "cXh" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
 "cXn" = (
@@ -15807,7 +15778,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
@@ -15923,7 +15894,7 @@
 /turf/open/misc/asteroid/basalt/lava,
 /area/vtm/interior/tzimisce_sanctum)
 "dgb" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/closed/wall/vampwall/rock{
 	density = 0
 	},
@@ -16177,7 +16148,7 @@
 /turf/open/floor/plating/roofwalk,
 /area/vtm)
 "djk" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/baywalk)
@@ -16577,7 +16548,7 @@
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "dne" = (
-/mob/living/carbon/human/npc/police/static,
+/mob/living/carbon/human/npc/police/standing,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "dnj" = (
@@ -17574,7 +17545,7 @@
 	pixel_x = -4;
 	pixel_y = 11
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
 "dyt" = (
@@ -17721,14 +17692,14 @@
 /area/vtm/interior/clinic)
 "dzL" = (
 /obj/structure/bed/maint,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/caves)
 "dzN" = (
 /obj/effect/turf_decal/bordur{
 	dir = 6
 	},
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "dzP" = (
@@ -17787,11 +17758,6 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/id_7)
-"dAO" = (
-/obj/effect/decal/cleanable/litter,
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/financialdistrict)
 "dAV" = (
 /obj/structure/table/wood,
 /obj/item/paper_bin{
@@ -17901,10 +17867,6 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
-"dCc" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/financialdistrict)
 "dCe" = (
 /turf/closed/wall/vampwall/rich/old,
 /area/vtm/interior/setite/basement)
@@ -18799,7 +18761,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "dNJ" = (
@@ -18807,7 +18769,7 @@
 	dir = 8
 	},
 /obj/machinery/light/small/red/directional/north,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
 "dNK" = (
@@ -18819,7 +18781,7 @@
 /turf/open/misc/dirt,
 /area/vtm/graveyard)
 "dNM" = (
-/mob/living/carbon/human/npc/business,
+/mob/living/carbon/human/npc/rich,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
 "dNS" = (
@@ -19060,7 +19022,7 @@
 	dir = 8
 	},
 /mob/living/carbon/human/npc/bandit,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
@@ -19781,7 +19743,7 @@
 /area/vtm/interior/shop/oakland/us_smoke)
 "dXk" = (
 /obj/effect/decal/cleanable/trash,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "dXm" = (
@@ -20112,7 +20074,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
@@ -20345,7 +20307,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/iron/stairs{
 	dir = 4
 	},
@@ -20926,7 +20888,7 @@
 /area/vtm/interior/sewer)
 "ejP" = (
 /obj/effect/turf_decal/bordur/corner,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -21892,7 +21854,7 @@
 /area/vtm/interior/house/oakland/li_5)
 "euZ" = (
 /obj/structure/arc/add,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
@@ -22009,7 +21971,7 @@
 /area/vtm/interior/sewer)
 "eww" = (
 /obj/effect/turf_decal/bordur,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "ewF" = (
@@ -22146,7 +22108,7 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/house/oakland/id_5)
 "eyn" = (
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
 "eyo" = (
@@ -22269,7 +22231,7 @@
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "ezB" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/unionsquare)
@@ -23275,7 +23237,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
@@ -23680,7 +23642,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /obj/machinery/light/floor/lamppost/one{
 	dir = 1;
@@ -23910,7 +23872,7 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 8
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "eVz" = (
@@ -24477,7 +24439,7 @@
 /area/vtm/interior/setite)
 "fbI" = (
 /obj/structure/closet/crate/dumpster,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /obj/effect/spawner/random/maintenance/dumpster,
 /obj/effect/spawner/random/maintenance/dumpster,
 /turf/open/floor/plating/sidewalk/poor,
@@ -24564,7 +24526,7 @@
 	pixel_x = 5;
 	pixel_y = 3
 	},
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/sewer/police)
 "fde" = (
@@ -24610,7 +24572,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
@@ -24916,7 +24878,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/mob/living/carbon/human/npc/business,
+/mob/living/carbon/human/npc/rich,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "fgA" = (
@@ -25433,7 +25395,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/us_2)
 "fmu" = (
-/mob/living/carbon/human/npc/police/static,
+/mob/living/carbon/human/npc/police/standing,
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/police)
 "fmI" = (
@@ -25557,7 +25519,7 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
 "fnO" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /obj/structure/barrels/rand,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
@@ -25678,7 +25640,7 @@
 /turf/open/indestructible/necropolis/air,
 /area/vtm/interior/wyrm_corrupted)
 "fpd" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/financialdistrict)
@@ -25806,7 +25768,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/business,
+/mob/living/carbon/human/npc/rich,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/culture)
 "fqV" = (
@@ -26160,7 +26122,7 @@
 	icon_state = "piping4";
 	pixel_y = 32
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "fve" = (
@@ -26396,7 +26358,7 @@
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/jazzclub)
 "fxt" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/water/vamp_sewer/border,
 /area/vtm/interior/sewer)
 "fxv" = (
@@ -27514,7 +27476,7 @@
 	dir = 4
 	},
 /obj/structure/roadsign/crosswalk,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -27528,7 +27490,7 @@
 /area/vtm/outside/pacificheights/industrial)
 "fKU" = (
 /obj/effect/decal/pallet,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /obj/machinery/light/red/directional/east,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/sewer/police)
@@ -28240,7 +28202,7 @@
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/hotel)
 "fSw" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/water/vamp_sewer,
 /area/vtm/interior/sewer)
 "fSy" = (
@@ -28278,7 +28240,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "fSM" = (
@@ -28557,14 +28519,6 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/city/factory,
 /area/vtm/interior/house/oakland/gh_1)
-"fWj" = (
-/obj/effect/turf_decal/bordur{
-	dir = 4
-	},
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "fWl" = (
 /obj/structure/hedge,
 /obj/effect/decal/wallpaper/stone/low{
@@ -28693,7 +28647,7 @@
 /area/vtm/interior/house/oakland/gh_10)
 "fXC" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
@@ -28746,7 +28700,7 @@
 /turf/open/floor/wood/rough,
 /area/vtm/interior/house/oakland/fr_3)
 "fYm" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "fYp" = (
@@ -28913,7 +28867,7 @@
 /area/vtm/interior/tzimisce_manor)
 "fZK" = (
 /obj/structure/flora/bush/sparsegrass/style_random,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "fZL" = (
@@ -29565,7 +29519,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -30188,7 +30142,7 @@
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm)
 "goW" = (
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/tzimisce_sanctum)
 "gpa" = (
@@ -30558,10 +30512,6 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/clinic/haven)
-"gtD" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk/rich,
-/area/vtm/outside/baywalk)
 "gtL" = (
 /obj/structure/chair/sofa/corp/right{
 	color = "#5aa2fa";
@@ -30640,7 +30590,7 @@
 /area/vtm/interior/anarch/basement)
 "guI" = (
 /obj/effect/decal/cleanable/trash,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "guK" = (
@@ -30751,7 +30701,7 @@
 "gww" = (
 /obj/structure/flora/bush/sparsegrass/style_random,
 /obj/structure/flora/bush/flowers_yw/style_random,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "gwy" = (
@@ -30776,7 +30726,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/siding/grey,
-/mob/living/carbon/human/npc/endronsecurity,
+/mob/living/carbon/human/npc/bouncer/endron,
 /turf/open/floor/city/plating,
 /area/vtm/interior/endron_facility)
 "gwG" = (
@@ -30839,11 +30789,6 @@
 /obj/structure/railing,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sabbat_lair)
-"gxh" = (
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/culture/italy)
 "gxk" = (
 /obj/structure/railing,
 /obj/effect/turf_decal/siding/thinplating_new{
@@ -31011,7 +30956,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 9
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "gyQ" = (
@@ -31029,7 +30974,7 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/interior/shop/oakland/id_cardealer)
 "gzb" = (
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "gze" = (
@@ -31469,7 +31414,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
@@ -31495,7 +31440,7 @@
 /area/vtm/interior/house/oakland/fd_2)
 "gEX" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
@@ -31565,7 +31510,7 @@
 /area/vtm/interior/house/oakland/ph_8)
 "gFZ" = (
 /obj/effect/turf_decal/bordur/corner,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
 "gGc" = (
@@ -31932,7 +31877,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
@@ -32002,7 +31947,7 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/interior/shop/oakland/id_cardealer)
 "gLp" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
@@ -32236,7 +32181,7 @@
 "gOw" = (
 /obj/effect/turf_decal/bordur,
 /obj/structure/fence/door,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/grate,
 /area/vtm/interior/house/oakland/gh_1)
 "gOz" = (
@@ -32692,10 +32637,6 @@
 /obj/structure/sink/directional/west,
 /turf/open/floor/city/circled,
 /area/vtm/interior/clinic)
-"gSS" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/culture/italy)
 "gST" = (
 /obj/effect/turf_decal/siding/wideplating/green{
 	dir = 9
@@ -32895,7 +32836,7 @@
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/shop/oakland/cd_antique)
 "gUE" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/openspace,
 /area/vtm/outside/culture/italy)
 "gUI" = (
@@ -33747,14 +33688,6 @@
 /obj/effect/decal/cleanable/cardboard,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/supply)
-"hfH" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/effect/landmark/npcability,
-/obj/effect/landmark/npcbeacon,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "hfM" = (
 /obj/effect/decal/cleanable/ash,
 /turf/open/floor/plating/sidewalk/poor,
@@ -34622,7 +34555,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/iron/stairs/black/medium,
 /area/vtm/outside/culture/italy)
@@ -34669,7 +34602,7 @@
 /area/vtm/westfield_mall/interior)
 "hqJ" = (
 /obj/structure/stairs/east,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "hqK" = (
@@ -34718,7 +34651,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -35691,11 +35624,6 @@
 	},
 /turf/open/misc/grass/nosmooth,
 /area/vtm/outside/giovanni/courtyard)
-"hCl" = (
-/obj/effect/landmark/npcbeacon/directed,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/financialdistrict)
 "hCm" = (
 /obj/structure/flora/tree/vamp/pine,
 /obj/structure/flora/bush/fullgrass/style_random,
@@ -35863,7 +35791,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/iron/stairs{
 	dir = 4
 	},
@@ -36725,7 +36653,7 @@
 /area/vtm/interior/shop/oakland/bw_pharma)
 "hON" = (
 /obj/effect/turf_decal/bordur,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
 "hOO" = (
@@ -38666,7 +38594,7 @@
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "imE" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/closed/wall/vampwall/rust{
 	density = 0
 	},
@@ -39029,7 +38957,7 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 4
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "iql" = (
@@ -39100,7 +39028,7 @@
 /obj/structure/railing{
 	dir = 4
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/iron/stairs{
 	dir = 1
 	},
@@ -39710,7 +39638,7 @@
 /turf/open/floor/wood/herring,
 /area/vtm/interior/shop/oakland/fd_bakery)
 "iwO" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/iron/stairs/black,
 /area/vtm/interior/wyld/caern)
 "iwR" = (
@@ -39795,7 +39723,7 @@
 /area/vtm/outside/forest)
 "ixo" = (
 /obj/effect/turf_decal/bordur,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "ixu" = (
@@ -40197,7 +40125,7 @@
 /area/vtm/graveyard)
 "iBN" = (
 /obj/effect/decal/cleanable/trash,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
 "iBT" = (
@@ -40215,10 +40143,6 @@
 	color = "#bfbfbf"
 	},
 /area/vtm/interior/anarch/basement)
-"iCi" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "iCj" = (
 /obj/structure/table/wood,
 /obj/item/lighter,
@@ -40350,7 +40274,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -40439,7 +40363,7 @@
 /area/vtm/outside/forest)
 "iEZ" = (
 /obj/effect/decal/cleanable/litter,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
@@ -40667,7 +40591,7 @@
 "iHa" = (
 /obj/effect/decal/cleanable/trash,
 /obj/structure/bed/maint,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "iHf" = (
@@ -40786,11 +40710,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
-/turf/open/floor/plating/sidewalk/old,
-/area/vtm/outside/financialdistrict)
-"iIy" = (
-/obj/effect/landmark/npcactivity,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
 "iIz" = (
@@ -41106,7 +41026,7 @@
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/bianchiBank)
 "iNm" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /obj/structure/flora/bush/sparsegrass/style_random{
 	pixel_y = 4
 	},
@@ -41414,7 +41334,7 @@
 /area/vtm)
 "iRh" = (
 /obj/structure/stairs/north,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "iRp" = (
@@ -42082,14 +42002,6 @@
 	},
 /turf/open/openspace,
 /area/vtm/interior/setite)
-"iYZ" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/unionsquare)
 "iZa" = (
 /obj/structure/table/optable{
 	desc = "A cold, hard place for your final rest.";
@@ -42546,7 +42458,7 @@
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/police/upstairs)
 "jdB" = (
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
 "jdE" = (
@@ -42920,7 +42832,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/grate,
 /area/vtm/interior/house/oakland/gh_1)
 "jhv" = (
@@ -43305,7 +43217,7 @@
 /area/vtm)
 "jmb" = (
 /obj/effect/decal/pallet,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
 "jmh" = (
@@ -43546,7 +43458,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
@@ -43704,7 +43616,7 @@
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/tzimisce_sanctum)
 "jpT" = (
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/sewer/police)
 "jpZ" = (
@@ -43856,14 +43768,6 @@
 	},
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/millennium_tower/f3)
-"jrv" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/effect/landmark/npcability,
-/obj/effect/landmark/npcbeacon,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/baywalk)
 "jrx" = (
 /obj/machinery/sprinkler,
 /turf/open/floor/carpet/darkpack/old,
@@ -44506,7 +44410,7 @@
 	},
 /obj/effect/decal/cleanable/litter,
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "jxt" = (
@@ -45018,7 +44922,7 @@
 /area/vtm/interior/caves)
 "jDM" = (
 /mob/living/carbon/human/npc/bandit,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
@@ -45351,7 +45255,7 @@
 /obj/structure/chair/office/darkpack{
 	dir = 1
 	},
-/mob/living/carbon/human/npc/endronexecsecurity,
+/mob/living/carbon/human/npc/bouncer/endron/exec,
 /obj/effect/decal/rugs,
 /obj/effect/mapping_helpers/mob_buckler,
 /turf/open/floor/iron/dark/textured,
@@ -45620,7 +45524,7 @@
 "jKj" = (
 /obj/structure/flora/bush/sparsegrass/style_random,
 /obj/structure/flora/bush/flowers_pp/style_random,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "jKp" = (
@@ -46128,7 +46032,7 @@
 /turf/open/floor/city/industrial,
 /area/vtm/interior/house/oakland/li_3)
 "jPV" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /obj/item/smartphone/payphone{
 	dir = 8;
@@ -46146,14 +46050,14 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "jQi" = (
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "jQq" = (
@@ -46425,7 +46329,7 @@
 "jTJ" = (
 /obj/effect/turf_decal/bordur,
 /obj/structure/roadsign/noparking,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "jTO" = (
@@ -46741,7 +46645,7 @@
 /area/vtm/interior/millennium_tower/f2)
 "jWE" = (
 /obj/item/reagent_containers/cup/glass/bottle/beer/vampire,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/dirt,
 /area/vtm/outside/forest)
 "jWK" = (
@@ -47179,7 +47083,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "kbl" = (
@@ -47435,7 +47339,7 @@
 /obj/structure/fence{
 	dir = 4
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "kfs" = (
@@ -47849,7 +47753,7 @@
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/wyld/caern)
 "kkB" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/concrete{
 	color = "#bfbfbf"
 	},
@@ -48292,7 +48196,7 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/bordur/corner,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/financialdistrict)
 "kpE" = (
@@ -48329,7 +48233,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/baywalk)
@@ -48951,14 +48855,6 @@
 "kwL" = (
 /turf/open/water/hot_spring,
 /area/vtm/interior/jazzclub)
-"kwW" = (
-/obj/effect/turf_decal/bordur{
-	dir = 1
-	},
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "kxc" = (
 /obj/machinery/light/dim/directional/north,
 /turf/open/floor/plating/rough,
@@ -49457,7 +49353,7 @@
 /area/vtm/interior/endron_facility/plant)
 "kCn" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
@@ -50616,7 +50512,7 @@
 	},
 /mob/living/carbon/human/npc/police,
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
 "kRM" = (
@@ -50972,7 +50868,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
@@ -51073,7 +50969,7 @@
 	dir = 8
 	},
 /obj/structure/roadsign/speedlimit40,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "kWB" = (
@@ -51419,10 +51315,6 @@
 	color = "#BBBBBB"
 	},
 /area/vtm/interior/sewer/nosferatu_warren)
-"lav" = (
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/culture/italy)
 "laB" = (
 /obj/structure/chair/comfy/darkpack/dark,
 /obj/effect/turf_decal/siding/wood/dark{
@@ -51610,7 +51502,7 @@
 /turf/open/misc/dirt,
 /area/vtm/interior/sewer/nosferatu_warren)
 "lcE" = (
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -51815,7 +51707,7 @@
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "leM" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "leP" = (
@@ -52072,7 +51964,7 @@
 /area/vtm/interior/sewer)
 "lhK" = (
 /obj/effect/decal/cleanable/litter,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/unionsquare)
@@ -52167,7 +52059,7 @@
 /turf/open/floor/wood/herring,
 /area/vtm/interior/shop/oakland/ph_pawn)
 "liD" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
@@ -52295,7 +52187,7 @@
 	},
 /obj/machinery/light/small/red/directional/north,
 /obj/effect/decal/pallet,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "ljT" = (
@@ -53089,7 +52981,7 @@
 /area/vtm/interior/house/oakland/ph_3)
 "lsG" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -53110,7 +53002,7 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/house/oakland/cn_1)
 "lsS" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/closed/wall/vampwall/rock{
 	density = 0;
 	color = "#BBBBBB"
@@ -53947,7 +53839,7 @@
 /area/vtm/outside/park)
 "lEO" = (
 /obj/structure/flora/bush/pointy/style_random,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "lEX" = (
@@ -54626,7 +54518,7 @@
 /obj/structure/bed/maint{
 	pixel_y = 2
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "lMg" = (
@@ -54639,10 +54531,6 @@
 	},
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/house/oakland/bw_6)
-"lMh" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/culture)
 "lMj" = (
 /obj/effect/turf_decal/bordur{
 	dir = 1
@@ -55459,7 +55347,7 @@
 	dir = 8
 	},
 /obj/structure/roadsign/parking,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
@@ -55750,7 +55638,7 @@
 /obj/structure/railing{
 	dir = 8
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/iron/stairs{
 	dir = 1
 	},
@@ -56101,7 +55989,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/li_2)
 "mdr" = (
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "mdA" = (
@@ -56143,7 +56031,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/financialdistrict)
 "mdR" = (
@@ -56485,10 +56373,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/house/oakland/us_6)
-"mhu" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk/rich,
-/area/vtm/outside/culture)
 "mhw" = (
 /obj/structure/chair/wood/darkpack/red{
 	dir = 4
@@ -57405,11 +57289,6 @@
 /mob/living/carbon/human/npc/police,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
-"mqg" = (
-/obj/effect/decal/cleanable/litter,
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk/old,
-/area/vtm/outside/financialdistrict)
 "mqr" = (
 /obj/effect/decal/pallet,
 /obj/structure/closet/crate/large,
@@ -57577,7 +57456,7 @@
 /area/vtm/interior/shop/oakland/ph_garage)
 "msb" = (
 /obj/structure/barrels/rand,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "msn" = (
@@ -57619,7 +57498,7 @@
 /area/vtm/interior/sewer)
 "msN" = (
 /obj/effect/decal/cleanable/trash,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "msS" = (
@@ -58080,7 +57959,7 @@
 /turf/open/floor/iron/stairs/black/left,
 /area/vtm/interior/endron_facility)
 "myQ" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/baywalk)
 "myR" = (
@@ -58294,7 +58173,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 10
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "mBo" = (
@@ -58426,7 +58305,7 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 8
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
 "mCR" = (
@@ -58584,7 +58463,7 @@
 	pixel_y = 15;
 	name = "bars"
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/water/vamp_sewer/border,
 /area/vtm/interior/sewer)
 "mED" = (
@@ -58912,7 +58791,7 @@
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/wyld/caern)
 "mIG" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/dirt,
 /area/vtm/interior/sewer)
 "mIP" = (
@@ -59397,7 +59276,7 @@
 /area/vtm/interior/salubri)
 "mOb" = (
 /obj/effect/turf_decal/bordur/corner,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "mOe" = (
@@ -60122,7 +60001,7 @@
 /area/vtm/interior/tzimisce_manor)
 "mVT" = (
 /obj/structure/stairs/west,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
 "mVU" = (
@@ -60133,7 +60012,7 @@
 /obj/effect/decal/fakelattice{
 	density = 0
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/concrete{
 	color = "#bfbfbf"
 	},
@@ -60511,7 +60390,7 @@
 	dir = 1
 	},
 /obj/structure/roadsign/crosswalk,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "nas" = (
@@ -60683,7 +60562,7 @@
 /turf/closed/indestructible/the_matrix,
 /area/vtm/interior/house/oakland/fr_2)
 "ncC" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
@@ -61419,7 +61298,7 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "nlj" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/stone,
 /area/vtm/interior/caves)
 "nlv" = (
@@ -61478,7 +61357,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -62389,10 +62268,6 @@
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/tzimisce_manor)
-"nuJ" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/chinatown)
 "nvc" = (
 /obj/effect/turf_decal/siding/wood/rough{
 	dir = 1
@@ -62428,7 +62303,7 @@
 /obj/structure/arc/add{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
@@ -62590,11 +62465,6 @@
 /obj/effect/decal/cleanable/trash,
 /turf/open/water/vamp_sewer/border,
 /area/vtm/interior/police/fed)
-"nxa" = (
-/obj/effect/landmark/npcability,
-/obj/effect/landmark/npcbeacon,
-/turf/open/floor/plating/sidewalkalt,
-/area/vtm/outside/financialdistrict)
 "nxk" = (
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 4
@@ -62755,7 +62625,7 @@
 /area/vtm/interior/baali)
 "nzj" = (
 /obj/structure/fence/cut/large,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/dirt,
 /area/vtm/outside/pacificheights/forest)
 "nzt" = (
@@ -63702,7 +63572,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -64140,14 +64010,6 @@
 /obj/structure/platform/lowwall/market/window/reinforced,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/police/upstairs)
-"nOA" = (
-/obj/effect/turf_decal/bordur{
-	dir = 4
-	},
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "nOB" = (
 /obj/effect/turf_decal/siding/grey{
 	dir = 8
@@ -64281,7 +64143,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/iron/stairs/black/medium,
 /area/vtm/outside/culture)
 "nPK" = (
@@ -64521,7 +64383,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/cog/pantry)
 "nSI" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/chinatown)
 "nSL" = (
@@ -64533,7 +64395,7 @@
 "nSW" = (
 /obj/effect/decal/cleanable/litter,
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -65024,7 +64886,7 @@
 /area/vtm/interior/jazzclub)
 "nYp" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/iron/stairs/black/medium{
 	dir = 1
 	},
@@ -65093,10 +64955,6 @@
 /obj/effect/mapping_helpers/door/access/kiasyd,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/museum)
-"nZl" = (
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalkalt,
-/area/vtm/outside/financialdistrict)
 "nZm" = (
 /obj/structure/vampfence/rich{
 	dir = 1
@@ -65820,7 +65678,7 @@
 /area/vtm/interior/cabdepot)
 "ogx" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/iron/stairs{
 	dir = 1
 	},
@@ -65924,7 +65782,7 @@
 /turf/open/floor/city/circled/large,
 /area/vtm/interior/subway)
 "ohv" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "ohF" = (
@@ -66711,10 +66569,6 @@
 /obj/effect/turf_decal/siding/grey/corner,
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/jazzclub)
-"oqM" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights/industrial)
 "oqN" = (
 /obj/structure/railing/corner{
 	dir = 8
@@ -67117,7 +66971,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 10
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/baywalk)
@@ -67346,7 +67200,7 @@
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/financialdistrict)
 "oyj" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -67804,7 +67658,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "oCM" = (
@@ -68179,7 +68033,7 @@
 /turf/open/floor/city/church,
 /area/vtm/interior/jazzclub)
 "oHc" = (
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -69829,7 +69683,7 @@
 /turf/open/misc/dirt,
 /area/vtm/interior/sewer/nosferatu_warren)
 "oYK" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/interior/hotel)
 "oYN" = (
@@ -70188,7 +70042,7 @@
 /area/vtm/interior/library)
 "pdi" = (
 /obj/effect/turf_decal/bordur,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "pdk" = (
@@ -70996,7 +70850,7 @@
 /area/vtm/interior/house/oakland/us_3)
 "pmY" = (
 /obj/effect/decal/cleanable/litter,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "pnb" = (
@@ -71110,7 +70964,7 @@
 /turf/open/floor/wood/rough,
 /area/vtm/interior/house/oakland/fr_3)
 "pok" = (
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
 "pom" = (
@@ -71397,7 +71251,7 @@
 /area/vtm/interior/giovanni/basement)
 "psf" = (
 /obj/effect/decal/pallet,
-/mob/living/carbon/human/npc/endronsecurity,
+/mob/living/carbon/human/npc/bouncer/endron,
 /turf/open/floor/plating/asphalt,
 /area/vtm/interior/endron_facility)
 "psg" = (
@@ -71511,7 +71365,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/baywalk)
 "psT" = (
@@ -71626,7 +71480,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/chinatown)
@@ -71737,7 +71591,7 @@
 /area/vtm/interior/house/oakland/cn_1)
 "pvM" = (
 /obj/structure/bed/maint,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "pvO" = (
@@ -72843,10 +72697,6 @@
 	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/banu/haven)
-"pIV" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/unionsquare)
 "pIX" = (
 /obj/structure/chair/wood/darkpack{
 	dir = 4;
@@ -72867,7 +72717,7 @@
 /area/vtm/interior/millennium_tower)
 "pJa" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
@@ -73312,7 +73162,7 @@
 /area/vtm/interior/clinic)
 "pNj" = (
 /obj/effect/turf_decal/bordur,
-/mob/living/carbon/human/npc/business,
+/mob/living/carbon/human/npc/rich,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
 "pNo" = (
@@ -74663,7 +74513,7 @@
 	dir = 8
 	},
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "qei" = (
@@ -74746,7 +74596,7 @@
 /turf/open/water/vamp_sewer,
 /area/vtm/interior/sewer)
 "qeX" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/outside/financialdistrict)
@@ -74981,7 +74831,7 @@
 /area/vtm/interior/millennium_tower/f3)
 "qgR" = (
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -75401,7 +75251,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
 "qlr" = (
@@ -75446,7 +75296,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
@@ -75665,7 +75515,7 @@
 /area/vtm/interior/apartment)
 "qoE" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture)
@@ -77440,7 +77290,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
@@ -77687,7 +77537,7 @@
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "qMh" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
@@ -78415,7 +78265,7 @@
 /obj/structure/sign/directions/security/directional/north{
 	pixel_y = 37
 	},
-/mob/living/carbon/human/npc/endronexecsecurity,
+/mob/living/carbon/human/npc/bouncer/endron/exec,
 /turf/open/floor/iron/dark/small,
 /area/vtm/interior/endron_facility/restricted)
 "qUx" = (
@@ -78530,7 +78380,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 10
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
@@ -78799,7 +78649,7 @@
 /area/vtm/interior/house/oakland/us_2)
 "qYG" = (
 /obj/structure/fence/cut/large,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "qYI" = (
@@ -78921,7 +78771,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
@@ -79020,7 +78870,7 @@
 /area/vtm/outside/ghetto)
 "rbQ" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
@@ -79477,7 +79327,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "rhD" = (
@@ -79502,7 +79352,7 @@
 /area/vtm/interior/house/oakland/gh_12)
 "rhJ" = (
 /obj/item/stack/dollar/five,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
 "rhP" = (
@@ -79711,7 +79561,7 @@
 /obj/structure/chair/darkpack/green{
 	dir = 1
 	},
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "rjO" = (
@@ -79827,7 +79677,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
@@ -79906,7 +79756,7 @@
 /turf/open/floor/wood/herring,
 /area/vtm/interior/giovanni)
 "rml" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
@@ -79938,7 +79788,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/culture)
 "rmU" = (
@@ -80005,8 +79855,8 @@
 /area/vtm)
 "rnC" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
-/obj/effect/landmark/npcbeacon/directed{
+/obj/effect/landmark/npcbeacon,
+/obj/effect/landmark/npcbeacon{
 	dir = 1
 	},
 /turf/open/floor/iron/stairs/black/medium{
@@ -81300,7 +81150,7 @@
 /turf/open/floor/glass/reinforced,
 /area/vtm/interior/strip)
 "rAL" = (
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture)
 "rAN" = (
@@ -83097,7 +82947,7 @@
 "rVS" = (
 /obj/effect/decal/cleanable/litter,
 /obj/item/cigbutt,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/stone,
 /area/vtm/interior/sewer)
 "rVZ" = (
@@ -83386,7 +83236,7 @@
 /area/vtm/interior/salubri)
 "sae" = (
 /obj/structure/platform/lowwall/market,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer/police)
 "sai" = (
@@ -83576,11 +83426,6 @@
 /obj/effect/turf_decal/bordur,
 /obj/structure/chair/pew/left,
 /turf/open/floor/plating/sidewalk/old,
-/area/vtm/outside/financialdistrict)
-"scd" = (
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "scn" = (
 /obj/structure/flora/tree/vamp/pine,
@@ -83801,10 +83646,10 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/caves)
 "sel" = (
-/obj/effect/landmark/npcbeacon/directed{
+/obj/effect/landmark/npcbeacon{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/structure/sign/city/store/bubway/directional/north{
 	pixel_x = 16;
 	pixel_y = 38
@@ -83946,8 +83791,8 @@
 /turf/open/floor/carpet/green,
 /area/vtm/interior/house/oakland/us_3)
 "sfn" = (
-/obj/effect/landmark/npcability,
-/obj/effect/landmark/npcbeacon/directed{
+/obj/effect/landmark/npcbeacon,
+/obj/effect/landmark/npcbeacon{
 	dir = 1
 	},
 /turf/open/floor/plating/sidewalk,
@@ -83983,7 +83828,7 @@
 /area/vtm/interior/house/oakland/cn_1)
 "sfX" = (
 /obj/structure/bonfire/fire_barrel,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "sfY" = (
@@ -84349,7 +84194,7 @@
 /obj/effect/turf_decal/trimline/purple/corner{
 	dir = 1
 	},
-/mob/living/carbon/human/npc/endronexecsecurity,
+/mob/living/carbon/human/npc/bouncer/endron/exec,
 /turf/open/floor/iron/dark/small,
 /area/vtm/interior/endron_facility/restricted)
 "ska" = (
@@ -85080,7 +84925,7 @@
 /obj/structure/railing{
 	dir = 5
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/openspace,
 /area/vtm/outside/financialdistrict)
 "stl" = (
@@ -85548,7 +85393,7 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
 "sxJ" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -86277,7 +86122,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/iron/stairs{
 	dir = 4
 	},
@@ -86694,7 +86539,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -87489,7 +87334,7 @@
 /obj/structure/railing{
 	dir = 4
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/openspace,
 /area/vtm/outside/financialdistrict)
 "sVT" = (
@@ -87646,7 +87491,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/chinatown)
@@ -88555,7 +88400,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/baywalk)
@@ -89559,7 +89404,7 @@
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/shop/oakland/cd_antique)
 "tvt" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
@@ -89776,7 +89621,7 @@
 	pixel_y = 11;
 	pixel_x = -4
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
 "txC" = (
@@ -89846,7 +89691,7 @@
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/clinic)
 "tyy" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/interior/clinic)
 "tyB" = (
@@ -90774,7 +90619,7 @@
 /area/vtm)
 "tJf" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
@@ -90873,7 +90718,7 @@
 /obj/structure/bed/maint{
 	pixel_y = 2
 	},
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "tKE" = (
@@ -91133,7 +90978,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
@@ -92103,12 +91948,12 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
 "tWV" = (
 /obj/effect/turf_decal/bordur,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
 "tWW" = (
@@ -92288,7 +92133,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/endron_facility)
 "tYD" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -92538,13 +92383,6 @@
 /obj/structure/railing,
 /turf/open/floor/plating/roofwalk,
 /area/vtm)
-"ubj" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "ubt" = (
 /obj/effect/turf_decal/bordur{
 	dir = 8
@@ -92941,7 +92779,7 @@
 "ufj" = (
 /obj/structure/flora/tree/vamp/pine,
 /obj/structure/flora/bush/sparsegrass/style_random,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "ufk" = (
@@ -93066,11 +92904,6 @@
 /obj/effect/decal/rugs,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/anarch)
-"ugE" = (
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "ugG" = (
 /obj/effect/turf_decal/siding/wideplating/blue/corner{
 	dir = 8
@@ -93118,7 +92951,7 @@
 /area/vtm/interior/giovanni)
 "ugX" = (
 /obj/effect/turf_decal/bordur/corner,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "ugZ" = (
@@ -93565,7 +93398,7 @@
 /area/vtm/interior/house/oakland/fr_1)
 "umw" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
@@ -94074,7 +93907,7 @@
 /area/vtm/interior/anarch)
 "utS" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/iron/stairs/black/medium{
 	dir = 1
@@ -94335,7 +94168,7 @@
 /area/vtm/interior/house/oakland/gh_13)
 "uwV" = (
 /obj/effect/turf_decal/siding/wood/dark/corner,
-/mob/living/carbon/human/npc/endronexecsecurity,
+/mob/living/carbon/human/npc/bouncer/endron/exec,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/endron_facility)
 "uxi" = (
@@ -94393,7 +94226,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
@@ -94564,11 +94397,6 @@
 /obj/structure/window/reinforced/tinted/spawner/directional/west,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
-"uzH" = (
-/obj/effect/decal/cleanable/litter,
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/unionsquare)
 "uzJ" = (
 /obj/effect/turf_decal/siding/wideplating/dark{
 	dir = 8
@@ -94589,7 +94417,7 @@
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "uzT" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "uzY" = (
@@ -95334,7 +95162,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/chinatown)
@@ -95687,7 +95515,7 @@
 /area/vtm/interior/baali)
 "uMu" = (
 /obj/effect/decal/cleanable/dirt,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /obj/structure/bed/maint,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/house/oakland/bw_3)
@@ -95706,7 +95534,7 @@
 /turf/open/water/vamp_sewer,
 /area/vtm/interior/sewer/nosferatu_warren)
 "uMH" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "uMR" = (
@@ -95793,7 +95621,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/iron/stairs/black/medium,
 /area/vtm/outside/financialdistrict)
@@ -95972,7 +95800,7 @@
 "uQG" = (
 /obj/effect/decal/cleanable/litter,
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
 "uQJ" = (
@@ -96026,7 +95854,7 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "uRK" = (
@@ -96306,7 +96134,7 @@
 /turf/open/floor/iron/stairs/black,
 /area/vtm/interior/giovanni)
 "uVC" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/culture)
@@ -96600,7 +96428,7 @@
 /area/vtm/interior/bianchiBank)
 "vas" = (
 /obj/structure/flora/tree/vamp/pine,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/outside/forest)
 "vau" = (
@@ -97465,11 +97293,6 @@
 /obj/structure/sink/directional/west,
 /turf/open/floor/city/industrial,
 /area/vtm/interior/sewer/nosferatu_bar)
-"vkI" = (
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/unionsquare)
 "vkR" = (
 /obj/effect/turf_decal/darkpack/cave/corner{
 	dir = 8
@@ -99064,11 +98887,6 @@
 	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/house/oakland/bw_7)
-"vFl" = (
-/obj/effect/decal/cleanable/litter,
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/ghetto)
 "vFm" = (
 /obj/effect/turf_decal/asphaltline/alt{
 	dir = 8;
@@ -99082,12 +98900,6 @@
 	},
 /turf/open/misc/dirt,
 /area/vtm/interior/sewer/nosferatu_warren)
-"vFo" = (
-/obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/unionsquare)
 "vFp" = (
 /obj/structure/vampdoor/prison{
 	dir = 4
@@ -99286,7 +99098,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/financialdistrict)
@@ -99335,7 +99147,7 @@
 "vHT" = (
 /obj/effect/turf_decal/bordur,
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -99754,7 +99566,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "vNh" = (
@@ -100057,11 +99869,6 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
-"vPU" = (
-/obj/effect/decal/cleanable/litter,
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "vPV" = (
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower)
@@ -100401,7 +100208,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/clinic/haven)
 "vTn" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/financialdistrict)
 "vTo" = (
@@ -100765,7 +100572,7 @@
 /area/vtm/outside/pacificheights/community)
 "vXT" = (
 /obj/effect/turf_decal/bordur,
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/ghetto)
 "vXW" = (
@@ -100782,7 +100589,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
@@ -100898,7 +100705,7 @@
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "vZu" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
@@ -101166,7 +100973,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/police/static,
+/mob/living/carbon/human/npc/police/standing,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/police/upstairs)
 "wbR" = (
@@ -101687,7 +101494,7 @@
 	density = 0
 	},
 /obj/structure/bed/maint,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/misc/dirt,
 /area/vtm/interior/sewer)
 "wiu" = (
@@ -101928,10 +101735,6 @@
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/chinatown)
-"wkP" = (
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/ghetto)
 "wkQ" = (
 /obj/structure/sink/directional/east,
 /obj/structure/toilet{
@@ -102484,13 +102287,6 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
-"wqX" = (
-/obj/effect/turf_decal/bordur{
-	dir = 4
-	},
-/obj/effect/landmark/npcactivity,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "wqY" = (
 /obj/effect/turf_decal/trimline/purple/warning{
 	dir = 8
@@ -102619,7 +102415,7 @@
 "wsh" = (
 /obj/effect/turf_decal/bordur/corner,
 /obj/effect/decal/cleanable/litter,
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/baywalk)
 "wsm" = (
@@ -102734,8 +102530,8 @@
 /turf/open/floor/carpet/red,
 /area/vtm/interior/millennium_tower)
 "wtn" = (
-/obj/effect/landmark/npcability,
-/obj/effect/landmark/npcbeacon/directed,
+/obj/effect/landmark/npcbeacon,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/financialdistrict)
 "wtp" = (
@@ -102802,7 +102598,7 @@
 	dir = 8
 	},
 /obj/structure/roadsign/stop,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
@@ -102916,7 +102712,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 8
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "wvU" = (
@@ -103184,14 +102980,6 @@
 	color = "#bfbfbf"
 	},
 /area/vtm/interior/sewer/police)
-"wyP" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/pacificheights)
 "wyT" = (
 /obj/effect/turf_decal/bordur/corner,
 /turf/open/floor/plating/sidewalk/old,
@@ -104505,7 +104293,7 @@
 /turf/open/water,
 /area/vtm/interior/bianchiBank)
 "wMo" = (
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "wMs" = (
@@ -105098,14 +104886,6 @@
 /obj/effect/turf_decal/siding/wideplating/dark,
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/techshop)
-"wSS" = (
-/obj/effect/turf_decal/bordur{
-	dir = 4
-	},
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/unionsquare)
 "wSX" = (
 /obj/structure/flora/bush/sparsegrass/style_random,
 /turf/open/misc/dirt,
@@ -106485,14 +106265,6 @@
 	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/giovanni/basement)
-"xhq" = (
-/obj/effect/turf_decal/bordur{
-	dir = 8
-	},
-/obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/financialdistrict)
 "xhs" = (
 /obj/structure/vampfence/rich{
 	dir = 4;
@@ -106733,7 +106505,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/mob/living/carbon/human/npc/walkby,
+/mob/living/carbon/human/npc/average,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture/italy)
 "xjZ" = (
@@ -107061,10 +106833,6 @@
 /obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/salubri)
-"xot" = (
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/outside/culture)
 "xow" = (
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/house/oakland/li_5)
@@ -107141,7 +106909,7 @@
 "xoX" = (
 /obj/effect/turf_decal/bordur,
 /obj/structure/railing,
-/mob/living/carbon/human/npc/endronsecurity,
+/mob/living/carbon/human/npc/bouncer/endron,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm)
 "xpi" = (
@@ -107548,7 +107316,7 @@
 /obj/structure/fence{
 	dir = 4
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "xtR" = (
@@ -107745,7 +107513,7 @@
 	dir = 8
 	},
 /obj/effect/landmark/npcbeacon,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/ghetto)
 "xwf" = (
@@ -108146,7 +107914,7 @@
 /area/vtm/interior/house/oakland/bw_2)
 "xAf" = (
 /obj/structure/fence/door,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/financialdistrict)
 "xAi" = (
@@ -108351,7 +108119,7 @@
 /area/vtm/outside/pacificheights)
 "xCv" = (
 /obj/effect/decal/cleanable/trash,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "xCx" = (
@@ -108410,11 +108178,11 @@
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank/vault)
 "xDv" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/caves)
 "xDx" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights/industrial)
 "xDz" = (
@@ -108836,7 +108604,7 @@
 /turf/open/misc/dirt,
 /area/vtm/interior/giovanni/basement)
 "xIi" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/unionsquare)
@@ -109166,7 +108934,7 @@
 /area/vtm/outside/park)
 "xKX" = (
 /obj/effect/decal/pallet,
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canalplating,
 /area/vtm/interior/sewer)
 "xLf" = (
@@ -109759,7 +109527,7 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/bianchiBank)
 "xTa" = (
-/mob/living/carbon/human/npc/police/static,
+/mob/living/carbon/human/npc/police/standing,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "xTb" = (
@@ -109997,7 +109765,7 @@
 /obj/structure/vampipe{
 	icon_state = "piping38"
 	},
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
 "xVP" = (
@@ -110720,7 +110488,7 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/clinic/haven)
 "yeX" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
 "yfg" = (
@@ -110995,7 +110763,7 @@
 /turf/open/water/beach/vamp,
 /area/vtm/outside/forest)
 "yhJ" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/culture)
@@ -154885,7 +154653,7 @@ uDw
 vGb
 uDw
 iDT
-oqM
+tML
 abX
 abQ
 aaL
@@ -156103,7 +155871,7 @@ uvy
 hNv
 tvm
 xBY
-oqM
+tML
 bgM
 uDw
 vGb
@@ -158318,13 +158086,13 @@ cls
 sGz
 eqY
 aoq
-oqM
+tML
 vHT
 gjZ
 gjZ
 gjZ
 iDT
-oqM
+tML
 oyj
 tao
 lcE
@@ -158347,7 +158115,7 @@ lcE
 tao
 tao
 oyj
-oqM
+tML
 aJL
 gjZ
 gjZ
@@ -159548,7 +159316,7 @@ gjZ
 gjZ
 gjZ
 tow
-oqM
+tML
 oyj
 tao
 tML
@@ -159559,7 +159327,7 @@ tao
 tML
 tao
 oyj
-oqM
+tML
 oyj
 tao
 tao
@@ -159571,13 +159339,13 @@ tao
 tML
 tao
 oyj
-oqM
+tML
 aJL
 gjZ
 gjZ
 gjZ
 iDT
-oqM
+tML
 lIq
 agE
 ksl
@@ -160766,7 +160534,7 @@ jUN
 wcI
 dSH
 rQf
-oqM
+tML
 hdQ
 uDw
 vGb
@@ -164036,7 +163804,7 @@ uDw
 vGb
 uDw
 tow
-oqM
+tML
 oyj
 tao
 tao
@@ -164047,7 +163815,7 @@ dcJ
 ink
 ink
 oyj
-oqM
+tML
 oyj
 tao
 gcp
@@ -164059,7 +163827,7 @@ tao
 tao
 mmB
 oyj
-oqM
+tML
 hdQ
 uDw
 vGb
@@ -165097,7 +164865,7 @@ tML
 tao
 tao
 oyj
-oqM
+tML
 tao
 tao
 tao
@@ -166851,7 +166619,7 @@ pUu
 pUu
 pUu
 pUu
-ugE
+tYD
 pUu
 pUu
 pUu
@@ -166866,7 +166634,7 @@ lLR
 pUu
 pUu
 tYD
-cWc
+lLR
 lsG
 qmn
 qmn
@@ -166874,7 +166642,7 @@ qmn
 qmn
 qmn
 sMj
-cWc
+lLR
 tYD
 bLW
 lLR
@@ -166886,13 +166654,13 @@ lLR
 pUu
 pUu
 tYD
-cWc
+lLR
 lsG
 kQm
 kQm
 kQm
 sMj
-cWc
+lLR
 tYD
 pUu
 pUu
@@ -166915,13 +166683,13 @@ tao
 tML
 mmB
 oyj
-oqM
+tML
 aJL
 gjZ
 gjZ
 gjZ
 iDT
-oqM
+tML
 oyj
 tao
 tML
@@ -167053,10 +166821,10 @@ lLw
 pOA
 lLw
 lLw
-wqX
+bdh
 lLw
 oCJ
-fWj
+nJu
 lLw
 lLw
 pOA
@@ -168277,10 +168045,10 @@ lbR
 tvJ
 lbR
 mMe
-ubj
+xqp
 lbR
 wvR
-wyP
+ggt
 lbR
 lbR
 tvJ
@@ -168483,7 +168251,7 @@ pUu
 pUu
 pUu
 pUu
-ugE
+tYD
 pUu
 pUu
 pUu
@@ -168498,7 +168266,7 @@ lLR
 pUu
 pUu
 tYD
-vPU
+uYR
 lsG
 qmn
 qmn
@@ -168506,7 +168274,7 @@ qmn
 qmn
 qmn
 sMj
-cWc
+lLR
 tYD
 pUu
 lLR
@@ -168538,7 +168306,7 @@ dSH
 dSH
 vlH
 gsw
-cWc
+lLR
 tYD
 pUu
 tML
@@ -177528,7 +177296,7 @@ jVN
 fzy
 fzy
 djk
-gtD
+jVN
 djk
 jLI
 eef
@@ -178559,7 +178327,7 @@ fzy
 fzy
 fzy
 djk
-gtD
+jVN
 djk
 fzy
 fzy
@@ -178598,7 +178366,7 @@ mPl
 hVL
 fJI
 aFN
-wkP
+vgI
 giq
 pJF
 afs
@@ -178627,13 +178395,13 @@ qCc
 mkP
 lIe
 avg
-nuJ
+tAm
 mVU
 kQM
 vTs
 kQM
 pGs
-pIV
+lHP
 xIi
 keR
 keR
@@ -179791,7 +179559,7 @@ lqx
 lqx
 lqx
 djk
-gtD
+jVN
 djk
 sRi
 kkX
@@ -180629,7 +180397,7 @@ eGA
 xEh
 eaD
 xEh
-wkP
+vgI
 vZu
 xEh
 vgI
@@ -180638,13 +180406,13 @@ xEh
 vgI
 xEh
 vZu
-wkP
+vgI
 kCn
 nDM
 nDM
 nDM
 gEI
-nuJ
+tAm
 ncC
 wqF
 tAm
@@ -180654,7 +180422,7 @@ tAm
 wqF
 wqF
 bFL
-nuJ
+tAm
 ncC
 sfP
 wqF
@@ -180667,13 +180435,13 @@ tAm
 wqF
 wqF
 ncC
-nuJ
+tAm
 umw
 jHJ
 jHJ
 jHJ
 cwZ
-pIV
+lHP
 xIi
 keR
 lHP
@@ -180688,7 +180456,7 @@ lHP
 vtC
 vtC
 tvt
-dCc
+oBK
 tvt
 vtC
 vtC
@@ -180708,7 +180476,7 @@ oBK
 vtC
 vtC
 tvt
-dCc
+oBK
 tvt
 mDD
 vFX
@@ -180738,7 +180506,7 @@ mNz
 mNz
 mNz
 fpd
-bYY
+rWU
 uJR
 sJy
 sJy
@@ -180746,7 +180514,7 @@ sJy
 sJy
 sJy
 fTm
-bYY
+rWU
 uVC
 pbF
 uux
@@ -180768,7 +180536,7 @@ uux
 hOq
 uux
 uVC
-mhu
+hOq
 uVC
 uux
 uux
@@ -180796,13 +180564,13 @@ jVN
 dhd
 fzy
 djk
-gtD
+jVN
 djk
 fzy
 jVN
 fzy
 djk
-gtD
+jVN
 djk
 fzy
 jVN
@@ -182066,7 +181834,7 @@ pOJ
 pOJ
 pOJ
 hvV
-hfH
+qdX
 mOb
 wQF
 pJF
@@ -182224,7 +181992,7 @@ suS
 irL
 oQB
 pPi
-jrv
+ahL
 ugX
 jMh
 adJ
@@ -182270,13 +182038,13 @@ agC
 nUY
 agC
 qMh
-vFl
+kEu
 rbQ
 nDM
 nDM
 nDM
 fdl
-wkP
+vgI
 kCn
 ape
 sYU
@@ -182299,13 +182067,13 @@ pGs
 lHP
 keR
 xIi
-uzH
+nrO
 pJa
 jHJ
 jHJ
 jHJ
 cwZ
-pIV
+lHP
 xIi
 keR
 keR
@@ -182334,13 +182102,13 @@ qtm
 vtC
 vtC
 tvt
-dAO
+elJ
 tJf
 sJy
 sJy
 sJy
 aYx
-iIy
+vBb
 qeX
 dNM
 lEF
@@ -182370,7 +182138,7 @@ luB
 luB
 qyD
 qeX
-mqg
+hvY
 jBa
 sJy
 sJy
@@ -182378,7 +182146,7 @@ sJy
 sJy
 sJy
 qtm
-dCc
+oBK
 yhJ
 eMw
 oXU
@@ -182401,7 +182169,7 @@ hXE
 iEh
 lxz
 yhJ
-lMh
+hXE
 qoE
 syl
 syl
@@ -182428,7 +182196,7 @@ liA
 wiH
 gTB
 joo
-aNO
+oKC
 fXC
 ovZ
 ovZ
@@ -183972,7 +183740,7 @@ jcZ
 uTa
 jcZ
 gPC
-iIy
+vBb
 uNH
 fXQ
 fXQ
@@ -184299,7 +184067,7 @@ jpZ
 agC
 xuj
 qMh
-vFl
+kEu
 qMh
 ktB
 aEj
@@ -184644,7 +184412,7 @@ sAX
 pHb
 hHs
 rAL
-xot
+hXE
 iEh
 iEh
 iEh
@@ -184724,7 +184492,7 @@ pJF
 afs
 pJF
 hpV
-wkP
+vgI
 vZu
 keR
 lHP
@@ -184736,7 +184504,7 @@ keR
 keR
 keR
 xIi
-pIV
+lHP
 xIi
 keR
 cEQ
@@ -184747,13 +184515,13 @@ lHP
 keR
 keR
 xIi
-pIV
+lHP
 pJa
 uvl
 uvl
 uvl
 cwZ
-pIV
+lHP
 cTe
 mFi
 mFi
@@ -184847,8 +184615,8 @@ hHs
 hHs
 hHs
 hHs
-xot
-lMh
+hXE
+hXE
 joX
 joX
 joX
@@ -185030,7 +184798,7 @@ uTa
 jcZ
 jcZ
 qtm
-hCl
+tvt
 wca
 vxQ
 ilK
@@ -185234,7 +185002,7 @@ uTa
 jcZ
 jcZ
 qtm
-dCc
+oBK
 nPG
 vxQ
 vxQ
@@ -185947,8 +185715,8 @@ eIo
 pJF
 afs
 pJF
-kwW
-wkP
+fdl
+vgI
 uQG
 keR
 lHP
@@ -185962,7 +185730,7 @@ keR
 lHP
 keR
 xIi
-pIV
+lHP
 xIi
 lru
 keR
@@ -185976,8 +185744,8 @@ pJa
 uvl
 uvl
 uvl
-cij
-pIV
+cwZ
+lHP
 bbH
 kea
 gPk
@@ -186175,7 +185943,7 @@ aMC
 aMC
 aMC
 aMC
-vkI
+xIi
 rnX
 kQM
 vTs
@@ -186420,7 +186188,7 @@ jcZ
 uTa
 jcZ
 gPC
-iIy
+vBb
 uNH
 fXQ
 vTn
@@ -186438,7 +186206,7 @@ fXQ
 nUC
 fXQ
 fXQ
-nZl
+vTn
 vTn
 wtn
 fXQ
@@ -186450,7 +186218,7 @@ fXQ
 fXQ
 fXQ
 utS
-iIy
+vBb
 jBa
 jcZ
 jcZ
@@ -186627,7 +186395,7 @@ gPC
 qeX
 wBI
 fXQ
-nZl
+vTn
 fXQ
 fXQ
 fXQ
@@ -186814,7 +186582,7 @@ fXQ
 aFu
 fXQ
 nUC
-nxa
+wtn
 fXQ
 fXQ
 sQC
@@ -187006,7 +186774,7 @@ eHj
 gHg
 kea
 lhK
-cWF
+pcg
 ezB
 kea
 fXQ
@@ -187017,16 +186785,16 @@ fXQ
 fXQ
 fXQ
 fXQ
-nxa
+wtn
 vTn
-nxa
+wtn
 fXQ
 fXQ
 aFu
 fXQ
 fXQ
 rnC
-dCc
+oBK
 mDD
 jcZ
 uTa
@@ -187222,7 +186990,7 @@ fXQ
 fXQ
 fXQ
 fXQ
-nxa
+wtn
 fXQ
 fXQ
 aFu
@@ -187563,7 +187331,7 @@ hFA
 pJF
 pJF
 rlC
-iCi
+nUY
 jcD
 uQB
 rCS
@@ -187682,7 +187450,7 @@ uTa
 jcZ
 jcZ
 qtm
-dCc
+oBK
 hpT
 qHj
 qHj
@@ -189926,7 +189694,7 @@ uTa
 jcZ
 jcZ
 qtm
-scd
+tvt
 pbo
 pbo
 pbo
@@ -190011,7 +189779,7 @@ eIo
 pJF
 pJF
 rlC
-iCi
+nUY
 qMh
 agC
 qqZ
@@ -190022,13 +189790,13 @@ nUY
 agC
 agC
 iEZ
-iCi
+nUY
 rbQ
 nDM
 nDM
 nDM
 fdl
-wkP
+vgI
 vZu
 keR
 keR
@@ -190050,14 +189818,14 @@ lHP
 keR
 lHP
 nrO
-vkI
-pIV
-vFo
+xIi
+lHP
+pJa
 jHJ
 jHJ
 jHJ
 cwZ
-pIV
+lHP
 xIi
 keR
 keR
@@ -190086,18 +189854,18 @@ vtC
 oBK
 vtC
 tvt
-dCc
+oBK
 tJf
 kGB
 kGB
 kGB
 aYx
-iIy
+vBb
 qeX
 lEF
 lEF
 qeX
-iIy
+vBb
 qeX
 lEF
 lEF
@@ -190122,7 +189890,7 @@ ylI
 vBb
 lEF
 qeX
-iIy
+vBb
 gEX
 kGB
 kGB
@@ -190130,8 +189898,8 @@ kGB
 kGB
 kGB
 fSI
-gSS
-lav
+xSz
+xSz
 pbo
 pbo
 xSz
@@ -190180,7 +189948,7 @@ eWO
 oKC
 eWO
 gLp
-aNO
+oKC
 cyJ
 ovZ
 ovZ
@@ -190232,7 +190000,7 @@ wQF
 pJF
 dJr
 wSo
-nOA
+qIU
 reJ
 dNH
 pKA
@@ -190255,7 +190023,7 @@ pKA
 pKA
 pKA
 kzZ
-wSS
+eNd
 dHu
 whl
 kQM
@@ -191031,7 +190799,7 @@ cgg
 pOJ
 pOJ
 pOJ
-hfH
+qdX
 pOJ
 lfz
 exs
@@ -191042,7 +190810,7 @@ pOJ
 pOJ
 pOJ
 pOJ
-hfH
+qdX
 pOJ
 pOJ
 hvV
@@ -191071,7 +190839,7 @@ wxq
 wxq
 wxq
 ipe
-iYZ
+qmd
 wxq
 wxq
 tEE
@@ -191112,7 +190880,7 @@ jJo
 jIs
 hxI
 nqb
-xhq
+vYa
 jJo
 jJo
 jJo
@@ -191235,7 +191003,7 @@ itw
 itw
 agC
 qMh
-iCi
+nUY
 qMh
 agC
 agC
@@ -191246,13 +191014,13 @@ nUY
 agC
 qqZ
 qMh
-iCi
+nUY
 qMh
 agC
 nUY
 agC
 qMh
-iCi
+nUY
 qMh
 pGs
 keR
@@ -191274,14 +191042,14 @@ lHP
 keR
 lHP
 lHP
-vkI
-pIV
-vkI
+xIi
+lHP
+xIi
 keR
 keR
 keR
 xIi
-pIV
+lHP
 xIi
 keR
 lHP
@@ -191310,14 +191078,14 @@ vtC
 oBK
 vtC
 tvt
-dCc
+oBK
 tvt
 vtC
 vtC
 vtC
-scd
-dCc
-scd
+tvt
+oBK
+tvt
 vtC
 vtC
 oBK
@@ -191346,16 +191114,16 @@ oBK
 vtC
 vtC
 tvt
-dCc
+oBK
 tvt
 vtC
 oBK
 vtC
 oBK
 vtC
-scd
-gSS
-gxh
+tvt
+xSz
+liD
 jsq
 iXa
 aUn
@@ -191374,7 +191142,7 @@ bDF
 xbh
 aUn
 tNf
-aBq
+eXw
 liD
 pbo
 app

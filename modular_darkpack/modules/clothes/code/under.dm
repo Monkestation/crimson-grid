@@ -114,7 +114,7 @@
 	icon_state = "scenetop_zim"
 
 /obj/item/clothing/under/vampire/scenepink
-	name = "popular Outfit"
+	name = "popular outfit"
 	desc = "It almost makes you feel like a mean girl"
 	icon_state = "scenetop_pink"
 
