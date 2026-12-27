@@ -1,3 +1,8 @@
+/datum/storyteller_roll/gift/sidestep
+	bumper_text = "Sidestep"
+	difficulty = 6
+	roll_output_type = ROLL_FLAG_ROLLER
+
 /datum/action/cooldown/power/gift/sidestep
 	name = "Sidestep"
 	desc = "The Fera steps through a reflective surface into the Umbra."
@@ -65,11 +70,28 @@
 		to_chat(user, span_warning("The matching Umbra portal is blocked!"))
 		return FALSE
 
+	var/datum/splat/werewolf/casting_splat = get_werewolf_splat(user)
+	if(!casting_splat)
+		return FALSE
+
+	var/roll_result = SSroll.storyteller_roll_datum(
+		user,
+		user,
+		/datum/storyteller_roll/gift/sidestep,
+		bonus = casting_splat.gnosis + 1,
+		difficulty = 6,
+	)
+	if(roll_result != ROLL_SUCCESS)
+		to_chat(user, span_warning("You fail to step through [nearby_reflection]."))
+		return FALSE
+
 	user.Beam(nearby_reflection, icon_state = "light_beam", time = phase_out_time)
 	nearby_reflection.visible_message(span_warning("[nearby_reflection] begins to shimmer and shake slightly!"))
 
 	if(!do_after(user, phase_out_time, nearby_reflection))
 		return FALSE
+
+	SEND_SIGNAL(user, COMSIG_MASQUERADE_VIOLATION)
 
 	playsound(user, 'sound/effects/magic/ethereal_enter.ogg', 50, TRUE, -1)
 	user.visible_message(
@@ -91,10 +113,14 @@
 	var/nearest_distance = INFINITY
 
 	for(var/obj/transfer_point_vamp/umbral/exit/candidate in world)
-		if(candidate.z != user_turf.z || !candidate.exit)
+		if(!candidate.exit)
 			continue
 
-		var/distance = get_dist(user_turf, candidate)
+		var/turf/candidate_turf = get_turf(candidate)
+		if(!candidate_turf)
+			continue
+
+		var/distance = abs(user_turf.x - candidate_turf.x) + abs(user_turf.y - candidate_turf.y) + abs(user_turf.z - candidate_turf.z)
 		if(distance < nearest_distance)
 			nearest = candidate
 			nearest_distance = distance
@@ -111,10 +137,17 @@
 	if(!destination_turf)
 		destination_turf = exit_turf
 
-	if(destination_turf.is_blocked_turf(exclude_mobs = TRUE))
-		return null
+	if(!destination_turf.is_blocked_turf(exclude_mobs = TRUE, source_atom = user))
+		return destination_turf
 
-	return destination_turf
+	if(!exit_turf.is_blocked_turf(exclude_mobs = TRUE, source_atom = user))
+		return exit_turf
+
+	for(var/turf/candidate_turf in range(1, exit_turf))
+		if(!candidate_turf.is_blocked_turf(exclude_mobs = TRUE, source_atom = user))
+			return candidate_turf
+
+	return null
 
 /**
  * Goes through nearby atoms and determines if one is reflective.
