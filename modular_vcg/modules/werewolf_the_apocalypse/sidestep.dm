@@ -1,8 +1,3 @@
-/datum/storyteller_roll/gift/sidestep
-	bumper_text = "Sidestep"
-	difficulty = 6
-	roll_output_type = ROLL_FLAG_ROLLER
-
 /datum/action/cooldown/power/gift/sidestep
 	name = "Sidestep"
 	desc = "The Fera steps through a reflective surface into the Umbra."
