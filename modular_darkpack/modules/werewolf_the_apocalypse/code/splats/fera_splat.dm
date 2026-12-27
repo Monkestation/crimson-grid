@@ -103,7 +103,7 @@
 		TRAIT_FERA_RENOWN,
 		TRAIT_FRENETIC_AURA,
 		TRAIT_SILVER_WEAKNESS,
-		TRAIT_SIDESTEPPER,
+		TRAIT_SIDESTEPPER, //Adds The Sidestep Power to the splat wich allows to enter the Penumbra
 		TRAIT_RITE_OF_TALISMAN_DEDICATION, // CRIMSON GRID ADDITION - Fera have the Rite active by default because it's honestly stranger if they don't, lore-wise.
 	)
 	// id = SPLAT_FERA
@@ -150,7 +150,7 @@
 	owner.set_species(/datum/species/human/shifter/homid)
 	add_power(/datum/action/cooldown/power/gift/howling)
 	if(HAS_TRAIT(owner, TRAIT_SIDESTEPPER))
-		add_power(/datum/action/cooldown/power/gift/sidestep)
+		add_power(/datum/action/cooldown/power/gift/sidestep) //A function wich checks for the Trait in the splat and adds the power to the player if they have it.
 	COOLDOWN_START(src, passive_regrowth_cd, 8 MINUTES)
 
 	RegisterSignal(owner, COMSIG_LIVING_DEATH, PROC_REF(revert_to_breed_form))
@@ -162,7 +162,7 @@
 		owner.set_species(/datum/species/human)
 
 	remove_power(/datum/action/cooldown/power/gift/howling)
-	remove_power(/datum/action/cooldown/power/gift/sidestep)
+	remove_power(/datum/action/cooldown/power/gift/sidestep)//removes the power should they somehow loose their Shifter Status
 	UnregisterSignal(owner, COMSIG_LIVING_DEATH)
 
 /datum/splat/werewolf/shifter/splat_life(seconds_per_tick)
@@ -279,7 +279,7 @@
 		TRAIT_FRENETIC_AURA,
 		TRAIT_GOLD_WEAKNESS,
 		TRAIT_TRUE_NIGHT_VISION, // CRIMSON GRID ADDITION - allow corax to see in the dark, so they can snoop on people better
-		TRAIT_SIDESTEPPER,
+		TRAIT_SIDESTEPPER, //Adds The Sidestep Power to the splat wich allows to enter the Penumbra
 		TRAIT_RITE_OF_TALISMAN_DEDICATION, // CRIMSON GRID ADDITION - Fera have the Rite active by default because it's honestly stranger if they don't, lore-wise.
 	)
 	transformation_list = list(

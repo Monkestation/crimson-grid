@@ -56,6 +56,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 #define TRAIT_HIDDEN_WYRMTAINT "hidden_wyrmtaint"
 #define TRAIT_BLUSH_OF_HEALTH "blush_of_health"
+#define TRAIT_FRENZY_IMMUNE "frenzy_immune"
+#define TRAIT_GOLCONDA "golconda"
 /// The mob will automatically breach the Masquerade when seen by others, with no exceptions
 #define TRAIT_UNMASQUERADE "unmasquerade"
 /// The mob always dodges melee attacks
@@ -232,10 +234,10 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_OUTSIDER "outsider"
 #define TRAIT_VEILED "veiled"
 #define TRAIT_GOOD_OLD_BOY_OR_GIRL "good_old_boy_or_girl"
+#define TRAIT_SIDESTEPPER "sidestepping" //Sidestepping wooo
 
 // Below are traits given by items/clothing being equiped or worn
 #define TRAIT_BRASSKNUCKLES "brassknuckles"
 
 // END TRAIT DEFINES
-//Sidestepping Shitcode
-#define TRAIT_SIDESTEPPER "sidestepping"
+

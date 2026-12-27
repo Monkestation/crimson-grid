@@ -3,7 +3,7 @@
 	difficulty = 6
 	roll_output_type = ROLL_FLAG_ROLLER
 
-/datum/action/cooldown/power/gift/sidestep
+/datum/action/cooldown/power/gift/sidestep //The usual
 	name = "Sidestep"
 	desc = "The Fera steps through a reflective surface into the Umbra."
 	button_icon_state = "call_of_the_wyld"
@@ -22,7 +22,15 @@
 		/turf/open/water
 	))
 
-/datum/action/cooldown/power/gift/sidestep/IsAvailable(feedback)
+/datum/action/cooldown/power/gift/sidestep/Activate(atom/target) //activates and checks for fail conditions
+	. = ..()
+	return enter_umbra(owner)
+
+
+/datum/action/cooldown/power/gift/sidestep/proc/is_in_umbra(mob/living/user)
+	var/turf/user_turf = get_turf(user)
+	return user_turf && SSmapping.level_trait(user_turf.z, ZTRAIT_BASETURF) == /turf/open/umbra
+/datum/action/cooldown/power/gift/sidestep/IsAvailable(feedback)//checks for avalability of the Ability
 	. = ..()
 	if(!.)
 		return FALSE
@@ -31,16 +39,6 @@
 		if(feedback)
 			to_chat(owner, span_warning("Sidestep can only be used to enter the Umbra."))
 		return FALSE
-
-	return TRUE
-
-/datum/action/cooldown/power/gift/sidestep/Activate(atom/target)
-	. = ..()
-	return enter_umbra(owner)
-
-/datum/action/cooldown/power/gift/sidestep/proc/is_in_umbra(mob/living/user)
-	var/turf/user_turf = get_turf(user)
-	return user_turf && SSmapping.level_trait(user_turf.z, ZTRAIT_BASETURF) == /turf/open/umbra
 
 /datum/action/cooldown/power/gift/sidestep/proc/enter_umbra(mob/living/user)
 	var/atom/nearby_reflection = is_reflection_nearby(user)
