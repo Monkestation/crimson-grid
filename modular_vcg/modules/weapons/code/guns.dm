@@ -101,9 +101,7 @@
 // Sniper
 /obj/item/gun/ballistic/automatic/darkpack/sniper
 	recoil = 3
-	item_flags = SLOWS_WHILE_IN_HAND
-	slowdown = 1
-	attack_difficulty = 8
+	attack_difficulty = 7
 
 /obj/item/gun/ballistic/automatic/darkpack/sniper/Initialize(mapload)
 	. = ..()
