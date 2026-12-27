@@ -29,3 +29,4 @@
 		/datum/discipline/fortitude,
 		/datum/discipline/auspex
 	)
+	subsplat_keys = null
