@@ -14,10 +14,10 @@
 
 	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt = /datum/action/cooldown/spell/jaunt/ethereal_jaunt
 
-/datum/discipline_power/obtenebration/shadowstep/New(datum/discipline/discipline)
-	. = ..()
-	if(owner.faction != sabbatites)
-		return ..()
+// /datum/discipline_power/obtenebration/shadowstep/New(datum/discipline/discipline)
+// 	. = ..()
+// 	if(owner.faction != sabbatites)
+// 		return ..()
 
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
