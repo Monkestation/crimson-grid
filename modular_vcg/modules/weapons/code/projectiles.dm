@@ -5,17 +5,17 @@
 // 9mm
 
 /obj/projectile/bullet/darkpack/vamp9mm
-	damage = 40
+	damage = 30
 	exposed_wound_bonus = 10
 
 /obj/projectile/bullet/darkpack/vamp9mm/hp
-	damage = 55
+	damage = 45
 	exposed_wound_bonus = 20
 	armour_penetration = -5
 	weak_against_armour = TRUE
 
 /obj/projectile/bullet/darkpack/vamp9mm/ap
-	damage = 30
+	damage = 25
 	exposed_wound_bonus = 0
 	wound_bonus = 5
 	armour_penetration = 25
@@ -24,19 +24,19 @@
 	exposed_wound_bonus = 10
 
 /obj/projectile/bullet/darkpack/vamp9mm/plus
-	damage = 50
+	damage = 40
 	armour_penetration = 15
 
 // 4.6mm
 
 /obj/projectile/bullet/darkpack/vamp46mm
-	damage = 35
+	damage = 25
 	armour_penetration = 35
 	exposed_wound_bonus = -5
 	wound_bonus = 0
 
 /obj/projectile/bullet/darkpack/vamp46mm/ap
-	damage = 25
+	damage = 15
 	armour_penetration = 45
 	exposed_wound_bonus = -10
 	wound_bonus = -5
@@ -44,19 +44,19 @@
 // .45 Auto
 
 /obj/projectile/bullet/darkpack/vamp45acp
-	damage = 55
+	damage = 45
 	armour_penetration = 0
 
 /obj/projectile/bullet/darkpack/vamp45acp/plus
-	damage = 65
+	damage = 55
 	armour_penetration = 10
 
 /obj/projectile/bullet/darkpack/vamp45acp/ap
-	damage = 48
+	damage = 38
 	armour_penetration = 30
 
 /obj/projectile/bullet/darkpack/vamp45acp/wp
-	damage = 50
+	damage = 40
 	armour_penetration = -10
 	var/fire_stacks = 2
 
@@ -72,7 +72,7 @@
 	armour_penetration = 0
 
 /obj/projectile/bullet/darkpack/vamp45acp/hp
-	damage = 68
+	damage = 58
 	armour_penetration = -10
 	exposed_wound_bonus = 25
 	wound_bonus = 10
