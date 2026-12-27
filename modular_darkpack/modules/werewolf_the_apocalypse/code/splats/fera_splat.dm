@@ -148,7 +148,8 @@
 	. = ..()
 	owner.set_species(/datum/species/human/shifter/homid)
 	add_power(/datum/action/cooldown/power/gift/howling)
-	add_power(/datum/action/cooldown/power/gift/sidestep)
+	if(HAS_TRAIT(owner, TRAIT_SIDESTEPPER))
+		add_power(/datum/action/cooldown/power/gift/sidestep)
 	COOLDOWN_START(src, passive_regrowth_cd, 8 MINUTES)
 
 	RegisterSignal(owner, COMSIG_LIVING_DEATH, PROC_REF(revert_to_breed_form))
@@ -277,6 +278,7 @@
 		TRAIT_FRENETIC_AURA,
 		TRAIT_GOLD_WEAKNESS,
 		TRAIT_TRUE_NIGHT_VISION, // CRIMSON GRID ADDITION - allow corax to see in the dark, so they can snoop on people better
+		TRAIT_SIDESTEPPER,
 	)
 	transformation_list = list(
 		/datum/species/human/shifter/homid,

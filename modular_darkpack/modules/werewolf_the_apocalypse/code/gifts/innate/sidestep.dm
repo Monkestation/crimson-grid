@@ -17,6 +17,9 @@
 	var/static/list/special_reflective_surfaces = typecacheof(list(
 		/obj/structure/window,
 		/obj/structure/mirror,
+		/obj/machinery/status_display,
+		/obj/structure/fluff/tv,
+		/turf/open/water
 	))
 
 /datum/action/cooldown/power/gift/sidestep/IsAvailable(feedback)
@@ -29,24 +32,9 @@
 			to_chat(owner, span_warning("Sidestep can only be used to enter the Umbra."))
 		return FALSE
 
-	if(!is_reflection_nearby(owner))
-		if(feedback)
-			to_chat(owner, span_warning("There are no reflective surfaces nearby to enter the Umbra!"))
-		return FALSE
-
-	var/obj/transfer_point_vamp/umbral/exit/nearby_exit = find_nearest_umbral_exit(owner)
-	if(!nearby_exit?.exit)
-		if(feedback)
-			to_chat(owner, span_warning("There is no matching Umbra portal for this location!"))
-		return FALSE
-
 	return TRUE
 
 /datum/action/cooldown/power/gift/sidestep/Activate(atom/target)
-	if(is_in_umbra(owner))
-		to_chat(owner, span_warning("Sidestep can only be used to enter the Umbra."))
-		return FALSE
-
 	. = ..()
 	return enter_umbra(owner)
 
@@ -74,13 +62,7 @@
 	if(!casting_splat)
 		return FALSE
 
-	var/roll_result = SSroll.storyteller_roll_datum(
-		user,
-		user,
-		/datum/storyteller_roll/gift/sidestep,
-		bonus = casting_splat.gnosis + 1,
-		difficulty = 6,
-	)
+	var/roll_result = SSroll.storyteller_roll_datum(user, user, /datum/storyteller_roll/gift/sidestep, bonus = casting_splat.gnosis + 1, difficulty = 6)
 	if(roll_result != ROLL_SUCCESS)
 		to_chat(user, span_warning("You fail to step through [nearby_reflection]."))
 		return FALSE
@@ -139,9 +121,6 @@
 
 	if(!destination_turf.is_blocked_turf(exclude_mobs = TRUE, source_atom = user))
 		return destination_turf
-
-	if(!exit_turf.is_blocked_turf(exclude_mobs = TRUE, source_atom = user))
-		return exit_turf
 
 	for(var/turf/candidate_turf in range(1, exit_turf))
 		if(!candidate_turf.is_blocked_turf(exclude_mobs = TRUE, source_atom = user))
