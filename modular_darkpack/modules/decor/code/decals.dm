@@ -73,6 +73,19 @@
 	. = ..()
 	icon_state = "rugs[rand(1, 11)]"
 
+//CRIMSON GRID EDIT
+/obj/effect/decal/rugs/wirecutter_act(mob/living/user, obj/item/tool)
+	user.visible_message(span_notice("[user] cuts \the [src] apart."), \
+						span_notice("You cut apart \the [src]."), \
+						span_hear("You hear cutting."))
+	playsound(src.loc, 'sound/items/tools/wirecutter.ogg', 75, TRUE)
+
+	new /obj/item/stack/sheet/plastic/(drop_location(), 1)
+
+	qdel(src)
+	return ITEM_INTERACT_SUCCESS
+//CRIMSON GRID EDIT END
+
 // Turf decals, init behavoir is all before the parent call as the parent call is what bakes them into the turf so icon updates need to happen before that.
 
 /obj/effect/turf_decal/asphalt
