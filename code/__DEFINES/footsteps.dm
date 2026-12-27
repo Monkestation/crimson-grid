@@ -123,7 +123,7 @@ GLOBAL_LIST_INIT(footstep, list(
 		'modular_darkpack/modules/walls/sounds/asphalt1.ogg',
 		'modular_darkpack/modules/walls/sounds/asphalt2.ogg'), 75, 1),
 	FOOTSTEP_SNOW = list(list(
-		'modular_darkpack/modules/walls/sounds/snow2.ogg'), 10, 1),
+		'modular_darkpack/modules/walls/sounds/snow2.ogg'), 5, 1),
 	FOOTSTEP_TRAVA = list(list(
 		'modular_darkpack/modules/walls/sounds/trava1.ogg',
 		'modular_darkpack/modules/walls/sounds/trava2.ogg',
@@ -190,7 +190,7 @@ GLOBAL_LIST_INIT(barefootstep, list(
 		'sound/effects/footstep/hardbarefoot5.ogg'), 75, 1),
 	FOOTSTEP_SNOW = list(list(
 		'modular_darkpack/modules/walls/sounds/snow1.ogg',
-		'modular_darkpack/modules/walls/sounds/snow2.ogg'), 75, 1),
+		'modular_darkpack/modules/walls/sounds/snow2.ogg'), 35, 1),
 	FOOTSTEP_TRAVA = list(list(
 		'modular_darkpack/modules/walls/sounds/trava1.ogg',
 		'modular_darkpack/modules/walls/sounds/trava2.ogg',
