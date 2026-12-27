@@ -2,7 +2,7 @@
 
 	title = JOB_SENIOR_HOUND
 
-	description = "You are the Prince's enforcer. As a Senior Hound, you are right hand of the Sheriff, hepl him manage the others and transfer your valueable experience to the newcomers. Report to the Sheriff and uphold the Traditions."
+	description = "You are the Prince's enforcer. As a Senior Hound, you are right hand of the Sheriff, help him manage the others and transfer your valueable experience to the newcomers. Report to the Sheriff and uphold the Traditions."
 
 	config_tag = "SENIOR_HOUND"
 
