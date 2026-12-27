@@ -31,7 +31,7 @@
 	name = JOB_PRIMOGEN_TOREADOR
 	jobtype = /datum/job/vampire/primogen_toreador
 
-	ears = /obj/item/radio/headset/darkpack
+	ears = null // CRIMSON EDIT CHANGE - Original: 	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/primogen
 	glasses = /obj/item/clothing/glasses/vampire/sun
 	uniform = /obj/item/clothing/under/vampire/primogen_toreador

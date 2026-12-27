@@ -28,7 +28,7 @@
 	name = JOB_HOUND
 	jobtype = /datum/job/vampire/hound
 
-	ears = /obj/item/radio/headset/darkpack
+	ears = null // CRIMSON EDIT CHANGE - Original: 	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/camarilla
 	uniform = /obj/item/clothing/under/vampire/hound
 	gloves = /obj/item/clothing/gloves/vampire/work
