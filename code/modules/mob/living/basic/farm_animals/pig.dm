@@ -26,6 +26,10 @@
 	gold_core_spawnable = FRIENDLY_SPAWN
 	default_blood_volume = BLOOD_VOLUME_NORMAL
 	ai_controller = /datum/ai_controller/basic_controller/pig
+	// DARKPACK EDIT ADD START - Animalism Rework
+	feral_whispers_difficulty = 7
+	beckoning_sound = 'sound/mobs/non-humanoids/pig/pig1.ogg'
+	// DARKPACK EDIT ADD END - Animalism Rework
 
 /datum/emote/pig
 	abstract_type = /datum/emote/pig
@@ -38,7 +42,7 @@
 	message = "oinks!"
 	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
 	vary = TRUE
-	sound = SFX_PIG_OINK
+	sound = /datum/sound_effect/pig_oink
 
 /mob/living/basic/pig/Initialize(mapload)
 	. = ..()

@@ -1,6 +1,8 @@
 /obj/item/ammo_casing/proc/fire_casing(atom/target, mob/living/user, params, distro, quiet, zone_override, spread, atom/fired_from)
 	distro += variance
-	var/targloc = get_turf(target)
+	var/turf/targloc = get_turf(target)
+	if(isnull(targloc) || isnull(get_turf(fired_from)))
+		return FALSE
 	ready_proj(target, user, quiet, zone_override, fired_from)
 	var/obj/projectile/thrown_proj
 	if(pellets == 1)
@@ -20,7 +22,7 @@
 	var/next_delay = click_cooldown_override || CLICK_CD_RANGE
 	if(HAS_TRAIT(user, TRAIT_DOUBLE_TAP))
 		next_delay = round(next_delay * 0.5)
-	user.changeNext_move(next_delay)
+	user.changeNext_move(next_delay, fired_from) // CRIMSON EDIT CHANGE - ORIGINAL: user.changeNext_move(next_delay)
 
 	if(!tk_firing(user, fired_from))
 		user.newtonian_move(get_angle(target, user), drift_force = newtonian_force)

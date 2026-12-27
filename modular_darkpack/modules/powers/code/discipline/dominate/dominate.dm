@@ -8,18 +8,19 @@
 ●●● The Forgetful Mind: Wits + Subterfuge
 ●●●● Conditioning: Charisma + Leadership
 ●●●●● Possession: Charisma + Intimidation"}
+	id = DISCIPLINE_DOMINATE
 	icon_state = "dominate"
 	power_type = /datum/discipline_power/dominate
 	var/list/botched_targets //a lazylist of weakrefs
 
-/datum/discipline/dominate/post_gain()
+/datum/discipline/dominate/post_gain(post_gain_applied)
 	. = ..()
 	if(level >= 4)
 		RegisterSignal(owner, COMSIG_MOB_EMOTE, PROC_REF(on_snap))
 
 /datum/discipline/dominate/post_loss()
-	. = ..()
 	UnregisterSignal(owner, COMSIG_MOB_EMOTE)
+	return ..()
 
 /datum/discipline/dominate/proc/on_snap(atom/source, datum/emote/emote_args)
 	SIGNAL_HANDLER
@@ -116,6 +117,11 @@
 
 	var/theirpower = target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
 
+	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_VENTRUE)
+		theirpower -= 2
+	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
+
 	if(HAS_TRAIT(target, TRAIT_IRON_WILL))
 		theirpower += 3
 
@@ -188,7 +194,7 @@
 	ADD_TRAIT(target, TRAIT_IMMOBILIZED, TRAIT_GENERIC)
 	ADD_TRAIT(target, TRAIT_PACIFISM, "dominate") // CRIMSON EDIT ADD - DOM PACIFY
 	RegisterSignals(target, list(COMSIG_ATOM_ATTACKBY, COMSIG_MOB_ITEM_ATTACK, COMSIG_PROJECTILE_PREHIT), PROC_REF(on_target_attacked))
-	if(do_after(owner, duration, target))
+	if(do_after(owner, duration, target, interaction_key = disc_interaction_key))
 		release_target(target)
 		return TRUE
 	else
@@ -557,7 +563,7 @@
 
 /datum/discipline_power/dominate/autonomic_mastery/pre_activation_checks(mob/living/carbon/human/target)
 
-	var/roll_success = dominate_check(owner, target)
+	var/roll_success = dominate_check(owner, target, list(STAT_MANIPULATION, STAT_INTIMIDATION))
 	if(roll_success)
 		return TRUE
 	else
@@ -573,23 +579,23 @@
 		return
 	switch(order)
 		if("Sleep")
-			owner.say("Sleep")
+			owner.say("Sleep.")
 			target.Sleeping(200)
 			to_chat(target, span_danger("You feel suddenly exhausted"))
 			SEND_SOUND(target, sound('modular_darkpack/modules/powers/sounds/dominate.ogg'))
 		if("Wake")
-			owner.say("Wake")
+			owner.say("Wake.")
 			target.SetSleeping(0)
 			to_chat(target, span_danger("You feel suddenly energetic"))
 			SEND_SOUND(target, sound('modular_darkpack/modules/powers/sounds/dominate.ogg'))
 		if("Heart Attack")
-			owner.say("Die")
+			owner.say("Die.")
 			target.adjust_stamina_loss(60, FALSE)
 			target.set_heartattack(TRUE)
 			to_chat(target, span_danger("You feel a terrible pain in your chest!"))
 			SEND_SOUND(target, sound('modular_darkpack/modules/powers/sounds/dominate.ogg'))
 		if("Revive")
-			owner.say("Live")
+			owner.say("Live.")
 			target.set_heartattack(FALSE)
 			to_chat(target, span_danger("You feel your heart pound!"))
 			target.revive()

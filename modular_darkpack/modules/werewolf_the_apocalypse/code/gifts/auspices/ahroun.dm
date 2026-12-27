@@ -3,7 +3,7 @@
 	desc = "This Gift allows the Garou to send her foe sprawling with but a touch."
 	button_icon_state = "falling_touch"
 	click_to_activate = TRUE
-	cooldown_time = 10 SECONDS //CRIMSON GRID ADDITION - cooldown 
+	cooldown_time = 10 SECONDS //CRIMSON GRID ADDITION - cooldown
 	rank = 1
 
 /datum/action/cooldown/power/gift/falling_touch/set_click_ability(mob/on_who)
@@ -95,7 +95,8 @@
 /datum/action/cooldown/power/gift/razor_claws/Activate(atom/target)
 	to_chat(owner, span_notice("You feel your claws sharpening..."))
 	playsound(owner, 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/gifts/razor_claws.ogg', 75, FALSE)
-	if(!do_after(owner, 1 SECONDS)) // CRIMSON EDIT - Original : 	if(!do_after(owner, 1 TURNS))
+	if(!do_after(owner, 1 FAST_TURNS, interaction_key = DOAFTER_SOURCE_GENERIC_ACTION))
+
 		return
 	. = ..()
 	var/mob/living/living_owner = astype(owner)

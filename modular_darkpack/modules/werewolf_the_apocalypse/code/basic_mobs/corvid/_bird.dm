@@ -30,6 +30,8 @@
 	mob_biotypes = MOB_ORGANIC|MOB_BEAST
 	gold_core_spawnable = FRIENDLY_SPAWN
 	basic_mob_flags = FLIP_ON_DEATH
+	beckoning_sound = 'modular_darkpack/modules/ambience/sounds/nature/crow_caw_01.ogg'
+	feral_whispers_difficulty = 8
 
 	ai_controller = /datum/ai_controller/basic_controller/corvid
 
@@ -140,7 +142,7 @@
 		balloon_alert(src, "already holding something!")
 		return FALSE
 
-	for(var/obj/item/stealable in victim.held_items)
+	for(var/obj/item/stealable in victim.get_held_items())
 		if(stealable.w_class > WEIGHT_CLASS_SMALL)
 			continue
 

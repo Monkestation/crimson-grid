@@ -6,6 +6,7 @@
 ●●● Bond with the Mountain: Passive
 ●●●● Armor of Terra: No roll - always active
 ●●●●● Flow Within the Mountain: Passive"}
+	id = DISCIPLINE_VISCERATIKA
 	icon_state = "visceratika"
 	clan_restricted = TRUE
 	power_type = /datum/discipline_power/visceratika
@@ -16,13 +17,14 @@
 
 	activate_sound = 'modular_darkpack/modules/powers/sounds/visceratika.ogg'
 
-/datum/discipline/visceratika/post_gain()
+/datum/discipline/visceratika/post_gain(post_gain_applied)
 	. = ..()
 	// it is rumored that, if a non-gargoyle kindred were to learn Visceratika, their skin would turn stony
-	owner.skin_tone = "albino"
-	owner.set_body_sprite("gargoyle")
-	owner.update_body_parts()
-	owner.update_body()
+	if(!post_gain_applied)
+		owner.skin_tone = "albino"
+		owner.set_body_sprite("gargoyle")
+		owner.update_body_parts()
+		owner.update_body()
 
 //SKIN OF THE CHAMELEON
 /datum/discipline_power/visceratika/skin_of_the_chameleon
@@ -79,7 +81,7 @@
 
 	scry_roll = new()
 
-/datum/discipline_power/visceratika/scry_the_hearthstone/can_activate(atom/target, alert)
+/datum/discipline_power/visceratika/scry_the_hearthstone/can_activate_untargeted(alert)
 	. = ..()
 	if (!.)
 		return .
@@ -206,7 +208,7 @@
 	exit_turf = WEAKREF(get_turf(owner))
 	to_chat(owner, span_notice("You begin to sink into the stone..."))
 
-	if(!do_after(owner, 2 TURNS))
+	if(!do_after(owner, 2 TURNS, interaction_key = disc_interaction_key))
 		to_chat(owner, span_warning("Your bond with the nearby stone is interrupted!"))
 		exit_turf = null
 		return FALSE
@@ -243,7 +245,7 @@
 
 	vitae_cost = 0
 
-/datum/discipline_power/visceratika/armor_of_terra/post_gain()
+/datum/discipline_power/visceratika/armor_of_terra/post_gain(post_gain_applied)
 	MODIFY_PHYSIOLOGY(owner, BRUTE, 0.8)
 	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_HEAT, 0.5)
 	ADD_TRAIT(owner, TRAIT_NOSOFTCRIT, DISCIPLINE_TRAIT(type))
@@ -278,7 +280,7 @@
 	duration_length = 1 SCENES // might be too long...
 	cooldown_length = 10 SECONDS
 
-/datum/discipline_power/visceratika/flow_within_the_mountain/can_activate(atom/target, alert)
+/datum/discipline_power/visceratika/flow_within_the_mountain/can_activate_untargeted(alert)
 	. = ..()
 	if (!.)
 		return .

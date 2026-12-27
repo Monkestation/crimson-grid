@@ -25,26 +25,23 @@
 	minimum_immortal_age = 75
 	minimum_masquerade = 5
 	allowed_splats = list(SPLAT_KINDRED)
-	allowed_clans = list(VAMPIRE_CLAN_TREMERE, VAMPIRE_CLAN_VENTRUE, VAMPIRE_CLAN_NOSFERATU, VAMPIRE_CLAN_TOREADOR, VAMPIRE_CLAN_MALKAVIAN, VAMPIRE_CLAN_DOMINATE_MALKAVIAN, VAMPIRE_CLAN_LASOMBRA, VAMPIRE_CLAN_BANU_HAQIM, VAMPIRE_CLAN_BANU_HAQIM_VIZIER)
-
-	known_contacts = list(
-		JOB_SHERIFF,
-		JOB_SENESCHAL,
-		JOB_HARPY,
-		JOB_DEALER,
-		JOB_CHANTRY_REGENT,
-		JOB_PRIMOGEN_BANU_HAQIM,
-		JOB_PRIMOGEN_TOREADOR,
-		JOB_PRIMOGEN_LASOMBRA,
-		JOB_PRIMOGEN_MALKAVIAN,
-		JOB_PRIMOGEN_VENTRUE,
-		JOB_PRIMOGEN_NOSFERATU,
-		JOB_BARON,
-		JOB_VOIVODE
-	)
+	allowed_clans = list(VAMPIRE_CLAN_BANU_HAQIM, VAMPIRE_CLAN_BANU_HAQIM_VIZIER, VAMPIRE_CLAN_BRUJAH, VAMPIRE_CLAN_DOMINATE_MALKAVIAN, VAMPIRE_CLAN_LASOMBRA, VAMPIRE_CLAN_MALKAVIAN, VAMPIRE_CLAN_NOSFERATU, VAMPIRE_CLAN_TOREADOR, VAMPIRE_CLAN_TREMERE, VAMPIRE_CLAN_VENTRUE) //CG EDIT - Origional:(VAMPIRE_CLAN_BANU_HAQIM, VAMPIRE_CLAN_BANU_HAQIM_VIZIER, VAMPIRE_CLAN_DOMINATE_MALKAVIAN, VAMPIRE_CLAN_LASOMBRA, VAMPIRE_CLAN_MALKAVIAN, VAMPIRE_CLAN_NOSFERATU, VAMPIRE_CLAN_TOREADOR, VAMPIRE_CLAN_TREMERE, VAMPIRE_CLAN_VENTRUE)
 
 /datum/job/vampire/prince/get_captaincy_announcement(mob/living/captain)
 	return "Prince [captain.real_name] is in the city!"
+
+//CG Edit Start: Lets characters remember relevant keypad codes
+
+/datum/job/vampire/prince/after_spawn(mob/living/spawned, client/player_client)
+	. = ..()
+	var/obj/keypad/armory/armory_keypad = locate() in GLOB.keypads
+	if(armory_keypad)
+		spawned.mind.add_memory(/datum/memory/key/armory_code, remembered_code = armory_keypad.pincode)
+	var/obj/keypad/panic_room/panic_room_keypad = locate() in GLOB.keypads
+	if(panic_room_keypad)
+		spawned.mind.add_memory(/datum/memory/key/panic_room_code, remembered_code = panic_room_keypad.pincode)
+
+//CG Edit End.
 
 /datum/outfit/job/vampire/prince
 	name = JOB_PRINCE
@@ -59,4 +56,4 @@
 	shoes = /obj/item/clothing/shoes/vampire
 	l_pocket = /obj/item/smartphone/prince
 	r_pocket = /obj/item/vamp/keys/prince
-	backpack_contents = list(/obj/item/gun/ballistic/automatic/pistol/darkpack/deagle=1, /obj/item/phone_book=1, /obj/item/masquerade_contract=1, /obj/item/card/credit/prince=1)
+	backpack_contents = list(/obj/item/gun/ballistic/automatic/pistol/darkpack/deagle=1, /obj/item/phone_book=1, /obj/item/masquerade_contract/prince=1, /obj/item/card/credit/prince=1)

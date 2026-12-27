@@ -17,16 +17,6 @@
 	exp_required_type_department = EXP_TYPE_GIOVANNI
 	exp_requirements = EXP_REQ_HEAD
 
-	known_contacts = list(
-		JOB_LA_FAMIGLIA,
-		JOB_LA_SQUADRA,
-		JOB_PRINCE,
-		JOB_SENESCHAL,
-		JOB_SHERIFF,
-		JOB_BARON,
-		JOB_EMISSARY
-	)
-
 	description = "Pure blood runs through your veins and, with it, old power. Throughout your long life you have learnt to hold onto two things and never let go: money, and family."
 	minimum_masquerade = 0
 	allowed_splats = list(SPLAT_KINDRED)
@@ -70,3 +60,6 @@
 	var/obj/structure/vaultdoor/pincode/bank/door = locate() in GLOB.vault_doors
 	if(door)
 		spawned.mind.add_memory(/datum/memory/key/bank_vault_code, remembered_code = door.pincode)
+	var/datum/pc_network/network = find_pc_network_by_name(PC_NETWORK_BIANCHI_BANK)
+	network?.generate_network_password()
+	network?.send_password_to(spawned)

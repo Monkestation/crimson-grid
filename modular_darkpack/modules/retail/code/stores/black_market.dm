@@ -31,11 +31,15 @@
 		new /datum/data/vending_product("Compact Medical Kit", /obj/item/storage/medkit/tactical_lite, 1125),
 		new /datum/data/vending_product("Coroner's Surgical Kit", /obj/item/storage/medkit/coroner, 750),
 // CRIMSON EDIT ADD END - Medkit to Pharmacy
+		new /datum/data/vending_product("opium package", /obj/item/food/drug/opium, 800),
 		new /datum/data/vending_product("silver 9mm ammo", /obj/item/ammo_box/darkpack/c9mm/silver, 5000),
 		new /datum/data/vending_product("silver .45 ACP ammo", /obj/item/ammo_box/darkpack/c45acp/silver, 6000),
 		new /datum/data/vending_product("silver .44 ammo", /obj/item/ammo_box/darkpack/c44/silver, 7000),
 		new /datum/data/vending_product("silver 5.56 ammo", /obj/item/ammo_box/darkpack/c556/silver, 8000),
 		new /datum/data/vending_product("incendiary 5.56 ammo", /obj/item/ammo_box/darkpack/c556/incendiary, 9000),
+// CRIMSON EDIT - Detective
+		new /datum/data/vending_product("forensics kit", /obj/item/detective_scanner/darkpack, 30),
+// CRIMSON EDIT END - Detective
 // CRIMSON EDIT START - Armory Ammunition Additions - Eventually wanna lock these behind high streetwise skill, can lower prices then
 		new /datum/data/vending_product(".45 Wiley Pete ammo", /obj/item/ammo_box/darkpack/c45acp/wp, 4000),
 		new /datum/data/vending_product(".44 Wiley Pete ammo", /obj/item/ammo_box/darkpack/c44/wp, 5000),
@@ -50,4 +54,8 @@
 		new /datum/data/vending_product("12g flechette shells", /obj/item/ammo_box/darkpack/c12g/buck/flech, 2000),
 		new /datum/data/vending_product("silver crossbow bolts", /obj/item/ammo_box/darkpack/arrows/silver, 2500),
 // CRIMSON EDIT END - Armory Ammunition Addtions
+// CRIMSON EDIT - PCNET
+		new /datum/data/vending_product("intrusion suite", /obj/item/pc_floppy/intrusion, 2500),
+// CRIMSON EDIT END - PCNET
+		new /datum/data/vending_product("bodybag", /obj/item/bodybag, 100)
 	)

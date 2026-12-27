@@ -1,6 +1,7 @@
 /datum/quirk/darkpack/organovore
 	name = "Organovore"
-	desc = "You can only regain bloodpoints by consuming human flesh. Nagaraja cannot take this trait, as they are already organovores."
+	desc = {"You can only regain bloodpoints by consuming human flesh. Nagaraja cannot
+			take this trait, as they are already organovores."}
 	value = -5
 	mob_trait = TRAIT_ORGANOVORE
 	gain_text = span_notice("You feel an insatiable taste for flesh.")

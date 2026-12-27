@@ -1,8 +1,8 @@
 // VTM Ghouls and Revenants pg. 136
 /datum/quirk/darkpack/hemophiliac
 	name = "Hemophiliac"
-	desc = {"Your character suffers from hemophilia.
-If your skin is cut, you will not stop bleeding without medical assistance."}
+	desc = {"Your character suffers from hemophilia. If your skin is cut, you will not stop
+			bleeding without medical assistance."}
 	icon = FA_ICON_DROPLET
 	value = -3
 	gain_text = span_notice("You feel like bleeding is a lot more dangerous.")

@@ -18,6 +18,11 @@ SUBSYSTEM_DEF(city_time)
 	/// If the light color is currently shifting. Stops another transition from starting.
 	var/shifting_colors = FALSE
 
+	// CRIMSON EDIT ADD START
+	/// Total real time the round has been extended by, shown in the stat panel.
+	var/total_extension = 0
+	// CRIMSON EDIT ADD END
+
 /datum/controller/subsystem/city_time/Initialize(start_timeofday)
 	time_till_daytime = CONFIG_GET(number/time_till_day)
 	time_till_roundend = CONFIG_GET(number/time_till_roundend)
@@ -32,6 +37,8 @@ SUBSYSTEM_DEF(city_time)
 		shifting_colors = TRUE
 		transition_light("#584d88")
 		to_chat(world, span_ghostalert("The night is ending..."))
+		if(CONFIG_GET(number/night_extension_voting) == EXTEND_NIGHT_TIME)
+			INVOKE_ASYNC(SSvote, TYPE_PROC_REF(/datum/controller/subsystem/vote, initiate_vote), /datum/vote/extend_night, vote_initiator_name = "Extend Night", forced = TRUE)
 
 	if(time_passed > time_till_daytime - 15 MINUTES && !second_warning && !shifting_colors)
 		second_warning = TRUE
@@ -63,6 +70,7 @@ SUBSYSTEM_DEF(city_time)
 	time_till_roundend += amount * SSticker.city_time_rate_multiplier
 	log_admin("the round was extended to [SScity_time.time_till_roundend]/[DisplayTimeText(SScity_time.time_till_roundend)].")
 	message_admins("the round was extended to [SScity_time.time_till_roundend]/[DisplayTimeText(SScity_time.time_till_roundend)].")
+	total_extension += amount // CRIMSON EDIT ADDITION
 
 /// Full length of time it takes to transition the lights
 #define TRANSITION_TIME 2.5 MINUTES

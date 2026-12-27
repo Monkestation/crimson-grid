@@ -61,12 +61,36 @@ SUBSYSTEM_DEF(map_vote)
 	var/list/messages = args.Copy()
 	to_chat(world, span_purple(boxed_message("Map Vote<br><hr>[jointext(messages, "<br>")]")))
 
-/datum/controller/subsystem/map_vote/proc/finalize_map_vote(datum/vote/map_vote/map_vote)
+/datum/controller/subsystem/map_vote/proc/finalize_map_vote(datum/vote/map_vote/map_vote, winner) // CRIMSON EDIT CHANGE - Original: /datum/controller/subsystem/map_vote/proc/finalize_map_vote(datum/vote/map_vote/map_vote)
 	if(already_voted)
 		message_admins("Attempted to finalize a map vote after a map vote has already been finalized.")
 		return
 	already_voted = TRUE
 
+	// CRIMSON EDIT ADDITION START
+	if(admin_override)
+		send_map_vote_notice("Admin Override is in effect. Map will not be changed.")
+		return
+
+	if(!winner)
+		winner = pick(map_vote.choices)
+
+	if(!set_next_map(config.maplist[winner]))
+		already_voted = FALSE
+		return
+
+	var/total_votes = 0
+	for(var/map_id in map_vote.choices)
+		total_votes += map_vote.choices[map_id]
+
+	if(!total_votes && length(map_vote.choices) > 1)
+		send_map_vote_notice("No votes were cast. Randomly selected - [span_bold(next_map_config.map_name)]")
+	else
+		send_map_vote_notice("Map Selected - [span_bold(next_map_config.map_name)]")
+	// CRIMSON EDIT ADDITION END
+
+	// CRIMSON EDIT REMOVAL START
+	/*
 	var/flat = CONFIG_GET(number/map_vote_flat_bonus)
 	previous_cache = map_vote_cache.Copy()
 	for(var/map_id in map_vote.choices)
@@ -107,6 +131,8 @@ SUBSYSTEM_DEF(map_vote)
 		messages += "Only one map was possible, tallies were not reset."
 
 	send_map_vote_notice(arglist(messages))
+	*/
+	// CRIMSON EDIT REMOVAL END
 
 /// Returns a list of all map options that are invalid for the current population.
 /datum/controller/subsystem/map_vote/proc/get_valid_map_vote_choices()
@@ -134,6 +160,10 @@ SUBSYSTEM_DEF(map_vote)
 			continue
 		pop_valid_maps += possible_config.map_name
 
+	// CRIMSON EDIT REMOVAL START
+	votable_map_cache = pop_valid_maps.Copy()
+	return pop_valid_maps
+	/*
 	// Remove stale (played twice in the past KEEP_ROUNDS_MAP + 1 rounds (including this one as the + 1)) maps
 	var/list/freshened_valid_maps = list()
 	for(var/map_name in pop_valid_maps)
@@ -148,6 +178,8 @@ SUBSYSTEM_DEF(map_vote)
 
 	votable_map_cache = freshened_valid_maps.Copy()
 	return freshened_valid_maps
+	*/
+	// CRIMSON EDIT REMOVAL END
 
 /datum/controller/subsystem/map_vote/proc/filter_cache_to_valid_maps()
 	var/connected_players = length(GLOB.player_list)

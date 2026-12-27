@@ -1,6 +1,7 @@
 /datum/quirk/darkpack/cast_no_reflection
 	name = "Cast No Reflection"
-	desc = "You actually cast no reflection, just like the vampires of legend. This can have a detrimental effect when trying to pass as a human."
+	desc = {"You actually cast no reflection, just like the vampires of legend. This can
+			have a detrimental effect when trying to pass as a human."}
 	ttrpg_sources = list(
 		/datum/source_book/vtm20 = 494,
 		/datum/source_book/mta20/bos = 82,

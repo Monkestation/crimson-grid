@@ -48,6 +48,8 @@
 			// In theory:
 			// "this is not cumulative with the ordinary Lupus-form Perception bonuses"
 			// But IDK what those are.
+		if(HAS_TRAIT(target, TRAIT_UNSCENTED))
+			difficulty = 20
 		else
 			*difficulty -= 2
 
@@ -64,9 +66,12 @@
 	button_icon = /datum/action/cooldown/power/gift/heightened_senses::button_icon
 	button_icon_state = /datum/action/cooldown/power/gift/heightened_senses::button_icon_state
 	check_flags = AB_CHECK_CONSCIOUS
-	cooldown_time = 1 SCENES
+	cooldown_time = 1 TURNS
 
 	var/datum/storyteller_roll/gift/uncanny_tracking/roll_datum
+	// world.time of each successful / failed track respectively, keyed by tracker and target. Static so it doesn't get cleared.
+	var/static/list/tracked_time = list()
+	var/static/list/failed_time = list()
 
 /datum/action/cooldown/uncanny_tracking/Activate(atom/target)
 	var/mob/living/living_owner = astype(owner)
@@ -77,14 +82,24 @@
 	if(!istype(living_target))
 		return
 
+	var/track_key = "[REF(living_owner)]-[REF(living_target)]" // store reference string here rather than mob itself to avoid hard deletes
+
+	if(failed_time[track_key] && world.time < failed_time[track_key] + 1 SCENES) // check to see if there was a failure and whether it was less than 1 scene ago
+		to_chat(living_owner, span_warning("You have lost [living_target]'s scent..."))
+		return
+
 	. = ..()
 
-	if(!roll_datum)
-		roll_datum = new()
-	var/roll_result = roll_datum.st_roll(living_owner, bonus_added = PRIMAL_URGE_PLACEHOLDER)
+	living_owner.emote("sniff")
 
-	if(roll_result != ROLL_SUCCESS)
-		return
+	if(!tracked_time[track_key] || world.time >= tracked_time[track_key] + 1 SCENES) // only roll if no recorded success or it was over a scene ago
+		if(!roll_datum)
+			roll_datum = new()
+		var/roll_result = roll_datum.st_roll(living_owner, bonus_added = PRIMAL_URGE_PLACEHOLDER)
+		if(roll_result != ROLL_SUCCESS)
+			failed_time[track_key] = world.time // stores when paired track failed to start the scene-long track block
+			return
+		tracked_time[track_key] = world.time // stores when the paired track succeeded so rolls are skipped for the next scene on this target
 
 	living_owner.create_navigation_line(living_target)
 

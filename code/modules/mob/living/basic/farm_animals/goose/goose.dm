@@ -30,6 +30,10 @@
 	gold_core_spawnable = HOSTILE_SPAWN
 	/// Do we actually destroy food we eat?
 	var/conserve_food = FALSE
+	// DARKPACK EDIT ADD START - Animalism Rework
+	feral_whispers_difficulty = 8
+	beckoning_sound = 'sound/mobs/non-humanoids/goose/goose1.ogg'
+	// DARKPACK EDIT ADD END - Animalism Rework
 
 /mob/living/basic/goose/Initialize(mapload)
 	. = ..()
@@ -128,7 +132,7 @@
 
 	. = ..()
 	if (. == COMSIG_MOB_TERMINATE_EAT)
-		return NONE// It's plastic, if it's not plastic we already filtered it for edible
+		return // It's plastic, which we already swallowed whole. If it's not plastic we already filtered it for edible
 
 	// This also increases my vomit chance, but we atomised this field to the inside of a component and I need to read it
 	var/datum/component/edible/edible = food.GetComponent(/datum/component/edible)

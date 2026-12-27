@@ -86,16 +86,16 @@ export const RecordPrint = (props) => {
             Missing
           </Button>
           <Button
-            // disabled={innocent} // CRIMSON EDIT REMOVAL - CLETS
+            // disabled={innocent} // DARKPACK EDIT REMOVAL - CLETS
             icon="file-alt"
             onClick={() => swapTabs(PRINTOUT.Rapsheet)}
             selected={printType === PRINTOUT.Rapsheet}
-            // CRIMSON EDIT REMOVAL START - CLETS
+            // DARKPACK EDIT REMOVAL START - CLETS
             // tooltip={`Prints a standard paper with the record on it.${
             //   innocent ? ' (Requires crimes)' : ''
             // }`}
-            // CRIMSON EDIT REMOVAL END - CLETS
-            tooltip={`Prints a standard paper with the record on it.`} // CRIMSON EDIT ADD - CLETS
+            // DARKPACK EDIT REMOVAL END - CLETS
+            tooltip={`Prints a standard paper with the record on it.`} // DARKPACK EDIT ADD - CLETS
             tooltipPosition="bottom"
           >
             Rapsheet

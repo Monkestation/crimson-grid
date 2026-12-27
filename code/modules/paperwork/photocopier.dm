@@ -398,7 +398,7 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks())
 		return FALSE
 	obj_flags |= EMAGGED
 
-	playsound(src, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
+	playsound(src, /datum/sound_effect/sparks, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 	visible_message(span_warning("Sparks fly out of [src]!"))
 	balloon_alert(user, "payment system shorted")
 	return TRUE
@@ -462,8 +462,7 @@ GLOBAL_LIST_INIT(paper_blanks, init_paper_blanks())
 	if(copies_made.len)
 		if(!(obj_flags & EMAGGED) && attempt_charge(src, user, (copies_made.len - 1) * usage_cost) & COMPONENT_OBJ_CANCEL_CHARGE)
 			visible_message(
-				span_warning("An error message flashes across \the [src]'s screen."), \
-				span_warning("Failed to charge bank account. Scrapping copies.") \
+				span_warning("An error message flashes across \the [src]'s screen: : \"Failed to charge bank account. Scrapping copies.\"") // DARKPACK EDIT CHANGE
 			)
 			QDEL_LIST(copies_made)
 	else

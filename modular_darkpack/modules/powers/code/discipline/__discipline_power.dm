@@ -31,6 +31,8 @@
 	var/hostile = FALSE
 	/// If use of this power creates a visible Masquerade breach.
 	var/violates_masquerade = FALSE
+	/// If use of this power creates a visible Masquerade breach but only on deactivation.
+	var/deactivcation_violates_masquerade = FALSE
 	/// Can this be used while in frenzy
 	var/frenzy_usable = TRUE
 
@@ -51,6 +53,8 @@
 	var/cooldown_override = FALSE
 	/// List of Discipline power types that cannot be activated alongside this power and share a cooldown with it.
 	var/list/grouped_powers
+	/// Key for its main do_after (if it has one) and prevents duplicates of that key from being started.
+	var/disc_interaction_key = DOAFTER_SOURCE_GENERIC_ACTION
 
 	var/magic_type = MAGIC_TYPE_BLOOD
 	var/magic_subtype
@@ -63,6 +67,7 @@
 	var/cooldown_timer
 	/// If this Discipline is currently in use.
 	var/active = FALSE
+	var/mid_activate = FALSE
 	/// The Discipline that this power is part of.
 	var/datum/discipline/discipline
 	/// The player using this Discipline power.
@@ -200,6 +205,16 @@
 			to_chat(owner, span_warning("[src] is still on cooldown for [DisplayTimeText(get_cooldown())]!"))
 		return FALSE
 
+	if(!frenzy_usable && HAS_TRAIT(owner, TRAIT_IN_FRENZY))
+		if(alert)
+			to_chat(owner, span_warning("You cannot do this while in frenzy!"))
+		return FALSE
+
+	if(DOING_INTERACTION(owner, disc_interaction_key))
+		if(alert)
+			to_chat(owner, span_warning("You're busy!"))
+		return FALSE
+
 	if(!check_discipline_flags(alert))
 		return FALSE
 	return TRUE
@@ -278,11 +293,6 @@
 		signal_return |= SEND_SIGNAL(target, COMSIG_POWER_TRY_ACTIVATE_ON, src)
 	if (signal_return & POWER_PREVENT_ACTIVATE)
 		//feedback is sent by the proc preventing activation
-		return FALSE
-
-	if(!frenzy_usable && HAS_TRAIT(owner, TRAIT_IN_FRENZY))
-		if(alert)
-			to_chat(owner, span_warning("You cannot do this while in frenzy!"))
 		return FALSE
 
 	//can't activate if the owner isn't capable of it
@@ -581,10 +591,16 @@
  * * target - what the targeted Discipline (null otherwise) is being used on.
  */
 /datum/discipline_power/proc/try_activate(atom/target)
+	if(mid_activate)
+		return FALSE
+
+	mid_activate = TRUE
 	if (can_activate(target, TRUE))
 		pre_activation(target)
+		mid_activate = FALSE
 		return TRUE
 
+	mid_activate = FALSE
 	return FALSE
 
 /**
@@ -602,7 +618,7 @@
 	else
 		try_deactivate(target)
 
-	owner.update_action_buttons()
+	owner.update_mob_action_buttons()
 
 /**
  * Overridable proc called by the cooldown timer to handle
@@ -610,7 +626,7 @@
  * visibly available again.
  */
 /datum/discipline_power/proc/cooldown_expire()
-	owner.update_action_buttons()
+	owner.update_mob_action_buttons()
 
 /**
  * Overridable proc called by try_deactivate() to make sure that
@@ -687,6 +703,9 @@
 	if (!cooldown_override)
 		do_cooldown()
 
+	if (deactivcation_violates_masquerade)
+		SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION)
+
 	if (deactivate_sound)
 		owner.playsound_local(owner, deactivate_sound, 50, FALSE)
 
@@ -719,8 +738,11 @@
 /**
  * Overridable proc that allows for code to affect the power's owner
  * when it is gained. Triggered by parent /datum/discipline/post_gain().
+ * post_gain_applied - Whether this ability was already once given to the mob.
+ * For cases like Signal registration and such, it's important to work regardless of being the first time,
+ * while one-time use stuff like stat buffs should respect this arg.
  */
-/datum/discipline_power/proc/post_gain()
+/datum/discipline_power/proc/post_gain(post_gain_applied)
 	return
 
 /**
@@ -758,6 +780,11 @@
 	else
 		to_chat(owner, span_warning("You don't have enough blood to keep [src] active!"))
 		try_deactivate(target)
+
+	if(active)
+		do_masquerade_violation(target)
+
+	owner.update_mob_action_buttons()
 
 /**
  * Overridable proc that allows for extra modular code

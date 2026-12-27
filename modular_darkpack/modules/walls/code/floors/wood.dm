@@ -15,6 +15,7 @@
 /turf/open/floor/wood/rough/Initialize(mapload)
 	. = ..()
 	icon_state = "[base_icon_state][rand(1, 12)]"
+	base_icon_state = icon_state
 
 /turf/open/floor/wood/herring
 	name = "fancy wood flooring"
@@ -26,15 +27,18 @@
 /turf/open/floor/wood/herring/Initialize(mapload)
 	. = ..()
 	icon_state = "[base_icon_state][rand(1, 12)]"
+	base_icon_state = icon_state
 
 /turf/open/floor/wood/old
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "wood_old"
+	base_icon_state = "wood_old"
 	floor_tile = null
 
 /turf/open/floor/wood/smooth
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "wood_smooth"
+	base_icon_state = "wood_smooth"
 	floor_tile = null
 
 /turf/open/floor/wood/smooth/old
@@ -43,4 +47,5 @@
 /turf/open/floor/wood/ornate
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "wood_ornate"
+	base_icon_state = "wood_ornate"
 	floor_tile = null

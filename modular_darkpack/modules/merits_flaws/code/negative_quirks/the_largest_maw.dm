@@ -1,6 +1,8 @@
 /datum/quirk/darkpack/the_largest_maw
 	name = "The Largest Maw"
-	desc = "Due to the size of your shark-like rows of teeth, you find it hard to communicate verbally. Instead, you speak through pools of spit and sometimes bite your own teeth in the process. This makes you quieter than other Nagaraja, always stuck whispering."
+	desc = {"Due to the size of your shark-like rows of teeth, you find it hard to communicate
+			verbally. Instead, you speak through pools of spit and sometimes bite your own teeth
+			in the process. This makes you quieter than other Nagaraja, always stuck whispering."}
 	icon = FA_ICON_COMMENT
 	value = -2
 	mob_trait = TRAIT_FORCE_WHISPER

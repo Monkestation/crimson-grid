@@ -76,7 +76,7 @@
 		/obj/item/seeds/cannabis/rainbow = 1,
 		/obj/item/seeds/cannabis/ultimate = 1,
 		/obj/item/seeds/cannabis/white = 1,
-		/obj/item/seeds/kudzu = 1,
+		// /obj/item/seeds/kudzu = 1, // DARKPACK EDIT REMOVAL - Kudzu
 		/obj/item/seeds/angel = 1,
 		/obj/item/seeds/glowshroom/glowcap = 1,
 		/obj/item/seeds/glowshroom/shadowshroom = 1,
@@ -260,7 +260,7 @@
 		/obj/item/food/cnds = 5,
 		/obj/item/food/energybar = 5,
 		/obj/item/reagent_containers/cup/glass/dry_ramen = 5,
-		/obj/item/food/cornchips/random = 5,
+		/obj/item/food/chips/corn/random = 5,
 		/obj/item/food/semki = 5,
 		/obj/item/food/peanuts/random = 3,
 		/obj/item/food/cnds/random = 3,

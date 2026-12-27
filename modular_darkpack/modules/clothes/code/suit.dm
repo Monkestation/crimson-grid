@@ -489,6 +489,20 @@
 	name = "police duty vest"
 	icon_state = "pdvest"
 	desc = "Lightweight, bulletproof vest with SFPD markings, tailored for active duty."
+	// CRIMSON EDIT ADD START - POLICE EQUIPMENT
+	allowed = list(
+		/obj/item/card/id,
+		/obj/item/flashlight,
+		/obj/item/melee/baton,
+		/obj/item/restraints/handcuffs,
+		/obj/item/gun/ballistic/shotgun/vampire,
+		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
+		/obj/item/gun/ballistic/shotgun/spas12,
+		/obj/item/gun/ballistic/shotgun/vamp_remington,
+		/obj/item/gun/ballistic/automatic/darkpack/ar15
+
+	)
+	// CRIMSON EDIT ADD END - POLICE EQUIPMENT
 	custom_price = 50
 
 /obj/item/clothing/suit/vampire/vest/police/fbivest
@@ -645,13 +659,13 @@
 //Pentex Overwear
 /obj/item/clothing/suit/vampire/pentex_labcoat
 	name = "\improper " + MAIN_EVIL_COMPANY + " labcoat"
-	desc = "A crisp white labcoat. This one has the " + MAIN_EVIL_COMPANY + " International logo stiched onto the breast!"
+	desc = "A crisp white labcoat. This one has the " + MAIN_EVIL_COMPANY + " logo stiched onto the breast!"
 	icon_state = "pentex_closedlabcoat"
 	armor_type = /datum/armor/labcoat
 
 /obj/item/clothing/suit/vampire/pentex_labcoat_alt
 	name = "\improper " + MAIN_EVIL_COMPANY + " labcoat"
-	desc = "A crisp white labcoat. This one has a green trim and the " + MAIN_EVIL_COMPANY + " International logo stiched onto the breast!"
+	desc = "A crisp white labcoat. This one has a green trim and the " + MAIN_EVIL_COMPANY + " logo stiched onto the breast!"
 	icon_state = "pentex_labcoat_alt"
 	armor_type = /datum/armor/labcoat
 

@@ -1,8 +1,8 @@
 /datum/quirk/darkpack/seizures
 	name = "Seizures"
-	desc = {"When you're under the gun, you lose control of your body.
-	When you botch an important roll, make a Willpower check (difficulty 8).
-	Scoring less than three successes makes you writhe uncontrollably."}
+	desc = {"When you're under the gun, you lose control of your body. When you botch an
+			important roll, make a Willpower check (difficulty 8). Scoring less than three
+			successes makes you writhe uncontrollably."}
 	icon = FA_ICON_BRAIN
 	value = -4 // Made up since its not a "real" flaw and is instead listed in the crinos-born section
 	gain_text = span_warning("You feel less in control of your body...")

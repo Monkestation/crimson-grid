@@ -1,5 +1,10 @@
 //increased durations cause no more passive stuff
 
+/datum/status_effect/celerity/nextmove_modifier(atom/fired_from)
+	if(isgun(fired_from))
+		return 1
+	return click_cooldown_modifier
+
 /datum/discipline_power/celerity/one
 
 	duration_length = 3 TURNS

@@ -21,13 +21,8 @@
 	maximum_immortal_age = 100
 	description = "Be the shepherd of the flock in " + CITY_NAME + ", lead them to salvation, piety and righteousness."
 
-	known_contacts = list(
-		JOB_PRIEST,
-		JOB_PRIMOGEN_LASOMBRA
-	)
-
 	alt_titles = list(
-		"Priest",
+		JOB_PRIEST,
 		"Nun",
 		"Mother",
 		"Father",
@@ -46,10 +41,9 @@
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	id = /obj/item/card/hunter
 	l_pocket = /obj/item/smartphone/priest
-	r_pocket = /obj/item/flashlight
 	l_hand = /obj/item/vamp/keys/church
 	back = /obj/item/storage/backpack/satchel
-	backpack_contents = list(/obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/flashlight=1)
 
 /datum/outfit/job/vampire/priest/pre_equip(mob/living/carbon/human/H)
 	. = ..()

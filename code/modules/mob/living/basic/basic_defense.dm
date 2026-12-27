@@ -162,7 +162,7 @@
 	. = ..()
 	if(!.)
 		return
-	playsound(loc, SFX_PUNCH, 25, TRUE, -1)
+	playsound(loc, /datum/sound_effect/punch, 25, TRUE, -1)
 	visible_message(span_danger("[user] punches [src]!"), \
 					span_userdanger("You're punched by [user]!"), null, COMBAT_MESSAGE_RANGE, user)
 	to_chat(user, span_danger("You punch [src]!"))
@@ -217,29 +217,31 @@
 		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 	return ..()
 
+/* CRIMSON GRID REMOVAL START - this just breaks projectile armor working on basic mobs, why is this a thing?
 /mob/living/basic/check_projectile_armor(def_zone, obj/projectile/impacting_projectile, is_silent)
 	return 0
+*/ // CRIMSON GRID REMOVAL END
 
 /mob/living/basic/ex_act(severity, target, origin)
 	. = ..()
 	if(!. || QDELETED(src))
 		return FALSE
 	var/bomb_armor = getarmor(null, BOMB)
-	var/bomb_multi = clamp(1 - bomb_armor/200, 0, 1) // Scales linearly down to 50% damage at 100 armor
-	var/bloss
+	var/bomb_multi = clamp(1 - bomb_armor/166.6, 0, 1) // Scales linearly down to 40% damage at 100 armor
+	var/bloss = 0
 	switch(severity)
 		if (EXPLODE_DEVASTATE)
 			if(bomb_armor < EXPLODE_GIB_THRESHOLD)
 				investigate_log("has been gibbed by an explosion.", INVESTIGATE_DEATHS)
 				gib(DROP_ALL_REMAINS)
 			else
-				apply_damage(500, damagetype = BRUTE)
+				bloss = 600
 		if (EXPLODE_HEAVY)
 			bloss = 60
 		if (EXPLODE_LIGHT)
 			bloss = 30
 	if(bloss)
-		bloss *= bomb_multi
+		bloss = round(bloss * bomb_multi, 0.1)
 		apply_damage(bloss, damagetype = BRUTE)
 	return TRUE
 

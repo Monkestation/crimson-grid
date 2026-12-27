@@ -21,11 +21,6 @@
 	display_order = JOB_DISPLAY_ORDER_SABBATPRIEST
 	whitelisted = TRUE
 
-	known_contacts = list(
-		JOB_SABBAT_DUCTUS,
-		JOB_SABBAT_PACK
-	)
-
 /datum/outfit/job/vampire/sabbatpriest
 	name = JOB_SABBAT_PRIEST
 	jobtype = /datum/job/vampire/sabbatpriest
@@ -34,7 +29,7 @@
 	suit = /obj/item/clothing/suit/vampire/noddist
 	head = /obj/item/clothing/head/vampire/noddist_mask
 	uses_default_clan_clothes = TRUE
-	backpack_contents = list(/obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/card/credit = 1)
 
 /datum/outfit/job/vampire/sabbatpriest/pre_equip(mob/living/carbon/human/H)
 	..()

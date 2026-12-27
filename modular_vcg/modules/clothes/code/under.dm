@@ -49,3 +49,15 @@
 /obj/item/clothing/under/vampire/tripp_jeans/red
 	name = "red tripp jeans"
 	icon_state = "tripp3"
+
+/obj/item/clothing/under/vampire/turtleneck_black/ranger // Rough resemblance to Ranger uniforms. Potential placeholder.
+	name = "\improper Ranger uniform"
+	desc = "A Ranger uniform consisting of a grey turtleneck, tan pants, and NPS insignia."
+
+/obj/item/clothing/under/vampire/cutshorts
+	name = "ripped shorts"
+	desc = "A pair of ratty, almost ruined shorts. They look like they were cut from a pair of pants."
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "tornshorts"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')

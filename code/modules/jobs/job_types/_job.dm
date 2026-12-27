@@ -220,29 +220,6 @@
 		bank_account.payday(STARTING_PAYCHECKS, free = TRUE)
 		account_id = bank_account.account_id
 		bank_account.replaceable = FALSE
-		// DARKPACK EDIT ADD - (Finance affects starting money)
-		var/finance = st_get_stat(STAT_FINANCE)
-		switch(finance)
-			if(0)
-				if(!CONFIG_GET(flag/punishing_zero_dots))
-					bank_account.account_balance = rand(50, 100)
-					bank_account.paycheck_amount = 15
-			if(1)
-				bank_account.account_balance = rand(100, 200)
-				bank_account.paycheck_amount = 40
-			if(2)
-				bank_account.account_balance = rand(300, 600)
-				bank_account.paycheck_amount = 80
-			if(3)
-				bank_account.account_balance = rand(800, 1200)
-				bank_account.paycheck_amount = 120
-			if(4)
-				bank_account.account_balance = rand(1200, 1600)
-				bank_account.paycheck_amount = 160
-			if(5)
-				bank_account.account_balance = rand(2000, 3000)
-				bank_account.paycheck_amount = 250
-		// DARKPACK EDIT ADD END
 		add_mob_memory(/datum/memory/key/account, remembered_id = account_id)
 		add_mob_memory(/datum/memory/key/bank_pin, remembered_id = bank_account.bank_pin) // DARKPACK EDIT ADD
 
@@ -611,7 +588,6 @@
 
 		if (require_human)
 			set_species(/datum/species/human)
-			dna.species.roundstart_changed = TRUE
 
 		if(GLOB.current_anonymous_theme)
 			fully_replace_character_name(null, GLOB.current_anonymous_theme.anonymous_name(src), log_new_name = TRUE)
@@ -622,7 +598,6 @@
 		player_client.prefs.safe_transfer_prefs_to(src, TRUE, is_antag)
 		if(require_human && !ishumanbasic(src))
 			set_species(/datum/species/human)
-			dna.species.roundstart_changed = TRUE
 			apply_pref_name(/datum/preference/name/backup_human, player_client)
 		if(CONFIG_GET(flag/force_random_names))
 			real_name = generate_random_name_species_based(

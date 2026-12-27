@@ -12,6 +12,11 @@
 	var/mob/living/caster_mob
 	/// Whether we're currently undoing the change
 	var/already_restored = FALSE
+	var/was_original_character = FALSE // CRIMSON EDIT ADD
+	// CRIMSON GRID ADD: DARK THAUMATURGY 2
+	/// Whether you're allowed to transform back by clicking on an alert
+	var/allow_unshapeshift = TRUE
+	// CRIMSON GRID ADD END: DARK THAUMATURGY 2
 
 /datum/status_effect/shapechange_mob/on_creation(mob/living/new_owner, mob/living/caster)
 	// If the mob is shapechanging while being deleted (for example, a bitrunning avatar dying and getting booted out)
@@ -35,6 +40,7 @@
 	return ..()
 
 /datum/status_effect/shapechange_mob/on_apply()
+	was_original_character = IS_WEAKREF_OF(caster_mob, caster_mob.mind?.original_character) // CRIMSON EDIT ADD
 	caster_mob.mind?.transfer_to(owner)
 	caster_mob.forceMove(owner)
 	ADD_TRAIT(caster_mob, TRAIT_NO_TRANSFORM, TRAIT_STATUS_EFFECT(id))
@@ -107,7 +113,10 @@
 	var/mob/living/former_body = owner
 
 	// Do this late as it will destroy the status effect we are in and null a bunch of values we are trying to use
+	var/datum/mind/shifted_mind = owner.mind // CRIMSON EDIT ADD
 	owner.mind?.transfer_to(caster_mob)
+	if(was_original_character) // CRIMSON EDIT ADD
+		shifted_mind?.set_original_character(caster_mob) // CRIMSON EDIT ADD
 
 	// Destroy the owner after all's said and done, this will also destroy our status effect (src)
 	// retore_caster() should never reach this point while either the owner or the effect is being qdeleted
@@ -263,7 +272,11 @@
 	var/mob/living/living_user = usr
 	if(!istype(living_user))
 		return
-
+	// CRIMSON GRID ADD: DARK THAUMATURGY 2
+	var/datum/status_effect/shapechange_mob/shapeshift = living_user.has_status_effect(/datum/status_effect/shapechange_mob)
+	if(shapeshift?.allow_unshapeshift == FALSE)
+		return
+	// CRIMSON GRID ADD END: DARK THAUMATURGY 2
 	// Clicking the action will try to cast whatever spell shifted us in the first place
 	for(var/datum/action/cooldown/spell/shapeshift/shift_spell in living_user.actions)
 		if(istype(living_user, shift_spell.shapeshift_type))
