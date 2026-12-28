@@ -55,7 +55,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 		if(faction_info?["name"] in sects)
 			sects[faction_info["name"]]++
 
-		var/mob/living/player = player_mind.current
+		var/mob/living/player = roundend_body(player_mind.current)
 		if(!isliving(player))
 			continue
 
@@ -171,7 +171,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 			parts += "<br>[span_roundend_vacant("The [title] of [CITY_NAME] was absent tonight.")]"
 			continue
 		for(var/datum/mind/holder as anything in holders[job.type])
-			var/mob/living/body = holder.current
+			var/mob/living/body = roundend_body(holder.current)
 			var/line = "The [title], [roundend_character(body, holder.name, show_clan = length(job.allowed_clans) != 1, player_mind = holder)],"
 			if(roundend_final_death(body))
 				line = span_roundend_died("[line] [job.roundend_died]")
@@ -201,12 +201,34 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 		if(roundend_tracks_mind(player_mind))
 			. += player_mind
 
+/// the real body of a character, if theyre shapeshifted into an animal
+/proc/roundend_body(mob/living/body)
+	if(!isliving(body))
+		return body
+	var/datum/status_effect/shapechange_mob/shapechange = locate() in body.status_effects
+	return shapechange?.caster_mob || body
+
+/// the mind of a client's character this round, even if theyre in the lobby or lost their mind to final death
+/proc/roundend_client_mind(client/player_client)
+	RETURN_TYPE(/datum/mind)
+	var/datum/mind/current_mind = player_client.mob?.mind
+	if(roundend_tracks_mind(current_mind))
+		return current_mind
+	var/datum/mind/found_mind
+	for(var/datum/mind/player_mind as anything in roundend_player_minds())
+		if(player_mind.key != player_client.key || player_mind.round_stats?[ROUND_STAT_MATRIXED])
+			continue
+		if(!found_mind || isliving(player_mind.current))
+			found_mind = player_mind
+	return found_mind
+
 /// bold, html encoded name
 /proc/roundend_name(name)
 	return "<b>[html_encode(name)]</b>"
 
 /// face and bold name of a character, followed by their clan if theyre kindred and show_clan is TRUE
 /proc/roundend_character(mob/living/character, name, show_clan = TRUE, datum/mind/player_mind = character?.mind)
+	character = roundend_body(character)
 	var/datum/subsplat/vampire_clan/clan = (show_clan && isliving(character)) ? character.get_clan() : null
 	return "[roundend_portrait(player_mind, character)][roundend_name(name || character?.real_name)][clan ? " ([clan.name])" : ""]"
 
@@ -282,23 +304,19 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	var/list/victims = assoc_to_keys(survivor.mind?.round_stats?[ROUND_STAT_DIABLERIE])
 	if(length(victims))
 		return span_roundend_diablerie("You committed diablerie against [english_list(victims)] in [CITY_NAME] as their soul now melts into yours. You begin to have feelings, memories, and mannerisms which are not your own as your personhood is altered forevermore...")
+	var/survivor_name = roundend_body(survivor.mind?.current)?.real_name || survivor.real_name
 	var/embraced_clan = survivor.mind?.round_stats?[ROUND_STAT_EMBRACED]
 	if(embraced_clan)
-		return span_roundend_embraced("You were Embraced into Clan [embraced_clan] tonight, and rose from death as [survivor.real_name], one of the Damned.")
+		return span_roundend_embraced("You were Embraced into Clan [embraced_clan] tonight, and rose from death as [survivor_name], one of the Damned.")
 	var/ghouled_clan = survivor.mind?.round_stats?[ROUND_STAT_GHOULED]
 	if(ghouled_clan)
-		return span_roundend_embraced("You were made a ghoul of a [ghouled_clan] tonight, and walk on as [survivor.real_name], bound to the Blood.")
-	return span_greentext("You managed to survive the events in [station_name()] as [survivor.real_name].")
+		return span_roundend_embraced("You were made a ghoul of a [ghouled_clan] tonight, and walk on as [survivor_name], bound to the Blood.")
+	return span_greentext("You managed to survive the events in [station_name()] as [survivor_name].")
 
 /// the player's own character, masquerade and deeds, shown on their roundend report
 /datum/controller/subsystem/ticker/proc/personal_darkpack_report(client/player_client)
-	var/datum/mind/player_mind = player_client.mob?.mind
-	if(!roundend_tracks_mind(player_mind))
-		player_mind = null
-		for(var/datum/mind/possible_mind as anything in roundend_player_minds())
-			if(possible_mind.key == player_client.key && isliving(possible_mind.current))
-				player_mind = possible_mind
-	var/mob/living/body = player_mind?.current
+	var/datum/mind/player_mind = roundend_client_mind(player_client)
+	var/mob/living/body = roundend_body(player_mind?.current)
 	if(!isliving(body))
 		return ""
 

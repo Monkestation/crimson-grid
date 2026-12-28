@@ -1,5 +1,7 @@
 /datum/storyteller_roll
 	var/bumper_text = "roll"
+	/// if this roll counts towards the best and worst rolls at roundend
+	var/roundend_tracked = TRUE
 
 	/**
 	 * The difficulty of a roll.
@@ -86,7 +88,8 @@
 	// CRIMSON GRID ADD: DARK THAUMATURGY 2
 	var/success_amount = count_success(rolled_dice, difficulty_amount, roller)
 	// CRIMSON GRID ADD END: DARK THAUMATURGY 2
-	roundend_record_roll(roller, bumper_text, success_amount, bonus_amount, auto_success_amount, difficulty_amount, rolled_dice)
+	if(roundend_tracked)
+		roundend_record_roll(roller, bumper_text, success_amount, bonus_amount, auto_success_amount, difficulty_amount, rolled_dice)
 	var/output = roll_result(success_amount)
 	var/using_output_type = roll_output_type
 	if(!isnull(roll_output_type_on_fail))

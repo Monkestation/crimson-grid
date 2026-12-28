@@ -431,8 +431,8 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 	var/survived_border = roundend_survived_border(M)
 	var/survived_text = roundend_survived_text(M)
 	// DARKPACK EDIT ADD END
-	if(M.mind && !isnewplayer(M))
-		if(M.stat != DEAD && !isbrain(M))
+	if((M.mind || roundend_client_mind(C)) && !isnewplayer(M)) // DARKPACK EDIT CHANGE - ORIGINAL: if(M.mind && !isnewplayer(M))
+		if(M.stat != DEAD && !isbrain(M) && !istype(M, /mob/eye/imaginary_friend)) // DARKPACK EDIT CHANGE - ORIGINAL: if(M.stat != DEAD && !isbrain(M))
 			if(EMERGENCY_ESCAPED_OR_ENDGAMED)
 				if(!M.onCentCom() && !M.onSyndieBase())
 					parts += "<div class='panel stationborder'>"

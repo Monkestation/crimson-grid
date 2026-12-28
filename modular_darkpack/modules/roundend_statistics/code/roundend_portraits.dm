@@ -5,9 +5,9 @@ GLOBAL_LIST_EMPTY(roundend_portraits)
 	/// index of this mind's appearance in GLOB.roundend_portraits, null if we never saw their body
 	var/roundend_portrait_id
 
-/// saves how a body looks for the roundend report - keeps the old look if its disguised, a stolen body or a werewolf form
+/// saves how a body looks for the roundend report - keeps the old look if its disguised, a stolen body or a monstrous form
 /datum/mind/proc/update_roundend_portrait(mob/living/carbon/human/body)
-	var/static/list/skipped_forms = list(SPECIES_FERA_WAR, SPECIES_FERA_DIRE, SPECIES_FERA_FERAL)
+	var/static/list/skipped_forms = list(SPECIES_FERA_WAR, SPECIES_FERA_DIRE, SPECIES_FERA_FERAL, SPECIES_ZULO_FORM)
 	if(!ishuman(body) || body.real_name != name || (body.dna?.species.id in skipped_forms))
 		return
 	var/mutable_appearance/portrait = new(body.appearance)

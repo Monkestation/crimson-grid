@@ -44,7 +44,7 @@
 		details += "[auto_successes] automatic success[auto_successes == 1 ? "" : "es"]"
 	details += "[tens] ten\s"
 	details += "[botches] botch[botches == 1 ? "" : "es"]"
-	return "[roller] scored [successes] success[abs(successes) == 1 ? "" : "es"] on [bumper != "roll" ? "\a [bumper] roll of " : ""][dice] di[dice == 1 ? "e" : "ce"] at difficulty [difficulty] ([details.Join(", ")])."
+	return "[roller] scored [successes] success[abs(successes) == 1 ? "" : "es"] on [bumper != "roll" ? "\a [LOWER_TEXT(bumper)] roll of " : ""][dice] di[dice == 1 ? "e" : "ce"] at difficulty [difficulty] ([details.Join(", ")])."
 
 /// roll with the most successes
 /datum/roundend_event/roll/best
