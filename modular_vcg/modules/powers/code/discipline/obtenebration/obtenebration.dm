@@ -12,17 +12,30 @@
 
 	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
 
-/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt/exit_jaunt()
-	. = ..()
-	if(HAS_TRAIT(owner, TRAIT_IMMOBILIZED))
-		REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, src)
+/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadowstep
+	name = "Shadowstep"
+	desc = "you cannot see that"
+
+	button_icon_state = "jaunt"
+
+	cooldown_time = 30 SECONDS
+	spell_requirements = NONE
+
+	jaunt_duration = 5 SECONDS
+	jaunt_in_time = 0.5 SECONDS
 
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
 	shadow_jaunt = new(owner)
-	shadow_jaunt.cast(owner)
+	shadow_jaunt.do_jaunt(owner)
 
-	QDEL_IN(shadow_jaunt, 12 SECONDS)
+// /datum/discipline_power/obtenebration/shadowstep/deactivate()
+// 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
+// 		if(owner && istype(owner.loc, /obj/effect/dummy/phased_mob))
+// 			var/obj/effect/dummy/phased_mob/holder = owner.loc
+// 			qdel(holder)
+// 		QDEL_NULL(shadow_jaunt)
+// 	return ..()
 
 // /datum/discipline_power/obtenebration/shadowstep/deactivate()
 // 	. = ..()
