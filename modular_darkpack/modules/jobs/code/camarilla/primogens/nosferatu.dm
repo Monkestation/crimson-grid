@@ -42,7 +42,7 @@
 	roundend_section = ROUNDEND_PRIMOGEN
 	roundend_title = "Nosferatu Primogen"
 	roundend_survived = "survived, and the secrets of " + CITY_NAME + " remain in their keeping."
-	roundend_died = "was killed, and the sewers of " + CITY_NAME + " hold their secrets a little tighter."
+	roundend_died = "was killed, and took the secrets of " + CITY_NAME + " with them."
 
 /datum/job/vampire/primogen_nosferatu/after_spawn(mob/living/spawned, client/player_client)
 	. = ..()

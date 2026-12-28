@@ -20,7 +20,7 @@
 	whitelisted = TRUE
 	subsplat_keys = /obj/item/vamp/keys/baali
 	roundend_color = "#2b0808"
-	roundend_flavor = "A deep, Fallen evil answered the Kindred of " + CITY_NAME + " as the beasts of the Beyond gazed into the hearts of the forsaken - alluring them to enjoin their rebellion against Heaven."
+	roundend_flavor = "A deep, Fallen evil answered the Kindred of " + CITY_NAME + " as the beasts of the Beyond gazed into the hearts of the forsaken - luring them to join their rebellion against Heaven."
 
 /datum/subsplat/vampire_clan/baali/psychomania_effect(mob/living/target, mob/living/owner)
 	// CRIMSON GRID ADD: DARK THAUMATURGY. BEFORE:

@@ -15,7 +15,7 @@
 	src.discipline = discipline
 
 /datum/roundend_event/teaching/get_text()
-	return "[teacher] passed the secrets of [discipline] to [student], as the Blood of Caine taught its old lessons once more."
+	return "[teacher] passed the secrets of [discipline] to [student]."
 
 /datum/roundend_event/teaching/get_overflow_text(count)
 	return "[count] Disciplines passed from Kindred to Kindred tonight, among them:"
