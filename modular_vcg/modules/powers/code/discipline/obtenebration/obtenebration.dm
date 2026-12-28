@@ -27,15 +27,15 @@
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
 	shadow_jaunt = new(owner)
-	shadow_jaunt.do_jaunt(owner)
+	shadow_jaunt.cast(owner)
 
-// /datum/discipline_power/obtenebration/shadowstep/deactivate()
-// 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
-// 		if(owner && istype(owner.loc, /obj/effect/dummy/phased_mob))
-// 			var/obj/effect/dummy/phased_mob/holder = owner.loc
-// 			qdel(holder)
-// 		QDEL_NULL(shadow_jaunt)
-// 	return ..()
+/datum/discipline_power/obtenebration/shadowstep/deactivate()
+	if(shadow_jaunt && !QDELETED(shadow_jaunt))
+		if(owner && istype(owner.loc, /obj/effect/dummy/phased_mob))
+			var/obj/effect/dummy/phased_mob/holder = owner.loc
+			qdel(holder)
+		QDEL_NULL(shadow_jaunt)
+	return ..()
 
 // /datum/discipline_power/obtenebration/shadowstep/deactivate()
 // 	. = ..()
