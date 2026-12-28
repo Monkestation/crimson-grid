@@ -27,8 +27,12 @@
 
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
-	shadow_jaunt = new(owner)
-	shadow_jaunt.cast(owner)
+	if(owner.loc.get_lumcount() <= 0.4)
+		shadow_jaunt = new(owner)
+		shadow_jaunt.cast(owner)
+	else
+		to_chat(usr, span_warning("The area is too bright for the shadows to manifest!"))
+		return FALSE
 
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
