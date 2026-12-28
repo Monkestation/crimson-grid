@@ -1,5 +1,5 @@
 /mob/living/carbon/human/proc/blood_bond(mob/living/carbon/human/regnant)
-	if(HAS_TRAIT(src, TRAIT_UNBONDABLE) || HAS_TRAIT(regnant, TRAIT_DEFICIENT_VITAE))
+	if(HAS_TRAIT(src, TRAIT_UNBONDABLE) || HAS_TRAIT(regnant, TRAIT_DEFICIENT_VITAE) || HAS_TRAIT(src, TRAIT_MERIT_UNTAMABLE))
 		regnant.visible_message("[regnant] is pouring blood into [src]'s mouth!", "You successfuly fed [src] with vitae.")
 		to_chat(src, span_warning("You feel good when you drink this <b>BLOOD</b>... but you feel no connection to its source."))
 		message_admins("[ADMIN_LOOKUPFLW(regnant)] has attempted to bloodbond [ADMIN_LOOKUPFLW(src)] (UNBONDABLE/UNBONDING).")

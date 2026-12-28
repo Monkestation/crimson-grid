@@ -22,14 +22,6 @@
 	minimal_generation = 10 // Crimson Grid Addition: #PR 663 - Adding requirements for Voivode (Wasnt there before???)
 	minimum_masquerade = 2
 
-	known_contacts = list(
-		JOB_PRINCE,
-		JOB_BARON,
-		JOB_SHERIFF,
-		JOB_BOGATYR,
-		JOB_ZADRUGA
-	)
-
 	roundend_section = ROUNDEND_LEADERS
 	roundend_survived = "survived, and the old ways of the Fiends endure in " + CITY_NAME + "."
 	roundend_died = "met Final Death, and the Zadruga are left without their lord."

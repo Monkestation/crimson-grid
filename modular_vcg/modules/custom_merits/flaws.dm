@@ -95,3 +95,17 @@
 	medical_record_text = "Patient is an alcoholic."
 	mob_trait = TRAIT_HEAVY_DRINKER
 	reagent_type = /datum/reagent/consumable/ethanol
+
+/datum/quirk/darkpack/undedicated
+	name = "Undedicated"
+	desc = "Whether you're a cub, fledgling, or for some other reason, you haven't performed the Rite of Talisman Dedication. Upon shifting, your clothing is damaged and your equipped items are dropped."
+	ttrpg_sources = list(/datum/source_book/wta20 = 211)
+	value = -3
+	icon = FA_ICON_SHIRT
+	allowed_splats = SPLAT_SHIFTERS
+	quirk_flags = QUIRK_HIDE_FROM_SCAN
+
+/datum/quirk/darkpack/undedicated/add(client/client_source)
+	var/datum/splat/werewolf/shifter/shifter_splat = get_shifter_splat(quirk_holder)
+	if(shifter_splat)
+		REMOVE_TRAIT(quirk_holder, TRAIT_RITE_OF_TALISMAN_DEDICATION, shifter_splat.id)

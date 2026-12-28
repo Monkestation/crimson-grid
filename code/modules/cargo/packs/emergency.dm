@@ -174,5 +174,5 @@
 	desc = "Two licensed replicas of the hammer from that one commercial, cleared for demolition and deconstruction work. \
 		Telescreen damage is not covered by the warranty."
 	cost = CARGO_CRATE_VALUE * 4
-	contains = list(/obj/item/sledgehammer = 2)
+	contains = list(/obj/item/sledgehammer/vamp = 2) // CRIMSON EDIT CHANGE - ORIGINAL: contains = list(/obj/item/sledgehammer = 2)
 	crate_name = "licensed sledgehammer crate"

@@ -22,14 +22,6 @@
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_TREMERE)
 
-	known_contacts = list(
-		JOB_PRINCE,
-		JOB_CHANTRY_GARGOYLE,
-		JOB_CHANTRY_ARCHIVIST,
-		JOB_SHERIFF,
-		JOB_SENESCHAL
-	)
-
 	roundend_section = ROUNDEND_PRIMOGEN
 	roundend_title = "Regent"
 	roundend_survived = "survived, and advanced the interests of the Pyramid."

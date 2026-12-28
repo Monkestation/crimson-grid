@@ -222,6 +222,24 @@
 	contains = list(/obj/item/ammo_box/darkpack/arrows/silver, /obj/item/ammo_box/darkpack/arrows/silver, /obj/item/ammo_box/darkpack/arrows/silver)
 	crate_name = "ammo crate"
 
+/datum/supply_pack/weapons/spas12
+	name = "Governator 12 (Folding Stock)"
+	desc = "Contains 1 Governator with folding stock"
+	cost = 4000
+	contains = list(/obj/item/gun/ballistic/shotgun/spas12/folding_stock)
+	crate_name = "govenors crate"
+/datum/supply_pack/weapons/spas12/short
+	name = "Governator 12 (Short)"
+	desc = "Contains 1 Short Governator"
+	cost = 2500
+	contains = list(/obj/item/gun/ballistic/shotgun/spas12)
+	crate_name = "govenors crate"
+/datum/supply_pack/weapons/spas12/stock
+	name = "Governator 12 (Extended Mags)"
+	desc = "Contains 1 Extended Governator"
+	cost = 4000
+	contains = list(/obj/item/gun/ballistic/shotgun/spas12/fullstock)
+	crate_name = "govenors crate"
 // Redefined prices for Darkpack cargo items
 
 /datum/supply_pack/weapons/ammo12gsilver

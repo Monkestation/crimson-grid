@@ -26,19 +26,6 @@
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_VENTRUE)
 
-	known_contacts = list(
-		JOB_PRINCE,
-		JOB_SHERIFF,
-		JOB_SENESCHAL,
-		JOB_HARPY,
-		JOB_PRIMOGEN_BANU_HAQIM,
-		JOB_PRIMOGEN_TOREADOR,
-		JOB_PRIMOGEN_LASOMBRA,
-		JOB_PRIMOGEN_MALKAVIAN,
-		JOB_PRIMOGEN_NOSFERATU,
-		JOB_CHANTRY_REGENT
-	)
-
 	roundend_section = ROUNDEND_PRIMOGEN
 	roundend_title = "Ventrue Primogen"
 	roundend_survived = "survived, and the web of blood oaths binding " + CITY_NAME + " to the Blue Bloods held fast - one more board won in the Jyhad."

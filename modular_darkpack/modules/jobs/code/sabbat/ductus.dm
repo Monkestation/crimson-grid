@@ -23,11 +23,6 @@
 	display_order = JOB_DISPLAY_ORDER_SABBATDUCTUS
 	whitelisted = TRUE
 
-	known_contacts = list(
-		JOB_SABBAT_PACK,
-		JOB_SABBAT_PRIEST
-	)
-
 	roundend_section = ROUNDEND_LEADERS
 	roundend_title = "Ductus"
 	roundend_survived = "survived as Caine's war against the Antediluvians and the Jyhad rages on!"
@@ -42,7 +37,7 @@
 	l_pocket = /obj/item/smartphone/sabbat_ductus
 	r_pocket = /obj/item/vamp/keys/sabbat
 	uses_default_clan_clothes = TRUE
-	backpack_contents = list(/obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/card/credit = 1)
 
 /datum/outfit/job/vampire/sabbatductus/pre_equip(mob/living/carbon/human/H)
 	. = ..()

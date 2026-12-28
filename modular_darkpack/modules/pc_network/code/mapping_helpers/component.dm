@@ -4,7 +4,7 @@
 	late = TRUE
 	// TODO: new sprites
 	icon = 'modular_darkpack/modules/doors/icons/mapping_helpers.dmi'
-	icon_state = "locklevel_easy"
+	icon_state = "six"
 
 /obj/effect/mapping_helpers/networked/Initialize(mapload)
 	. = ..()

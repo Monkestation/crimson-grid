@@ -242,6 +242,7 @@
 
 /area/vtm/interior/house/oakland/cn_1
 	name = "Chinatown - Private Property"
+	zone_type = ZONE_NO_MASQUERADE
 
 /area/vtm/interior/house/oakland/us_1
 	name = "Union Square - Apartament 1 - North"
@@ -329,3 +330,6 @@
 
 /area/vtm/interior/house/oakland/fr_7
 	name = "Forest - Shack"
+
+/area/vtm/interior/sewer/bridge // Crimson Grid Addition: Adds a Zone Specifically for preventing sun in an area that would be covered from it.
+	name = "Bridge Underside"

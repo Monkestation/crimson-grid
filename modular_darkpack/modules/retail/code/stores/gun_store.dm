@@ -15,6 +15,7 @@
 		new /datum/data/vending_product("7.52x51 ammo", /obj/item/ammo_box/darkpack/c762x51mm, 1500), // Crimson Grid Additon
 		new /datum/data/vending_product("shotgun", /obj/item/gun/ballistic/shotgun/vampire, 900),
 		new /datum/data/vending_product("double barrel shotgun", /obj/item/gun/ballistic/shotgun/vampire/doublebarrel, 1100),
+		new /datum/data/vending_product("Govenator 12 Short", /obj/item/gun/ballistic/shotgun/spas12, 3000),//Crimson Grid ADDS SPAS 12
 		new /datum/data/vending_product("12ga shotgun shells, buckshot", /obj/item/ammo_box/darkpack/c12g/buck, 400),
 		new /datum/data/vending_product("desert eagle magazine", /obj/item/ammo_box/magazine/m44, 100),
 		new /datum/data/vending_product("hunting rifle magazine, 7.62x51", /obj/item/ammo_box/magazine/darkpack556/hunt, 200), // Crimson Grid Edit - Was 5.56
@@ -29,6 +30,7 @@
 		new /datum/data/vending_product("holster", /obj/item/storage/belt/holster/detective/darkpack, 100), // CRIMSON EDIT ADD - Shop Inventories Additions
 		new /datum/data/vending_product("gun holster", /obj/item/storage/belt/holster, 100),
 		new /datum/data/vending_product("security webbing", /obj/item/storage/belt/security/webbing, 100),
+		new /datum/data/vending_product("surplus helmet", /obj/item/clothing/head/vampire/cervelliere, 50), // Crimson Grid Addition - Madman's Getup
 		// CRIMSON GRID ADDITION BEGIN - Armory Ammunition Additions
 		new /datum/data/vending_product("9mm +P ammo", /obj/item/ammo_box/darkpack/c9mm/plus, 800),
 		new /datum/data/vending_product("9mm AP ammo", /obj/item/ammo_box/darkpack/c9mm/ap, 1000),
@@ -45,6 +47,7 @@
 		new /datum/data/vending_product("7.62x51mm AP ammo", /obj/item/ammo_box/darkpack/c762x51mm/ap, 2500),
 		new /datum/data/vending_product("12 gauge HP slugs", /obj/item/ammo_box/darkpack/c12g/hp, 800),
 		new /datum/data/vending_product("12 gauge AP slugs", /obj/item/ammo_box/darkpack/c12g/ap, 800),
-		new /datum/data/vending_product("12 gauge slugs", /obj/item/ammo_box/darkpack/c12g, 400)
+		new /datum/data/vending_product("12 gauge slugs", /obj/item/ammo_box/darkpack/c12g, 400),
+		new /datum/data/vending_product("Firing Pin", /obj/item/firing_pin, 100)
 		// CRIMSON GRID ADDITION END - Armory Ammunition Additions
 	)

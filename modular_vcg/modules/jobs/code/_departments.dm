@@ -12,4 +12,4 @@
 	department_head = /datum/job/vampire/hos_lead
 	department_experience_type = EXP_TYPE_HOS
 	display_order = 18
-	ui_color = "#0d2a63"
+	ui_color = "#093996"

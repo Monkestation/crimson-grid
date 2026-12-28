@@ -35,8 +35,8 @@
 	if(isliving(src) && !ismundane(src))
 		var/mob/living/living_breacher = src
 		breacher_id = REF(living_breacher.mind || living_breacher)
-	for(var/atom/movable/moving_atom in view(7, loc))
-		if(istype(moving_atom, /mob/living))
+	for(var/atom/movable/moving_atom in view(DEFAULT_SIGHT_DISTANCE, loc)) // no, don't change this to viewers to try to be clever and skip some of the extra checks in `on_observed_violation`, otherwise you break any non-mobs using `toggle_masquerade_sensitivity`
+		if(isliving(moving_atom))
 			var/mob/living/living_breach_witness = moving_atom
 			if(living_breach_witness.has_status_effect(/datum/status_effect/kissed) || living_breach_witness.has_status_effect(/datum/status_effect/delirium))
 				continue
@@ -70,10 +70,15 @@
 			return FALSE
 		if(npc_source.is_blind())
 			return FALSE
+		// byond can be jank and have one-way vision at corners for some reason????? so uh. let's try to prevennt that.
+		if(!is_in_sight(npc_source, player_breacher) || !(player_breacher in view(DEFAULT_SIGHT_DISTANCE, npc_source)))
+			return FALSE
 
 	if(isliving(source))
 		var/mob/living/mob_parent = source
 		if(mob_parent.stat == DEAD)
+			return FALSE
+		if(mob_parent.has_status_effect(/datum/status_effect/quelled))
 			return FALSE
 		if(!INCAPACITATED_IGNORING(mob_parent, INCAPABLE_RESTRAINTS))
 			mob_parent.face_atom(player_breacher)

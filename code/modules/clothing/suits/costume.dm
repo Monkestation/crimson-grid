@@ -633,7 +633,8 @@
 	inhand_icon_state = null
 	greyscale_config = /datum/greyscale_config/hawaiian_shirt
 	greyscale_config_worn = /datum/greyscale_config/hawaiian_shirt/worn
-	greyscale_colors = "#313B82#CCCFF0"
+	greyscale_config_onfloor = /datum/greyscale_config/hawaiian_shirt/onfloor // DARKPACK EDIT ADD - ONFLOOR ICONS
+	greyscale_colors = "#304a81#f1eedc" // DARKPACK EDIT CHANGE - Default Colour
 	flags_1 = IS_PLAYER_COLORABLE_1
 	species_exception = list(/datum/species/golem)
 

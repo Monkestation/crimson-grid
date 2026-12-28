@@ -352,7 +352,7 @@
 ///force a thrown body hits with.
 /obj/structure/window/proc/get_defenestration_force(mob/living/victim, datum/thrownthing/throwingdatum)
 	var/strength = 0
-	var/mob/living/thrower = throwingdatum?.thrower.resolve()
+	var/mob/living/thrower = throwingdatum?.thrower?.resolve()
 	if(istype(thrower))
 		strength = thrower.st_get_stat(STAT_STRENGTH) || 1
 	var/speed = throwingdatum ? throwingdatum.speed : 1

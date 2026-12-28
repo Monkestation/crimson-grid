@@ -5,7 +5,7 @@
 ●● Anesthetic Touch: Willpower (difficulty 8 if unwilling)
 ●●● Corpore Sano: No roll
 ●●●● Shepherd's Watch: No roll
-●●●●● Unburden the Bestial Soul: Intelligence + Empathy (difficulty 8)"}
+●●●●● Mens Sana: Intelligence + Empathy (difficulty 8)"}
 	id = DISCIPLINE_OBEAH
 	icon_state = "obeah"
 	clan_restricted = TRUE

@@ -23,13 +23,6 @@
 		"Hospital Attorney",
 	)
 
-	known_contacts = list(
-		JOB_CLINIC_DIRECTOR,
-		JOB_DOCTOR,
-		JOB_CLINIC_GUARD,
-		JOB_PRIMOGEN_MALKAVIAN,
-	)
-
 	description = "Ensure Saint John's Clinic and Asylum keeps itself afloat legally and monetarily. Handle malpractice cases, influence the Clinic Director to favor you and the Asylum Director."
 
 	job_tone = "objection"

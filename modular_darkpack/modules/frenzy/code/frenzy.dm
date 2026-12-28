@@ -1,8 +1,8 @@
 // V20 p.298 + W20 p.261
 
 // Fleeing is used for either fox frenzies, or rotschreck
-/mob/living/proc/enter_frenzy_mode(atom/target, fleeing = FALSE, source = "Unknown cause")
-	if(HAS_TRAIT(src, TRAIT_IN_FRENZY))
+/mob/living/proc/enter_frenzy_mode(atom/target, fleeing = FALSE, source = "Unknown cause", duration = 1 SCENES)
+	if(HAS_TRAIT(src, TRAIT_IN_FRENZY) || HAS_TRAIT(src, TRAIT_FRENZY_IMMUNE))
 		return
 	if(IS_UNCONSCIOUS(src))
 		return
@@ -16,19 +16,16 @@
 	if(fleeing)
 		to_chat(src, span_danger("FLEE."))
 		src.balloon_alert(src, "flee!")
-		apply_status_effect(/datum/status_effect/frenzy/flee, target)
+		apply_status_effect(/datum/status_effect/frenzy/flee, target, duration)
 	else
 		to_chat(src, span_bolddanger("FRENZY."))
 		src.balloon_alert(src, "frenzy!")
 		if(get_kindred_splat(src))
-			apply_status_effect(/datum/status_effect/frenzy/vampire_hunger, target)
+			apply_status_effect(/datum/status_effect/frenzy/vampire_hunger, target, duration)
 		else
-			apply_status_effect(/datum/status_effect/frenzy, target)
+			apply_status_effect(/datum/status_effect/frenzy, target, duration)
 
 	SEND_SOUND(src, sound('modular_darkpack/modules/frenzy/sounds/frenzy.ogg', volume = 50))
-
-	// This is assuming no other interaction happens to remove it before this.
-	addtimer(CALLBACK(src, PROC_REF(exit_frenzy_mode)), 1 SCENES)
 
 /mob/living/proc/exit_frenzy_mode()
 	if(!HAS_TRAIT(src, TRAIT_IN_FRENZY))
@@ -46,6 +43,11 @@
 	bumper_text = "frenzy"
 	roll_output_type = ROLL_FLAG_ROLLER|ROLL_FLAG_TARGET
 	numerical = TRUE
+
+/datum/storyteller_roll/frenzy/using_difficulty(mob/living/roller, atom/target)
+	. = ..()
+	if(HAS_TRAIT(roller, TRAIT_FRENZY_RESISTANT))
+		. -= 1
 
 /datum/storyteller_roll/frenzy/rotschreck
 	bumper_text = "rotschrek"
@@ -66,6 +68,8 @@
 	// V20 p.51
 	if(HAS_TRAIT(roller, TRAIT_DIFFICULT_FRENZY))
 		. += 2
+	if(get_shifter_splat(roller))	//Abominations have difficulty resisting frenzy
+		. += 1
 	if(HAS_TRAIT(roller, TRAIT_UNCONTROLLABLE))
 		. = 10
 
@@ -83,7 +87,7 @@
 
 
 /mob/living/proc/trigger_rotschreck(atom/fire, difficulty = 6, successes = 0)
-	if(IS_UNCONSCIOUS(src))
+	if(IS_UNCONSCIOUS(src) || HAS_TRAIT(src, TRAIT_FRENZY_IMMUNE))
 		return
 	if(!get_kindred_splat(src))
 		return
@@ -108,7 +112,7 @@
 
 
 /mob/living/proc/trigger_kindred_frenzy(atom/target, difficulty = 6, successes = 0, flavor_text = "Something")
-	if(IS_UNCONSCIOUS(src))
+	if(IS_UNCONSCIOUS(src) || HAS_TRAIT(src, TRAIT_FRENZY_IMMUNE))
 		return
 	if(!get_kindred_splat(src))
 		return
