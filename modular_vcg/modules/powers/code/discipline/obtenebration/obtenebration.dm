@@ -86,6 +86,7 @@
 	// shadow_jaunt.cast(owner)
 
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
+	activating = FALSE
 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
 		if(owner && istype(owner.loc, /obj/effect/dummy/phased_mob))
 			qdel(owner.loc)
