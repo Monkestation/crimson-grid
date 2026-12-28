@@ -6,6 +6,7 @@
 
 /datum/outfit/job/vampire/swat_medic
 	ears = /obj/item/radio/headset/darkpack/police/swat
+	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor
 
 /datum/outfit/job/vampire/swat_rifleman
 	ears = /obj/item/radio/headset/darkpack/police/swat
