@@ -11,6 +11,7 @@
 
 	violates_masquerade = TRUE
 
+	var/activating = FALSE
 	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
 
 /datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/shadowstep
