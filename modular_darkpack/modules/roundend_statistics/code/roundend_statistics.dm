@@ -367,7 +367,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	var/list/notes = list()
 	if(get_kindred_splat(body))
 		var/blood_drunk = LAZYACCESS(player_mind.round_stats, ROUND_STAT_BLOOD_DRUNK)
-		notes += blood_drunk ? "You drank [blood_drunk] blood point\s from the kine tonight." : "You did not feed tonight, and the Hunger will remember it."
+		notes += blood_drunk ? "You drank [blood_drunk] blood point\s from the kine tonight." : "You did not feed tonight."
 	var/list/disciplines_used = LAZYACCESS(player_mind.round_stats, ROUND_STAT_DISCIPLINES_USED)
 	var/favorite = roundend_top_key(disciplines_used)
 	if(favorite)
