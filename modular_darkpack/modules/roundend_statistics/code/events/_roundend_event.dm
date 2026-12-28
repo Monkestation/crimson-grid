@@ -15,7 +15,7 @@ GLOBAL_ALIST_EMPTY(roundend_events)
 	return LAZYACCESS(GLOB.roundend_events[event_type], 1)
 
 /**
- * something that happened during the round, shown under Whispers of the Night
+ * something that happened during the round, shown under Notable Events
  * only stores text and numbers so we never hold refs to atoms - no hard dels
  */
 /datum/roundend_event

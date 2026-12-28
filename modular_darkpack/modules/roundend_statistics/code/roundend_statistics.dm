@@ -130,7 +130,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 			parts += "<br>[span_roundend_subheader(category)]<br>[span_roundend_tier(lines.Join("<br>"))]"
 	if(!length(parts))
 		return ""
-	return "<br><br><b>Whispers of the Night</b>[parts.Join()]"
+	return "<br><br><b>Notable Events</b>[parts.Join()]"
 
 /// the city's masquerade level and how well it held
 /datum/controller/subsystem/ticker/proc/masquerade_report()
@@ -221,6 +221,11 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 		if(!found_mind || isliving(player_mind.current))
 			found_mind = player_mind
 	return found_mind
+
+/// age rank of a kindred, from fledgling to elder - anyone embraced this round is always a fledgling
+/proc/roundend_kindred_rank(mob/living/carbon/human/kindred, datum/mind/player_mind)
+	var/immortal_age = player_mind?.round_stats?[ROUND_STAT_EMBRACED] ? 0 : kindred.chronological_age - kindred.age
+	return get_discipline_point_budget(immortal_age)["tier"]
 
 /// bold, html encoded name
 /proc/roundend_name(name)
@@ -324,7 +329,8 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 
 	var/datum/splat/main_splat = get_kindred_splat(body) || get_garou_splat(body) || (length(body.splats) ? body.splats[1] : null)
 	var/lineage = body.get_clan()?.name || get_garou_splat(body)?.tribe?.name
-	var/description = main_splat ? "\a [main_splat.name][lineage ? " of the [lineage]" : ""]" : "a mortal"
+	var/rank = (ishuman(body) && get_kindred_splat(body)) ? roundend_kindred_rank(body, player_mind) : main_splat?.name
+	var/description = main_splat ? "\a [rank][lineage ? " of the [lineage]" : ""]" : "a mortal"
 	var/portrait = roundend_portrait(player_mind, body)
 	if(portrait)
 		parts += "<style>[roundend_portrait_style(player_mind.roundend_portrait_id)]</style>"

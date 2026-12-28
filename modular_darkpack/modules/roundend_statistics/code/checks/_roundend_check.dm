@@ -1,5 +1,5 @@
 /**
- * something we check once the round ends, shown under Whispers of the Night
+ * something we check once the round ends, shown under Notable Events
  */
 /datum/roundend_check
 	abstract_type = /datum/roundend_check

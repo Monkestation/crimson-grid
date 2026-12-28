@@ -18,7 +18,7 @@
 /// left the round through the matrix, TRUE if so
 #define ROUND_STAT_MATRIXED "matrixed"
 
-// headings under Whispers of the Night on the roundend report
+// headings under Notable Events on the roundend report
 #define ROUNDEND_CATEGORY_DIABLERIE "The Amaranth"
 #define ROUNDEND_CATEGORY_EMBRACES "The Embrace"
 #define ROUNDEND_CATEGORY_BLOOD "The Bond and Feeding"
