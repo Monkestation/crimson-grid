@@ -13,6 +13,8 @@
 
 /datum/outfit/job/vampire/swat_negotiator
 	ears = /obj/item/radio/headset/darkpack/police/swat
+	head = /obj/item/clothing/head/vampire/darkpack_ert/swat_helmet
+	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor
 
 /datum/outfit/job/vampire/fbi_lieutenant
 	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
