@@ -89,7 +89,9 @@
 	activating = FALSE
 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
 		if(owner && istype(owner.loc, /obj/effect/dummy/phased_mob))
-			qdel(owner.loc)
+
+			var/obj/effect/dummy/phased_mob/spell_jaunt/shadow_orb/holder = owner.loc
+			shadow_jaunt.stop_jaunt(owner, holder, owner.loc)
 		for(var/source in GET_TRAIT_SOURCES(owner, TRAIT_IMMOBILIZED))
 			REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, source)
 		QDEL_NULL(shadow_jaunt)
