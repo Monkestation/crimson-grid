@@ -47,21 +47,6 @@
 	color = "#000000"
 	alpha = 180
 
-// /datum/discipline_power/obtenebration/black_metamorphosis/pre_activation_checks()
-// 	. = ..()
-// 	if(activating)
-// 		owner.balloon_alert(owner, "You're already in the shadows...")
-// 		return FALSE
-
-// 	var/turf/current_turf = get_turf(owner)
-// 	if(current_turf.get_lumcount() <= 0.2)
-// 		activating = TRUE
-// 		owner.balloon_alert(owner, "You're starting to melt into shadows...")
-// 		return TRUE
-// 	else
-// 		owner.balloon_alert(owner, "The area is too bright for the shadow walking...")
-// 		return FALSE
-
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
 
