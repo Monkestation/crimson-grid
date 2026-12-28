@@ -34,28 +34,45 @@
 	/// Icon state we use for our position indicator
 	phased_mob_icon_state = "shadow_orb"
 
-/datum/discipline_power/obtenebration/black_metamorphosis/pre_activation_checks()
+// /datum/discipline_power/obtenebration/black_metamorphosis/pre_activation_checks()
+// 	. = ..()
+// 	if(activating)
+// 		owner.balloon_alert(owner, "You're already in the shadows...")
+// 		return FALSE
+
+// 	var/turf/current_turf = get_turf(owner)
+// 	if(current_turf.get_lumcount() <= 0.2)
+// 		activating = TRUE
+// 		owner.balloon_alert(owner, "You're starting to melt into shadows...")
+// 		return TRUE
+// 	else
+// 		owner.balloon_alert(owner, "The area is too bright for the shadow walking...")
+// 		return FALSE
+
+/datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
+
 	if(activating)
 		owner.balloon_alert(owner, "You're already in the shadows...")
 		return FALSE
 
 	var/turf/current_turf = get_turf(owner)
-	if(current_turf.get_lumcount() <= 0.2)
+	if(current_turf.get_lumcount() <= 0.4)
 		activating = TRUE
 		owner.balloon_alert(owner, "You're starting to melt into shadows...")
+		if(!shadow_jaunt || QDELETED(shadow_jaunt))
+			shadow_jaunt = new(owner)
+		shadow_jaunt.cast(owner)
 		return TRUE
 	else
 		owner.balloon_alert(owner, "The area is too bright for the shadow walking...")
 		return FALSE
 
-/datum/discipline_power/obtenebration/shadowstep/activate()
-	. = ..()
-	activating = FALSE
-	var/turf/current_turf = get_turf(owner)
-	if(!shadow_jaunt || QDELETED(shadow_jaunt))
-		shadow_jaunt = new(owner)
-	shadow_jaunt.cast(owner)
+	// activating = FALSE
+	// var/turf/current_turf = get_turf(owner)
+	// if(!shadow_jaunt || QDELETED(shadow_jaunt))
+	// 	shadow_jaunt = new(owner)
+	// shadow_jaunt.cast(owner)
 
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
