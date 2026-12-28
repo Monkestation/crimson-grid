@@ -13,7 +13,7 @@
 
 	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
 
-/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadowstep
+/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/shadowstep
 	name = "Shadowstep"
 	desc = "you cannot see that"
 
@@ -24,6 +24,8 @@
 
 	jaunt_duration = 5 SECONDS
 	jaunt_in_time = 0.5 SECONDS
+
+	jaunt_type = /obj/effect/dummy/phased_mob/spell_jaunt/red
 
 /obj/effect/dummy/phased_mob/spell_jaunt/shadow_orb
 	/// Icon we draw our position indicator from
