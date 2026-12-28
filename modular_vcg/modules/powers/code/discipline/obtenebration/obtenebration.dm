@@ -12,12 +12,17 @@
 
 	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
 
-/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
+/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt/exit_jaunt()
+	. = ..()
+	if(HAS_TRAIT(owner, TRAIT_IMMOBILIZED))
+		REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED)
 
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
 	shadow_jaunt = new(owner)
 	shadow_jaunt.cast(owner)
+
+	QDEL_IN(shadow_jaunt, 12 SECONDS)
 
 // /datum/discipline_power/obtenebration/shadowstep/deactivate()
 // 	. = ..()
