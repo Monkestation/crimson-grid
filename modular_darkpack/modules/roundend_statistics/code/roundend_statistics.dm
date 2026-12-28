@@ -203,6 +203,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 
 /// the real body of a character, if theyre shapeshifted into an animal
 /proc/roundend_body(mob/living/body)
+	RETURN_TYPE(/mob/living)
 	if(!isliving(body))
 		return body
 	var/datum/status_effect/shapechange_mob/shapechange = locate() in body.status_effects
