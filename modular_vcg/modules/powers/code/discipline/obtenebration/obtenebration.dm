@@ -39,6 +39,7 @@
 		owner.balloon_alert(owner, "You're already in the shadows...")
 		return FALSE
 
+	var/turf/current_turf = get_turf(owner)
 	if(current_turf.get_lumcount() <= 0.4)
 		activating = TRUE
 		owner.balloon_alert(owner, "You're starting to melt into shadows...")
