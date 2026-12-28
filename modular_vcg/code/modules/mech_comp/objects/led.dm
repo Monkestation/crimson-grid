@@ -8,7 +8,7 @@
 	light_range = MINIMUM_USEFUL_LIGHT_RANGE
 
 	var/flash_time = -1
-	var/datum/timedevent/flash_timer
+	var/flash_timer_id
 
 /obj/item/mcobject/led/Initialize(mapload)
 	. = ..()
@@ -25,9 +25,9 @@
 /obj/item/mcobject/led/set_light_on(new_value)
 	. = ..()
 	if(!light_on)
-		deltimer(flash_timer)
+		deltimer(flash_timer_id)
 	else if(flash_time > 0)
-		flash_timer = addtimer(CALLBACK(src, PROC_REF(deactivate), null), flash_time, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_STOPPABLE|TIMER_DELETE_ME)
+		flash_timer_id = addtimer(CALLBACK(src, PROC_REF(deactivate), null), flash_time, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /obj/item/mcobject/led/proc/toggle(datum/mcmessage/input)
 	set_light(l_on = !light_on)
