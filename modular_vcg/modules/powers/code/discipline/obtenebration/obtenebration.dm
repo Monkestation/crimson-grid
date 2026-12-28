@@ -15,7 +15,7 @@
 /datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt/exit_jaunt()
 	. = ..()
 	if(HAS_TRAIT(owner, TRAIT_IMMOBILIZED))
-		REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED)
+		REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, src)
 
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
