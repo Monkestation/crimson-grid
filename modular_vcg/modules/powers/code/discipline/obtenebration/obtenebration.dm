@@ -31,7 +31,7 @@
 		shadow_jaunt = new(owner)
 		shadow_jaunt.cast(owner)
 	else
-		to_chat(usr, span_warning("The area is too bright for the shadows to manifest!"))
+		owner.balloon_alert(owner, "The area is too bright for the shadow walking...")
 		return FALSE
 
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
