@@ -103,6 +103,9 @@
 	attack_difficulty = 7
 	custom_price = 750  // credit to Infared Baron for the sprite
 
+/obj/item/sledgehammer/vamp/slam_wall(turf/closed/wall/wall, mob/living/user)
+	return FALSE
+
 /obj/item/sledgehammer/vamp/add_deep_lore()
 	AddElement(/datum/element/examine_lore, \
 		lore = "This tool seems to be sold and promoted by the salesman at Westfield Mall \
