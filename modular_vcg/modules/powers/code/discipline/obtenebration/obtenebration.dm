@@ -21,7 +21,7 @@
 
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
-	shadow_jaunt.do_jaunt()
+	shadow_jaunt.enter_jaunt(owner)
 
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
 	. = ..()
