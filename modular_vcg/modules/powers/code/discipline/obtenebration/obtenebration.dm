@@ -7,6 +7,7 @@
 	level = 6
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_LYING | DISC_CHECK_IMMOBILE
 	vitae_cost = 2
+	toggled = TRUE
 
 	violates_masquerade = TRUE
 
