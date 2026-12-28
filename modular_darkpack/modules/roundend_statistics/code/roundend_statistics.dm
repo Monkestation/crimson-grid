@@ -309,9 +309,9 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 			var/path_score = clamp(body.st_get_stat(STAT_MORALITY), 0, ROUNDEND_PATH_MAX)
 			var/list/path_tiers = list(
 				"The Beast has won. Nothing of who you were remains...",
-				"Your [path.name] is all but lost, as the Beast stands at the threshold, waiting.",
+				"Your [path.name] is all but lost, as the Beast stands at the threshold of the darkness, staring at what's left of your soul.",
 				"Little of your [path.name] remains, and the Beast grows bolder every night.",
-				"Your [path.name] frays at the edges - and the Beast has noticed.",
+				"Your [path.name] frays at the edges as the creeping influence of the Beast encircles your wavering spirit.",
 				"You walked your [path.name] tonight with only a few stumbles.",
 				"You held fast to your [path.name], and the Beast was kept on a short leash.",
 			)
@@ -356,7 +356,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	if(length(notes))
 		parts += "<br><br><b>Your Deeds</b><br>[notes.Join("<br>")]"
 
-	return parts.Join()
+	return "[parts.Join()]<br>"
 
 #undef ROUNDEND_PATH_MAX
 #undef ROUNDEND_MASQUERADE_SCORE_MAX
