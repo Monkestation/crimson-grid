@@ -25,16 +25,27 @@
 	jaunt_duration = 5 SECONDS
 	jaunt_in_time = 0.5 SECONDS
 
-/datum/discipline_power/obtenebration/shadowstep/activate()
+/datum/discipline_power/obtenebration/black_metamorphosis/pre_activation_checks()
 	. = ..()
-	var/turf/current_turf = get_turf(owner)
+	if(activating)
+		owner.balloon_alert(owner, "You're already in the shadows...")
+		return FALSE
+
 	if(current_turf.get_lumcount() <= 0.4)
-		if(!shadow_jaunt || QDELETED(shadow_jaunt))
-			shadow_jaunt = new(owner)
-		shadow_jaunt.cast(owner)
+		activating = TRUE
+		owner.balloon_alert(owner, "You're starting to melt into shadows...")
+		return TRUE
 	else
 		owner.balloon_alert(owner, "The area is too bright for the shadow walking...")
 		return FALSE
+
+/datum/discipline_power/obtenebration/shadowstep/activate()
+	. = ..()
+	activating = FALSE
+	var/turf/current_turf = get_turf(owner)
+	if(!shadow_jaunt || QDELETED(shadow_jaunt))
+		shadow_jaunt = new(owner)
+	shadow_jaunt.cast(owner)
 
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
