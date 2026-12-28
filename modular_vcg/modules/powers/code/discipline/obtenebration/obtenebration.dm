@@ -12,17 +12,18 @@
 	toggled = TRUE
 	duration_length = 999 SCENES
 
-	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt = /datum/action/cooldown/spell/jaunt/ethereal_jaunt
+	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
+
+/datum/discipline_power/obtenebration/shadowstep/activate()
+	. = ..()
+	shadow_jaunt = new(owner)
+	shadow_jaunt.enter_jaunt(owner)
+
+/datum/discipline_power/obtenebration/shadowstep/deactivate()
+	. = ..()
+	shadow_jaunt.end_jaunt()
 
 // /datum/discipline_power/obtenebration/shadowstep/New(datum/discipline/discipline)
 // 	. = ..()
 // 	if(owner.faction != sabbatites)
 // 		return ..()
-
-/datum/discipline_power/obtenebration/shadowstep/activate()
-	. = ..()
-	shadow_jaunt.cast(owner)
-
-/datum/discipline_power/obtenebration/shadowstep/deactivate()
-	. = ..()
-	shadow_jaunt.end_jaunt()
