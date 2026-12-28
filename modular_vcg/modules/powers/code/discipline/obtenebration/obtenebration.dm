@@ -27,12 +27,23 @@
 	jaunt_in_time = 0.5 SECONDS
 
 	jaunt_type = /obj/effect/dummy/phased_mob/spell_jaunt/shadow_orb
+	jaunt_in_type = /obj/effect/temp_visual/dir_setting/ash_shift/shadow_shift
+	jaunt_out_type = /obj/effect/temp_visual/dir_setting/ash_shift/out/shadow_out
 
 /obj/effect/dummy/phased_mob/spell_jaunt/shadow_orb
 	/// Icon we draw our position indicator from
 	phased_mob_icon = 'modular_vcg/modules/powers/icons/shadow_orb.dmi'
 	/// Icon state we use for our position indicator
 	phased_mob_icon_state = "shadow_orb"
+	alpha = 180
+
+/obj/effect/temp_visual/dir_setting/ash_shift/shadow_shift
+	color = "#000000"
+	alpha = 180
+
+/obj/effect/temp_visual/dir_setting/ash_shift/out/shadow_out
+	color = "#000000"
+	alpha = 180
 
 // /datum/discipline_power/obtenebration/black_metamorphosis/pre_activation_checks()
 // 	. = ..()
