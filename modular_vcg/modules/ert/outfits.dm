@@ -1,6 +1,38 @@
+// Firstly override DarkPack ERTs to use autolinked custom radios.
+
+/datum/outfit/job/vampire/swat_lieutenant
+	ears = /obj/item/radio/headset/darkpack/police/swat
+
+/datum/outfit/job/vampire/swat_medic
+	ears = /obj/item/radio/headset/darkpack/police/swat
+
+/datum/outfit/job/vampire/swat_rifleman
+	ears = /obj/item/radio/headset/darkpack/police/swat
+
+/datum/outfit/job/vampire/swat_negotiator
+	ears = /obj/item/radio/headset/darkpack/police/swat
+
+/datum/outfit/job/vampire/fbi_lieutenant
+	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
+
+/datum/outfit/job/vampire/fbi_medic
+	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
+
+/datum/outfit/job/vampire/fbi_rifleman
+	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
+
+/datum/outfit/job/vampire/fbi_marksman
+	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
+
+/datum/outfit/job/vampire/ert/pentex
+	ears = /obj/item/radio/headset/darkpack/pmc/firstteam
+
+/datum/outfit/job/vampire/ert/pentex_budget
+	ears = /obj/item/radio/headset/darkpack/pmc/firstteam
+
 /datum/outfit/job/vampire/sad
 	name = "SAD Operative"
-	ears = /obj/item/radio/headset/darkpack/police
+	ears = /obj/item/radio/headset/darkpack/police/swat/sad
 	mask = /obj/item/clothing/mask/gas/darkpack/military
 	uniform = /obj/item/clothing/under/vampire/police/fbi/utility
 	gloves = /obj/item/clothing/gloves/fingerless
@@ -63,7 +95,7 @@
 
 /datum/outfit/job/vampire/trans_am
 	name = "TransAM Security Backup"
-	ears = /obj/item/radio/headset/darkpack
+	ears = /obj/item/radio/headset/darkpack/transam
 	uniform = /obj/item/clothing/under/vampire/turtleneck_red
 	gloves = /obj/item/clothing/gloves/vampire/work
 	l_pocket = /obj/item/vamp/keys/camarilla
