@@ -27,8 +27,10 @@
 
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
-	if(owner.loc.get_lumcount() <= 0.4)
-		shadow_jaunt = new(owner)
+	var/turf/current_turf = get_turf(owner)
+	if(current_turf.get_lumcount() <= 0.4)
+		if(!shadow_jaunt || QDELETED(shadow_jaunt))
+			shadow_jaunt = new(owner)
 		shadow_jaunt.cast(owner)
 	else
 		owner.balloon_alert(owner, "The area is too bright for the shadow walking...")
@@ -37,8 +39,9 @@
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
 		if(owner && istype(owner.loc, /obj/effect/dummy/phased_mob))
-			var/obj/effect/dummy/phased_mob/holder = owner.loc
-			qdel(holder)
+			qdel(owner.loc)
+		if(owner && HAS_TRAIT_FROM(owner, TRAIT_IMMOBILIZED, REF(shadow_jaunt)))
+			REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, REF(shadow_jaunt))
 		QDEL_NULL(shadow_jaunt)
 	return ..()
 
