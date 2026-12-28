@@ -21,7 +21,9 @@
 
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
 	. = ..()
-	shadow_jaunt.end_jaunt()
+	if(shadow_jaunt)
+		QDEL_NULL(shadow_jaunt)
+	return ..()
 
 // /datum/discipline_power/obtenebration/shadowstep/New(datum/discipline/discipline)
 // 	. = ..()
