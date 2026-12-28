@@ -67,12 +67,6 @@
 		return FALSE
 	return FALSE
 
-	// activating = FALSE
-	// var/turf/current_turf = get_turf(owner)
-	// if(!shadow_jaunt || QDELETED(shadow_jaunt))
-	// 	shadow_jaunt = new(owner)
-	// shadow_jaunt.cast(owner)
-
 /datum/discipline_power/obtenebration/shadowstep/deactivate()
 	activating = FALSE
 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
@@ -84,12 +78,3 @@
 			REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, source)
 		QDEL_NULL(shadow_jaunt)
 	return ..()
-
-// /datum/discipline_power/obtenebration/shadowstep/deactivate()
-// 	. = ..()
-// 	return ..()
-
-// /datum/discipline_power/obtenebration/shadowstep/New(datum/discipline/discipline)
-// 	. = ..()
-// 	if(owner.faction != sabbatites)
-// 		return ..()
