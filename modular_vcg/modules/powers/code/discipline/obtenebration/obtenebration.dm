@@ -9,21 +9,19 @@
 	vitae_cost = 2
 
 	violates_masquerade = TRUE
-	toggled = TRUE
-	duration_length = 999 SCENES
 
 	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
+
+/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
 
 /datum/discipline_power/obtenebration/shadowstep/activate()
 	. = ..()
 	shadow_jaunt = new(owner)
-	shadow_jaunt.enter_jaunt(owner)
+	shadow_jaunt.cast(owner)
 
-/datum/discipline_power/obtenebration/shadowstep/deactivate()
-	. = ..()
-	if(shadow_jaunt)
-		QDEL_NULL(shadow_jaunt)
-	return ..()
+// /datum/discipline_power/obtenebration/shadowstep/deactivate()
+// 	. = ..()
+// 	return ..()
 
 // /datum/discipline_power/obtenebration/shadowstep/New(datum/discipline/discipline)
 // 	. = ..()
