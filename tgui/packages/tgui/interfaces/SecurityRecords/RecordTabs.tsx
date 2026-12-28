@@ -123,7 +123,8 @@ const CrewTab = (props: { record: SecurityRecord }) => {
       selected={isSelected}
     >
       <Box bold={isSelected} color={CRIMESTATUS2COLOR[wanted_status]}>
-        <Icon name={job_icon || 'question'} /> {name}
+        <Icon name={'question'} /> {name}{' '}
+        {/** DARKPACK EDIT: Original: <Icon name={job_icon || 'question'} /> */}
       </Box>
     </Tabs.Tab>
   );

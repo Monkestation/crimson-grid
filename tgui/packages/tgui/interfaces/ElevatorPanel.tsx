@@ -35,6 +35,8 @@ type ElevatorPanelData = {
   currently_moving_to_floor: number | null;
   // A list of all floors we can move around to
   all_floor_data: FloorData[];
+  // A list of all floors currently queued
+  all_queued_floors: number[];
 };
 
 export const ElevatorPanel = (props) => {
@@ -46,8 +48,9 @@ export const ElevatorPanel = (props) => {
     is_emergency,
     doors_open,
     lift_exists,
-    currently_moving,
+    // currently_moving,
     all_floor_data,
+    all_queued_floors = [],
   } = data;
 
   /*
@@ -74,7 +77,7 @@ export const ElevatorPanel = (props) => {
           </Stack.Item>
           <Stack.Item grow>
             <Section fill align="center">
-              {!!currently_moving && <MovingDimmer />}
+              {/* {!!currently_moving && <MovingDimmer />} */}
               <Stack vertical width="90%">
                 {all_floor_data.map((floor, index) => (
                   <Stack.Item key={index}>
@@ -85,6 +88,11 @@ export const ElevatorPanel = (props) => {
                       ellipsis
                       textAlign="left"
                       icon="circle"
+                      iconColor={
+                        all_queued_floors.includes(floor.z_level)
+                          ? 'orange'
+                          : undefined
+                      }
                       disabled={floor.z_level === current_floor}
                       onClick={() => act('move_lift', { z: floor.z_level })}
                     >
@@ -97,34 +105,48 @@ export const ElevatorPanel = (props) => {
           </Stack.Item>
           <Stack.Item>
             <Section>
-              {doors_open ? (
-                <Button
-                  width="65%"
-                  icon="door-closed"
-                  tooltip={
-                    'Closes all elevator doors, except \
-                    those on the level of the elevator.'
-                  }
-                  onClick={() => act('reset_doors')}
-                >
-                  Reset Doors
-                </Button>
-              ) : (
-                <Button
-                  width="65%"
-                  icon="door-open"
-                  disabled={!is_emergency}
-                  color={'bad'}
-                  tooltip={
-                    is_emergency
-                      ? 'In case of emergency, opens all lift doors.'
-                      : `The station is only at ${emergency_level} alert.`
-                  }
-                  onClick={() => act('emergency_door')}
-                >
-                  Emergency
-                </Button>
-              )}
+              <Stack>
+                <Stack.Item width="65%">
+                  {doors_open ? (
+                    <Button
+                      fluid
+                      icon="door-closed"
+                      tooltip="Closes all elevator doors, except those on the level of the elevator."
+                      onClick={() => act('reset_doors')}
+                    >
+                      Reset Doors
+                    </Button>
+                  ) : (
+                    <Button
+                      fluid
+                      icon="door-open"
+                      disabled={!is_emergency}
+                      color="bad"
+                      tooltip={
+                        is_emergency
+                          ? 'In case of emergency, opens all lift doors.'
+                          : `The building is only at ${emergency_level} alert.`
+                      }
+                      onClick={() => act('emergency_door')}
+                    >
+                      Emergency
+                    </Button>
+                  )}
+                </Stack.Item>
+                <Stack.Item grow />
+                <Stack.Item>
+                  <Button
+                    icon="arrows-left-right-to-line"
+                    onClick={() => act('door_open')}
+                  />
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    icon="down-left-and-up-right-to-center" /* intentionally placebo and does nothing */
+                    iconRotation={45}
+                  />
+                </Stack.Item>
+              </Stack>
             </Section>
           </Stack.Item>
         </Stack>

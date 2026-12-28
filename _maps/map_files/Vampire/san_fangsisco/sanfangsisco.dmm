@@ -5572,7 +5572,7 @@
 "axY" = (
 /obj/effect/turf_decal/siding/white,
 /obj/machinery/door/airlock/elevator/multi_tile,
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/plating/elevatorshaft,
 /area/vtm/interior/house/sanfran/ph_16)
 "aye" = (
@@ -13014,7 +13014,7 @@
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/giovanni/courtyard)
 "bXc" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/plating/elevatorshaft,
 /area/vtm/interior/millennium_tower)
 "bXe" = (
@@ -20054,7 +20054,7 @@
 /turf/open/floor/city/church,
 /area/vtm/interior/oldchurch)
 "dxF" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /obj/effect/abstract/elevator_music_zone{
 	linked_elevator_id = "HospitalVisit"
 	},
@@ -24050,7 +24050,7 @@
 /turf/open/floor/wood/old,
 /area/vtm/interior/hotel)
 "eql" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /obj/effect/landmark/transport/transport_id{
 	specific_transport_id = "EndronLab"
 	},
@@ -27203,7 +27203,7 @@
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/interior/house/sanfran/ph_3)
 "faE" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /obj/effect/abstract/elevator_music_zone{
 	linked_elevator_id = "Hospital"
 	},
@@ -32352,7 +32352,7 @@
 /area/vtm/interior/tzimisce_sanctum)
 "ghu" = (
 /obj/effect/turf_decal/siding/white,
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/plating/elevatorshaft,
 /area/vtm/interior/house/sanfran/ph_16)
 "ghA" = (
@@ -45326,7 +45326,7 @@
 /turf/open/floor/city/toilet,
 /area/vtm/interior/tzimisce_manor)
 "jbw" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/clinic)
 "jby" = (
@@ -48163,7 +48163,7 @@
 /turf/closed/wall/vampwall/old,
 /area/vtm/interior/graveyard)
 "jGq" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /obj/effect/landmark/transport/transport_id{
 	specific_transport_id = "DebugElevator2"
 	},
@@ -49237,7 +49237,7 @@
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/shop/sanfran/fh_bakery)
 "jSi" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /obj/machinery/elevator_control_panel/directional/north{
 	linked_elevator_id = "EndronLab";
 	preset_destination_names = list("2" = "Lower", "3" = "Upper")
@@ -49700,7 +49700,7 @@
 /turf/closed/wall/vampwall/junk,
 /area/vtm/interior/sewer/nosferatu_town)
 "jYx" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /obj/machinery/elevator_control_panel/directional/north{
 	linked_elevator_id = "Hospital";
 	preset_destination_names = list("2" = "Emergency Room", "3" = "Emergency Room")
@@ -60900,7 +60900,7 @@
 /turf/open/misc/grass/nosmooth,
 /area/vtm/interior/wyld/caern/internal)
 "muZ" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/plating/elevatorshaft,
 /area/vtm/interior/house/sanfran/ph_16)
 "mva" = (
@@ -74476,7 +74476,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/hotel)
 "psm" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/city/plating,
 /area/vtm/interior/clinic/haven)
 "psp" = (
@@ -77681,7 +77681,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/sewer)
 "qcF" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /obj/effect/landmark/transport/transport_id{
 	specific_transport_id = "HospitalVisit"
 	},
@@ -82394,7 +82394,7 @@
 /area/vtm/interior/house/sanfran/cn_8)
 "rba" = (
 /obj/machinery/light/directional/east,
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /obj/effect/abstract/elevator_music_zone{
 	linked_elevator_id = "DebugElevator2"
 	},
@@ -84697,7 +84697,7 @@
 /turf/open/floor/circuit,
 /area/vtm/interior/glasswalker)
 "rzl" = (
-/obj/structure/transport/linear/public,
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/plating/elevatorshaft,
 /area/vtm/interior/endron_facility/plant)
 "rzn" = (
@@ -87738,7 +87738,6 @@
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "sgO" = (
-/obj/structure/transport/linear/public,
 /obj/effect/landmark/transport/transport_id{
 	specific_transport_id = "DebugElevator3"
 	},
@@ -87746,6 +87745,7 @@
 	linked_elevator_id = "DebugElevator3";
 	preset_destination_names = list("3" = "Lobby", "4" = "Fiscal Lounge", "5" = "Private Security", "6" = "Executive Floor")
 	},
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/plating/elevatorshaft,
 /area/vtm/interior/millennium_tower)
 "she" = (
@@ -88823,10 +88823,10 @@
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/setite/basement)
 "ssW" = (
-/obj/structure/transport/linear/public,
 /obj/effect/abstract/elevator_music_zone{
 	linked_elevator_id = "DebugElevator2"
 	},
+/obj/structure/transport/linear/public/elevator,
 /turf/open/floor/plating/elevatorshaft,
 /area/vtm/interior/millennium_tower)
 "ssY" = (

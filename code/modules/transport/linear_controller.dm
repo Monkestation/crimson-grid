@@ -495,7 +495,7 @@
  * action - how do we update the doors? CYCLE_OPEN to make them open, CYCLE_CLOSED to make them shut
  */
 /datum/transport_controller/linear/proc/update_lift_doors(on_z_level, action)
-
+	. = list()
 	if(!isnull(on_z_level) && !islist(on_z_level))
 		on_z_level = list(on_z_level)
 
@@ -505,6 +505,7 @@
 			continue
 		if(on_z_level && !(elevator_door.z in on_z_level))
 			continue
+		. += elevator_door
 		switch(action)
 			if(CYCLE_OPEN)
 				elevator_door.elevator_status = LIFT_PLATFORM_UNLOCKED
