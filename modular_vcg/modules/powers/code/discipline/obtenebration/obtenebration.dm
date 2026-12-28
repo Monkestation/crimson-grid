@@ -40,8 +40,8 @@
 	if(shadow_jaunt && !QDELETED(shadow_jaunt))
 		if(owner && istype(owner.loc, /obj/effect/dummy/phased_mob))
 			qdel(owner.loc)
-		if(owner && HAS_TRAIT_FROM(owner, TRAIT_IMMOBILIZED, REF(shadow_jaunt)))
-			REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, REF(shadow_jaunt))
+		for(var/source in GET_TRAIT_SOURCES(owner, TRAIT_IMMOBILIZED))
+			REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, source)
 		QDEL_NULL(shadow_jaunt)
 	return ..()
 
