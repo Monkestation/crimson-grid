@@ -25,6 +25,12 @@
 	jaunt_duration = 5 SECONDS
 	jaunt_in_time = 0.5 SECONDS
 
+/obj/effect/dummy/phased_mob/spell_jaunt/shadow_orb
+	/// Icon we draw our position indicator from
+	var/phased_mob_icon = 'modular_vcg/modules/powers/icons/shadow_orb.dmi'
+	/// Icon state we use for our position indicator
+	var/phased_mob_icon_state = "shadow_orb"
+
 /datum/discipline_power/obtenebration/black_metamorphosis/pre_activation_checks()
 	. = ..()
 	if(activating)
