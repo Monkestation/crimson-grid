@@ -49,5 +49,5 @@ GLOBAL_ALIST_EMPTY(roundend_events)
 			texts.Insert(1, overflow_text)
 	if(css_class)
 		for(var/i in 1 to length(texts))
-			texts[i] = "<span class='[css_class]'>[texts[i]]</span>"
+			texts[i] = span_class(css_class, texts[i])
 	return texts

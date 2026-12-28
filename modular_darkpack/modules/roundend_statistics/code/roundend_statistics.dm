@@ -48,6 +48,8 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	var/list/tribes = list()
 
 	for(var/datum/mind/player_mind as anything in roundend_player_minds())
+		if(player_mind.round_stats?[ROUND_STAT_MATRIXED])
+			continue
 		var/faction = player_mind.has_antag_datum(/datum/antagonist/sabbatist) ? FACTION_SABBAT : player_mind.assigned_role.faction
 		var/list/faction_info = faction && GLOB.roundend_factions[faction]
 		if(faction_info?["name"] in sects)
@@ -69,7 +71,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 
 	var/list/parts = list()
 	parts += "<div class='panel stationborder'>"
-	parts += "<span class='header'>City Demographics</span>"
+	parts += span_header("City Demographics")
 	parts += court_report()
 	parts += masquerade_report()
 	parts += roundend_bar_chart("Sects", sects, sect_colors, sect_flavor)
@@ -78,7 +80,8 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	parts += roundend_bar_chart("Garou Tribes", tribes)
 	parts += notable_deeds_report()
 	parts += "</div>"
-	return parts.Join()
+	var/report = parts.Join()
+	return "[roundend_portrait_styles(report)][report]"
 
 /// the city's leaders and primogen, and if they survived
 /datum/controller/subsystem/ticker/proc/court_report()
@@ -124,7 +127,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	for(var/category in category_order)
 		var/list/lines = lines_by_category[category]
 		if(length(lines))
-			parts += "<br><span class='roundend_subheader'>[category]</span><br><span class='roundend_tier'>[lines.Join("<br>")]</span>"
+			parts += "<br>[span_roundend_subheader(category)]<br>[span_roundend_tier(lines.Join("<br>"))]"
 	if(!length(parts))
 		return ""
 	return "<br><br><b>Whispers of the Night</b>[parts.Join()]"
@@ -141,7 +144,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	)
 	var/level = SSmasquerade.masquerade_level
 	var/tier = roundend_tier(level, MASQUERADE_MAX_LEVEL, length(masquerade_tiers))
-	return "<br><b>The Masquerade</b><br><span class='roundend_tier_[tier]'>[level]/[MASQUERADE_MAX_LEVEL]</span>[roundend_tier_text(masquerade_tiers, tier)]<br>"
+	return "<br><b>The Masquerade</b><br>[span_class("roundend_tier_[tier]", "[level]/[MASQUERADE_MAX_LEVEL]")][roundend_tier_text(masquerade_tiers, tier)]<br>"
 
 /**
  * lines for every job in a roundend section, saying if each holder survived
@@ -165,25 +168,25 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 		groups[group] = parts
 		var/title = job.roundend_title || job.title
 		if(!length(holders[job.type]))
-			parts += "<br><span class='roundend_vacant'>The [title] of [CITY_NAME] was absent tonight.</span>"
+			parts += "<br>[span_roundend_vacant("The [title] of [CITY_NAME] was absent tonight.")]"
 			continue
 		for(var/datum/mind/holder as anything in holders[job.type])
 			var/mob/living/body = holder.current
-			var/line = "The [title], [roundend_character(body, holder.name, show_clan = length(job.allowed_clans) != 1)],"
+			var/line = "The [title], [roundend_character(body, holder.name, show_clan = length(job.allowed_clans) != 1, player_mind = holder)],"
 			if(roundend_final_death(body))
-				line = "<span class='roundend_died'>[line] [job.roundend_died]</span>"
+				line = span_roundend_died("[line] [job.roundend_died]")
 			else if(HAS_TRAIT(body, TRAIT_TORPOR))
-				line = "<span class='roundend_torpor'>[line] fell into torpor, and [CITY_NAME] waits to see if they will rise again...</span>"
+				line = span_roundend_torpor("[line] fell into torpor, and [CITY_NAME] waits to see if they will rise again...")
 			else
 				var/list/faction_info = job.faction && GLOB.roundend_factions[job.faction]
-				line = "<span class='[faction_info?["css_class"]]'>[line] [job.roundend_survived]</span>"
+				line = span_class(faction_info?["css_class"], "[line] [job.roundend_survived]")
 			parts += "<br>[line]"
 	if(!length(groups))
 		return ""
 	var/list/output = list("<br><b>[heading]</b>")
 	for(var/group in groups)
 		if(group)
-			output += "<br><span class='roundend_subheader'>[group]</span>"
+			output += "<br>[span_roundend_subheader(group)]"
 		output += groups[group]
 	return "[output.Join()]<br>"
 
@@ -202,10 +205,10 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 /proc/roundend_name(name)
 	return "<b>[html_encode(name)]</b>"
 
-/// bold name of a character, followed by their clan if theyre kindred and show_clan is TRUE
-/proc/roundend_character(mob/living/character, name, show_clan = TRUE)
+/// face and bold name of a character, followed by their clan if theyre kindred and show_clan is TRUE
+/proc/roundend_character(mob/living/character, name, show_clan = TRUE, datum/mind/player_mind = character?.mind)
 	var/datum/subsplat/vampire_clan/clan = (show_clan && isliving(character)) ? character.get_clan() : null
-	return "[roundend_name(name || character?.real_name)][clan ? " ([clan.name])" : ""]"
+	return "[roundend_portrait(player_mind, character)][roundend_name(name || character?.real_name)][clan ? " ([clan.name])" : ""]"
 
 /// tier from 1 to tier_count for value out of max_value - anything above zero is above the lowest tier. each tier is colored by a .roundend_tier_* class in roundend.css
 /proc/roundend_tier(value, max_value, tier_count)
@@ -213,7 +216,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 
 /// flavor line for a tier, colored by its .roundend_tier_* class
 /proc/roundend_tier_text(list/tier_texts, tier)
-	return "<br><span class='roundend_tier roundend_tier_[tier]'>[tier_texts[tier]]</span>"
+	return "<br>[span_class("roundend_tier roundend_tier_[tier]", tier_texts[tier])]"
 
 /// key with the highest value in an assoc list - the first one wins ties
 /proc/roundend_top_key(list/counts)
@@ -266,20 +269,25 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 /datum/controller/subsystem/ticker/proc/roundend_survived_border(mob/survivor)
 	if(GLOB.sarcophagus_opened)
 		return "redborder"
+	if(survivor.mind?.round_stats?[ROUND_STAT_DIABLERIE])
+		return "roundend_diablerie_border"
 	if(survivor.mind?.round_stats?[ROUND_STAT_EMBRACED] || survivor.mind?.round_stats?[ROUND_STAT_GHOULED])
 		return "roundend_embraced_border"
 	return "greenborder"
 
-/// line shown to a surviving player - gehenna if a sarcophagus got opened, then if they got embraced or ghouled
+/// line shown to a surviving player - gehenna if a sarcophagus got opened, then if they committed diablerie, then if they got embraced or ghouled
 /datum/controller/subsystem/ticker/proc/roundend_survived_text(mob/survivor)
 	if(GLOB.sarcophagus_opened)
 		return span_redtext("AS A SARCOPHAGUS OF THE ANCIENT ANTEDILUVIANS IS OPENED, GEHENNA'S RED DAWN RISES OVER [uppertext(CITY_NAME)], THE DOOM OF ALL CAINITES...")
+	var/list/victims = assoc_to_keys(survivor.mind?.round_stats?[ROUND_STAT_DIABLERIE])
+	if(length(victims))
+		return span_roundend_diablerie("You committed diablerie against [english_list(victims)] in [CITY_NAME] as their soul now melts into yours. You begin to have feelings, memories, and mannerisms which are not your own as your personhood is altered forevermore...")
 	var/embraced_clan = survivor.mind?.round_stats?[ROUND_STAT_EMBRACED]
 	if(embraced_clan)
-		return "<span class='roundend_embraced'>You were Embraced into Clan [embraced_clan] tonight, and rose from death as [survivor.real_name], one of the Damned.</span>"
+		return span_roundend_embraced("You were Embraced into Clan [embraced_clan] tonight, and rose from death as [survivor.real_name], one of the Damned.")
 	var/ghouled_clan = survivor.mind?.round_stats?[ROUND_STAT_GHOULED]
 	if(ghouled_clan)
-		return "<span class='roundend_embraced'>You were made a ghoul of a [ghouled_clan] tonight, and walk on as [survivor.real_name], bound to the Blood.</span>"
+		return span_roundend_embraced("You were made a ghoul of a [ghouled_clan] tonight, and walk on as [survivor.real_name], bound to the Blood.")
 	return span_greentext("You managed to survive the events in [station_name()] as [survivor.real_name].")
 
 /// the player's own character, masquerade and deeds, shown on their roundend report
@@ -288,9 +296,8 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	if(!roundend_tracks_mind(player_mind))
 		player_mind = null
 		for(var/datum/mind/possible_mind as anything in roundend_player_minds())
-			if(possible_mind.key == player_client.key)
+			if(possible_mind.key == player_client.key && isliving(possible_mind.current))
 				player_mind = possible_mind
-				break
 	var/mob/living/body = player_mind?.current
 	if(!isliving(body))
 		return ""
@@ -300,7 +307,10 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	var/datum/splat/main_splat = get_kindred_splat(body) || get_garou_splat(body) || (length(body.splats) ? body.splats[1] : null)
 	var/lineage = body.get_clan()?.name || get_garou_splat(body)?.tribe?.name
 	var/description = main_splat ? "\a [main_splat.name][lineage ? " of the [lineage]" : ""]" : "a mortal"
-	parts += "<br>You were [roundend_name(player_mind.name)], [description], the [player_mind.assigned_role.title]."
+	var/portrait = roundend_portrait(player_mind, body)
+	if(portrait)
+		parts += "<style>[roundend_portrait_style(player_mind.roundend_portrait_id)]</style>"
+	parts += "<br>You were [portrait][roundend_name(player_mind.name)], [description], the [player_mind.assigned_role.title]."
 
 	if(get_kindred_splat(body))
 		parts += "<br>Generation: [body.get_generation()]"
@@ -333,7 +343,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 		var/dots = ""
 		for(var/dot in 1 to ROUNDEND_MASQUERADE_SCORE_MAX)
 			dots += (dot <= score) ? "&#9679;" : "&#9675;"
-		parts += "<br>[secret]: <span class='roundend_tier_[tier] roundend_dots'>[dots]</span> ([score]/[ROUNDEND_MASQUERADE_SCORE_MAX])"
+		parts += "<br>[secret]: [span_class("roundend_tier_[tier] roundend_dots", dots)] ([score]/[ROUNDEND_MASQUERADE_SCORE_MAX])"
 		parts += roundend_tier_text(masquerade_tiers, tier)
 
 	var/list/notes = list()

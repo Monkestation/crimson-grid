@@ -32,6 +32,7 @@
 				log_attack("[key_name(src)] successfully Diablerized [key_name(victim)].")
 
 			add_roundend_event(new /datum/roundend_event/diablerie(src, victim))
+			mind?.add_round_stat(ROUND_STAT_DIABLERIE, 1, victim.real_name)
 			bind_diablerie_victim(victim)
 			make_diablerist()
 			adjust_brute_loss(-50, TRUE)

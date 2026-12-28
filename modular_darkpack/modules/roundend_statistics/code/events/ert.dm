@@ -11,4 +11,4 @@
 	color = ert_template.roundend_color
 
 /datum/roundend_event/ert/get_text()
-	return "<span style='color:[color];'><b>[text]</b></span>"
+	return span_colored(color, "<b>[text]</b>")

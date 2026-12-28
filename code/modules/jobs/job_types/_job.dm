@@ -191,6 +191,8 @@
 		for(var/i in roundstart_experience)
 			spawned_human.mind.adjust_experience(i, roundstart_experience[i], TRUE)
 
+	spawned_human.mind.update_roundend_portrait(spawned_human) // DARKPACK EDIT ADD - ROUNDEND_STATISTICS
+
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_JOB_AFTER_SPAWN, src, spawned, player_client)
 
 /// Return the outfit to use

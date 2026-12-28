@@ -13,7 +13,7 @@
 	var/datum/mind/top_mind = roundend_top_key(amounts)
 	if(!top_mind)
 		return null
-	return get_top_text(roundend_character(top_mind.current, top_mind.name), amounts[top_mind])
+	return get_top_text(roundend_character(top_mind.current, top_mind.name, player_mind = top_mind), amounts[top_mind])
 
 /// returns the line shown for the top player
 /datum/roundend_check/top_stat/proc/get_top_text(name, amount)

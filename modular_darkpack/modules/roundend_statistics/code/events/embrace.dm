@@ -9,7 +9,7 @@
 /datum/roundend_event/embrace/New(mob/living/sire, mob/living/childe)
 	. = ..()
 	src.sire = roundend_character(sire)
-	src.childe = roundend_name(childe.real_name)
+	src.childe = roundend_character(childe, show_clan = FALSE)
 
 /datum/roundend_event/embrace/get_text()
 	return "[sire] gave the Embrace to [childe]."

@@ -13,6 +13,8 @@
 #define ROUND_STAT_EMBRACED "embraced"
 /// ghouled this round, the name of the domitor's clan
 #define ROUND_STAT_GHOULED "ghouled"
+/// kindred devoured through diablerie, an alist of victim name -> times devoured
+#define ROUND_STAT_DIABLERIE "diablerie"
 /// left the round through the matrix, TRUE if so
 #define ROUND_STAT_MATRIXED "matrixed"
 

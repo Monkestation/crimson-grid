@@ -187,8 +187,12 @@ body {
 }
 
 .roundend_diablerie {
-  color: #a01c1c;
+  color: #9a9a9a;
   font-weight: bold;
+}
+
+.roundend_diablerie_border {
+  border-bottom: 2px solid #9a9a9a;
 }
 
 .roundend_totem {
@@ -201,6 +205,18 @@ body {
 
 .roundend_botch {
   color: #b33a3a;
+}
+
+.roundend_portrait {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin: 1px 5px 1px 0;
+  border: 1px solid #000;
+  background-color: #1f1f1f;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  vertical-align: middle;
 }
 
 .roundend_dots {

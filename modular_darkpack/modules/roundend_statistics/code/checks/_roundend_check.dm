@@ -17,4 +17,4 @@
 	var/text = get_text()
 	if(!text)
 		return list()
-	return list(css_class ? "<span class='[css_class]'>[text]</span>" : text)
+	return list(css_class ? span_class(css_class, text) : text)

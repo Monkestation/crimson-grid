@@ -436,7 +436,7 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 			if(EMERGENCY_ESCAPED_OR_ENDGAMED)
 				if(!M.onCentCom() && !M.onSyndieBase())
 					parts += "<div class='panel stationborder'>"
-					parts += "<span class='marooned'>You managed to survive, but were marooned in [station_name()]...</span>" // DARKPACK EDIT CHANGE - ORIGINAL: parts += "<span class='marooned'>You managed to survive, but were marooned on [station_name()]...</span>"
+					parts += "<span class='marooned'>You managed to survive, but were marooned on [station_name()]...</span>"
 				else
 					parts += "<div class='panel [survived_border]'>" // DARKPACK EDIT CHANGE - ORIGINAL: parts += "<div class='panel greenborder'>"
 					parts += survived_text // DARKPACK EDIT CHANGE - ORIGINAL: parts += span_greentext("You managed to survive the events on [station_name()] as [M.real_name].")

@@ -17,4 +17,4 @@
 			hoard = artifacts
 	if(!hoarder)
 		return null
-	return "[roundend_character(hoarder.current, hoarder.name)] ended the night hoarding [length(hoard)] occult artifact\s - [html_encode(english_list(hoard))]."
+	return "[roundend_character(hoarder.current, hoarder.name, player_mind = hoarder)] ended the night hoarding [length(hoard)] occult artifact\s - [html_encode(english_list(hoard))]."
