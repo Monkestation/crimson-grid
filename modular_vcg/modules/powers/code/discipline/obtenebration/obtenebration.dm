@@ -12,7 +12,7 @@
 	violates_masquerade = TRUE
 
 	var/activating = FALSE
-	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/shadow_jaunt
+	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/shadowstep/shadow_jaunt
 
 /datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/shadowstep
 	name = "Shadowstep"
@@ -41,7 +41,7 @@
 		return FALSE
 
 	var/turf/current_turf = get_turf(owner)
-	if(current_turf.get_lumcount() <= 0.4)
+	if(current_turf.get_lumcount() <= 0.2)
 		activating = TRUE
 		owner.balloon_alert(owner, "You're starting to melt into shadows...")
 		return TRUE
