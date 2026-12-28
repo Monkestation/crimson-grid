@@ -11,6 +11,8 @@
 
 	violates_masquerade = TRUE
 
+	cooldown_length = 20 SECONDS
+
 	var/activating = FALSE
 	var/datum/action/cooldown/spell/jaunt/ethereal_jaunt/ash/shadowstep/shadow_jaunt
 
