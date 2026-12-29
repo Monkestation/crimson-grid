@@ -149,8 +149,6 @@
 	. = ..()
 	owner.set_species(/datum/species/human/shifter/homid)
 	add_power(/datum/action/cooldown/power/gift/howling)
-	if(HAS_TRAIT(owner, TRAIT_SIDESTEPPER))
-		add_power(/datum/action/cooldown/power/gift/sidestep) //A function wich checks for the Trait in the splat and adds the power to the player if they have it.
 	COOLDOWN_START(src, passive_regrowth_cd, 8 MINUTES)
 
 	RegisterSignal(owner, COMSIG_LIVING_DEATH, PROC_REF(revert_to_breed_form))
@@ -162,7 +160,6 @@
 		owner.set_species(/datum/species/human)
 
 	remove_power(/datum/action/cooldown/power/gift/howling)
-	remove_power(/datum/action/cooldown/power/gift/sidestep)//removes the power should they somehow loose their Shifter Status
 	UnregisterSignal(owner, COMSIG_LIVING_DEATH)
 
 /datum/splat/werewolf/shifter/splat_life(seconds_per_tick)
