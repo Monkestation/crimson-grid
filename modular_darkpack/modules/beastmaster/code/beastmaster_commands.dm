@@ -32,17 +32,16 @@
 		return FALSE
 
 	// add to enemies list for persistent targeting
-	var/list/enemies = parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-	if(!islist(enemies))
-		enemies = list()
-		parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST] = enemies
-
-	if(!(living_target in enemies))
-		enemies += living_target
+	if(!(living_target in parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]))
+		parent.ai_controller.insert_blackboard_key_lazylist(BB_BEASTMASTER_ENEMIES_LIST, living_target)
 		RegisterSignal(living_target, COMSIG_LIVING_DEATH, PROC_REF(on_enemy_death), override = TRUE)
 
 	parent.ai_controller.set_blackboard_key(BB_CURRENT_PET_TARGET, living_target)
-	parent.ai_controller.set_blackboard_key(BB_ACTIVE_PET_COMMAND, src)
+	var/datum/pet_command/previous = parent.ai_controller.blackboard[BB_ACTIVE_PET_COMMAND]
+	if(previous != src)
+		previous?.command_ended(parent.ai_controller)
+		parent.ai_controller.set_blackboard_key(BB_ACTIVE_PET_COMMAND, src)
+		execute_action(parent.ai_controller)
 	parent.visible_message(span_warning("[parent] follows [friend]'s gesture towards [living_target] [pointed_reaction]!"))
 	return TRUE
 
@@ -67,9 +66,8 @@
 		return
 
 	// remove from enemies list
+	parent.ai_controller.remove_thing_from_blackboard_key(BB_BEASTMASTER_ENEMIES_LIST, dead_enemy)
 	var/list/enemies = parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-	if(enemies)
-		enemies -= dead_enemy
 
 	UnregisterSignal(dead_enemy, COMSIG_LIVING_DEATH)
 
@@ -93,19 +91,22 @@
 			// no more enemies, clear and return to previous behavior
 			parent.ai_controller.clear_blackboard_key(BB_CURRENT_PET_TARGET)
 
-			var/list/friends = parent.ai_controller.blackboard[BB_FRIENDS_LIST]
-			if(friends && length(friends))
-				var/mob/living/carbon/human/owner = friends[1]
-				if(ishuman(owner))
-					var/datum/action/beastmaster_command/toggle_follow/toggle = locate() in owner.actions
-					var/datum/component/obeys_commands/obeys = owner.minion_command_components[parent]
-					if(toggle && obeys)
-						if(toggle.is_following)
-							var/datum/pet_command/follow/follow_cmd = obeys.available_commands["Follow"]
-							follow_cmd?.set_command_active(parent, owner)
-						else
-							var/datum/pet_command/idle/stay_cmd = obeys.available_commands["Stay"]
-							stay_cmd?.set_command_active(parent, owner)
+			var/mob/living/carbon/human/owner
+			for(var/mob/living/carbon/human/possible_owner in parent.ai_controller.blackboard[BB_FRIENDS_LIST])
+				if(parent in possible_owner.beastmaster_minions)
+					owner = possible_owner
+					break
+			if(!owner)
+				return
+			var/datum/action/beastmaster_command/toggle_follow/toggle = locate() in owner.actions
+			var/datum/component/obeys_commands/obeys = owner.minion_command_components[parent]
+			if(toggle && obeys)
+				if(toggle.is_following)
+					var/datum/pet_command/follow/follow_cmd = obeys.available_commands["Follow"]
+					follow_cmd?.set_command_active(parent, owner)
+				else
+					var/datum/pet_command/idle/stay_cmd = obeys.available_commands["Stay"]
+					stay_cmd?.set_command_active(parent, owner)
 
 /datum/pet_command/free/beastmaster
 
@@ -115,12 +116,8 @@
 	controller.clear_blackboard_key(BB_CURRENT_PET_TARGET)
 	controller.clear_blackboard_key(BB_CURRENT_TARGET_HIDING_LOCATION)
 
-	// clear enemies list and unregister signals
-	var/list/enemies = controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-	if(enemies)
-		for(var/mob/living/enemy in enemies)
-			UnregisterSignal(enemy, COMSIG_LIVING_DEATH)
-		enemies.Cut()
+	// clear enemies list
+	controller.clear_blackboard_key(BB_BEASTMASTER_ENEMIES_LIST)
 
 	controller.cancel_current_plan()
 	return
@@ -174,9 +171,8 @@
 			other_minion.befriend(living_target)
 
 	//remove this guy from the enemies list if we're queued up to attack them
-	var/list/enemies = parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST]
-	if(enemies && (living_target in enemies))
-		enemies -= living_target
+	if(living_target in parent.ai_controller.blackboard[BB_BEASTMASTER_ENEMIES_LIST])
+		parent.ai_controller.remove_thing_from_blackboard_key(BB_BEASTMASTER_ENEMIES_LIST, living_target)
 		UnregisterSignal(living_target, COMSIG_LIVING_DEATH)
 
 	//and if theyre the current target remove that too

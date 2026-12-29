@@ -10,13 +10,13 @@
 /obj/structure/city_map/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/contextual_screentip_bare_hands, lmb_text = "Navigate", rmb_text = "Open Map")
-
-/obj/structure/city_map/attack_hand(mob/user)
-	. = ..()
 	if(check_holidays(FESTIVE_SEASON))
 		var/area/my_area = get_area(src)
 		if(istype(my_area) && my_area.outdoors)
 			icon_state = "[initial(icon_state)]-snow"
+
+/obj/structure/city_map/attack_hand(mob/user)
+	. = ..()
 	if(!isliving(user))
 		return TRUE
 	var/mob/living/navigator = user
