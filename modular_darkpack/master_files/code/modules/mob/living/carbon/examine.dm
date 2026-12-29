@@ -25,15 +25,46 @@
 	var/smell_range = 1 // range to smell someone in examine
 	if(HAS_TRAIT(user, TRAIT_KEEN_NOSE)) // if they have acute sense smell
 		smell_range += 2
-	if (astype(user, /mob/living/carbon)?.dna.get_mutation(/datum/mutation/olfaction)) // auspex smell
+	var/mob/living/carbon/carbon_user = user
+	if (istype(carbon_user) && carbon_user.dna.get_mutation(/datum/mutation/olfaction)) // auspex smell
 		smell_range += 2
 
-	var/list/zero = list("Startlingly ugly. [p_are()] [p_they()] doing some awful cosplay...?", "JESUS, [p_they()] look[p_s()] like [p_they()] [p_are()] straight out of a horror movie!", "GOODNESS [p_they()] [p_are()] ugly.", "So ugly you could almost cry.")
-	var/list/one = list("Yikes. [p_They()] [p_are()] not easy on the eyes.", "You wince slightly just looking at [p_them()].", "Someone clearly didn't win the genetic lottery.", "Definitely not winning any beauty contests.")
-	var/list/two = list("Pretty average looking. Nothing to write home about.", "Neither here nor there in the looks department.", "Completely ordinary in appearance.", "The very definition of 'plain'.", "Not attractive, but not unattractive, either.")
-	var/list/three = list("[p_They()] seem[p_s()] fairly attractive.", "A pleasant face, all things considered.", "Fairly attractive.", "[p_They()] [p_are()] [p_handsome_gorgeous()].")
-	var/list/four = list("[p_They()] [p_are()] quite attractive.", "Easy on the eyes.", "Notably good looking.", "You find yourself staring at [p_them()].")
-	var/list/five = list("[p_They()] [p_are()] very striking.", "[p_They()] [p_are()] [p_handsome_gorgeous()].", "Passersby struggle not to notice [p_them()].", "You find your eyes drawn to [p_them()].", "[p_They()] [p_are()] remarkably good looking.", "Heads turn as [p_they()] walk[p_s()] by.")
+	var/list/zero = list(
+		"Startlingly ugly. [p_are()] [p_they()] doing some awful cosplay...?",
+		"JESUS, [p_they()] look[p_s()] like [p_they()] [p_are()] straight out of a horror movie!",
+		"GOODNESS [p_they()] [p_are()] ugly.", "So ugly you could almost cry.",
+	)
+	var/list/one = list(
+		"Yikes. [p_They()] [p_are()] not easy on the eyes.",
+		"You wince slightly just looking at [p_them()].",
+		"Someone clearly didn't win the genetic lottery.",
+		"Definitely not winning any beauty contests.",
+	)
+	var/list/two = list(
+		"Pretty average looking. Nothing to write home about.",
+		"Neither here nor there in the looks department.",
+		"Completely ordinary in appearance.",
+		"The very definition of 'plain'.",
+		"Not attractive, but not unattractive, either.",
+	)
+	var/list/three = list(
+		"[p_They()] seem[p_s()] fairly attractive.",
+		"A pleasant face, all things considered.",
+		"Fairly attractive.", "[p_They()] [p_are()] [p_handsome_gorgeous()].",
+	)
+	var/list/four = list(
+		"[p_They()] [p_are()] quite attractive.",
+		"Easy on the eyes.", "Notably good looking.",
+		"You find yourself staring at [p_them()].",
+	)
+	var/list/five = list(
+		"[p_They()] [p_are()] very striking.",
+		"[p_They()] [p_are()] [p_handsome_gorgeous()].",
+		"Passersby struggle not to notice [p_them()].",
+		"You find your eyes drawn to [p_them()].",
+		"[p_They()] [p_are()] remarkably good looking.",
+		"Heads turn as [p_they()] walk[p_s()] by.",
+	)
 	if(obscured_slots & HIDEFACE)
 		return
 
@@ -89,7 +120,11 @@
 		. += span_warning("[p_Their()] eyes are filled with an inky darkness!<br>")
 
 	if(!(obscured_slots & HIDEFACE))
-		switch(st_get_stat(STAT_APPEARANCE))
+		var/visible_appearance = st_get_stat(STAT_APPEARANCE)
+		if(istype(carbon_user))
+			if((dna?.species?.species_type != carbon_user.dna?.species?.species_type) && !get_werewolf_splat(user))
+				visible_appearance = min(visible_appearance, 1)
+		switch(visible_appearance)
 			if(0)
 				. += span_bolddanger("[pick(zero)]<br>")
 			if(1)

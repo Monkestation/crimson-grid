@@ -44,7 +44,7 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 		TRAIT_NO_BLOOD_OVERLAY,
 		TRAIT_TRANSFORM_UPDATES_ICON,
 		TRAIT_NO_CUFF, // hard to put cuffs on a warform that might even have multiple arms or be a were-beast. Waiting for cuffbreaking code.
-		TRAIT_MUTANT_COLORS
+		TRAIT_MUTANT_COLORS,
 	)
 	no_equip_flags = ITEM_SLOT_MASK | ITEM_SLOT_OCLOTHING | ITEM_SLOT_GLOVES | ITEM_SLOT_FEET | ITEM_SLOT_ICLOTHING | ITEM_SLOT_SUITSTORE | ITEM_SLOT_HEAD | ITEM_SLOT_EYES | ITEM_SLOT_EARS
 	var/obj/item/zulo_backpack_to_hide
