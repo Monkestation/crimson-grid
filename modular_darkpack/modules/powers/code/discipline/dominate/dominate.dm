@@ -17,6 +17,7 @@
 	. = ..()
 	if(level >= 4)
 		RegisterSignal(owner, COMSIG_MOB_EMOTE, PROC_REF(on_snap))
+		grant_actions_by_list(list(/datum/action/cooldown/mob_cooldown/charge)) // CRIMSON EDIT ADD - DOMINATE CHARGE/SUBJUGATING RUSH
 
 /datum/discipline/dominate/post_loss()
 	UnregisterSignal(owner, COMSIG_MOB_EMOTE)
