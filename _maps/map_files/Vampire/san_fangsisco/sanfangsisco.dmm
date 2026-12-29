@@ -1935,7 +1935,22 @@
 	},
 /obj/effect/decal/wallpaper/blue/low,
 /obj/structure/platform/lowwall/painted,
-/obj/item/paper,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
 /turf/open/floor/carpet/royalblue,
 /area/vtm/interior/clinic)
 "aga" = (
@@ -4068,7 +4083,14 @@
 /area/vtm/interior/hos)
 "amF" = (
 /obj/structure/table/wood,
-/obj/item/folder/yellow,
+/obj/item/folder/blue,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/hos)
 "amG" = (
@@ -6793,6 +6815,25 @@
 "aKw" = (
 /obj/structure/table/wood/fancy/royalblack,
 /obj/effect/turf_decal/siding/dark,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f4)
 "aKB" = (
@@ -16823,6 +16864,32 @@
 /obj/structure/table/wood/fancy,
 /turf/open/floor/carpet/red,
 /area/vtm/interior/tzimisce_manor)
+"cMW" = (
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/brown{
+	color = "#50331a"
+	},
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/police/upstairs)
 "cMY" = (
 /turf/open/floor/city/toilet,
 /area/vtm/interior/shop/sanfran/cn_restaurant)
@@ -26979,6 +27046,9 @@
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
+/obj/item/flashlight/seclite{
+	pixel_y = 9
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/supply)
 "eYI" = (
@@ -43479,6 +43549,29 @@
 /obj/machinery/sprinkler/area_managed,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/anarch/basement)
+"iGY" = (
+/obj/structure/table/wood,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/turf/open/floor/carpet/green,
+/area/vtm/interior/endron_facility/restricted)
 "iHg" = (
 /obj/effect/decal/cleanable/crayon{
 	icon_state = "Clandestine";
@@ -56914,6 +57007,24 @@
 "lDj" = (
 /obj/structure/extinguisher_cabinet/directional/north,
 /obj/structure/table/wood,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/bianchiBank)
 "lDo" = (
@@ -62693,7 +62804,25 @@
 /area/vtm/interior/shop/sanfran/cn_casino)
 "mQr" = (
 /obj/structure/table,
-/obj/item/flashlight/seclite,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/supply)
 "mQt" = (
@@ -78852,6 +78981,13 @@
 /mob/living/carbon/human/npc/walkby/club,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/anarch)
+"qqM" = (
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/turf/open/misc/dirt,
+/area/vtm/interior/supply)
 "qqW" = (
 /obj/machinery/light/red/directional/north,
 /turf/open/floor/iron/smooth,
@@ -82969,9 +83105,6 @@
 /obj/item/folder/yellow,
 /obj/item/stamp/denied{
 	pixel_y = 12;
-	pixel_x = 12
-	},
-/obj/item/stamp/granted{
 	pixel_x = 12
 	},
 /turf/open/floor/carpet/green,
@@ -92439,6 +92572,22 @@
 	dir = 1
 	},
 /obj/structure/table/modern,
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/tzimisce_manor)
 "tmp" = (
@@ -98374,6 +98523,22 @@
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 5
 	},
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
 /turf/open/floor/wood/herring,
 /area/vtm/interior/clinic)
 "uDp" = (
@@ -99997,6 +100162,14 @@
 	},
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 8
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
 	},
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/endron_facility/restricted)
@@ -107335,6 +107508,29 @@
 /obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/bianchiBank)
+"wAE" = (
+/obj/structure/table/wood/fancy/red,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/turf/open/floor/plating/granite/black,
+/area/vtm/interior/jazzclub)
 "wAJ" = (
 /obj/machinery/light/directional/east,
 /turf/open/floor/plating/concrete,
@@ -229446,7 +229642,7 @@ twJ
 twJ
 gAq
 twJ
-twJ
+qqM
 gAq
 twJ
 twJ
@@ -280256,7 +280452,7 @@ ntq
 ntq
 ntq
 phH
-dQE
+wAE
 skM
 nSS
 qke
@@ -296879,7 +297075,7 @@ dZF
 nPz
 gHW
 mSy
-nBk
+cMW
 fhe
 rmr
 nPz
@@ -386035,7 +386231,7 @@ sBF
 rNc
 oxj
 oxj
-oxj
+iGY
 oxj
 sjb
 tZR

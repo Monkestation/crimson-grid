@@ -125,6 +125,13 @@ GLOBAL_LIST_INIT(skin_tones, sort_list(list(
 	"african2"
 	)))
 
+// DARKPACK EDIT ADD START - (Skin tones)
+GLOBAL_LIST_INIT(kindred_skin_tones, sort_list(list(
+	"ashen",
+	"ashen2",
+	)))
+//DARKPACK EDIT ADD END
+
 GLOBAL_LIST_INIT(skin_tone_names, list(
 	"african1" = "Medium brown",
 	"african2" = "Dark brown",
@@ -142,6 +149,10 @@ GLOBAL_LIST_INIT(skin_tone_names, list(
 	"mixed2" = "Walnut",
 	"mixed3" = "Coffee",
 	"mixed4" = "Macadamia",
+	// DARKPACK EDIT ADD START - (Skin tones)
+	"ashen" = "Ashen (Kindred-only)",
+	"ashen2" = "Ashed (Kindred-only)",
+	// DARKPACK EDIT ADD END
 ))
 
 /proc/age2agedescription(age)
