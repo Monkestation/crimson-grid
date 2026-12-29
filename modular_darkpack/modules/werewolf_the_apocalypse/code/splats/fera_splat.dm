@@ -103,7 +103,7 @@
 		TRAIT_FERA_RENOWN,
 		TRAIT_FRENETIC_AURA,
 		TRAIT_SILVER_WEAKNESS,
-		TRAIT_SIDESTEPPER, //Adds The Sidestep Power to the splat wich allows to enter the Penumbra
+		TRAIT_SIDESTEPPER, //Crimson Grid Addition - Adds The Sidestep Power to the splat wich allows to enter the Penumbra
 		TRAIT_RITE_OF_TALISMAN_DEDICATION, // CRIMSON GRID ADDITION - Fera have the Rite active by default because it's honestly stranger if they don't, lore-wise.
 	)
 	// id = SPLAT_FERA

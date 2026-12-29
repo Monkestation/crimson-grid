@@ -1,3 +1,4 @@
+//Crimson Grid Addition - Adds Code For Sidestepping Power
 /datum/storyteller_roll/gift/sidestep
 	bumper_text = "Sidestep"
 	difficulty = 6
@@ -84,6 +85,7 @@
 	playsound(destination_turf, 'modular_darkpack/modules/deprecated/sounds/portal_enter.ogg', 75, FALSE)
 	return TRUE
 
+//Crimson Grid Addition - Finds the nearest Umbral Exit for the user
 /datum/action/cooldown/power/gift/sidestep/proc/find_nearest_umbral_exit(mob/living/user)
 	var/turf/user_turf = get_turf(user)
 	if(!user_turf)
@@ -126,9 +128,7 @@
 
 	return null
 
-/**
- * Goes through nearby atoms and determines if one is reflective.
- */
+//Goes through nearby atoms and determines if one is reflective
 /datum/action/cooldown/power/gift/sidestep/proc/is_reflection_nearby(atom/caster)
 	for(var/atom/thing as anything in view(2, caster))
 		if(isitem(thing))
