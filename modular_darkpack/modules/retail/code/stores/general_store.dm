@@ -33,8 +33,11 @@
 		new /datum/data/vending_product("door repair kit", /obj/item/door_repair_kit, 300),
 		new /datum/data/vending_product("firecracker", /obj/item/grenade/firecracker, 50),
 		new /datum/data/vending_product("wooden plank", /obj/item/stack/sheet/mineral/wood, 10),
+		new /datum/data/vending_product("bunch of wooden plank", /obj/item/stack/sheet/mineral/wood/fifty, 450), // CRIMSON EDIT ADD
 		new /datum/data/vending_product("iron sheet", /obj/item/stack/sheet/iron, 10),
+		new /datum/data/vending_product("bunch of iron sheet", /obj/item/stack/sheet/iron/fifty, 450), // CRIMSON EDIT ADD
 		new /datum/data/vending_product("glass sheet", /obj/item/stack/sheet/glass, 10),
+		new /datum/data/vending_product("bunch of glass sheet", /obj/item/stack/sheet/glass/fifty, 450), // CRIMSON EDIT ADD
 		new /datum/data/vending_product("plastic sheet", /obj/item/stack/sheet/plastic, 10),
 		new /datum/data/vending_product("cardboard sheet", /obj/item/stack/sheet/cardboard, 10),
 		new /datum/data/vending_product("iron rods", /obj/item/stack/rods/ten, 30),
