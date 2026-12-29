@@ -330,6 +330,7 @@
 
 /area/vtm/interior/house/sanfran/cn_8
 	name = "Chinatown - Underground"
+	zone_type = ZONE_NO_MASQUERADE
 
 /area/vtm/interior/house/sanfran/gh_1
 	name = "Ghetto - House 1 - North"
