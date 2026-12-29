@@ -78,7 +78,7 @@
 	name = "Klaive"
 	time = 50 SECONDS
 	tool_behaviors = list(TOOL_WIRECUTTER, TOOL_WELDER, TOOL_CROWBAR, TOOL_KNIFE, TOOL_SCREWDRIVER)
-	reqs = list(/obj/item/stack/rods = 5, /obj/item/stack/sheet/mineral/silver = 20)
+	reqs = list(/obj/item/stack/rods = 5, /obj/item/stack/sheet/mineral/silver = 30)
 	result = /obj/item/occult_artifact/werewolf/klaive
 	crafting_flags = CRAFT_SKIP_MATERIALS_PARITY
 	category = CAT_WEAPON_MELEE
@@ -95,12 +95,6 @@
 /datum/crafting_recipe/klaive/curved
 	name = "Curved Klaive"
 	result = /obj/item/occult_artifact/werewolf/klaive/karambit
-
-/datum/crafting_recipe/klaive/sword
-	name = "sword Klaive"
-	reqs = list(/obj/item/stack/rods = 5, /obj/item/stack/sheet/mineral/silver = 50)
-	result = /obj/item/occult_artifact/werewolf/klaive/grand
-	skill_dots_minimum = 5
 
 /datum/crafting_recipe/klaive/wyrm
 	name = "Tainted Klaive"
