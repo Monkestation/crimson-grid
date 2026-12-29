@@ -1,14 +1,13 @@
 /obj/machinery/atm
 	name = "\improper ATM machine"
 	desc = "Check your balance or make a transaction."
+	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF // CRIMSON EDIT ADDITION - ATM ARMOR
 	icon = 'modular_darkpack/modules/economy/icons/atm.dmi'
 	icon_state = "atm"
 	anchored = TRUE
 
 	max_integrity = 250
-	damage_deflection = 50 // CRIMSON EDIT CHANGE - ORIGINAL: damage_deflection = 20
-
-	armor_type = /datum/armor/atm_armor	// CRIMSON EDIT ADDITION - ATM ARMOR
+	damage_deflection = 20
 
 	light_color = COLOR_GREEN
 	light_range = 2
@@ -21,22 +20,10 @@
 	// Just because there is account selected does not nesicarrly indicate logged_in is true. (you still have to enter your pin)
 	var/datum/bank_account/logged_account
 
-// CRIMSON EDIT ADDITION START - ATM ARMOR
-/datum/armor/atm_armor
-		melee = 50
-		bullet = 80
-		laser = 50
-		energy = 50
-		bomb = 25
-		fire = 50
-		acid = 50
-		wound = 50
-// CRIMSON EDIT ADDITION END
-
 /obj/machinery/atm/Initialize(mapload)
 	. = ..()
 	if(mapload)
-		total_stored_cash = rand(1000, 10000)
+		total_stored_cash = rand(20000, 30000) // CRIMSON EDIT CHANGE - ORIGINAL: total_stored_cash = rand(1000, 10000)
 
 /obj/machinery/atm/on_deconstruction(disassembled)
 	dump_cash()
