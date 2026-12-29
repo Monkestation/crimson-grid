@@ -103,6 +103,9 @@
 	attack_difficulty = 7
 	custom_price = 750  // credit to Infared Baron for the sprite
 
+/obj/item/sledgehammer/vamp/slam_wall(turf/closed/wall/wall, mob/living/user)
+	return FALSE
+
 /obj/item/sledgehammer/vamp/add_deep_lore()
 	AddElement(/datum/element/examine_lore, \
 		lore = "This tool seems to be sold and promoted by the salesman at Westfield Mall \
@@ -144,6 +147,18 @@
 /obj/item/cursed_katana
 	force = 2 LETHAL_TTRPG_DAMAGE
 
+/obj/item/cultivator/rake/pitchfork/vamp
+	icon = 'modular_vcg/modules/weapons/icons/weapons48x32.dmi'
+	icon_state = "pitchfork"
+	lefthand_file = 'modular_vcg/modules/weapons/icons/melee_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/melee_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/worn_melee.dmi'
+	worn_icon_state = "pitchfork"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
+	force = 1.5 LETHAL_TTRPG_DAMAGE
+	reach = 2
+	custom_price = 350 // credit to atp for sprite
 
 // Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - START
 

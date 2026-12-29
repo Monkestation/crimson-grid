@@ -7,6 +7,8 @@
 	melee_attack_cooldown = 8
 	random_wolf_color = FALSE
 	speed = -0.4
+	basic_mob_flags = FLAMMABLE_MOB
+	physiology = list(BURN = 2)
 
 /mob/living/basic/pet/dog/wolf/protean/Initialize(mapload)
 	. = ..()
@@ -17,6 +19,8 @@
 	melee_attack_cooldown = 8
 	speed = -0.6
 	random_dog_color = FALSE
+	basic_mob_flags = FLAMMABLE_MOB
+	physiology = list(BURN = 2)
 
 /mob/living/basic/pet/dog/darkpack/protean/Initialize(mapload)
 	. = ..()
@@ -31,6 +35,8 @@
 	melee_attack_cooldown = 10
 	speed = -0.2
 	slowed_by_drag = FALSE
+	basic_mob_flags = FLAMMABLE_MOB
+	physiology = list(BURN = 2)
 
 /mob/living/basic/bear/vampire/protean/Initialize(mapload)
 	. = ..()
@@ -40,6 +46,8 @@
 /mob/living/basic/corvid/protean
 	mob_size = MOB_SIZE_SMALL
 	speed = -0.6
+	basic_mob_flags = FLAMMABLE_MOB
+	physiology = list(BURN = 2)
 
 /mob/living/basic/pet/cat/protean
 	name = "cat"
@@ -61,6 +69,8 @@
 	attack_sound = 'sound/items/weapons/slash.ogg'
 	attack_vis_effect = ATTACK_EFFECT_CLAW
 	can_breed = FALSE
+	basic_mob_flags = FLAMMABLE_MOB
+	physiology = list(BURN = 2)
 
 /mob/living/basic/pet/cat/protean/Initialize(mapload)
 	. = ..()
