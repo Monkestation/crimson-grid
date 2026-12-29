@@ -377,9 +377,9 @@
 			to_chat(hearer, span_info("Despite the overwhelming presence, your will allows you to resist for [pacifism_delay / 10] seconds before you're forced into pacifism."))
 			addtimer(CALLBACK(src, PROC_REF(apply_pacifism), hearer), pacifism_delay)
 		else
-			ADD_TRAIT(hearer, TRAIT_PACIFISM, "Majesty")
+			ADD_TRAIT(hearer, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 			to_chat(hearer, span_info("You are completely unable to act against [owner]."))
-		ADD_TRAIT(owner, TRAIT_PACIFISM, "Majesty")
+		ADD_TRAIT(owner, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 
 		if(hearer_successes > 0)
 			to_chat(hearer, span_info("Despite the overwhelming presence, your will allows you to make [hearer_successes] contradictory action\s until youre allowed to leave [owner]'s company."))
@@ -392,17 +392,17 @@
 
 /datum/discipline_power/presence/majesty/deactivate(mob/living/carbon/human/target)
 	. = ..()
-	REMOVE_TRAIT(owner, TRAIT_PACIFISM, "Majesty")
+	REMOVE_TRAIT(owner, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 	for(var/mob/living/carbon/human/affected_target in affected_targets)
 		if(affected_target)
 			affected_target.remove_overlay(POWERS_LAYER)
 			to_chat(affected_target, span_hypnophrase("The overwhelming presence of [owner] fades, and your will returns to normal."))
-			REMOVE_TRAIT(affected_target, TRAIT_PACIFISM, "Majesty")
+			REMOVE_TRAIT(affected_target, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 	affected_targets.Cut()
 
 /datum/discipline_power/presence/majesty/proc/apply_pacifism(mob/living/carbon/human/hearer)
 	if(hearer && (hearer in affected_targets))
-		ADD_TRAIT(hearer, TRAIT_PACIFISM, "Majesty")
+		ADD_TRAIT(hearer, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 		to_chat(hearer, span_warning("Your resistance crumbles - you can no longer bring yourself to act against [owner]!"))
 
 // LOVE
