@@ -14470,10 +14470,6 @@
 /obj/item/shovel/vamp,
 /turf/open/misc/dirt,
 /area/vtm/interior/police/fed)
-"coi" = (
-/obj/item/stack/sheet/mineral/gold,
-/turf/open/floor/carpet/darkpack,
-/area/vtm/interior/bianchiBank)
 "cop" = (
 /obj/structure/platform/lowwall/junk/window,
 /turf/open/floor/plating/rough,
@@ -15670,7 +15666,10 @@
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
-/obj/item/stack/sheet/mineral/diamond,
+/obj/item/stack/sheet/mineral/diamond{
+	pixel_y = 9;
+	pixel_x = 5
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank/vault)
 "cAZ" = (
@@ -37784,7 +37783,10 @@
 /obj/machinery/button/door{
 	id = 11
 	},
-/obj/item/stack/sheet/mineral/gold,
+/obj/item/stack/sheet/mineral/gold{
+	pixel_y = 10;
+	pixel_x = -7
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank/vault)
 "hrJ" = (
@@ -44643,6 +44645,20 @@
 /obj/effect/landmark/npcwall,
 /turf/open/misc/grass,
 /area/vtm/outside/pacificheights/community)
+"iTG" = (
+/obj/machinery/camera/directional/east,
+/obj/effect/mapping_helpers/networked/network_id/bianchi,
+/obj/structure/table/wood/poker,
+/obj/item/stack/sheet/mineral/gold{
+	pixel_x = -5;
+	pixel_y = 7
+	},
+/obj/item/stack/sheet/mineral/gold{
+	pixel_x = 5;
+	pixel_y = 7
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/bianchiBank/vault)
 "iTL" = (
 /turf/open/floor/iron/stairs{
 	dir = 8
@@ -68885,6 +68901,21 @@
 /obj/structure/table/wood,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop/sanfran/fh_grocery)
+"ofr" = (
+/obj/structure/table/wood/poker,
+/obj/item/stack/sheet/mineral/silver{
+	pixel_x = 5;
+	pixel_y = 7
+	},
+/obj/item/stack/sheet/mineral/gold{
+	pixel_x = -5;
+	pixel_y = 7
+	},
+/obj/item/stack/sheet/mineral/diamond{
+	pixel_y = 6
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/bianchiBank/vault)
 "ofB" = (
 /obj/item/reagent_containers/cup/glass/bottle/beer/vampire,
 /turf/open/floor/plating/sidewalk/poor,
@@ -74814,10 +74845,6 @@
 /obj/machinery/shower/directional/east,
 /turf/open/floor/city/toilet,
 /area/vtm/interior/house/sanfran/gh_9)
-"pxb" = (
-/obj/item/stack/sheet/mineral/diamond,
-/turf/open/openspace,
-/area/vtm)
 "pxe" = (
 /obj/structure/railing{
 	pixel_y = -2
@@ -93865,7 +93892,10 @@
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
-/obj/item/stack/sheet/mineral/gold,
+/obj/item/stack/sheet/mineral/gold{
+	pixel_y = 10;
+	pixel_x = 5
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank/vault)
 "tBW" = (
@@ -100898,7 +100928,10 @@
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
 /obj/item/stack/dollar/hundred,
-/obj/item/stack/sheet/mineral/gold,
+/obj/item/stack/sheet/mineral/gold{
+	pixel_y = 10;
+	pixel_x = 5
+	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank/vault)
 "vdD" = (
@@ -261856,7 +261889,7 @@ ntq
 ntq
 ntq
 ntq
-pxb
+ntq
 ntq
 ntq
 ntq
@@ -264689,9 +264722,9 @@ ntq
 ntq
 oob
 ckD
-pDT
+iTG
 ckD
-ioS
+ofr
 ckD
 oob
 oLs
@@ -267515,7 +267548,7 @@ ntq
 ntq
 ntq
 llU
-coi
+pHv
 set
 qZD
 ctd
