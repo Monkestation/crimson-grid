@@ -93,7 +93,7 @@
 		return null
 
 	var/obj/transfer_point_vamp/umbral/exit/nearest
-	var/nearest_distance = INFINITY
+	var/nearest_distance = 40
 
 	for(var/obj/transfer_point_vamp/umbral/exit/candidate in world)
 		if(!candidate.exit)
