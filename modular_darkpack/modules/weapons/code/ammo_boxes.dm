@@ -184,3 +184,84 @@
 	name = "cartriage bag (.75 silver ball)"
 	ammo_type = /obj/item/ammo_casing/vampire/c75/silver
 
+//CRIMSON GRID EDIT ADD - EMPTY BOXES
+/obj/item/ammo_box/darkpack/c9mm/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c9mm/plus/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c9mm/silver/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c45acp/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c45acp/hp/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c45acp/silver/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c44/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c44/silver/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c50ae/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c50/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c556/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c556/incendiary/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c556/silver/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c545/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c46pdw/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c12g/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c12g/silver/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c12g/buck/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c12g/rubber/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c12g/incap/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c12g/buck/incendiary/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/arrows/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c762x51mm/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c762x51mm/incendiary/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c762x51mm/silver/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c75/empty
+	start_empty = TRUE
+
+/obj/item/ammo_box/darkpack/c75/silver/empty
+	start_empty = TRUE
