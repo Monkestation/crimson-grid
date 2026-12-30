@@ -221,21 +221,6 @@
 	custom_price = 2500//Premium pricing
 	icon_state = "gov124"
 
-/obj/item/gun/ballistic/automatic/darkpack/ar15/auto
-	name = "M4A1"
-	desc = "The black sexy assault rifle, designated 'M4A1'. This one is a fully automatic government-only variant."
-	burst_size = 1
-	var/rof = 0.25 SECONDS
-	actions_types = list()
-
-/obj/item/gun/ballistic/automatic/darkpack/ar15/auto/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/automatic_fire, rof)
-
-/obj/item/ammo_box/magazine/darkpack556/ap
-	name = "carbine magazine (5.56mm AP)"
-	ammo_type = /obj/item/ammo_casing/vampire/c556mm/ap
-
 // credit to Infared Baron for the gun and mag sprites below
 
 /obj/item/ammo_box/magazine/darkpack556/civ
