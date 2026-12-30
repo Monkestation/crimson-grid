@@ -26,9 +26,9 @@
 
 /datum/outfit/job/vampire/councillor
 	name = JOB_GAROU_COUNCIL
-	jobtype = /obj/item/card/nps/oversight
+	jobtype = /obj/item/card/park_ranger/oversight
 
-	id = /obj/item/card/nps/oversight
+	id = /obj/item/card/park_ranger/oversight
 	uniform =  /obj/item/clothing/under/vampire/turtleneck_white
 	suit = /obj/item/clothing/suit/vampire/coat/winter/alt
 	shoes = /obj/item/clothing/shoes/vampire/jackboots/work

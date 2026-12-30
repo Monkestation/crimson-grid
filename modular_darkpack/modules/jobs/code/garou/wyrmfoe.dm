@@ -28,7 +28,7 @@
 	name = JOB_GAROU_WYRMFOE
 	jobtype = /datum/job/vampire/wyrmfoe
 
-	id = /obj/item/card/nps/biologist
+	id = /obj/item/card/park_ranger/biologist
 	uniform =  /obj/item/clothing/under/vampire/mechanic
 	suit = /obj/item/clothing/suit/vampire/labcoat
 	gloves = /obj/item/clothing/gloves/vampire/work

@@ -29,7 +29,7 @@
 	name = JOB_GAROU_TRUTHCATCHER
 	jobtype = /datum/job/vampire/truthcatcher
 
-	id = /obj/item/card/nps/guide
+	id = /obj/item/card/park_ranger/guide
 	uniform =  /obj/item/clothing/under/vampire/office
 	suit = /obj/item/clothing/suit/vampire/coat/winter/alt
 	gloves = /obj/item/clothing/gloves/vampire/work
