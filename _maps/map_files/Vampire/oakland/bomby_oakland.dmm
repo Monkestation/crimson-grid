@@ -2560,7 +2560,25 @@
 	dir = 4
 	},
 /obj/structure/table/wood,
-/obj/item/folder/yellow,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/carpet/darkpack/bluegold,
 /area/vtm/interior/hos)
 "ahw" = (
@@ -7671,6 +7689,7 @@
 /obj/item/blood_hunt{
 	pixel_y = 6
 	},
+/obj/item/stack/dollar/thousand,
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f3)
 "bmy" = (
@@ -8414,6 +8433,7 @@
 	pixel_y = -8
 	},
 /obj/item/gun/ballistic/automatic/darkpack/aug,
+/obj/item/clothing/head/vampire/helmet/egorium,
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f3)
 "buJ" = (
@@ -11800,16 +11820,21 @@
 /obj/item/pen{
 	pixel_y = 8
 	},
-/obj/item/stamp/denied{
-	pixel_x = 11;
-	pixel_y = 11
-	},
-/obj/item/stamp/granted{
-	pixel_x = 11
-	},
 /obj/item/flashlight/lamp{
 	pixel_y = 13;
 	pixel_x = -13
+	},
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/endron_facility)
@@ -18397,10 +18422,12 @@
 /area/vtm)
 "dIC" = (
 /obj/structure/table/wood,
-/obj/item/folder,
-/obj/item/folder{
-	pixel_y = 5;
-	pixel_x = 6
+/obj/item/folder/blue,
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/yellow{
+	pixel_y = 7
 	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/endron_facility)
@@ -21291,6 +21318,25 @@
 /obj/structure/curtain/bounty{
 	pixel_y = 15;
 	pixel_x = 32
+	},
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
 	},
 /turf/open/floor/carpet,
 /area/vtm/interior/bianchiBank)
@@ -24653,6 +24699,25 @@
 /area/vtm/interior/giovanni)
 "fdG" = (
 /obj/structure/table/wood,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/police/upstairs)
 "fdO" = (
@@ -29442,14 +29507,27 @@
 /turf/open/misc/grass,
 /area/vtm/outside/pacificheights/forest)
 "geM" = (
-/obj/item/stack/dollar/hundred,
-/obj/item/stack/dollar/hundred,
-/obj/item/stack/dollar/hundred,
-/obj/item/stack/dollar/hundred,
-/obj/item/stack/dollar/hundred,
-/obj/item/stack/dollar/hundred,
 /obj/structure/table/wood/fancy/royalblack,
 /obj/machinery/sprinkler,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/giovanni)
 "geO" = (
@@ -30018,6 +30096,31 @@
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop/oakland/cn_restaurant)
+"glX" = (
+/obj/structure/table/wood/fancy/black,
+/obj/effect/turf_decal/siding/wood/dark,
+/obj/structure/railing/wooden_fence,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/tzimisce_manor)
 "gmc" = (
 /obj/structure/lattice/grate,
 /obj/structure/railing{
@@ -39042,7 +39145,25 @@
 /area/vtm/outside/pacificheights)
 "iql" = (
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/food/cannoli,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/giovanni)
 "iqp" = (
@@ -39476,6 +39597,7 @@
 	pixel_x = -4;
 	pixel_y = 6
 	},
+/obj/item/vampirebook/bible,
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/giovanni)
 "iuU" = (
@@ -40609,17 +40731,24 @@
 /obj/effect/turf_decal/siding/wideplating/dark{
 	dir = 1
 	},
-/obj/item/folder/red{
-	pixel_y = 5
+/obj/item/folder/yellow{
+	pixel_y = 7
 	},
-/obj/item/folder/red,
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
 /obj/item/stamp/denied{
-	pixel_x = -10;
-	pixel_y = 11
+	pixel_y = 7;
+	pixel_x = 10
 	},
 /obj/item/stamp/granted{
-	pixel_x = -10;
-	pixel_y = 0
+	pixel_x = 10;
+	pixel_y = -1
 	},
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/setite)
@@ -47281,6 +47410,9 @@
 /obj/machinery/button/curtain{
 	id = "venOfficeCurtain"
 	},
+/obj/item/smartphone/crownblue_stationary{
+	pixel_y = 8
+	},
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/jazzclub)
 "kdo" = (
@@ -52100,10 +52232,10 @@
 /area/vtm)
 "lhS" = (
 /obj/structure/table/wood/shuttle_bar,
-/obj/item/vampirebook/bible,
 /obj/effect/turf_decal/siding/wideplating/dark{
 	dir = 8
 	},
+/obj/item/food/cannoli,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/giovanni)
 "lhV" = (
@@ -53702,7 +53834,25 @@
 "lAC" = (
 /obj/structure/table/wood/fancy/black,
 /obj/effect/turf_decal/siding/grey,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
 /obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/jazzclub)
 "lAH" = (
@@ -60030,7 +60180,25 @@
 /obj/effect/turf_decal/siding/grey/inner_corner{
 	dir = 8
 	},
-/obj/item/stack/dollar/thousand,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/millennium_tower/f3)
 "mVp" = (
@@ -74530,6 +74698,29 @@
 /obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/interior/chantry/basement)
+"qco" = (
+/obj/structure/table/wood,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/turf/open/floor/carpet,
+/area/vtm/interior/bianchiBank)
 "qcs" = (
 /obj/effect/decal/cleanable/litter,
 /obj/effect/landmark/start/darkpack/society_of_leopold/inquisitor,
@@ -75069,6 +75260,25 @@
 	pixel_x = -10
 	},
 /obj/machinery/sprinkler,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/supply)
 "qhI" = (
@@ -93807,8 +94017,8 @@
 /area/vtm/outside/baywalk)
 "upk" = (
 /obj/item/clothing/head/fedora,
-/obj/item/food/cannoli,
 /obj/structure/table/wood/fancy/royalblack,
+/obj/item/food/cannoli,
 /turf/open/floor/carpet/royalblack,
 /area/vtm/interior/giovanni)
 "upl" = (
@@ -95892,6 +96102,22 @@
 	pixel_y = 0;
 	pixel_x = -10
 	},
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
 /turf/open/floor/wood/herring,
 /area/vtm/interior/clinic)
 "uOV" = (
@@ -97791,6 +98017,12 @@
 	pixel_y = -1
 	},
 /obj/structure/table/wood/fancy/royalblack,
+/obj/item/stack/dollar/hundred,
+/obj/item/stack/dollar/hundred,
+/obj/item/stack/dollar/hundred,
+/obj/item/stack/dollar/hundred,
+/obj/item/stack/dollar/hundred,
+/obj/item/stack/dollar/hundred,
 /turf/open/floor/wood/ornate,
 /area/vtm/interior/giovanni)
 "vod" = (
@@ -106625,6 +106857,22 @@
 /obj/structure/table/wood,
 /obj/structure/platform/lowwall/painted,
 /obj/effect/decal/wallpaper/paper/darkred/low,
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
+	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
 "xiG" = (
@@ -157794,7 +158042,7 @@ lfj
 lfj
 mVR
 rta
-lUv
+glX
 uxY
 nFL
 nOC
@@ -188458,7 +188706,7 @@ bUd
 kFf
 qnG
 xhs
-uFv
+qco
 tBf
 xoy
 fVw
