@@ -41,11 +41,11 @@
 	var/theirpower = difficulty || target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
 
 	// Do we have traits to modify our difficulties?
-	if((!(owner.obscured_slots & HIDEFACE))&(HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE))) // Are we visibly disfigured?
+	if((!(owner.obscured_slots & HIDEFACE)) && HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE)) // Are we visibly disfigured?
 		theirpower += 2 // Increase the difficulty by two.
 
 	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
-	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR)
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR || owner.mind?.assigned_role == JOB_PRIMOGEN_VENTRUE)
 		theirpower -= 2
 	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
 

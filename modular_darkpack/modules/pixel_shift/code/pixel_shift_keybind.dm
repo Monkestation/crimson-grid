@@ -3,7 +3,7 @@
 	name = "item_pixel_shift"
 	full_name = "Item Pixel Shift"
 	description = "Shift a pulled item's offset"
-	category = CATEGORY_MISC
+	category = CATEGORY_MOVEMENT
 	keybind_signal = COMSIG_KB_LIVING_ITEM_PIXEL_SHIFT_DOWN
 
 /datum/keybinding/living/item_pixel_shift/down(client/user)
