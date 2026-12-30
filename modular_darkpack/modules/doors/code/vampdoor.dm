@@ -297,6 +297,16 @@
 /obj/structure/vampdoor/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(istype(tool, /obj/item/door_repair_kit))
 		return try_repair(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
+
+	if(istype(tool, /obj/item/shield/door))
+		if(tool.icon_state == base_icon_state)
+			var/obj/item/other_item = user.get_inactive_held_item()
+			if(istype(other_item, /obj/item/screwdriver))
+				return try_repair(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
+			else balloon_alert(user, "Need a screwdriver in your other hand!")
+		else balloon_alert(user, "Wrong door type for this frame!")
+		return ITEM_INTERACT_BLOCKING
+
 	if(istype(tool, /obj/item/vamp/keys/hack))
 		return try_lockpick(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
 	if(istype(tool, /obj/item/vamp/keys))
