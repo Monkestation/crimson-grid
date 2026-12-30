@@ -96,7 +96,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE | DISC_CHECK_LYING | DISC_CHECK_IMMOBILE
 	target_type = TARGET_MOB
 	range = 7
-	vitae_cost = 5
+	vitae_cost = 6
 
 	aggravating = TRUE
 	violates_masquerade = TRUE
