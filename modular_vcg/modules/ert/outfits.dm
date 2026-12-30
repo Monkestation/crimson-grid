@@ -2,7 +2,7 @@
 
 /datum/outfit/job/vampire/swat_lieutenant
 	ears = /obj/item/radio/headset/darkpack/police/swat
-	hands = /obj/item/clothing/gloves/vampire/work // we love not leaving fingerprints on the evidence!
+	gloves = /obj/item/clothing/gloves/vampire/work // we love not leaving fingerprints on the evidence!
 	head = /obj/item/clothing/head/vampire/darkpack_ert/swat_helmet
 	r_hand = /obj/item/gun/ballistic/automatic/darkpack/mp7 // Fixes joke loadout, why did they only get a deagle before?
 	backpack_contents = list(
@@ -17,7 +17,7 @@
 
 /datum/outfit/job/vampire/swat_medic
 	ears = /obj/item/radio/headset/darkpack/police/swat
-	hands = /obj/item/clothing/gloves/vampire/work
+	gloves = /obj/item/clothing/gloves/vampire/work
 	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor
 	backpack_contents = list(
 		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext = 6,
@@ -32,7 +32,7 @@
 
 /datum/outfit/job/vampire/swat_rifleman
 	ears = /obj/item/radio/headset/darkpack/police/swat
-	hands = /obj/item/clothing/gloves/vampire/work
+	gloves = /obj/item/clothing/gloves/vampire/work
 	backpack_contents = list(
 		/obj/item/ammo_box/magazine/darkpack556 = 6, // AR-15 is fine, but only had 2 spare mags before? Really?
 		/obj/item/grenade/frag = 1,
@@ -45,7 +45,7 @@
 
 /datum/outfit/job/vampire/swat_negotiator
 	ears = /obj/item/radio/headset/darkpack/police/swat
-	hands = /obj/item/clothing/gloves/vampire/work
+	gloves = /obj/item/clothing/gloves/vampire/work
 	head = /obj/item/clothing/head/vampire/darkpack_ert/swat_helmet
 	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor
 	backpack_contents = list(
