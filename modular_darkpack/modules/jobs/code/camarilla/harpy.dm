@@ -54,7 +54,7 @@
 	name = JOB_HARPY
 	jobtype = /datum/job/vampire/harpy
 
-	ears = /obj/item/radio/headset/darkpack
+	ears = null // CRIMSON EDIT CHANGE - Original: 	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/clerk/harpy
 	uniform = /obj/item/clothing/under/vampire/clerk
 	shoes = /obj/item/clothing/shoes/vampire/brown

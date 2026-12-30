@@ -5,7 +5,6 @@
 
 /datum/outfit/job/vampire/guardian
 	id = /obj/item/card/police/ranger
-	ears = /obj/item/radio/headset/darkpack/nps_rangers
 	uniform = /obj/item/clothing/under/vampire/turtleneck_black/ranger
 	suit = /obj/item/clothing/suit/vampire/vest/police/ranger
 	belt = /obj/item/storage/belt/security/police

@@ -31,7 +31,6 @@
 	name = JOB_PRIMOGEN_BRUJAH
 	jobtype = /datum/job/vampire/primogen_brujah
 
-	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/primogen
 	glasses = /obj/item/clothing/glasses/vampire/yellow
 	uniform = /obj/item/clothing/under/vampire/punk

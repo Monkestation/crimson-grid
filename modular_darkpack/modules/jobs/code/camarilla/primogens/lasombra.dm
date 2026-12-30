@@ -31,7 +31,7 @@
 	name = JOB_PRIMOGEN_LASOMBRA
 	jobtype = /datum/job/vampire/primogen_lasombra
 
-	ears = /obj/item/radio/headset/darkpack
+	ears = null // CRIMSON EDIT CHANGE - Original: 	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/primogen
 	glasses = /obj/item/clothing/glasses/vampire/sun
 	uniform = /obj/item/clothing/under/vampire/turtleneck_black
