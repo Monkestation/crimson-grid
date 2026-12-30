@@ -248,7 +248,7 @@
 
 /obj/item/gun/ballistic/automatic/darkpack/ar15/civ
 	name = "Civilian Legal CAR-15"
-	desc = "A civilian legal CAR-15, the wooden furnishings makes it look less threatening."
+	desc = "A civilian-legal CAR-15, the wooden furnishings makes it look less threatening."
 	burst_size = 1
 	spawn_magazine_type = /obj/item/ammo_box/magazine/darkpack556/civ
 	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
