@@ -303,8 +303,8 @@
 			var/obj/item/other_item = user.get_inactive_held_item()
 			if(istype(other_item, /obj/item/screwdriver))
 				return try_repair(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
-			else balloon_alert(user, "Need a screwdriver in your other hand!")
-		else balloon_alert(user, "Wrong door type for this frame!")
+			else balloon_alert(user, "need a screwdriver in your other hand!")
+		else balloon_alert(user, "wrong door type for this frame!")
 		return ITEM_INTERACT_BLOCKING
 
 	if(istype(tool, /obj/item/vamp/keys/hack))
