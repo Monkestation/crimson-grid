@@ -226,10 +226,15 @@
 	desc = "The black sexy assault rifle, designated 'CAR-15'. This one is a fully automatic government only variant."
 	burst_size = 1
 	var/rof = 0.25 SECONDS
+	actions_types = list()
 
 /obj/item/gun/ballistic/automatic/darkpack/ar15/auto/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/automatic_fire, rof)
+
+/obj/item/ammo_box/magazine/darkpack556/ap
+	name = "carbine magazine (5.56mm AP)"
+	ammo_type = /obj/item/ammo_casing/vampire/c556mm/ap
 
 // credit to Infared Baron for the gun and mag sprites below
 
@@ -255,6 +260,7 @@
 	inhand_icon_state = "civar15"
 	worn_icon_state = "civar15"
 	burst_fire_selection = FALSE
+	actions_types = list()
 
 /obj/item/ammo_box/magazine/internal/vampire/bolt_action
 	name = "bolt action internal magazine"
@@ -290,7 +296,7 @@
 	fire_delay = 1
 	burst_size = 1
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
-	projectile_damage_multiplier = 1.25
+	projectile_damage_multiplier = 1.1
 	masquerade_violating = FALSE
 	serial_type = "JS"
 
