@@ -1,6 +1,18 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Divider, DmIcon, Icon, Input, NumberInput, Section, Stack, Tooltip } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Divider,
+  DmIcon,
+  Icon,
+  Input,
+  NumberInput,
+  Section,
+  Stack,
+  Tooltip,
+} from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 import { Window } from '../layouts';
 
 type DisciplineInfo = {
@@ -45,6 +57,7 @@ type Data = {
   character_age: number | null;
   immortal_age: number | null;
   clan_name: string | null;
+  golconda: BooleanLike;
   generation: number | null;
   splat_name: string | null;
   flavor_text: string | null;
@@ -66,7 +79,17 @@ type DisciplineCardProps = {
 };
 
 function DisciplineCard(props: DisciplineCardProps) {
-  const { discipline, level, isOwned, isClanDiscipline, clanName, path, isAdditional, onDotClick, onRemove } = props;
+  const {
+    discipline,
+    level,
+    isOwned,
+    isClanDiscipline,
+    clanName,
+    path,
+    isAdditional,
+    onDotClick,
+    onRemove,
+  } = props;
   const isRare = discipline.rarity === 'rare';
 
   return (
@@ -78,7 +101,6 @@ function DisciplineCard(props: DisciplineCardProps) {
         boxSizing: 'border-box',
       }}
     >
-
       <Section style={{ height: '100%', position: 'relative' }}>
         {isOwned && (
           <Icon
@@ -155,7 +177,11 @@ function DisciplineCard(props: DisciplineCardProps) {
                       name="circle"
                       color={filled ? 'white' : 'rgba(255,255,255,0.18)'}
                       onClick={() => onDotClick(position)}
-                      style={{ cursor: 'pointer', fontSize: '11px', margin: '0 1px' }}
+                      style={{
+                        cursor: 'pointer',
+                        fontSize: '11px',
+                        margin: '0 1px',
+                      }}
                     />
                   </Stack.Item>
                 );
@@ -209,7 +235,12 @@ function WhitelistSection(props: {
                         >
                           {wl.name}
                           {!!wl.is_default && (
-                            <Box inline color={has ? 'rgba(255,255,255,0.6)' : 'label'} ml={0.5} fontSize="0.8em">
+                            <Box
+                              inline
+                              color={has ? 'rgba(255,255,255,0.6)' : 'label'}
+                              ml={0.5}
+                              fontSize="0.8em"
+                            >
                               (default)
                             </Box>
                           )}
@@ -248,6 +279,7 @@ export function AdminPreferenceEditor() {
     immortal_age,
     clan_name,
     splat_name,
+    golconda,
     generation,
     flavor_text,
     headshot,
@@ -263,8 +295,13 @@ export function AdminPreferenceEditor() {
   const invalidSet = new Set(invalid_ckeys || []);
   const trustedSet = new Set(trusted_ckeys || []);
 
-  const handleDotClick = (path: string, position: number, currentLevel: number) => {
-    const newLevel = position <= currentLevel ? (position === 1 ? 0 : position) : position;
+  const handleDotClick = (
+    path: string,
+    position: number,
+    currentLevel: number,
+  ) => {
+    const newLevel =
+      position <= currentLevel ? (position === 1 ? 0 : position) : position;
     act('set_discipline_level', { discipline: path, level: newLevel });
   };
 
@@ -292,7 +329,11 @@ export function AdminPreferenceEditor() {
             }}
           >
             <Section title={`Online (${connected.length})`} fill scrollable>
-              {connected.length === 0 && <Box color="label" italic>No players online.</Box>}
+              {connected.length === 0 && (
+                <Box color="label" italic>
+                  No players online.
+                </Box>
+              )}
               {connected.map((ckey) => (
                 <Box key={ckey} mb={0.5}>
                   <Button
@@ -301,8 +342,12 @@ export function AdminPreferenceEditor() {
                     onClick={() => act('search_ckey', { ckey })}
                     style={{ textAlign: 'left' }}
                   >
-                    {trustedSet.has(ckey) && <Icon name="shield-halved" color="green" mr={0.5} />}
-                    {invalidSet.has(ckey) && <Icon name="triangle-exclamation" color="red" mr={0.5} />}
+                    {trustedSet.has(ckey) && (
+                      <Icon name="shield-halved" color="green" mr={0.5} />
+                    )}
+                    {invalidSet.has(ckey) && (
+                      <Icon name="triangle-exclamation" color="red" mr={0.5} />
+                    )}
                     {ckey}
                   </Button>
                 </Box>
@@ -367,42 +412,69 @@ export function AdminPreferenceEditor() {
                 <Section>
                   <Stack align="flex-start">
                     <Stack.Item grow>
-                      <Box bold fontSize={1.2} mb={0.5}>{character_name}</Box>
+                      <Box bold fontSize={1.2} mb={0.5}>
+                        {character_name}
+                      </Box>
                       <Stack wrap>
                         <Stack.Item>
-                          <Box color="label" inline>Living Age:</Box>
-                          <Box inline bold ml={0.5}>{character_age}</Box>
+                          <Box color="label" inline>
+                            Living Age:
+                          </Box>
+                          <Box inline bold ml={0.5}>
+                            {character_age}
+                          </Box>
                         </Stack.Item>
-                        <Stack.Item ml={2}>
-                          <Box color="label" inline>Immortal Age:</Box>
-                          <Box inline bold ml={0.5}>{immortal_age}</Box>
-                        </Stack.Item>
-                        <Stack.Item ml={2}>
-                          <Box color="label" inline>Clan:</Box>
-                          <Box inline bold ml={0.5} color="gold">{clan_name}</Box>
-                        </Stack.Item>
-                        <Stack.Item ml={2}>
-                          <Box color="label" inline>Splat:</Box>
-                          <Box inline bold ml={0.5}>{splat_name}</Box>
-                        </Stack.Item>
-                                              {generation !== null && (
                         <Stack.Item ml={2}>
                           <Box color="label" inline>
-                            Generation:
+                            Immortal Age:
                           </Box>
-                          <NumberInput
-                            ml={0.5}
-                            inline
-                            step={1}
-                            minValue={1}
-                            maxValue={16}
-                            value={generation}
-                            onChange={(value: number) =>
-                              act('set_generation', { generation: value })
-                            }
+                          <Box inline bold ml={0.5}>
+                            {immortal_age}
+                          </Box>
+                        </Stack.Item>
+                        <Stack.Item ml={2}>
+                          <Box color="label" inline>
+                            Clan:
+                          </Box>
+                          <Box inline bold ml={0.5} color="gold">
+                            {clan_name}
+                          </Box>
+                        </Stack.Item>
+                        <Stack.Item ml={2}>
+                          <Box color="label" inline>
+                            Splat:
+                          </Box>
+                          <Box inline bold ml={0.5}>
+                            {splat_name}
+                          </Box>
+                        </Stack.Item>
+                        <Stack.Item ml={2}>
+                          <Box color="label" inline>
+                            Golconda:
+                          </Box>
+                          <Button.Checkbox
+                            checked={golconda}
+                            onClick={() => act('toggle_golconda')}
                           />
                         </Stack.Item>
-                      )}
+                        {generation !== null && (
+                          <Stack.Item ml={2}>
+                            <Box color="label" inline>
+                              Generation:
+                            </Box>
+                            <NumberInput
+                              ml={0.5}
+                              inline
+                              step={1}
+                              minValue={1}
+                              maxValue={16}
+                              value={generation}
+                              onChange={(value: number) =>
+                                act('set_generation', { generation: value })
+                              }
+                            />
+                          </Stack.Item>
+                        )}
                       </Stack>
                       {flavor_text && (
                         <Box color="label" mt={1} italic fontSize="0.9em">
@@ -411,8 +483,23 @@ export function AdminPreferenceEditor() {
                       )}
                     </Stack.Item>
                     <Stack.Item>
-                      <Box style={{ width: '60px', height: '60px', backgroundColor: 'rgba(0,0,0,0.3)' }}>
-                        {headshot && <img src={headshot} style={{ width: '60px', height: '60px', objectFit: 'cover' }} />}
+                      <Box
+                        style={{
+                          width: '60px',
+                          height: '60px',
+                          backgroundColor: 'rgba(0,0,0,0.3)',
+                        }}
+                      >
+                        {headshot && (
+                          <img
+                            src={headshot}
+                            style={{
+                              width: '60px',
+                              height: '60px',
+                              objectFit: 'cover',
+                            }}
+                          />
+                        )}
                       </Box>
                     </Stack.Item>
                   </Stack>
@@ -431,8 +518,13 @@ export function AdminPreferenceEditor() {
                       </Stack.Item>
                       <Stack.Item>
                         <Box italic color="label">
-                          <center>For safety, you cannot make changes to {target_ckey}'s sheet while they have the character setup menu open. <br />
-                          You should probably ask {target_ckey} to spawn in, just to be safe.</center>
+                          <center>
+                            For safety, you cannot make changes to {target_ckey}
+                            's sheet while they have the character setup menu
+                            open. <br />
+                            You should probably ask {target_ckey} to spawn in,
+                            just to be safe.
+                          </center>
                         </Box>
                       </Stack.Item>
                     </Stack>
@@ -443,34 +535,72 @@ export function AdminPreferenceEditor() {
                       <Section>
                         <Stack align="center" wrap>
                           <Stack.Item>
-                            <Box color="label" inline>Total disciplines:</Box>
-                            <Box inline bold ml={0.5} color={discipline_validation.total > 5 ? 'red' : 'white'}>
+                            <Box color="label" inline>
+                              Total disciplines:
+                            </Box>
+                            <Box
+                              inline
+                              bold
+                              ml={0.5}
+                              color={
+                                discipline_validation.total > 5
+                                  ? 'red'
+                                  : 'white'
+                              }
+                            >
                               {discipline_validation.total} / 5
                             </Box>
                           </Stack.Item>
                           <Stack.Item ml={2}>
-                            <Box color="label" inline>Non-Clan Rares:</Box>
-                            <Box inline bold ml={0.5} color={discipline_validation.additional_rare >= 2 ? 'red' : 'white'}>
+                            <Box color="label" inline>
+                              Non-Clan Rares:
+                            </Box>
+                            <Box
+                              inline
+                              bold
+                              ml={0.5}
+                              color={
+                                discipline_validation.additional_rare >= 2
+                                  ? 'red'
+                                  : 'white'
+                              }
+                            >
                               {discipline_validation.additional_rare}
                             </Box>
                           </Stack.Item>
                           <Stack.Item ml={2}>
                             {is_trusted ? (
                               <Box inline color="green">
-                                <Icon name="shield-halved" mr={0.5} />Trusted
+                                <Icon name="shield-halved" mr={0.5} />
+                                Trusted
                               </Box>
                             ) : (
                               <>
                                 <Box inline color="label">
-                                  <Icon name="shield" mr={0.5} />Untrusted
+                                  <Icon name="shield" mr={0.5} />
+                                  Untrusted
                                 </Box>
                                 <Box inline ml={1}>
                                   {discipline_validation.valid ? (
-                                    <Box color="green"><Icon name="check" mr={0.5} /> In compliance</Box>
+                                    <Box color="green">
+                                      <Icon name="check" mr={0.5} /> In
+                                      compliance
+                                    </Box>
                                   ) : (
-                                    <Tooltip content={discipline_validation.violations.join('\n')}>
-                                      <Box color="red" style={{ cursor: 'help' }}>
-                                        <Icon name="triangle-exclamation" mr={0.5} /> Invalid Configuration
+                                    <Tooltip
+                                      content={discipline_validation.violations.join(
+                                        '\n',
+                                      )}
+                                    >
+                                      <Box
+                                        color="red"
+                                        style={{ cursor: 'help' }}
+                                      >
+                                        <Icon
+                                          name="triangle-exclamation"
+                                          mr={0.5}
+                                        />{' '}
+                                        Invalid Configuration
                                       </Box>
                                     </Tooltip>
                                   )}
@@ -486,7 +616,13 @@ export function AdminPreferenceEditor() {
                         This character cannot be assigned disciplines or gifts.
                       </Box>
                     ) : (
-                      <Box style={{ display: 'flex', flexWrap: 'wrap', padding: '4px' }}>
+                      <Box
+                        style={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          padding: '4px',
+                        }}
+                      >
                         {disciplineEntries.map(([path, discipline]) => {
                           const level = levels[path] ?? 0;
                           const isOwned = path in levels;
@@ -500,7 +636,9 @@ export function AdminPreferenceEditor() {
                               isClanDiscipline={clanSet.has(path)}
                               clanName={clan_name}
                               isAdditional={!clanSet.has(path)}
-                              onDotClick={(position) => handleDotClick(path, position, level)}
+                              onDotClick={(position) =>
+                                handleDotClick(path, position, level)
+                              }
                               onRemove={handleRemove}
                             />
                           );

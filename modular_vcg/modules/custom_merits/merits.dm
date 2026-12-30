@@ -16,6 +16,9 @@
 	icon = FA_ICON_HAND_DOTS
 	allowed_splats = list(SPLAT_KINDRED)
 
+/datum/quirk/item_quirk/photographer
+	darkpack_allowed = TRUE
+
 /datum/quirk/darkpack/ghoul_armblade
 	name = "Armblade"
 	desc = "Through vicissitude, one of your arms has been given a horrifyingly sharp bone blade that is concealed."

@@ -1772,3 +1772,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 
 // END TRAIT DEFINES
+
+/// Liverless mob that still processes reagents while it has blood in its stomach/bloodstream
+#define TRAIT_FED_CHEM_PROCESSING "fed_chem_processing" //CRIMSON GRID EDIT - BLOODSTREAM
