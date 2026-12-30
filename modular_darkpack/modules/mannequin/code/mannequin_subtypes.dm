@@ -87,7 +87,8 @@
 	)
 /obj/structure/mannequin/plastic/knight
 	starting_items = list(
-		/obj/item/clothing/suit/armor/riot/knight/red
-		/obj/item/clothing/head/helmet/knight/red
-		/obj/item/clothing/under/vampire/black
+		/obj/item/clothing/suit/armor/riot/knight/red,
+		/obj/item/clothing/head/helmet/knight/red,
+		/obj/item/clothing/under/vampire/black,
 	)
+
