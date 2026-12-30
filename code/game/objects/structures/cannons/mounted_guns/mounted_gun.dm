@@ -340,7 +340,8 @@
 		/obj/item/melee/baton/security/cattleprod,
 		/obj/item/nullrod/spear,
 		/obj/item/spear,
-	)
+		/obj/item/darkpack/spear,
+	)//Crimson Edit allows the darkpack spear to be fired out of the improvised ballista
 	projectile_type = /obj/projectile/bullet/ballista_spear
 	fire_delay = 1
 	shot_delay = 1
@@ -400,7 +401,11 @@
 /obj/structure/mounted_gun/ballista/fire_gun(mob/living/user)
 	var/obj/projectile/bullet/ballista_spear/fired_projectile = . = ..()
 	fired_projectile.attach_spear(loaded_spear)
-
+	//Crimson Edit Attempts to fix ballistas not unloading after firing by manually setting the spear to be empty after firing
+	shots_in_gun = 0
+	loaded_spear = null
+	update_appearance(UPDATE_ICON_STATE)
+	//Crimson Edit Attempts to fix ballistas not unloading after firing by manually setting the spear to be empty after firing
 /// Called when our spear is not inside us any more
 /obj/structure/mounted_gun/ballista/proc/on_spear_left()
 	SIGNAL_HANDLER
