@@ -24,6 +24,7 @@
 	new /datum/data/vending_product("Fire Ball 75",/obj/item/ammo_box/darkpack/c75/phosphorus,4500),
 	new /datum/data/vending_product("Type 74 Boiled Round", /obj/item/ammo_box/darkpack/c545/incendiary, 2000),
 	new /datum/data/vending_product("Traditional Tokarev as seen in John Woo Movies", /obj/item/gun/ballistic/automatic/pistol/darkpack/m1911, 100),
+	new /datum/data/vending_product("Long Ranged Broomhandle", /obj/item/gun/ballistic/rifle/darkpack/broomhandle, 200),
 	new /datum/data/vending_product("tokerev pistal magazien", /obj/item/ammo_box/magazine/darkpack45acp, 50),
 	new /datum/data/vending_product("other gun from John Woo movie film", /obj/item/gun/ballistic/automatic/darkpack/mp5, 800),
 	new /datum/data/vending_product("John Woo movie film gun ammo magazine", /obj/item/ammo_box/magazine/darkpack9mp5, 100),

@@ -2,7 +2,7 @@
 	desc = "A store for camping supplies. Smores not included."
 	products_list = list(
 		new /datum/data/vending_product("camera film", /obj/item/camera_film),
-		new /datum/data/vending_product("hunting knife", /obj/item/knife/vamp),
+		new /datum/data/vending_product("hunting knife", /obj/item/knife/vamp/hunting),
 		new /datum/data/vending_product("tent stake", /obj/item/vampire_stake),
 		new /datum/data/vending_product("shovel", /obj/item/shovel/vamp),
 		new /datum/data/vending_product("hunting rifle magazine, 7.62x51",/obj/item/ammo_box/magazine/darkpack556/hunt), // Crimson Grid Edit - Magazine was originally 5.56
@@ -24,6 +24,8 @@
 		new /datum/data/vending_product("7.52x51 ammo", /obj/item/ammo_box/darkpack/c762x51mm, 1000), // Crimson Grid Replacement - Was 5.56 Ammo Box
 		new /datum/data/vending_product("military parka", /obj/item/clothing/suit/vampire/coat/milparka,	90),
 		// CRIMSON GRID ADDITION BEGIN - Armory Ammunition Additions
+		new /datum/data/vending_product("hunting revolver", /obj/item/gun/ballistic/revolver/darkpack/hunting),
+		new /datum/data/vending_product("tradtional hunting rifle", /obj/item/gun/ballistic/rifle/darkpack/bolt_action),
 		new /datum/data/vending_product("crossbow", /obj/item/gun/ballistic/shotgun/toy/crossbow/vampire, 1000),
 		new /datum/data/vending_product("Bodkin bolts", /obj/item/ammo_box/darkpack/arrows/bodkin, 800),
 		new /datum/data/vending_product("Broadhead bolts", /obj/item/ammo_box/darkpack/arrows/broadhead, 800),

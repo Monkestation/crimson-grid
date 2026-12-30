@@ -6,7 +6,7 @@
 		new /datum/data/vending_product("Elite 92G", /obj/item/gun/ballistic/automatic/pistol/darkpack/beretta, 500),
 		new /datum/data/vending_product("desert eagle", /obj/item/gun/ballistic/automatic/pistol/darkpack/deagle, 600),
 		new /datum/data/vending_product("lever action rifle", /obj/item/gun/ballistic/rifle/darkpack/lever, 1600),
-		new /datum/data/vending_product("hunting rifle", /obj/item/gun/ballistic/automatic/darkpack/huntrifle, 2000),
+		new /datum/data/vending_product("civilian car-15", /obj/item/gun/ballistic/automatic/darkpack/ar15/civ, 2000),
 		new	/datum/data/vending_product("5.45 ammo", /obj/item/ammo_box/darkpack/c545, 1000),
 		new	/datum/data/vending_product(".45 ammo", /obj/item/ammo_box/darkpack/c45acp, 700),
 		new /datum/data/vending_product("9mm ammo", /obj/item/ammo_box/darkpack/c9mm, 600),
@@ -18,7 +18,7 @@
 		new /datum/data/vending_product("Govenator 12 Short", /obj/item/gun/ballistic/shotgun/spas12, 3000),//Crimson Grid ADDS SPAS 12
 		new /datum/data/vending_product("12ga shotgun shells, buckshot", /obj/item/ammo_box/darkpack/c12g/buck, 400),
 		new /datum/data/vending_product("desert eagle magazine", /obj/item/ammo_box/magazine/m44, 100),
-		new /datum/data/vending_product("hunting rifle magazine, 7.62x51", /obj/item/ammo_box/magazine/darkpack556/hunt, 200), // Crimson Grid Edit - Was 5.56
+		new /datum/data/vending_product("CAR-15 magazine, 20 rounds", /obj/item/ammo_box/magazine/darkpack556/civ, 200), // Crimson Grid Edit - Was 5.56
 		new /datum/data/vending_product("9mm pistol magazine, 18 rounds", /obj/item/ammo_box/magazine/semi9mm, 100),
 		new /datum/data/vending_product("Colt M1911 magazine", /obj/item/ammo_box/magazine/darkpack45acp, 50),
 		new /datum/data/vending_product("knife", /obj/item/knife/vamp, 100),

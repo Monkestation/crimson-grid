@@ -260,6 +260,7 @@
 	inhand_icon_state = "civar15"
 	worn_icon_state = "civar15"
 	burst_fire_selection = FALSE
+	custom_price = 2000
 	actions_types = list()
 
 /obj/item/ammo_box/magazine/internal/vampire/bolt_action
@@ -298,6 +299,7 @@
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
 	projectile_damage_multiplier = 1.1
 	masquerade_violating = FALSE
+	custom_price = 1500
 	serial_type = "JS"
 
 /obj/item/gun/ballistic/revolver/darkpack/hunting
@@ -317,6 +319,7 @@
 	projectile_damage_multiplier = 0.75
 	spread = 5
 	recoil = 6
+	custom_price = 1300
 	serial_type = "HR"
 	burst_fire_selection = FALSE
 
