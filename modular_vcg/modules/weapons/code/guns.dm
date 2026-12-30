@@ -221,7 +221,6 @@
 	custom_price = 2500//Premium pricing
 	icon_state = "gov124"
 
-// credit to Infared Baron for the gun and mag sprites
 /obj/item/gun/ballistic/automatic/darkpack/ar15/auto
 	name = "Goverment Serviced CAR-15"
 	desc = "The black sexy assault rifle, designated 'CAR-15'. This one is a fully automatic government only variant."
@@ -231,6 +230,8 @@
 /obj/item/gun/ballistic/automatic/darkpack/ar15/auto/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/automatic_fire, rof)
+
+// credit to Infared Baron for the gun and mag sprites below
 
 /obj/item/ammo_box/magazine/darkpack556/civ
 	name = "civilian carbine magazine (5.56mm)"
@@ -292,3 +293,28 @@
 	projectile_damage_multiplier = 1.25
 	masquerade_violating = FALSE
 	serial_type = "JS"
+
+/obj/item/gun/ballistic/revolver/darkpack/hunting
+	name = "hunting revolver"
+	desc = "A huge revolver taking in 12 gauge rounds, has issues with extreme recoil, inaccuracy, and underwhelming ballistics, good luck hunting."
+	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	icon_state = "huntingrev"
+	inhand_icon_state = "huntingrev"
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/hunting
+	w_class = WEIGHT_CLASS_NORMAL
+	weapon_weight = WEAPON_MEDIUM
+	fire_delay = 3
+	fire_sound_volume = 100
+	projectile_damage_multiplier = 0.75
+	spread = 5
+	recoil = 6
+	serial_type = "HR"
+	burst_fire_selection = FALSE
+
+/obj/item/ammo_box/magazine/internal/cylinder/hunting
+	ammo_type = /obj/item/ammo_casing/vampire/c12g
+	caliber = CALIBER_12G
+	max_ammo = 5
