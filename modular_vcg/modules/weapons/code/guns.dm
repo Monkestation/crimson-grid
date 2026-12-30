@@ -242,9 +242,7 @@
 
 /obj/item/gun/ballistic/automatic/darkpack/ar15/civ
 	name = "Civilian Legal CAR-15"
-	desc = {"A civilian legal CAR-15, the wooden furnishings makes it look less threatening.
-			A iconic weapon of the Republic of California, representing overbearing taxes,
-			strict laws, and a bloated bureaucracy."}
+	desc = "A civilian legal CAR-15, the wooden furnishings makes it look less threatening."
 	burst_size = 1
 	spawn_magazine_type = /obj/item/ammo_box/magazine/darkpack556/civ
 	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
@@ -256,3 +254,41 @@
 	inhand_icon_state = "civar15"
 	worn_icon_state = "civar15"
 	burst_fire_selection = FALSE
+
+/obj/item/ammo_box/magazine/internal/vampire/bolt_action
+	name = "bolt action internal magazine"
+	ammo_type = /obj/item/ammo_casing/vampire/c762x51mm
+	caliber = CALIBER_762NATO
+	max_ammo = 5
+
+/obj/item/gun/ballistic/rifle/darkpack/bolt_action
+	name = "Jamie Sue"
+	desc = "A popular and ubiquitous bolt action hunting rifle."
+	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/guns_on_mob.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	icon_state = "jaime"
+	inhand_icon_state = "jaime"
+	worn_icon_state = "jaime"
+	w_class = WEIGHT_CLASS_BULKY
+	weapon_weight = WEAPON_MEDIUM
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampire/bolt_action
+	bolt_wording = "bolt"
+	need_bolt_lock_to_interact = TRUE
+	bolt_type = BOLT_TYPE_LOCKING
+	semi_auto = FALSE
+	internal_magazine = TRUE
+	fire_sound = 'modular_darkpack/modules/deprecated/sounds/sniper.ogg'
+	vary_fire_sound = FALSE
+	rack_sound = 'sound/items/weapons/gun/rifle/bolt_out.ogg'
+	bolt_drop_sound = 'sound/items/weapons/gun/rifle/bolt_in.ogg'
+	tac_reloads = FALSE
+	recoil = 3
+	fire_delay = 1
+	burst_size = 1
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
+	projectile_damage_multiplier = 1.25
+	masquerade_violating = FALSE
+	serial_type = "JS"
