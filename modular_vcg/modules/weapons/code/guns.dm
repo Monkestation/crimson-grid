@@ -222,7 +222,7 @@
 	icon_state = "gov124"
 
 /obj/item/gun/ballistic/automatic/darkpack/ar15/auto
-	name = "Goverment Serviced CAR-15"
+	name = "M4A1"
 	desc = "The black sexy assault rifle, designated 'M4A1'. This one is a fully automatic government-only variant."
 	burst_size = 1
 	var/rof = 0.25 SECONDS
