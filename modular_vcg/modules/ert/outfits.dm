@@ -2,31 +2,116 @@
 
 /datum/outfit/job/vampire/swat_lieutenant
 	ears = /obj/item/radio/headset/darkpack/police/swat
+	hands = /obj/item/clothing/gloves/vampire/work // we love not leaving fingerprints on the evidence!
 	head = /obj/item/clothing/head/vampire/darkpack_ert/swat_helmet
+	r_hand = /obj/item/gun/ballistic/automatic/darkpack/mp7 // Fixes joke loadout, why did they only get a deagle before?
+	backpack_contents = list(
+		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext = 6, // ERT should not run out of ammo easily.
+		/obj/item/grenade/frag = 1,
+		/obj/item/grenade/flashbang = 1,
+		/obj/item/grenade/smokebomb = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 2, // 2 IFAKs, it's an ERT.
+		/obj/item/storage/box/handcuffs = 2, // 2 cuffs, come on.
+		/obj/item/darkpack/lockpick = 1, // do not get defeated by one door
+		)
 
 /datum/outfit/job/vampire/swat_medic
 	ears = /obj/item/radio/headset/darkpack/police/swat
+	hands = /obj/item/clothing/gloves/vampire/work
 	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor
+	backpack_contents = list(
+		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext = 6,
+		/obj/item/storage/medkit/darkpack/doctor = 1,
+		/obj/item/storage/medkit/darkpack/combat = 1,
+		/obj/item/storage/medkit/darkpack/burn = 1,
+		/obj/item/storage/medkit/darkpack/brute = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/restraints/handcuffs = 2,
+		/obj/item/darkpack/lockpick = 1,
+		)
 
 /datum/outfit/job/vampire/swat_rifleman
 	ears = /obj/item/radio/headset/darkpack/police/swat
+	hands = /obj/item/clothing/gloves/vampire/work
+	backpack_contents = list(
+		/obj/item/ammo_box/magazine/darkpack556 = 6, // AR-15 is fine, but only had 2 spare mags before? Really?
+		/obj/item/grenade/frag = 1,
+		/obj/item/grenade/flashbang = 1,
+		/obj/item/grenade/smokebomb = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 2,
+		/obj/item/restraints/handcuffs = 2,
+		/obj/item/darkpack/lockpick = 1,
+		)
 
 /datum/outfit/job/vampire/swat_negotiator
 	ears = /obj/item/radio/headset/darkpack/police/swat
+	hands = /obj/item/clothing/gloves/vampire/work
 	head = /obj/item/clothing/head/vampire/darkpack_ert/swat_helmet
 	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor
+	backpack_contents = list(
+		/obj/item/stack/dollar/thousand = 1,
+		/obj/item/ammo_box/magazine/vamp762x51PSG1 = 4, // autosniper is a bit dumb honestly, should probably be military battle rifle. oh well.
+		/obj/item/reagent_containers/cup/glass/coffee/vampire = 1,
+		/obj/item/food/cookie = 1, // cookies but no milk. these are gonna be some hard negotiations.
+		/obj/item/megaphone = 1,
+		/obj/item/flashlight/seclite = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 2, // give them meds ffs!!
+		/obj/item/restraints/handcuffs = 2,
+		/obj/item/darkpack/lockpick = 1,
+		)
 
 /datum/outfit/job/vampire/fbi_lieutenant
 	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
+	gloves = /obj/item/clothing/gloves/vampire/investigator
+	backpack_contents = list(
+		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext = 6,
+		/obj/item/grenade/frag = 1,
+		/obj/item/grenade/flashbang = 1,
+		/obj/item/grenade/smokebomb = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 2,
+		/obj/item/storage/box/handcuffs = 2,
+		/obj/item/darkpack/lockpick = 1,
+		)
 
 /datum/outfit/job/vampire/fbi_medic
 	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
+	gloves = /obj/item/clothing/gloves/vampire/investigator
+	backpack_contents = list(
+		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext = 6,
+		/obj/item/storage/medkit/darkpack/doctor = 1,
+		/obj/item/storage/medkit/darkpack/combat = 1,
+		/obj/item/storage/medkit/darkpack/burn = 1,
+		/obj/item/storage/medkit/darkpack/brute = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/restraints/handcuffs = 2,
+		/obj/item/darkpack/lockpick = 1,
+		)
 
 /datum/outfit/job/vampire/fbi_rifleman
 	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
+	gloves = /obj/item/clothing/gloves/vampire/investigator
+	backpack_contents = list(
+		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext = 6,
+		/obj/item/grenade/frag = 1,
+		/obj/item/grenade/flashbang = 1,
+		/obj/item/grenade/smokebomb = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 2,
+		/obj/item/restraints/handcuffs = 2,
+		/obj/item/darkpack/lockpick = 1,
+		)
 
 /datum/outfit/job/vampire/fbi_marksman
 	ears = /obj/item/radio/headset/darkpack/police/swat/fbihrt
+	gloves = /obj/item/clothing/gloves/vampire/investigator
+	backpack_contents = list(
+		/obj/item/binoculars = 1,
+		/obj/item/ammo_box/darkpack/c762x51mm = 1,
+		/obj/item/ammo_box/magazine/vamp762x51PSG1 = 4,
+		/obj/item/flashlight/seclite = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 2,
+		/obj/item/restraints/handcuffs = 2,
+		/obj/item/darkpack/lockpick = 1,
+		)
 
 /datum/outfit/job/vampire/ert/pentex
 	ears = /obj/item/radio/headset/darkpack/pmc/firstteam
@@ -39,7 +124,7 @@
 	ears = /obj/item/radio/headset/darkpack/police/swat/sad
 	mask = /obj/item/clothing/mask/gas/darkpack/military
 	uniform = /obj/item/clothing/under/vampire/police/fbi/utility
-	gloves = /obj/item/clothing/gloves/fingerless
+	gloves = /obj/item/clothing/gloves/vampire/investigator
 	l_pocket = /obj/item/vamp/keys/police/federal
 	r_pocket = /obj/item/reagent_containers/hypospray/medipen/flubuster
 	suit_store = /obj/item/flashlight/seclite
@@ -50,12 +135,14 @@
 	id = /obj/item/card/swat
 	r_hand = /obj/item/gun/ballistic/automatic/darkpack/mp7/sad
 	backpack_contents = list(
-		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext/silver_api = 4,
+		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext/silver_api = 6,
 		/obj/item/gun/ballistic/automatic/pistol/darkpack/glock21 = 1,
 		/obj/item/ammo_box/magazine/glock45acp/silver = 1,
 		/obj/item/ammo_box/magazine/glock45acp/wp = 2,
 		/obj/item/grenade/frag = 2,
-		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 2,
+		/obj/item/restraints/handcuffs = 2, // just in case crowd control is needed.
+		/obj/item/darkpack/lockpick = 1,
 		)
 
 /datum/outfit/job/vampire/sad/medic
@@ -69,6 +156,8 @@
 		/obj/item/storage/medkit/darkpack/combat = 1,
 		/obj/item/storage/medkit/darkpack/burn = 1,
 		/obj/item/storage/medkit/darkpack/brute = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/restraints/handcuffs = 2,
 		)
 
 /datum/outfit/job/vampire/sad/breacher
@@ -80,21 +169,20 @@
 		/obj/item/ammo_box/darkpack/c12g/buck/silver = 1,
 		/obj/item/ammo_box/darkpack/c12g/buck/incendiary = 1,
 		/obj/item/grenade/c4 = 2,
-		/obj/item/storage/medkit/darkpack/ifak = 1,
+		/obj/item/storage/medkit/darkpack/ifak = 2,
+		/obj/item/restraints/handcuffs = 2,
 		)
 
 /datum/outfit/job/vampire/sad/lieutenant
 	name = "SAD Lieutenant"
 	id = /obj/item/card/lieutenant
-	backpack_contents = list(
-		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext/silver_api = 1,
+	backpack_contents = list( //  wtf? don't bother with ammo boxes, add more mags!
+		/obj/item/ammo_box/magazine/darkpack/c46pdw/ext/silver_api = 6,
 		/obj/item/gun/ballistic/automatic/pistol/darkpack/glock21 = 1,
-		/obj/item/ammo_box/magazine/glock45acp/silver = 1,
-		/obj/item/ammo_box/magazine/glock45acp/wp = 1,
-		/obj/item/storage/medkit/darkpack/ifak = 1,
-		/obj/item/ammo_box/darkpack/c46pdw/silver_api = 2,
-		/obj/item/ammo_box/darkpack/c45acp/wp = 1,
-		/obj/item/ammo_box/darkpack/c45acp/silver = 1,
+		/obj/item/ammo_box/magazine/glock45acp/silver = 2,
+		/obj/item/ammo_box/magazine/glock45acp/wp = 2,
+		/obj/item/storage/medkit/darkpack/ifak = 2,
+		/obj/item/restraints/handcuffs = 2,
 		)
 
 /datum/outfit/job/vampire/trans_am
