@@ -102,14 +102,19 @@
 	if(!owner || !reagent || (dead && !(reagent.chemical_flags & REAGENT_DEAD_PROCESS)))
 		return FALSE
 
+	//CRIMSON GRID EDIT - BLOODSTREAM this had a big bug where it didn't give a shit so its now here
+	if(liverless && !reagent.self_consuming && !owner.processes_reagents_liverless())
+		if(HAS_TRAIT(owner, TRAIT_FED_CHEM_PROCESSING))
+			if(reagent.metabolizing)
+				reagent.metabolizing = FALSE
+				reagent.on_mob_end_metabolize(owner)
+		return FALSE
+
 	var/metabolized_volume = reagent.compute_metabolization(owner, seconds_per_tick)
 	var/metabolization_ratio = REM * metabolized_volume
 
 	var/tick_return = owner.reagent_tick(reagent, seconds_per_tick, metabolization_ratio)
 	if(tick_return & COMSIG_MOB_STOP_REAGENT_TICK)
-		return FALSE
-
-	if(liverless && !reagent.self_consuming) //need to be6 metabolized
 		return FALSE
 
 	var/need_mob_update = FALSE
@@ -152,10 +157,10 @@
 	for(var/datum/reagent/reagent as anything in cached_reagents)
 		if(QDELETED(reagent.holder))
 			continue
-		if(keep_liverless && reagent.self_consuming) //Will keep working without a liver
-			continue
 		if(!C)
 			C = reagent.holder.my_atom
+		if(keep_liverless && (reagent.self_consuming || C?.processes_reagents_liverless()))
+			continue
 		if(reagent.metabolizing)
 			reagent.metabolizing = FALSE
 			reagent.on_mob_end_metabolize(C)

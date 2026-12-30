@@ -44,3 +44,9 @@
 	if(prefixed)
 		final_string = "\A [final_string]"
 	return lowercase ? LOWER_TEXT(final_string) : final_string
+
+/mob/living/carbon/human/vv_edit_var(var_name, var_value)
+	. = ..()
+	if(var_name == NAMEOF(src, gender))
+		update_visible_name()
+		return .
