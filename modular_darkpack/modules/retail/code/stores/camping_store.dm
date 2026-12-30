@@ -2,7 +2,7 @@
 	desc = "A store for camping supplies. Smores not included."
 	products_list = list(
 		new /datum/data/vending_product("camera film", /obj/item/camera_film),
-		new /datum/data/vending_product("hunting knife", /obj/item/knife/vamp/hunting),
+		new /datum/data/vending_product("hunting knife", /obj/item/knife/vamp/hunting), // CRIMSON EDIT CHANGE - Original: new /datum/data/vending_product("hunting knife", /obj/item/knife/vamp),
 		new /datum/data/vending_product("tent stake", /obj/item/vampire_stake),
 		new /datum/data/vending_product("shovel", /obj/item/shovel/vamp),
 		new /datum/data/vending_product("hunting rifle magazine, 7.62x51",/obj/item/ammo_box/magazine/darkpack556/hunt), // Crimson Grid Edit - Magazine was originally 5.56
