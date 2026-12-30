@@ -29,7 +29,7 @@
 	name = JOB_GAROU_WARDER
 	jobtype = /datum/job/vampire/warder
 
-	id = /obj/item/card/park_ranger/leader
+	id = /obj/item/card/nps/leader
 	uniform =  /obj/item/clothing/under/vampire/biker
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	gloves = /obj/item/clothing/gloves/vampire/work

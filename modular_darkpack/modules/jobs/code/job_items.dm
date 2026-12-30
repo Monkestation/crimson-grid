@@ -377,37 +377,37 @@
 	worn_icon = 'modular_darkpack/modules/jobs/icons/id_worn.dmi'
 	worn_icon_state = "ruby_badge"
 
-/obj/item/card/park_ranger
+/obj/item/card/nps
 	name = "park ranger lanyard"
 	desc = "Only you can prevent forest fires."
 	icon = 'modular_darkpack/modules/jobs/icons/id_items.dmi'
-	icon_state = "ranger_badge"
+	icon_state = "grey_id"
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/jobs/icons/id_onfloors.dmi')
 	worn_icon = 'modular_darkpack/modules/jobs/icons/id_worn.dmi'
-	worn_icon_state = "ranger_badge"
+	worn_icon_state = "grey_id"
 
 	shows_name = TRUE
 	title_if_lastname_only = "Ranger"
 
-/obj/item/card/park_ranger/oversight
+/obj/item/card/nps/oversight
 	name = "\improper NPS Oversight Committee lanyard"
 	desc = "You have been out in the woods to know that you arent afraid of anything but one specific topic out there. Leadership."
 
 	title_if_lastname_only = "NPS Advisor"
 
-/obj/item/card/park_ranger/leader
+/obj/item/card/nps/leader
 	name = "lead park ranger lanyard"
 	desc = "These are your woods and your lands. Keep them safe."
 
 	title_if_lastname_only = "Lead Ranger"
 
-/obj/item/card/park_ranger/guide
+/obj/item/card/nps/guide
 	name = "park guide lanyard"
 	desc = "Remember, dire wolves arent real, as far as you tell people."
 
 	title_if_lastname_only = "Guide"
 
-/obj/item/card/park_ranger/biologist
+/obj/item/card/nps/biologist
 	name = "\improper NPS Biologist lanyard"
 	desc = "You love the outdoors? Good, you are now taking care of a wide outdoors area."
 
