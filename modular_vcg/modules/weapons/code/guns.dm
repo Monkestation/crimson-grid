@@ -324,3 +324,35 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c12g
 	caliber = CALIBER_12G
 	max_ammo = 5
+
+/obj/item/gun/ballistic/rifle/darkpack/broomhandle
+	name = "Broomhandle"
+	desc = "A .45 ACP handgun that uses a internal magazine."
+	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	icon_state = "boxpistol"
+	inhand_icon_state = "boxpistol"
+	w_class = WEIGHT_CLASS_SMALL
+	weapon_weight = WEAPON_LIGHT
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/broomhandle
+	need_bolt_lock_to_interact = TRUE
+	semi_auto = TRUE
+	internal_magazine = TRUE
+	fire_sound = 'modular_darkpack/modules/weapons/sounds/m1911.ogg'
+	load_sound = 'sound/items/weapons/gun/shotgun/insert_shell.ogg'
+	vary_fire_sound = FALSE
+	fire_sound_volume = 100
+	rack_sound = 'sound/items/weapons/gun/pistol/rack_small.ogg'
+	lock_back_sound = 'sound/items/weapons/gun/pistol/lock_small.ogg'
+	bolt_drop_sound = 'sound/items/weapons/gun/pistol/drop_small.ogg'
+	serial_type = "BP"
+	burst_fire_selection = FALSE
+
+/obj/item/ammo_box/magazine/internal/broomhandle
+	name = "Broomhandle internal magazine"
+	ammo_type = /obj/item/ammo_casing/vampire/c45acp
+	caliber = CALIBER_45ACP
+	max_ammo = 15
+	masquerade_violating = FALSE
