@@ -103,7 +103,7 @@ Difficulty: Hard
 		return
 
 	var/mob/living/living_target = target
-	if(istype(living_target) && living_target.stat == DEAD)
+	if(istype(living_target) && living_target.stat >= HARD_CRIT) //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: if(istype(living_target) && living_target.stat == DEAD)
 		return
 
 	if(COOLDOWN_FINISHED(src, scream_cooldown))
