@@ -7,6 +7,8 @@
 
 /obj/item/claymore/machete
 	force = 1.5 LETHAL_TTRPG_DAMAGE
+	armour_penetration = 15
+	block_chance = 15
 	throwforce = 1 LETHAL_TTRPG_DAMAGE
 	embed_type = /datum/embedding/combat_knife/weak
 
@@ -138,6 +140,18 @@
 	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
 	force = 2 LETHAL_TTRPG_DAMAGE
 	sharpness = SHARP_POINTY
+
+/obj/item/knife/vamp/hunting
+	name = "hunting knife"
+	desc = "A somewhat larger than normal knife. Mainly used to cut dead animals."
+	icon = 'modular_vcg/modules/weapons/icons/weapons.dmi'
+	icon_state = "hunting_knife"
+	inhand_icon_state = "hunting_knife"
+	lefthand_file = 'modular_vcg/modules/weapons/icons/melee_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/melee_righthand.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/weapons_onfloor.dmi')
+	custom_price = 300
+	force = 1.5 LETHAL_TTRPG_DAMAGE
 
 // TG Weapon Changes Cause i wanna use these
 
