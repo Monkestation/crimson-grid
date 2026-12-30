@@ -249,7 +249,37 @@
 /datum/plane_master_group/popup/no_multiz
 
 /datum/plane_master_group/popup/no_multiz/build_plane_masters(starting_offset, ending_offset)
-	return ..(starting_offset, 0)
+	if(starting_offset > 0)
+		return
+	return ..(0, 0)
+
+/datum/plane_master_group/popup/no_multiz/build_planes_offset(new_offset)
+	return
+
+/// Minimal popup group for character/sprite previews (Character Setup, Records).
+/// Only builds the offset-0 game/emissive planes needed to display a dummy mob cleanly.
+/datum/plane_master_group/popup/no_multiz/preview
+
+/datum/plane_master_group/popup/no_multiz/preview/get_plane_types()
+	return list(
+		/atom/movable/screen/plane_master/game,
+		/atom/movable/screen/plane_master/game_world_above,
+		/atom/movable/screen/plane_master/emissive,
+		/atom/movable/screen/plane_master/rendering_plate/game_world,
+		/atom/movable/screen/plane_master/rendering_plate/master,
+	)
+
+/datum/plane_master_group/popup/no_multiz/preview/prep_plane_instance(atom/movable/screen/plane_master/instance)
+	if(istype(instance, /atom/movable/screen/plane_master/rendering_plate/game_world))
+		var/atom/movable/render_plane_relay/old_relay = instance.get_relay_to(RENDER_PLANE_UNLIT_GAME)
+		instance.remove_relay_from(RENDER_PLANE_UNLIT_GAME)
+		qdel(old_relay)
+		instance.add_relay_to(RENDER_PLANE_MASTER)
+	else if(istype(instance, /atom/movable/screen/plane_master/emissive))
+		for(var/atom/movable/render_plane_relay/relay as anything in instance.relays)
+			instance.remove_relay_from(relay.plane)
+			qdel(relay)
+		instance.set_alpha(0)
 
 /// Holds the main plane master
 /datum/plane_master_group/main
@@ -271,6 +301,29 @@
 
 /datum/plane_master_group/main/should_scale()
 	return our_hud?.should_use_scale() || FALSE
+
+/// Minimal main plane master group for lobby players (/mob/dead/new_player).
+/// Only builds offset-0 UI/splash planes so lobby clients skip the multi-z game stack.
+/datum/plane_master_group/main/lobby
+
+/datum/plane_master_group/main/lobby/get_plane_types()
+	return list(
+		/atom/movable/screen/plane_master/fullscreen,
+		/atom/movable/screen/plane_master/hud,
+		/atom/movable/screen/plane_master/above_hud,
+		/atom/movable/screen/plane_master/splashscreen,
+		/atom/movable/screen/plane_master/escape_menu,
+		/atom/movable/screen/plane_master/rendering_plate/non_game,
+		/atom/movable/screen/plane_master/rendering_plate/master,
+	)
+
+/datum/plane_master_group/main/lobby/build_plane_masters(starting_offset, ending_offset)
+	if(starting_offset > 0)
+		return
+	return ..(0, 0)
+
+/datum/plane_master_group/main/lobby/build_planes_offset(new_offset)
+	return
 
 /// Hudless group. Exists for testing
 /datum/plane_master_group/hudless

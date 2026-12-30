@@ -18,6 +18,12 @@
 		set_layer_settings(layers_to_draw = 0, draw_old_space = FALSE, animate_parallax = FALSE)
 		return
 
+	if(!submap && owner?.mob)
+		var/datum/hud/owner_hud = owner.mob.hud_used
+		if(owner_hud ? !owner_hud.uses_game_planes : (isnewplayer(owner.mob) && (!GLOB.lobby_background_transparent || owner.prefs?.read_preference(/datum/preference/toggle/disable_lobby_transparency))))
+			set_layer_settings(layers_to_draw = 0, draw_old_space = FALSE, animate_parallax = FALSE)
+			return
+
 	if (SSlag_switch.measures[DISABLE_PARALLAX] && (!owner?.mob || !HAS_TRAIT(owner.mob, TRAIT_BYPASS_MEASURES)))
 		set_layer_settings(layers_to_draw = 0, draw_old_space = FALSE, animate_parallax = FALSE)
 		return

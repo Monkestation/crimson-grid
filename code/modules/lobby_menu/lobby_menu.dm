@@ -110,6 +110,9 @@ ADMIN_VERB(toggle_lobby_transparency, R_ADMIN, "Toggle Lobby Transparency", "Tog
 /datum/lobby_menu/proc/set_transparency(transparent)
 	if(transparent && client?.prefs?.read_preference(/datum/preference/toggle/disable_lobby_transparency))
 		return
+	if(transparent && istype(client?.mob?.hud_used, /datum/hud/new_player))
+		var/datum/hud/new_player/lobby_hud = client.mob.hud_used
+		lobby_hud.enable_full_planes()
 	create_browser(transparent)
 	initialize_browser()
 	update_visibility()
