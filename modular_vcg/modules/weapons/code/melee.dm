@@ -176,6 +176,18 @@
 
 // Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - START
 
+/obj/item/katana/vamp
+	cost = 1550
+
+/obj/item/storage/belt/sheath/vamp
+	custom_price = 1600
+
+/obj/item/storage/belt/sheath/vamp/sabre
+	custom_price = 1700
+
+/obj/item/storage/belt/sheath/vamp/sword
+	custom_price = 1650
+
 /obj/item/claymore/longsword/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/selling, 250, "longsword", FALSE)
