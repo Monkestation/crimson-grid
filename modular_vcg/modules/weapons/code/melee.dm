@@ -177,7 +177,7 @@
 // Melee Selling Base Values Table - Use and maintain this for future nerfs/balances for economy for weapons - START
 
 /obj/item/katana/vamp
-	cost = 1550
+	custom_price = 1550
 
 /obj/item/storage/belt/sheath/vamp
 	custom_price = 1600
