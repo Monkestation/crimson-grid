@@ -64,7 +64,7 @@
 /datum/supply_pack/weapons/weaponrapier
 	name = "Weapon (rapier)"
 	desc = "Contains a rapier and sheathe."
-	cost = 1600
+	cost = 800
 	contains = list(/obj/item/storage/belt/sheath/vamp/rapier)
 	crate_name = "weapon crate"
 
@@ -78,21 +78,21 @@
 /datum/supply_pack/weapons/weaponkatana
 	name = "Weapon (katana)"
 	desc = "Contains a katana."
-	cost = 1600
+	cost = 1000
 	contains = list(/obj/item/katana/vamp)
 	crate_name = "weapon crate"
 
 /datum/supply_pack/weapons/weaponsabre
 	name = "Weapon (sabre)"
 	desc = "Contains a sabre and sheathe."
-	cost = 1600
+	cost = 1200
 	contains = list(/obj/item/storage/belt/sheath/vamp/sabre)
 	crate_name = "weapon crate"
 
 /datum/supply_pack/weapons/weaponlongsword
 	name = "Weapon (longsword)"
 	desc = "Contains a longsword and sheathe."
-	cost = 1600
+	cost = 1500
 	contains = list(/obj/item/storage/belt/sheath/vamp/sword)
 	crate_name = "weapon crate"
 
