@@ -20,9 +20,9 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/button/elevator, 32)
 /obj/item/assembly/control/elevator
 	name = "elevator controller"
 	desc = "A small device used to call elevators to the current floor."
+	activation_cooldown = 2 SECONDS
 	/// A weakref to the transport_controller datum we control
 	var/datum/weakref/lift_weakref
-	COOLDOWN_DECLARE(elevator_cooldown)
 
 /obj/item/assembly/control/elevator/Initialize(mapload)
 	. = ..()
@@ -101,16 +101,13 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/button/elevator, 32)
 	obj_flags &= ~EMAGGED
 
 /obj/item/assembly/control/elevator/activate(mob/activator, direction = UP)
-	if(!COOLDOWN_FINISHED(src, elevator_cooldown))
+	. = ..()
+	if(!.)
 		return
-
 	// Actually try to call the elevator - this sleeps.
 	// If we failed to call it, play a buzz sound.
 	if(!call_elevator(activator, direction))
 		playsound(loc, 'sound/machines/buzz/buzz-two.ogg', 50, TRUE)
-
-	// Finally, give people a chance to get off after it's done before going back off cooldown
-	COOLDOWN_START(src, elevator_cooldown, 2 SECONDS)
 
 /// Actually calls the elevator.
 /// Returns FALSE if we failed to setup the move.

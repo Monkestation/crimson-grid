@@ -17,12 +17,12 @@
 			.["all_queued_floors"] += text2num(z_level_text)
 
 /obj/machinery/elevator_control_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
-	if(!check_panel())
-		return TRUE // We shouldn't be usable right now, update UI
-
 	var/datum/transport_controller/linear/elevator/lift = lift_weakref?.resolve()
 	if(!istype(lift))
 		return ..()
+
+	if(!check_panel())
+		return TRUE // We shouldn't be usable right now, update UI
 
 	switch(action)
 		if("move_lift")
