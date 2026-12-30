@@ -61,18 +61,17 @@
 /obj/effect/decal/cleanable/trash,
 /turf/open/floor/plating/concrete,
 /area/vtm/outside/penumbra)
+"aO" = (
+/obj/effect/turf_decal/siding/wideplating/dark/corner{
+	dir = 8
+	},
+/turf/open/floor/wood/smooth/old,
+/area/vtm/outside/penumbra)
 "aP" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
 /turf/open/floor/plating/sidewalk,
-/area/vtm/outside/penumbra)
-"aV" = (
-/obj/structure/chair/stool/bar/darkpack/black,
-/obj/effect/turf_decal/siding/yellow{
-	dir = 1
-	},
-/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "aW" = (
 /turf/open/floor/fakebasalt,
@@ -201,12 +200,6 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
-"cH" = (
-/obj/effect/turf_decal/siding/white/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/rough,
-/area/vtm/outside/penumbra)
 "cI" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -218,11 +211,6 @@
 /obj/structure/barrels/rand,
 /obj/effect/turf_decal/siding/white/corner,
 /turf/open/floor/plating/canal,
-/area/vtm/outside/penumbra)
-"cK" = (
-/obj/minespot/playable,
-/obj/minespot/playable,
-/turf/open/umbra,
 /area/vtm/outside/penumbra)
 "cU" = (
 /obj/structure/vampipe{
@@ -237,6 +225,10 @@
 "db" = (
 /obj/item/flashlight/flare/candle/infinite,
 /turf/open/umbra,
+/area/vtm/outside/penumbra)
+"dc" = (
+/obj/structure/railing,
+/turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/penumbra)
 "dg" = (
 /obj/structure/platform/lowwall/painted,
@@ -286,13 +278,6 @@
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/penumbra)
-"dt" = (
-/obj/structure/chair/stool/bar/darkpack/red,
-/obj/effect/turf_decal/siding/yellow{
-	dir = 1
-	},
-/turf/open/floor/carpet/darkpack,
-/area/vtm/outside/penumbra)
 "dC" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
@@ -304,16 +289,20 @@
 /obj/structure/flora/grass/green,
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
+"dH" = (
+/obj/effect/turf_decal/siding/wideplating/dark,
+/obj/machinery/sprinkler/area_managed,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/outside/penumbra)
 "dO" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
-"dT" = (
-/obj/effect/decal/wallpaper/papers/four,
-/obj/effect/decal/wallpaper,
-/turf/closed/wall/vampwall/bar,
+"dS" = (
+/obj/effect/decal/rugs,
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "dU" = (
 /obj/item/stack/dollar{
@@ -507,20 +496,6 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
-"gu" = (
-/obj/effect/decal/wallpaper/papers/two,
-/obj/effect/decal/wallpaper/papers/four{
-	pixel_y = -3;
-	pixel_x = 14
-	},
-/obj/effect/decal/wallpaper,
-/turf/closed/wall/vampwall/bar,
-/area/vtm/outside/penumbra)
-"gA" = (
-/obj/structure/table/wood/bar,
-/obj/item/rag,
-/turf/open/floor/carpet/darkpack,
-/area/vtm/outside/penumbra)
 "gD" = (
 /obj/effect/turf_decal/bordur{
 	dir = 1
@@ -583,6 +558,11 @@
 	dir = 4
 	},
 /turf/open/misc/grass,
+/area/vtm/outside/penumbra)
+"hn" = (
+/obj/effect/decal/wallpaper/papers/four,
+/obj/effect/decal/wallpaper,
+/turf/closed/wall/vampwall/bar,
 /area/vtm/outside/penumbra)
 "hp" = (
 /obj/machinery/sprinkler/area_managed,
@@ -668,7 +648,10 @@
 /turf/open/water/beach/vamp/deep,
 /area/vtm/outside/penumbra)
 "iu" = (
-/obj/structure/table/wood/bar,
+/obj/structure/chair/stool/bar/darkpack/red,
+/obj/effect/turf_decal/siding/yellow{
+	dir = 4
+	},
 /turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "iz" = (
@@ -687,10 +670,8 @@
 /turf/open/misc/dirt,
 /area/vtm/outside/penumbra)
 "iU" = (
-/obj/effect/turf_decal/siding/white{
-	dir = 10
-	},
-/turf/open/floor/plating/rough,
+/obj/minespot/playable,
+/turf/open/space/basic,
 /area/vtm/outside/penumbra)
 "iW" = (
 /obj/structure/flora/tree/vamp/pine,
@@ -722,13 +703,13 @@
 /turf/open/floor/city/plating_mono,
 /area/vtm/outside/penumbra)
 "jo" = (
-/obj/structure/railing{
-	dir = 6
+/obj/effect/decal/wallpaper/papers/three{
+	pixel_y = -4;
+	pixel_x = 19
 	},
-/obj/structure/table/wood,
-/obj/item/instrument/piano_synth,
-/obj/item/instrument/eguitar,
-/turf/open/floor/plating/sidewalk/poor,
+/obj/effect/decal/wallpaper/papers/five,
+/obj/effect/decal/wallpaper,
+/turf/closed/wall/vampwall/bar,
 /area/vtm/outside/penumbra)
 "jq" = (
 /turf/closed/wall/vampwall/painted,
@@ -745,6 +726,11 @@
 	dir = 4
 	},
 /turf/open/misc/dirt,
+/area/vtm/outside/penumbra)
+"ju" = (
+/obj/structure/table/wood/bar,
+/obj/item/newspaper,
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "jA" = (
 /obj/effect/decal/cleanable/litter,
@@ -789,7 +775,8 @@
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
 "jO" = (
-/turf/open/floor/carpet/darkpack/old,
+/obj/structure/bed/dogbed,
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "jR" = (
 /obj/structure/flora/bush/grassy/style_random,
@@ -800,10 +787,10 @@
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
 "jT" = (
-/obj/effect/turf_decal/siding/wideplating/dark/corner{
-	dir = 1
+/obj/effect/turf_decal/siding/white{
+	dir = 8
 	},
-/turf/open/floor/wood/smooth/old,
+/turf/open/floor/iron/stairs/black,
 /area/vtm/outside/penumbra)
 "kd" = (
 /obj/structure/flora/bush/flowers_pp/style_random,
@@ -838,8 +825,11 @@
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
 "ks" = (
-/obj/effect/decal/wallpaper/red,
-/turf/closed/wall/vampwall/bar,
+/obj/structure/chair/stool/bar/darkpack/black,
+/obj/effect/turf_decal/siding/yellow/inner_corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "kE" = (
 /obj/effect/turf_decal/bordur{
@@ -867,20 +857,10 @@
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/penumbra)
 "kW" = (
-/obj/structure/table/wood/bar,
-/obj/item/storage/ashtray{
-	pixel_x = 2;
-	pixel_y = 1
+/obj/effect/decal/wallpaper/stone/low{
+	pixel_y = 24
 	},
-/obj/item/cigbutt{
-	pixel_x = 4;
-	pixel_y = 14
-	},
-/obj/item/cigbutt{
-	pixel_x = -8;
-	pixel_y = 10
-	},
-/turf/open/floor/carpet/darkpack,
+/turf/open/umbra,
 /area/vtm/outside/penumbra)
 "kY" = (
 /obj/structure/flora/bush/flowers_br/style_random,
@@ -936,11 +916,8 @@
 /obj/structure/flora/bush/flowers_yw/style_random,
 /turf/open/misc/dirt,
 /area/vtm/outside/penumbra)
-"lz" = (
-/obj/effect/turf_decal/siding/white{
-	dir = 8
-	},
-/turf/open/floor/plating/rough,
+"lv" = (
+/turf/open/floor/carpet/darkpack/old,
 /area/vtm/outside/penumbra)
 "lB" = (
 /turf/open/misc/dirt/rails,
@@ -965,9 +942,17 @@
 /turf/open/water/beach/vamp/deep,
 /area/vtm/outside/penumbra)
 "lM" = (
-/obj/effect/turf_decal/siding/wideplating/dark,
-/obj/machinery/sprinkler/area_managed,
-/turf/open/floor/wood/smooth/old,
+/obj/structure/table/wood/bar,
+/obj/item/storage/ashtray{
+	desc = "A discreet ashtray for keeping things clean.";
+	pixel_x = 6;
+	pixel_y = 10
+	},
+/obj/item/cigbutt{
+	pixel_x = 4;
+	pixel_y = 14
+	},
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "lU" = (
 /obj/effect/turf_decal/weather/dirt{
@@ -991,16 +976,11 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/city/plating_mono,
 /area/vtm/outside/penumbra)
-"mn" = (
-/obj/structure/chair/stool/bar/darkpack/black,
-/obj/effect/turf_decal/siding/yellow{
-	dir = 4
-	},
-/turf/open/floor/carpet/darkpack,
-/area/vtm/outside/penumbra)
 "mo" = (
-/obj/structure/railing,
-/turf/open/floor/plating/sidewalk/poor,
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 1
+	},
+/turf/open/floor/wood/smooth/old,
 /area/vtm/outside/penumbra)
 "ms" = (
 /obj/structure/flora/rock/darkpack_big,
@@ -1045,6 +1025,13 @@
 	},
 /turf/open/floor/wood/old,
 /area/vtm/outside/penumbra)
+"nk" = (
+/obj/effect/decal/wallpaper/stone/low{
+	pixel_y = 24
+	},
+/obj/effect/decal/cleanable/litter,
+/turf/open/floor/plating/rough,
+/area/vtm/outside/penumbra)
 "nm" = (
 /obj/effect/turf_decal/bordur{
 	dir = 6
@@ -1052,10 +1039,8 @@
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/penumbra)
 "nu" = (
-/obj/effect/decal/wallpaper/stone/low{
-	pixel_y = 24
-	},
-/turf/open/umbra,
+/obj/effect/turf_decal/siding/white/corner,
+/turf/open/floor/plating/rough,
 /area/vtm/outside/penumbra)
 "nw" = (
 /obj/effect/turf_decal/bordur{
@@ -1068,13 +1053,6 @@
 /obj/structure/table/wood,
 /obj/item/flashlight/flare/candle/infinite,
 /turf/open/floor/wood/smooth/old,
-/area/vtm/outside/penumbra)
-"nE" = (
-/obj/effect/decal/wallpaper/stone/low{
-	pixel_y = 24
-	},
-/obj/effect/decal/cleanable/litter,
-/turf/open/floor/plating/rough,
 /area/vtm/outside/penumbra)
 "nI" = (
 /obj/structure/platform/lowwall/painted,
@@ -1134,12 +1112,6 @@
 "ox" = (
 /turf/open/floor/wood/smooth/old,
 /area/vtm/outside/penumbra)
-"oI" = (
-/obj/structure/railing{
-	dir = 10
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/penumbra)
 "oL" = (
 /obj/structure/flora/bush/lavendergrass/style_random,
 /obj/effect/turf_decal/weather/dirt{
@@ -1167,12 +1139,10 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/outside/penumbra)
 "oY" = (
-/obj/structure/chair/stool/bar/darkpack/red,
-/obj/effect/turf_decal/siding/yellow{
-	dir = 1
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 8
 	},
-/obj/structure/extinguisher_cabinet/directional/west,
-/turf/open/floor/carpet/darkpack,
+/turf/open/floor/wood/smooth/old,
 /area/vtm/outside/penumbra)
 "pd" = (
 /obj/effect/turf_decal/weather/dirt,
@@ -1195,12 +1165,6 @@
 	dir = 8
 	},
 /turf/open/floor/wood/old,
-/area/vtm/outside/penumbra)
-"ps" = (
-/obj/effect/turf_decal/siding/wideplating/dark/corner{
-	dir = 8
-	},
-/turf/open/floor/wood/smooth/old,
 /area/vtm/outside/penumbra)
 "pw" = (
 /obj/structure/flora/bush/flowers_br/style_random,
@@ -1248,6 +1212,13 @@
 /turf/open/floor/iron/stairs/left{
 	dir = 8
 	},
+/area/vtm/outside/penumbra)
+"qg" = (
+/obj/effect/decal/wallpaper/papers/two{
+	pixel_x = 8
+	},
+/obj/effect/decal/wallpaper,
+/turf/closed/wall/vampwall/bar,
 /area/vtm/outside/penumbra)
 "ql" = (
 /obj/effect/turf_decal/weather/dirt{
@@ -1341,6 +1312,12 @@
 /obj/effect/decal/cleanable/trash,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/penumbra)
+"rs" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/outside/penumbra)
 "rD" = (
 /obj/structure/flora/tree/vamp,
 /turf/open/misc/grass,
@@ -1433,19 +1410,6 @@
 	dir = 6
 	},
 /turf/open/misc/dirt,
-/area/vtm/outside/penumbra)
-"sG" = (
-/obj/structure/table/wood/bar,
-/obj/item/storage/ashtray{
-	desc = "A discreet ashtray for keeping things clean.";
-	pixel_x = 6;
-	pixel_y = 10
-	},
-/obj/item/cigbutt{
-	pixel_x = 4;
-	pixel_y = 14
-	},
-/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "sH" = (
 /obj/effect/decal/cleanable/litter,
@@ -1550,6 +1514,13 @@
 /obj/structure/sign/city/chinese/directional/east,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/penumbra)
+"tL" = (
+/obj/structure/chair/stool/bar/darkpack/black,
+/obj/effect/turf_decal/siding/yellow{
+	dir = 4
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/outside/penumbra)
 "tW" = (
 /obj/structure/flora/bush/flowers_yw/style_random,
 /obj/effect/turf_decal/weather/dirt{
@@ -1599,6 +1570,12 @@
 /obj/item/toy/basketball,
 /turf/open/umbra,
 /area/vtm/outside/penumbra)
+"uy" = (
+/obj/effect/turf_decal/siding/white/corner{
+	dir = 8
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/outside/penumbra)
 "uA" = (
 /obj/effect/decal/cleanable/garbage,
 /obj/effect/decal/cleanable/garbage,
@@ -1623,6 +1600,10 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
+"uT" = (
+/obj/effect/turf_decal/siding/wideplating/dark,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/outside/penumbra)
 "uY" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 4
@@ -1631,6 +1612,13 @@
 	dir = 1
 	},
 /turf/open/misc/grass,
+/area/vtm/outside/penumbra)
+"uZ" = (
+/obj/structure/chair/stool/bar/darkpack/black,
+/obj/effect/turf_decal/siding/yellow{
+	dir = 1
+	},
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "va" = (
 /obj/effect/decal/cleanable/litter,
@@ -1654,6 +1642,13 @@
 	dir = 4
 	},
 /turf/open/misc/grass,
+/area/vtm/outside/penumbra)
+"vf" = (
+/obj/structure/table/wood/bar,
+/obj/effect/turf_decal/siding/yellow/corner{
+	dir = 4
+	},
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "vg" = (
 /obj/structure/flora/bush/flowers_br/style_random,
@@ -1702,22 +1697,11 @@
 /obj/item/lighter,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/outside/penumbra)
-"vp" = (
-/obj/effect/turf_decal/siding/wideplating/dark,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/outside/penumbra)
 "vr" = (
 /obj/structure/flora/rock/darkpack,
 /obj/structure/flora/bush/flowers_br/style_random,
 /obj/effect/turf_decal/weather/dirt,
 /turf/open/misc/grass,
-/area/vtm/outside/penumbra)
-"vt" = (
-/obj/structure/chair/stool/bar/darkpack/red,
-/obj/effect/turf_decal/siding/yellow{
-	dir = 4
-	},
-/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "vw" = (
 /obj/effect/turf_decal/weather/dirt{
@@ -1773,13 +1757,12 @@
 	},
 /turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
-"vX" = (
-/obj/machinery/light/directional/north,
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/penumbra)
 "wf" = (
-/obj/effect/turf_decal/siding/white/corner,
-/turf/open/floor/plating/rough,
+/obj/structure/chair/stool/bar/darkpack/red,
+/obj/effect/turf_decal/siding/yellow{
+	dir = 1
+	},
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "wh" = (
 /obj/item/stack/dollar/hundred{
@@ -1837,14 +1820,6 @@
 /area/vtm/outside/penumbra)
 "wA" = (
 /turf/open/floor/iron/stairs/left,
-/area/vtm/outside/penumbra)
-"wD" = (
-/obj/structure/table/wood,
-/obj/machinery/chem_dispenser/drinks/beer/fullupgrade{
-	dir = 4;
-	pixel_x = -7
-	},
-/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "wE" = (
 /obj/structure/platform/lowwall/painted/window,
@@ -1918,14 +1893,6 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
-"xs" = (
-/obj/machinery/chem_dispenser/drinks/fullupgrade{
-	dir = 4;
-	pixel_x = -7
-	},
-/obj/structure/table/wood,
-/turf/open/floor/carpet/darkpack,
-/area/vtm/outside/penumbra)
 "xt" = (
 /obj/item/stack/dollar{
 	anchored = 1
@@ -1939,12 +1906,38 @@
 /obj/minespot/playable,
 /turf/open/umbra,
 /area/vtm/outside/penumbra)
+"xN" = (
+/obj/structure/table/wood/bar,
+/obj/item/storage/ashtray{
+	pixel_x = 2;
+	pixel_y = 1
+	},
+/obj/item/cigbutt{
+	pixel_x = 4;
+	pixel_y = 14
+	},
+/obj/item/cigbutt{
+	pixel_x = -8;
+	pixel_y = 10
+	},
+/turf/open/floor/carpet/darkpack,
+/area/vtm/outside/penumbra)
 "xP" = (
 /obj/structure/railing{
 	dir = 1;
 	pixel_y = 6
 	},
 /turf/open/floor/plating/concrete,
+/area/vtm/outside/penumbra)
+"xX" = (
+/obj/effect/decal/wallpaper/stone/low{
+	pixel_y = 24
+	},
+/obj/machinery/jukebox/no_access,
+/obj/effect/turf_decal/siding/white{
+	dir = 4
+	},
+/turf/open/floor/plating/rough,
 /area/vtm/outside/penumbra)
 "yc" = (
 /obj/effect/decal/pallet,
@@ -1990,6 +1983,15 @@
 	dir = 1
 	},
 /turf/open/floor/plating/concrete,
+/area/vtm/outside/penumbra)
+"yR" = (
+/obj/structure/railing{
+	dir = 6
+	},
+/obj/structure/table/wood,
+/obj/item/instrument/piano_synth,
+/obj/item/instrument/eguitar,
+/turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/penumbra)
 "yT" = (
 /obj/effect/turf_decal/weather/dirt{
@@ -2067,12 +2069,6 @@
 	dir = 4
 	},
 /turf/open/floor/wood/smooth/old,
-/area/vtm/outside/penumbra)
-"Ae" = (
-/obj/transfer_point_vamp/umbral{
-	id = "umbra_bar"
-	},
-/turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/penumbra)
 "Af" = (
 /obj/effect/turf_decal/weather/dirt{
@@ -2203,6 +2199,10 @@
 /obj/effect/turf_decal/weather/dirt,
 /turf/open/misc/dirt,
 /area/vtm/outside/penumbra)
+"Bz" = (
+/obj/machinery/light/directional/north,
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/penumbra)
 "BC" = (
 /obj/structure/vampipe{
 	icon_state = "piping31"
@@ -2241,6 +2241,11 @@
 /area/vtm/outside/penumbra)
 "Ck" = (
 /turf/open/floor/plating/concrete,
+/area/vtm/outside/penumbra)
+"Cm" = (
+/obj/structure/table/wood/bar,
+/obj/item/rag,
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "Cp" = (
 /obj/effect/landmark/teleport_mark/wyrm,
@@ -2445,10 +2450,6 @@
 /obj/effect/decal/cleanable/blood/footprints,
 /turf/open/floor/plating/concrete,
 /area/vtm/outside/penumbra)
-"EU" = (
-/obj/structure/bed/dogbed,
-/turf/open/floor/carpet/darkpack,
-/area/vtm/outside/penumbra)
 "EY" = (
 /obj/effect/decal/cleanable/blood/footprints{
 	pixel_y = 9
@@ -2493,10 +2494,6 @@
 /obj/structure/cable/layer1,
 /turf/open/floor/plating/rough,
 /area/vtm/outside/penumbra)
-"Fx" = (
-/obj/minespot/playable,
-/turf/open/space/basic,
-/area/vtm/outside/penumbra)
 "Fy" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 4
@@ -2510,15 +2507,21 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
+"FJ" = (
+/obj/structure/table/wood/bar,
+/turf/open/floor/carpet/darkpack,
+/area/vtm/outside/penumbra)
 "FS" = (
 /turf/open/floor/iron/stairs,
 /area/vtm/outside/penumbra)
 "FW" = (
 /turf/closed/wall/vampwall/brick_old,
 /area/vtm/outside/penumbra)
-"Gb" = (
-/obj/effect/decal/wallpaper/papers/two{
-	pixel_x = 8
+"Ga" = (
+/obj/effect/decal/wallpaper/papers/two,
+/obj/effect/decal/wallpaper/papers/four{
+	pixel_y = -3;
+	pixel_x = 14
 	},
 /obj/effect/decal/wallpaper,
 /turf/closed/wall/vampwall/bar,
@@ -2615,10 +2618,6 @@
 	dir = 4
 	},
 /turf/open/floor/plating/rough,
-/area/vtm/outside/penumbra)
-"GV" = (
-/obj/effect/decal/rugs,
-/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "He" = (
 /obj/structure/vampipe{
@@ -2920,6 +2919,12 @@
 	dir = 4
 	},
 /area/vtm/outside/penumbra)
+"Ln" = (
+/obj/structure/railing{
+	dir = 10
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/penumbra)
 "Lo" = (
 /obj/effect/decal/wallpaper/paper,
 /turf/closed/wall/vampwall/city,
@@ -3052,15 +3057,13 @@
 /obj/structure/glowshroom/single,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/outside/penumbra)
-"Nf" = (
-/obj/effect/decal/wallpaper/stone/low{
-	pixel_y = 24
+"Nb" = (
+/obj/structure/table/wood,
+/obj/machinery/chem_dispenser/drinks/beer/fullupgrade{
+	dir = 4;
+	pixel_x = -7
 	},
-/obj/machinery/jukebox/no_access,
-/obj/effect/turf_decal/siding/white{
-	dir = 4
-	},
-/turf/open/floor/plating/rough,
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "Nm" = (
 /obj/effect/turf_decal/weather/dirt{
@@ -3083,6 +3086,14 @@
 /obj/effect/decal/cleanable/cardboard,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/penumbra)
+"Np" = (
+/obj/structure/chair/stool/bar/darkpack/red,
+/obj/effect/turf_decal/siding/yellow{
+	dir = 1
+	},
+/obj/structure/extinguisher_cabinet/directional/west,
+/turf/open/floor/carpet/darkpack,
+/area/vtm/outside/penumbra)
 "Nu" = (
 /obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/umbra,
@@ -3094,6 +3105,12 @@
 "Nz" = (
 /obj/structure/food_cart,
 /turf/open/floor/plating/sidewalk/rich,
+/area/vtm/outside/penumbra)
+"NC" = (
+/obj/effect/turf_decal/siding/wideplating/dark/corner{
+	dir = 1
+	},
+/turf/open/floor/wood/smooth/old,
 /area/vtm/outside/penumbra)
 "NT" = (
 /obj/effect/decal/cleanable/trash,
@@ -3124,12 +3141,6 @@
 /obj/effect/turf_decal/siding/white,
 /obj/structure/vampdoor/wood,
 /turf/open/floor/city/plating_mono,
-/area/vtm/outside/penumbra)
-"OH" = (
-/obj/effect/turf_decal/siding/wideplating/dark{
-	dir = 1
-	},
-/turf/open/floor/wood/smooth/old,
 /area/vtm/outside/penumbra)
 "OL" = (
 /obj/structure/fluff/beach_umbrella/cap,
@@ -3245,12 +3256,6 @@
 /obj/structure/window/reinforced/spawner/directional/west,
 /turf/open/floor/city/plating_mono,
 /area/vtm/outside/penumbra)
-"Qd" = (
-/obj/structure/railing{
-	dir = 6
-	},
-/turf/open/floor/plating/sidewalk/poor,
-/area/vtm/outside/penumbra)
 "Qe" = (
 /obj/effect/turf_decal/weather/dirt,
 /obj/effect/turf_decal/weather/dirt{
@@ -3261,6 +3266,12 @@
 "Qo" = (
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/sidewalk,
+/area/vtm/outside/penumbra)
+"Qr" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 8
+	},
+/turf/open/floor/plating/rough,
 /area/vtm/outside/penumbra)
 "Qz" = (
 /obj/effect/decal/cleanable/litter,
@@ -3300,12 +3311,6 @@
 "Rp" = (
 /obj/effect/decal/pallet,
 /turf/open/floor/plating/concrete,
-/area/vtm/outside/penumbra)
-"Rt" = (
-/obj/effect/turf_decal/siding/wideplating/dark{
-	dir = 8
-	},
-/turf/open/floor/wood/smooth/old,
 /area/vtm/outside/penumbra)
 "Rv" = (
 /obj/structure/arc/add,
@@ -3396,11 +3401,13 @@
 /obj/structure/fluff/beach_umbrella,
 /turf/open/misc/beach/vamp,
 /area/vtm/outside/penumbra)
-"SE" = (
-/obj/effect/turf_decal/siding/white{
-	dir = 8
+"SF" = (
+/obj/machinery/chem_dispenser/drinks/fullupgrade{
+	dir = 4;
+	pixel_x = -7
 	},
-/turf/open/floor/iron/stairs/black,
+/obj/structure/table/wood,
+/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "SQ" = (
 /obj/structure/table,
@@ -3527,6 +3534,12 @@
 /obj/structure/bed/medical/emergency,
 /turf/open/floor/plating/canalplating,
 /area/vtm/outside/penumbra)
+"Uu" = (
+/obj/structure/railing{
+	dir = 6
+	},
+/turf/open/floor/plating/sidewalk/poor,
+/area/vtm/outside/penumbra)
 "UA" = (
 /obj/machinery/light/directional/west,
 /turf/open/floor/city/saint,
@@ -3558,6 +3571,10 @@
 	icon_state = "piping31"
 	},
 /turf/open/floor/plating/canal,
+/area/vtm/outside/penumbra)
+"UV" = (
+/obj/effect/decal/wallpaper/red,
+/turf/closed/wall/vampwall/bar,
 /area/vtm/outside/penumbra)
 "UX" = (
 /obj/effect/landmark/teleport_mark/gaia,
@@ -3633,16 +3650,15 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/outside/penumbra)
-"Wd" = (
-/obj/structure/chair/stool/bar/darkpack/black,
-/obj/effect/turf_decal/siding/yellow/inner_corner{
-	dir = 4
-	},
-/turf/open/floor/carpet/darkpack,
-/area/vtm/outside/penumbra)
 "Wg" = (
 /obj/structure/closet/crate/dumpster,
 /turf/open/floor/plating/sidewalk,
+/area/vtm/outside/penumbra)
+"Wi" = (
+/obj/transfer_point_vamp/umbral{
+	id = "umbra_bar"
+	},
+/turf/open/floor/plating/sidewalk/poor,
 /area/vtm/outside/penumbra)
 "Wl" = (
 /obj/structure/platform/lowwall/rich/window,
@@ -3660,10 +3676,6 @@
 /obj/effect/decal/cleanable/trash,
 /obj/effect/decal/cleanable/cardboard,
 /turf/open/floor/plating/sidewalk/rich,
-/area/vtm/outside/penumbra)
-"Wz" = (
-/obj/minespot/playable/dangerous,
-/turf/open/umbra,
 /area/vtm/outside/penumbra)
 "WE" = (
 /obj/structure/table/wood,
@@ -3718,13 +3730,6 @@
 	dir = 8
 	},
 /turf/open/misc/grass,
-/area/vtm/outside/penumbra)
-"Xs" = (
-/obj/structure/table/wood/bar,
-/obj/effect/turf_decal/siding/yellow/corner{
-	dir = 4
-	},
-/turf/open/floor/carpet/darkpack,
 /area/vtm/outside/penumbra)
 "Xv" = (
 /obj/structure/flora/bush/flowers_pp/style_random,
@@ -3828,15 +3833,6 @@
 "YG" = (
 /turf/open/floor/city/church,
 /area/vtm/outside/penumbra)
-"YH" = (
-/obj/effect/decal/wallpaper/papers/three{
-	pixel_y = -4;
-	pixel_x = 19
-	},
-/obj/effect/decal/wallpaper/papers/five,
-/obj/effect/decal/wallpaper,
-/turf/closed/wall/vampwall/bar,
-/area/vtm/outside/penumbra)
 "YI" = (
 /obj/effect/decal/cleanable/litter,
 /turf/open/floor/plating/canal,
@@ -3895,11 +3891,6 @@
 	},
 /turf/open/misc/dirt,
 /area/vtm/outside/penumbra)
-"Zd" = (
-/obj/structure/table/wood/bar,
-/obj/item/newspaper,
-/turf/open/floor/carpet/darkpack,
-/area/vtm/outside/penumbra)
 "Zp" = (
 /obj/structure/vampdoor/prison,
 /obj/effect/mapping_helpers/door/access/police,
@@ -3934,6 +3925,10 @@
 	dir = 1
 	},
 /turf/open/misc/grass,
+/area/vtm/outside/penumbra)
+"ZE" = (
+/obj/minespot/playable/dangerous,
+/turf/open/umbra,
 /area/vtm/outside/penumbra)
 "ZH" = (
 /turf/closed/wall/vampwall/rich,
@@ -27430,9 +27425,9 @@ xx
 xx
 ox
 ox
-lM
-jO
-OH
+dH
+lv
+mo
 qF
 qF
 qF
@@ -27687,9 +27682,9 @@ xx
 xx
 PV
 ox
-vp
-jO
-OH
+uT
+lv
+mo
 ox
 ox
 qF
@@ -27944,9 +27939,9 @@ PV
 PV
 PV
 ox
-ps
-Rt
-jT
+aO
+oY
+NC
 ox
 ox
 PV
@@ -28197,20 +28192,20 @@ xx
 xx
 xx
 xx
-gu
+Ga
 mB
 mB
-SE
-SE
-lz
-iU
+jT
+jT
+Qr
+rs
 ox
 ox
-oY
-iu
-EU
-xs
-wD
+Np
+FJ
+jO
+SF
+Nb
 PV
 xx
 xx
@@ -28454,23 +28449,23 @@ qF
 qF
 xx
 xx
-YH
+jo
 mB
 mB
-oI
-nE
+Ln
+nk
 ed
-cH
-iU
+uy
+rs
 ox
-aV
-kW
+uZ
+xN
 XC
-GV
-GV
-Fx
+dS
+dS
+iU
 xx
-Fx
+iU
 xx
 xx
 qF
@@ -28711,21 +28706,21 @@ qF
 xx
 qF
 ox
-Gb
-vX
-Ae
-mo
-nu
+qg
+Bz
+Wi
+dc
+kW
 qF
 ed
 yn
 ox
-dt
-gA
+wf
+Cm
 XC
 XC
 XC
-Fx
+iU
 xx
 xx
 xx
@@ -28968,20 +28963,20 @@ qF
 qF
 qF
 qF
-YH
+jo
 mB
 mB
-mo
-nu
+dc
+kW
 qF
 ed
 yn
 ox
-Wd
-Xs
-sG
-Zd
-iu
+ks
+vf
+lM
+ju
+FJ
 XC
 xx
 xx
@@ -29225,20 +29220,20 @@ qF
 qF
 ox
 qF
-dT
+hn
 mB
 mB
-Qd
-nu
+Uu
+kW
 ed
-wf
+nu
 jj
 ox
 ox
-Wd
-vt
-mn
+ks
 iu
+tL
+FJ
 XC
 PV
 xx
@@ -29484,8 +29479,8 @@ qF
 qF
 PV
 PV
-jo
-Nf
+yR
+xX
 Fy
 Fy
 hW
@@ -29741,7 +29736,7 @@ qF
 qF
 qF
 qF
-ks
+UV
 lC
 qF
 qF
@@ -30782,7 +30777,7 @@ qF
 xx
 xx
 xx
-cK
+xx
 qF
 qF
 qF
@@ -33605,7 +33600,7 @@ qF
 qF
 qF
 qF
-Wz
+ZE
 qF
 qF
 qF
