@@ -222,8 +222,8 @@
 	icon_state = "gov124"
 
 /obj/item/gun/ballistic/automatic/darkpack/ar15/auto
-	name = "Goverment Serviced CAR-15"
-	desc = "The black sexy assault rifle, designated 'CAR-15'. This one is a fully automatic government only variant."
+	name = "M4A1"
+	desc = "The black sexy assault rifle, designated 'M4A1'. This one is a fully automatic government-only variant."
 	burst_size = 1
 	var/rof = 0.25 SECONDS
 	actions_types = list()
@@ -248,7 +248,7 @@
 
 /obj/item/gun/ballistic/automatic/darkpack/ar15/civ
 	name = "Civilian Legal CAR-15"
-	desc = "A civilian legal CAR-15, the wooden furnishings makes it look less threatening."
+	desc = "A civilian-legal CAR-15, the wooden furnishings makes it look less threatening."
 	burst_size = 1
 	spawn_magazine_type = /obj/item/ammo_box/magazine/darkpack556/civ
 	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
