@@ -21661,6 +21661,10 @@
 /obj/effect/turf_decal/siding/wood/light,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/millennium_tower/f4)
+"dQv" = (
+/obj/structure/dresser,
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/anarch/basement)
 "dQy" = (
 /obj/structure/closet/cabinet,
 /obj/item/vampire_stake,
@@ -23320,6 +23324,7 @@
 	pixel_x = 6;
 	pixel_y = 7
 	},
+/obj/machinery/light/red/directional/east,
 /turf/open/floor/carpet/darkpack,
 /area/vtm/interior/anarch)
 "eiF" = (
@@ -35182,7 +35187,11 @@
 /turf/open/floor/plating/granite,
 /area/vtm/interior/bianchiBank)
 "gNE" = (
-/turf/closed/wall/vampwall/bar,
+/obj/structure/railing{
+	dir = 10;
+	pixel_y = -2
+	},
+/turf/open/floor/plating/roofwalk,
 /area/vtm)
 "gNM" = (
 /obj/item/sabbat_war_party,
@@ -35425,6 +35434,10 @@
 	},
 /turf/open/floor/city/plating_stone,
 /area/vtm/interior/bianchiBank)
+"gQc" = (
+/obj/structure/railing/corner,
+/turf/open/floor/plating/roofwalk,
+/area/vtm)
 "gQe" = (
 /obj/structure/stairs/south,
 /turf/open/floor/wood/smooth/old,
@@ -53782,6 +53795,10 @@
 /obj/item/reagent_containers/cup/glass/bottle/beer/vampire,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/house/sanfran/fh_1)
+"kTp" = (
+/obj/machinery/light/small/directional/north,
+/turf/closed/wall/vampwall/rock,
+/area/vtm)
 "kTA" = (
 /obj/structure/chair/plastic/darkpack,
 /mob/living/carbon/human/npc/illegal{
@@ -55893,6 +55910,7 @@
 "lqq" = (
 /obj/structure/railing,
 /obj/effect/turf_decal/siding/wood/dark,
+/obj/item/kirbyplants/darkpack/random,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/anarch)
 "lqr" = (
@@ -71996,6 +72014,10 @@
 "oKl" = (
 /obj/machinery/sprinkler/area_managed,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/sign/flag/usa{
+	pixel_y = 29;
+	pixel_x = 19
+	},
 /turf/open/floor/carpet/darkpack/old,
 /area/vtm/interior/anarch/basement)
 "oKo" = (
@@ -95416,6 +95438,11 @@
 /obj/machinery/light/prince/directional/north,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/chantry)
+"tQT" = (
+/turf/open/floor/iron/stairs{
+	dir = 1
+	},
+/area/vtm)
 "tRe" = (
 /turf/open/openspace,
 /area/vtm/interior/endron_facility/plant)
@@ -96317,6 +96344,7 @@
 /area/vtm/outside/ghetto)
 "ubc" = (
 /obj/structure/railing{
+	dir = 6;
 	pixel_y = -2
 	},
 /turf/open/floor/plating/roofwalk,
@@ -97280,10 +97308,10 @@
 	pixel_y = -7;
 	pixel_x = -7
 	},
-/obj/effect/gibspawner/human/bodypartless,
 /obj/structure/headpike/bamboo{
 	pixel_y = 13
 	},
+/obj/effect/decal/cleanable/blood/gibs/old,
 /turf/open/misc/dirt,
 /area/vtm/interior/anarch/basement)
 "umR" = (
@@ -114292,6 +114320,13 @@
 /obj/item/toy/cattoy,
 /turf/open/floor/city/circled,
 /area/vtm/interior/shop/sanfran/fn_smoke)
+"xTo" = (
+/obj/structure/closet/cabinet,
+/obj/item/clothing/under/vampire/biker,
+/obj/item/clothing/shoes/vampire/jackboots/punk,
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/anarch/basement)
 "xTr" = (
 /obj/machinery/photocopier/prebuilt,
 /obj/effect/decal/wallpaper/papers/random{
@@ -140645,9 +140680,9 @@ rKm
 juS
 fRA
 bNg
-fRA
+xTo
 cgO
-rKm
+dQv
 mLp
 dvN
 dvN
@@ -143724,7 +143759,7 @@ dvN
 dvN
 dvN
 dvN
-dvN
+kTp
 dvN
 dvN
 dvN
@@ -265795,7 +265830,7 @@ jNw
 jiL
 pmV
 lTQ
-lTQ
+uTZ
 ntq
 ntq
 jeA
@@ -267845,7 +267880,7 @@ lTQ
 lTQ
 lTQ
 lTQ
-lTQ
+tQT
 kno
 kno
 kno
@@ -268102,7 +268137,7 @@ lTQ
 lTQ
 lTQ
 lTQ
-ubc
+gNE
 kno
 kno
 kno
@@ -268357,7 +268392,7 @@ ntq
 iVF
 dLe
 lTQ
-lTQ
+gQc
 bpG
 bjc
 kno
@@ -269634,7 +269669,7 @@ ntq
 ntq
 ntq
 ntq
-gNE
+ntq
 ntq
 ntq
 ntq
