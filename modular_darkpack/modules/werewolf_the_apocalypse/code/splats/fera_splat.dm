@@ -162,7 +162,7 @@
 		owner.set_species(/datum/species/human)
 
 	remove_power(/datum/action/cooldown/power/gift/howling)
-	remove_power(/datum/action/cooldown/power/gift/sidestep)
+	remove_power(/datum/action/cooldown/power/gift/sidestep) // CRIMSON EDIT ADD - Sidestepping
 	UnregisterSignal(owner, COMSIG_LIVING_DEATH)
 
 /datum/splat/werewolf/shifter/splat_life(seconds_per_tick)
