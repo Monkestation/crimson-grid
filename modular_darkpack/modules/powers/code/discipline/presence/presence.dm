@@ -45,7 +45,7 @@
 		theirpower += 2 // Increase the difficulty by two.
 
 	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
-	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR)
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR || owner.mind?.assigned_role == JOB_PRIMOGEN_VENTRUE)
 		theirpower -= 2
 	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
 
