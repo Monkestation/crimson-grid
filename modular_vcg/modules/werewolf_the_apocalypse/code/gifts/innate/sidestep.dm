@@ -9,18 +9,19 @@
 	desc = "The Fera steps through a reflective surface into the Umbra."
 	button_icon_state = "call_of_the_wyld"
 	rage_cost = null
-	cooldown_time = 1 TURNS
+	cooldown_time = 60 SECONDS
 	innate_ability = TRUE
 
 	/// The time it takes to enter the Umbra.
-	var/phase_out_time = 1.5 SECONDS
+	var/phase_out_time = 5 SECONDS
 	/// Static typecache of types that are counted as reflective.
 	var/static/list/special_reflective_surfaces = typecacheof(list(
 		/obj/structure/window,
 		/obj/structure/mirror,
 		/obj/machinery/status_display,
 		/obj/structure/fluff/tv,
-		/turf/open/water
+		/turf/open/water,
+		/obj/item/plaque
 	))
 
 /datum/action/cooldown/power/gift/sidestep/Activate(atom/target) //activates and checks for fail conditions
@@ -66,8 +67,6 @@
 	if(roll_result != ROLL_SUCCESS)
 		to_chat(user, span_warning("You fail to step through [nearby_reflection]."))
 		return FALSE
-
-	user.Beam(nearby_reflection, icon_state = "light_beam", time = phase_out_time)
 	nearby_reflection.visible_message(span_warning("[nearby_reflection] begins to shimmer and shake slightly!"))
 
 	if(!do_after(user, phase_out_time, nearby_reflection))
@@ -131,7 +130,7 @@
 
 //Goes through nearby atoms and determines if one is reflective
 /datum/action/cooldown/power/gift/sidestep/proc/is_reflection_nearby(atom/caster)
-	for(var/atom/thing as anything in view(2, caster))
+	for(var/atom/thing as anything in view(1, caster))
 		if(isitem(thing))
 			var/obj/item/item_thing = thing
 			if(item_thing.IsReflect())
