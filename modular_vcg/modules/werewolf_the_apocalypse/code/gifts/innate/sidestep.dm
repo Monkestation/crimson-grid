@@ -31,6 +31,7 @@
 /datum/action/cooldown/power/gift/sidestep/proc/is_in_umbra(mob/living/user)
 	var/turf/user_turf = get_turf(user)
 	return user_turf && SSmapping.level_trait(user_turf.z, ZTRAIT_BASETURF) == /turf/open/umbra
+
 /datum/action/cooldown/power/gift/sidestep/IsAvailable(feedback)//checks for avalability of the Ability
 	. = ..()
 	if(!.)
