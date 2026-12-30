@@ -47,7 +47,6 @@
 	belt = /obj/item/storage/belt/police/swat/full
 	suit = /obj/item/clothing/suit/vampire/darkpack_ert/swat_armor
 	backpack_contents = list(
-		/obj/item/gun/ballistic/automatic/pistol/darkpack/glock21 = 1,
 		/obj/item/stack/dollar/thousand = 1,
 		/obj/item/ammo_box/magazine/vamp762x51PSG1 = 4, // autosniper is a bit dumb honestly, should probably be military battle rifle. oh well.
 		/obj/item/reagent_containers/cup/glass/coffee/vampire = 1,
@@ -80,7 +79,6 @@
 		/obj/item/storage/medkit/darkpack/combat = 1,
 		/obj/item/storage/medkit/darkpack/burn = 1,
 		/obj/item/storage/medkit/darkpack/brute = 1,
-		/obj/item/storage/medkit/darkpack/ifak = 1,
 		/obj/item/vamp/keys/hack = 1,
 		)
 
