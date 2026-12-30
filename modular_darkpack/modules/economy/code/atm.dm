@@ -41,6 +41,8 @@
 /obj/machinery/atm/on_deconstruction(disassembled)
 	dump_cash()
 	SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, CRIME_ATM_TAMPERING, get_turf(src))
+	if(prob(50))
+		explosion(src, light_impact_range = 2, flash_range = 5, adminlog = TRUE)
 
 /obj/machinery/atm/examine(mob/user)
 	. = ..()
