@@ -42,7 +42,7 @@
 	force = 2 LETHAL_TTRPG_DAMAGE
 
 	pixel_w = -8
-	custom_price = 1900
+	custom_price = 1300
 	slot_flags = ITEM_SLOT_BELT
 
 /obj/item/katana/vamp/Initialize(mapload)
