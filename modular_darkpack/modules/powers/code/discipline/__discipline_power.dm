@@ -55,6 +55,8 @@
 	var/list/grouped_powers
 	/// Key for its main do_after (if it has one) and prevents duplicates of that key from being started.
 	var/disc_interaction_key = DOAFTER_SOURCE_GENERIC_ACTION
+	/// Boolean on whether we can skip a timer by activating twice, at the cost of spending the same BP again.
+	var/allow_skipping = FALSE
 
 	var/magic_type = MAGIC_TYPE_BLOOD
 	var/magic_subtype
@@ -206,7 +208,9 @@
 		return FALSE
 
 	if(DOING_INTERACTION(owner, disc_interaction_key))
-		if(alert)
+		if(allow_skipping)
+			return TRUE
+		else if(alert)
 			to_chat(owner, span_warning("You're busy!"))
 		return FALSE
 
@@ -466,7 +470,8 @@
 
 	do_effect_sound(target)
 
-	INVOKE_ASYNC(src, PROC_REF(do_masquerade_violation), target)
+	if (violates_masquerade)
+		INVOKE_ASYNC(src, PROC_REF(do_masquerade_violation), target)
 
 	do_caster_notification(target)
 	do_logging(target)
@@ -509,8 +514,7 @@
  * of using this power amongst NPCs.
  */
 /datum/discipline_power/proc/do_masquerade_violation(atom/target)
-	if (violates_masquerade)
-		SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION)
+	SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION)
 
 /**
  * Overridable proc handling the spending of resources (vitae/blood)
@@ -579,7 +583,7 @@
  * * target - what the targeted Discipline (null otherwise) is being used on.
  */
 /datum/discipline_power/proc/try_activate(atom/target)
-	if(mid_activate)
+	if(mid_activate && !allow_skipping)
 		return FALSE
 
 	mid_activate = TRUE
@@ -764,7 +768,7 @@
 		to_chat(owner, span_warning("You don't have enough blood to keep [src] active!"))
 		try_deactivate(target)
 
-	if(active)
+	if(active && violates_masquerade)
 		do_masquerade_violation(target)
 
 	owner.update_mob_action_buttons()
