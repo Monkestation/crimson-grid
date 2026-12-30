@@ -220,3 +220,39 @@
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/spas12/stedos
 	custom_price = 2500//Premium pricing
 	icon_state = "gov124"
+
+// credit to Infared Baron for the gun and mag sprites
+/obj/item/gun/ballistic/automatic/darkpack/ar15/auto
+	name = "Goverment Serviced CAR-15"
+	desc = "The black sexy assault rifle, designated 'CAR-15'. This one is a fully automatic government only variant."
+	burst_size = 1
+	var/rof = 0.25 SECONDS
+
+/obj/item/gun/ballistic/automatic/darkpack/ar15/auto/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/automatic_fire, rof)
+
+/obj/item/ammo_box/magazine/darkpack556/civ
+	name = "civilian carbine magazine (5.56mm)"
+	icon = 'modular_vcg/modules/weapons/icons/ammo.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/ammo_onfloor.dmi')
+	icon_state = "civar15"
+	max_ammo = 20
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+
+/obj/item/gun/ballistic/automatic/darkpack/ar15/civ
+	name = "Civilian Legal CAR-15"
+	desc = {"A civilian legal CAR-15, the wooden furnishings makes it look less threatening.
+			A iconic weapon of the Republic of California, representing overbearing taxes,
+			strict laws, and a bloated bureaucracy."}
+	burst_size = 1
+	spawn_magazine_type = /obj/item/ammo_box/magazine/darkpack556/civ
+	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/guns_on_mob.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	icon_state = "civar15"
+	inhand_icon_state = "civar15"
+	worn_icon_state = "civar15"
+	burst_fire_selection = FALSE
