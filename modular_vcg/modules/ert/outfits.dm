@@ -12,7 +12,7 @@
 		/obj/item/grenade/smokebomb = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 2, // 2 IFAKs, it's an ERT.
 		/obj/item/storage/box/handcuffs = 2, // 2 cuffs, come on.
-		/obj/item/darkpack/lockpick = 1, // do not get defeated by one door
+		/obj/item/vamp/keys/hack = 1, // do not get defeated by one door.
 		)
 
 /datum/outfit/job/vampire/swat_medic
@@ -27,7 +27,7 @@
 		/obj/item/storage/medkit/darkpack/brute = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 1,
 		/obj/item/restraints/handcuffs = 2,
-		/obj/item/darkpack/lockpick = 1,
+		/obj/item/vamp/keys/hack = 1,
 		)
 
 /datum/outfit/job/vampire/swat_rifleman
@@ -40,7 +40,7 @@
 		/obj/item/grenade/smokebomb = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 2,
 		/obj/item/restraints/handcuffs = 2,
-		/obj/item/darkpack/lockpick = 1,
+		/obj/item/vamp/keys/hack = 1,
 		)
 
 /datum/outfit/job/vampire/swat_negotiator
@@ -57,7 +57,7 @@
 		/obj/item/flashlight/seclite = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 2, // give them meds ffs!!
 		/obj/item/restraints/handcuffs = 2,
-		/obj/item/darkpack/lockpick = 1,
+		/obj/item/vamp/keys/hack = 1,
 		)
 
 /datum/outfit/job/vampire/fbi_lieutenant
@@ -70,7 +70,7 @@
 		/obj/item/grenade/smokebomb = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 2,
 		/obj/item/storage/box/handcuffs = 2,
-		/obj/item/darkpack/lockpick = 1,
+		/obj/item/vamp/keys/hack = 1,
 		)
 
 /datum/outfit/job/vampire/fbi_medic
@@ -84,7 +84,7 @@
 		/obj/item/storage/medkit/darkpack/brute = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 1,
 		/obj/item/restraints/handcuffs = 2,
-		/obj/item/darkpack/lockpick = 1,
+		/obj/item/vamp/keys/hack = 1,
 		)
 
 /datum/outfit/job/vampire/fbi_rifleman
@@ -97,7 +97,7 @@
 		/obj/item/grenade/smokebomb = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 2,
 		/obj/item/restraints/handcuffs = 2,
-		/obj/item/darkpack/lockpick = 1,
+		/obj/item/vamp/keys/hack = 1,
 		)
 
 /datum/outfit/job/vampire/fbi_marksman
@@ -110,7 +110,7 @@
 		/obj/item/flashlight/seclite = 1,
 		/obj/item/storage/medkit/darkpack/ifak = 2,
 		/obj/item/restraints/handcuffs = 2,
-		/obj/item/darkpack/lockpick = 1,
+		/obj/item/vamp/keys/hack = 1,
 		)
 
 /datum/outfit/job/vampire/ert/pentex
@@ -142,7 +142,7 @@
 		/obj/item/grenade/frag = 2,
 		/obj/item/storage/medkit/darkpack/ifak = 2,
 		/obj/item/restraints/handcuffs = 2, // just in case crowd control is needed.
-		/obj/item/darkpack/lockpick = 1,
+		/obj/item/vamp/keys/hack = 1,
 		)
 
 /datum/outfit/job/vampire/sad/medic
