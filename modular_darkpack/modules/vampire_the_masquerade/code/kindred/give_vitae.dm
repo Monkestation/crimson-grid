@@ -143,6 +143,7 @@
 				student.client.prefs.save_character()
 
 	owner.log_message("taught [chosen] to [key_name(student)]. Pref save info: [fail_to_save_reason || "can save"]", LOG_STATS)
+	add_roundend_event(new /datum/roundend_event/teaching(owner, student, chosen))
 	message_admins("[ADMIN_LOOKUPFLW(owner)] taught [chosen] to [ADMIN_LOOKUPFLW(student)]. Pref save info: [fail_to_save_reason || "can save"]")
 	return TRUE
 

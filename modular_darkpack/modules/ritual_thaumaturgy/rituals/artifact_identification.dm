@@ -12,7 +12,7 @@
 			to_chat(identifier, span_warning("You have already identified this artifact."))
 			return
 		VA.identify(identifier)
-		identifier.research_points += VA.research_value
+		identifier.adjust_research_points(VA.research_value)
 		qdel(src)
 		return
 

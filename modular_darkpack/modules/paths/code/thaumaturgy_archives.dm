@@ -82,7 +82,7 @@
 	var/mob/living/carbon/human/regent = find_regent()
 
 	if(regent)
-		regent.research_points += tribute_amount
+		regent.adjust_research_points(tribute_amount)
 		to_chat(regent, span_notice("The Archives channel [tribute_amount] research points to you from [purchaser_name]'s purchase of [item_name]."))
 		return
 
@@ -96,7 +96,7 @@
 			if(remaining_points > 0)
 				points_to_give++
 				remaining_points--
-			archivist.research_points += points_to_give
+			archivist.adjust_research_points(points_to_give)
 			to_chat(archivist, span_notice("The Archives distribute [points_to_give] research points to you from [purchaser_name]'s purchase of [item_name]."))
 
 /obj/structure/retail/occult/proc/increment_stock(item_path)
@@ -281,7 +281,7 @@
 			to_chat(user, span_warning("The Archives find no value in this artifact."))
 			return ITEM_INTERACT_BLOCKING
 
-		human_user.research_points += artifact.research_value
+		human_user.adjust_research_points(artifact.research_value)
 
 		increment_stock(artifact.type)
 
@@ -317,7 +317,7 @@
 		var/mob/living/carbon/human/human_user = user
 
 		var/research_reward = 5 // base reward modified by spellbook
-		human_user.research_points += research_reward
+		human_user.adjust_research_points(research_reward)
 
 		increment_stock(spellbook.type)
 

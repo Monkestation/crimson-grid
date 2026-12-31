@@ -18,6 +18,8 @@
 		/datum/bodypart_overlay/simple/clan_mark/spines_slim,
 		/datum/bodypart_overlay/simple/clan_mark/animal_skull,
 	)
+	roundend_color = "#451c36"
+	roundend_flavor = "The Fiends sculpted the flesh of the innocent mortals tonight in their own image."
 
 /datum/subsplat/vampire_clan/tzimisce/psychomania_effect(mob/living/target, mob/living/owner)
 	// CRIMSON GRID ADD: DARK THAUMATURGY. BEFORE:

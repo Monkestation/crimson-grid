@@ -55,6 +55,7 @@ GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 
 /datum/storyteller_roll/custom_roll
 	bumper_text = "custom roll"
+	roundend_tracked = FALSE
 
 #define UI_MOB_DICE_ROLL "EAST-4:22,SOUTH+1:24"
 

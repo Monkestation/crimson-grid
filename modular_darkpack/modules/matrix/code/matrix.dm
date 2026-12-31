@@ -65,6 +65,7 @@ ADMIN_VERB_AND_CONTEXT_MENU(matrix_mob_verb, R_ADMIN, "Matrix Mob", "Matrix (des
 	GLOB.joined_player_list -= despawning_mob.ckey
 
 	SSmasquerade.matrix_masquerade_breacher(despawning_mob, TRUE)
+	despawning_mob.mind?.set_round_stat(ROUND_STAT_MATRIXED, TRUE)
 	despawning_mob.client?.prefs?.save_character()
 	despawning_mob.ghostize(FALSE)
 	QDEL_NULL(despawning_mob)

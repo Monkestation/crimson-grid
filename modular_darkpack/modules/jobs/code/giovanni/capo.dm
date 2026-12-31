@@ -22,6 +22,10 @@
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_GIOVANNI)
 
+	roundend_section = ROUNDEND_LEADERS
+	roundend_survived = "survived as the Family of " + CITY_NAME + " continued to turn a profit on the backs of the sorrowful dead."
+	roundend_died = "was killed, but a Necromancer's soul never stops serving the Family - as their spirit is quickly bound onto the other end of the Family's ledgers."
+
 /datum/outfit/job/vampire/capo
 	name = JOB_CAPO
 	jobtype = /datum/job/vampire/capo

@@ -22,6 +22,10 @@
 	description = "You lead the Anarchs in the City. A Camarilla faction that values freedom and individuality. While not a fan of the traditions, you still respect the Masquerade."
 	minimum_masquerade = 3
 
+	roundend_section = ROUNDEND_LEADERS
+	roundend_survived = "survived as the Anarchs of " + CITY_NAME + " still answer to no Prince."
+	roundend_died = "was killed, and the Free States scramble for a new leader!"
+
 /datum/outfit/job/vampire/baron
 	name = JOB_BARON
 	jobtype = /datum/job/vampire/baron

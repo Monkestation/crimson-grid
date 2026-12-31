@@ -20,6 +20,8 @@
 	to_chat(childe, span_cult("You rise with a start! You feel a tremendous pulse echoing in your ears. As you focus your mind on it, you discover it to be the last few throbs of your heart beating until it slows to a halt. The warmth from your skin slowly fades until it settles to the ambient temperature around you...- and you are very hungry."))
 
 	childe.make_kindred_from_sire(src)
+	add_roundend_event(new /datum/roundend_event/embrace(src, childe))
+	childe.mind?.set_round_stat(ROUND_STAT_EMBRACED, childe.get_clan()?.name || "Caitiff")
 
 	//Gives the Childe the sire's first three Disciplines
 	var/clan_disciplines = get_clan().clan_disciplines

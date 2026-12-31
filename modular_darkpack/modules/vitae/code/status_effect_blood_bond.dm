@@ -11,6 +11,8 @@
 	if(.)
 		linked_alert.desc = "You're in blood bond with [regnant.real_name]!"
 		regnant_name = regnant
+		if(!isnpc(new_owner) && !isnpc(regnant))
+			add_roundend_event(new /datum/roundend_event/blood_bond(new_owner, regnant))
 
 /atom/movable/screen/alert/status_effect/blood_bond
 	name = "Blood Bond"

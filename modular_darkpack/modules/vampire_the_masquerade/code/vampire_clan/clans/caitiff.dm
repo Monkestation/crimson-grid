@@ -7,3 +7,5 @@
 	clan_disciplines = list()
 	male_clothes = /obj/item/clothing/under/vampire/homeless
 	female_clothes = /obj/item/clothing/under/vampire/homeless/female
+	roundend_color = "#3d3a36"
+	roundend_flavor = "There was one word on everyone's lips in " + CITY_NAME + " - Gehenna."

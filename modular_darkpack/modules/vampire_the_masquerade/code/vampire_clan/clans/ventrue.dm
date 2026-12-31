@@ -17,6 +17,8 @@
 	male_clothes = /obj/item/clothing/under/vampire/ventrue
 	female_clothes = /obj/item/clothing/under/vampire/ventrue/female
 	subsplat_keys = /obj/item/vamp/keys/ventrue
+	roundend_color = "#7a5f12"
+	roundend_flavor = "The Blue Bloods led " + CITY_NAME + " tonight in service of their shadowed masters."
 
 /datum/subsplat/vampire_clan/ventrue/antitribu
 	name = "Ventrue antitribu"

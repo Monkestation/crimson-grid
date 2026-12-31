@@ -17,6 +17,8 @@
 	male_clothes = /obj/item/clothing/under/vampire/slickback
 	female_clothes = /obj/item/clothing/under/vampire/burlesque
 	subsplat_keys = /obj/item/vamp/keys/setite
+	roundend_color = "#6b3a14"
+	roundend_flavor = "Every vice in the city had a seller tonight, and every seller wore a serpent's smile."
 
 /datum/subsplat/vampire_clan/setite/tlacique
 	name = "Tlacique"

@@ -17,6 +17,8 @@
 	male_clothes = /obj/item/clothing/under/vampire/toreador
 	female_clothes = /obj/item/clothing/under/vampire/toreador/female
 	subsplat_keys = /obj/item/vamp/keys/toreador
+	roundend_color = "#5a0f1e"
+	roundend_flavor = "The night belonged to beauty, and to those cruel enough to enserf it."
 
 /datum/subsplat/vampire_clan/toreador/psychomania_effect(mob/living/target, mob/living/owner)
 	// CRIMSON GRID ADD: DARK THAUMATURGY. BEFORE:

@@ -9,6 +9,7 @@
 	icon_state = "bloodheal"
 	power_type = /datum/discipline_power/bloodheal
 	selectable = FALSE
+	roundend_tracked = FALSE
 
 /datum/storyteller_roll/bloodheal
 	bumper_text = "Bloodheal"

@@ -13,6 +13,8 @@
 	)
 	male_clothes = /obj/item/clothing/under/vampire/tremere
 	female_clothes = /obj/item/clothing/under/vampire/tremere/female
+	roundend_color = "#33114d"
+	roundend_flavor = "The Pyramid's will was done tonight. The Blood answered to the Warlocks from behind the walls of their mystical Chantry."
 
 /datum/subsplat/vampire_clan/tremere/psychomania_effect(mob/living/target, mob/living/owner)
 	to_chat(target, span_cult("Blood pours out from my body, manifesting into a grotesque form"))

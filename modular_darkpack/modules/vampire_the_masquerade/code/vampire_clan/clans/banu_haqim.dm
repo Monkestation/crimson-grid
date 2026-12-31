@@ -17,6 +17,8 @@
 	male_clothes = /obj/item/clothing/under/vampire/bandit
 	female_clothes = /obj/item/clothing/under/vampire/bandit
 	subsplat_keys = /obj/item/vamp/keys/banuhaqim
+	roundend_color = "#1d3d33"
+	roundend_flavor = "The Judges of Enoch roamed " + CITY_NAME + " as their mission to police the night was renewed."
 
 /datum/subsplat/vampire_clan/banu_haqim/psychomania_effect(mob/living/target, mob/living/owner)
 	to_chat(target, span_cult("An overwhelming presence manifests around me.."))

@@ -33,6 +33,9 @@
 .header {
   font-size: 24px;
   font-weight: bold;
+  /* DARKPACK EDIT ADD - ROUNDEND_STATISTICS */
+  font-variant: small-caps;
+  letter-spacing: 1px;
 }
 
 .big {
@@ -79,6 +82,12 @@ body {
   color: #efefef;
 }
 
+/* DARKPACK EDIT ADD START - ROUNDEND_STATISTICS */
+.uiContent {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+}
+/* DARKPACK EDIT ADD END */
+
 .tooltip_container {
   position: relative;
   font-size: 24px;
@@ -103,3 +112,146 @@ body {
 .tooltip_container:hover .tooltip_hover {
   visibility: visible;
 }
+
+/* DARKPACK EDIT ADD START - ROUNDEND_STATISTICS */
+.roundend_chart {
+  border-collapse: collapse;
+  margin-top: 2px;
+}
+
+.roundend_chart_name {
+  width: 170px;
+  white-space: nowrap;
+  padding-right: 8px;
+}
+
+.roundend_chart_count {
+  width: 28px;
+  text-align: right;
+  padding-right: 6px;
+}
+
+.roundend_chart_bar_cell {
+  width: 320px;
+}
+
+.roundend_chart_bar {
+  height: 14px;
+  border: 1px solid #000;
+}
+
+.roundend_flavor {
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 3px solid;
+  font-style: italic;
+}
+
+.roundend_tier {
+  font-style: italic;
+}
+
+.roundend_subheader {
+  font-variant: small-caps;
+  font-weight: bold;
+  color: #a8a8a8;
+}
+
+.roundend_vacant {
+  color: #777777;
+}
+
+.roundend_died {
+  color: #6e6262;
+  font-style: italic;
+}
+
+.roundend_torpor {
+  color: #7d8bb0;
+}
+
+.roundend_camarilla {
+  color: #c25b5b;
+}
+
+.roundend_anarchs {
+  color: #b5b5b5;
+}
+
+.roundend_sabbat {
+  color: #a58fb5;
+}
+
+.roundend_giovanni {
+  color: #7fa08a;
+}
+
+.roundend_diablerie {
+  color: #9a9a9a;
+  font-weight: bold;
+}
+
+.roundend_diablerie_border {
+  border-bottom: 2px solid #9a9a9a;
+}
+
+.roundend_totem {
+  color: #8a9a6a;
+}
+
+.roundend_heist {
+  color: #c9a646;
+}
+
+.roundend_botch {
+  color: #b33a3a;
+}
+
+.roundend_portrait {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin: 1px 5px 1px 0;
+  border: 1px solid #000;
+  background-color: #1f1f1f;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+.roundend_dots {
+  letter-spacing: 2px;
+}
+
+.roundend_tier_1 {
+  color: #b33a3a;
+}
+
+.roundend_tier_2 {
+  color: #c25b3a;
+}
+
+.roundend_tier_3 {
+  color: #c98a3a;
+}
+
+.roundend_tier_4 {
+  color: #c9b458;
+}
+
+.roundend_tier_5 {
+  color: #9fbf6f;
+}
+
+.roundend_tier_6 {
+  color: #6fbf73;
+}
+
+.roundend_embraced {
+  color: #b07fd6;
+  font-weight: bold;
+}
+
+.roundend_embraced_border {
+  border-bottom: 2px solid #b07fd6;
+}
+/* DARKPACK EDIT ADD END */

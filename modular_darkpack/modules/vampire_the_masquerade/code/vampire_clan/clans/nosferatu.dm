@@ -23,6 +23,8 @@
 	clan_marks = list(/datum/bodypart_overlay/simple/clan_mark/nosferatu_ears)
 	default_accessory = /datum/bodypart_overlay/simple/clan_mark/nosferatu_ears
 	subsplat_keys = /obj/item/vamp/keys/nosferatu
+	roundend_color = "#33402a"
+	roundend_flavor = "Every secret in the city passed through the sewers tonight."
 
 //CRIMSON GRID ADDITION - NOSFERATU GET NIGHT VISION
 /datum/subsplat/vampire_clan/nosferatu/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)

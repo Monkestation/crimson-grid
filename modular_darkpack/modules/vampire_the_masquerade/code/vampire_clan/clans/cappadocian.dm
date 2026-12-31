@@ -14,6 +14,8 @@
 	alt_sprite_greyscale = TRUE
 
 	whitelisted = TRUE
+	roundend_color = "#4a463a"
+	roundend_flavor = "The Clan of Death made a strange resurgence in " + CITY_NAME + ", as the Giovanni watched with anxiety."
 
 /datum/subsplat/vampire_clan/cappadocian/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
 	. = ..()

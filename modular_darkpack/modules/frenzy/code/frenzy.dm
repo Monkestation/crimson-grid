@@ -8,6 +8,7 @@
 		return
 
 	set_jitter_if_lower(1 SCENES)
+	mind?.add_round_stat(ROUND_STAT_FRENZIES)
 
 	message_admins("[ADMIN_LOOKUPFLW(src)] has entered frenzy[target ? " targeting [ADMIN_LOOKUPFLW(target)]": ""]. ([source])")
 	log_combat(src, (src || target), "has frenzied on because of \"[source]\" on")

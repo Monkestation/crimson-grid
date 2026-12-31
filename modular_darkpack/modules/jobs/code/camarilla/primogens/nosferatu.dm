@@ -27,6 +27,11 @@
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_NOSFERATU)
 
+	roundend_section = ROUNDEND_PRIMOGEN
+	roundend_title = "Nosferatu Primogen"
+	roundend_survived = "survived, and the secrets of " + CITY_NAME + " remain in their keeping."
+	roundend_died = "was killed, and took the secrets of " + CITY_NAME + " with them."
+
 /datum/job/vampire/primogen_nosferatu/after_spawn(mob/living/spawned, client/player_client)
 	. = ..()
 	var/datum/pc_network/schrecknet/net = GLOB.schrecknet

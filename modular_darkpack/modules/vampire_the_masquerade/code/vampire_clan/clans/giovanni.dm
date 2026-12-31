@@ -15,6 +15,8 @@
 	)
 	male_clothes = /obj/item/clothing/under/vampire/suit
 	female_clothes = /obj/item/clothing/under/vampire/suit/female
+	roundend_color = "#2f3b35"
+	roundend_flavor = "The dead of " + CITY_NAME + " weep as the slavers of Wraiths lined their pockets with Oboli forged from their servants' tormented souls."
 
 /datum/subsplat/vampire_clan/giovanni/on_join_round(mob/living/carbon/human/joining)
 	. = ..()

@@ -16,6 +16,8 @@ GLOBAL_LIST_EMPTY(madness_network)
 	male_clothes = /obj/item/clothing/under/vampire/malkavian
 	female_clothes = /obj/item/clothing/under/vampire/malkavian/female
 	subsplat_keys = /obj/item/vamp/keys/malkav
+	roundend_color = "#3b5263"
+	roundend_flavor = "The city listened to the madmen tonight, and some of it made sense..."
 
 /datum/subsplat/vampire_clan/malkavian/dominate
 	name = "Dominate Malkavian"

@@ -31,6 +31,8 @@
 
 	// Type to use for the extra clan mark they get.
 	var/datum/bodypart_overlay/simple/clan_mark/gargy_tail_type = /datum/bodypart_overlay/simple/clan_mark/gargoyle/tail
+	roundend_color = "#43464a"
+	roundend_flavor = "Stone wings lurked over the rooftops as statues' eyes followed the living, frozen in their hunt, or their eternal vigil."
 
 /datum/subsplat/vampire_clan/gargoyle/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
 	. = ..()

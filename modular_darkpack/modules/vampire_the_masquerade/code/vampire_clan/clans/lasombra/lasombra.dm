@@ -19,6 +19,8 @@
 	female_clothes = /obj/item/clothing/under/vampire/business
 	enlightenment = TRUE
 	subsplat_keys = /obj/item/vamp/keys/lasombra
+	roundend_color = "#0a0a0a"
+	roundend_flavor = "Something crept in the shadows in " + CITY_NAME + ", some called them 'Friends of the Night', to others, 'Lasombra'."
 
 
 /datum/subsplat/vampire_clan/lasombra/psychomania_effect(mob/living/target, mob/living/owner)

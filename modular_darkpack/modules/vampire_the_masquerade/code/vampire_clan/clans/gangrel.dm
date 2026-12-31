@@ -18,6 +18,8 @@
 		/datum/bodypart_overlay/simple/clan_mark/beast_tail,
 		/datum/bodypart_overlay/simple/clan_mark/beast_tail_and_legs,
 	)
+	roundend_color = "#4f3d22"
+	roundend_flavor = CITY_NAME + " received strange reports tonight of beasts in alleyways feasting on the blood of humans."
 
 /datum/subsplat/vampire_clan/gangrel/city
 	name = "City Gangrel"

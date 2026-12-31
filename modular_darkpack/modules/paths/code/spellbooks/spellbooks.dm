@@ -197,7 +197,7 @@
 	update_appearance()
 
 /obj/item/occult_book/proc/complete_study(mob/living/carbon/human/user)
-	user.research_points += study_research_value
+	user.adjust_research_points(study_research_value)
 	var/flavor_text = pick(study_flavor_texts)
 	to_chat(user, span_cult(flavor_text))
 

@@ -25,6 +25,10 @@
 
 	tgui_icon = FA_ICON_SHIELD
 
+	roundend_section = ROUNDEND_LEADERS
+	roundend_survived = "survived, as the Traditions were enforced with fang and claw."
+	roundend_died = "fell in " + CITY_NAME + " as the Hounds are left without a master, and the Prince without a fist."
+
 //CG Edit Start: Lets characters remember relevant keypad codes
 
 /datum/job/vampire/sheriff/after_spawn(mob/living/spawned, client/player_client)

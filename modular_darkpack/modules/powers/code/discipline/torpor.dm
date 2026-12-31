@@ -5,6 +5,7 @@
 	icon_state = "quietus"
 	power_type = /datum/discipline_power/torpor
 	selectable = FALSE // so it doesn't show up in the admin UI as selectable
+	roundend_tracked = FALSE
 
 /datum/discipline_power/torpor
 	name = "Torpor"

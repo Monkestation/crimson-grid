@@ -14,6 +14,8 @@
 	male_clothes = /obj/item/clothing/under/vampire/emo
 	female_clothes = /obj/item/clothing/under/vampire/emo
 	whitelisted = FALSE
+	roundend_color = "#2b3326"
+	roundend_flavor = "Something strange fed on the organs of the innocent tonight."
 
 /datum/subsplat/vampire_clan/nagaraja/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
 	. = ..()

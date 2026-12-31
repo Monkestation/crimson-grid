@@ -33,7 +33,7 @@ SUBSYSTEM_DEF(occult_research)
 			if("Obtenebration")
 				research_gain += obtenebration_bonus
 
-		user.research_points += research_gain
+		user.adjust_research_points(research_gain)
 
 	if(COOLDOWN_FINISHED(src, research_notification_cooldown))
 		COOLDOWN_START(src, research_notification_cooldown, 10 MINUTES)
@@ -45,6 +45,14 @@ GAME_VERB_PROC_DESC(/mob/living/carbon/human, check_research_points, "Check Rese
 		return
 
 	to_chat(src, span_notice("You currently have [research_points] research points."))
+
+/// adds and tracks research points for a mob
+/mob/living/proc/adjust_research_points(amount)
+	var/old_points = research_points
+	research_points = max(research_points + amount, 0)
+	var/gained = research_points - old_points
+	if(gained > 0)
+		mind?.add_round_stat(ROUND_STAT_RESEARCH_GAINED, gained)
 
 
 /datum/controller/subsystem/occult_research/proc/process_blood_collection(mob/living/carbon/human/caster, datum/reagent/blood/blood_sample)
@@ -97,5 +105,5 @@ GAME_VERB_PROC_DESC(/mob/living/carbon/human, check_research_points, "Check Rese
 			research_message = "You gain [research_award] research points."
 		*/
 
-	caster.research_points += research_award
+	caster.adjust_research_points(research_award)
 	to_chat(caster, span_notice("[research_message]"))

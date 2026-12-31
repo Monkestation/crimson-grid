@@ -16,6 +16,8 @@
 	enlightenment = TRUE
 	//restricted_disciplines = list(/datum/discipline/vicissitude)
 	whitelisted = FALSE
+	roundend_color = "#3a2235"
+	roundend_flavor = "The old lords and Kolduns of the East kept their hospitality tonight, in some strange gathering in " + CITY_NAME + "..."
 
 /datum/subsplat/vampire_clan/old_clan_tzimisce/on_join_round(mob/living/carbon/human/joining)
 	. = ..()

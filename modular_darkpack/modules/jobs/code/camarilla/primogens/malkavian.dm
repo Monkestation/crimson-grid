@@ -27,6 +27,11 @@
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_MALKAVIAN, VAMPIRE_CLAN_DOMINATE_MALKAVIAN)
 
+	roundend_section = ROUNDEND_PRIMOGEN
+	roundend_title = "Malkavian Primogen"
+	roundend_survived = "survived, and their mad counsel still whispers through the Prince's court."
+	roundend_died = "met Final Death... or is that just an illusion?"
+
 /datum/outfit/job/vampire/malkav
 	name = JOB_PRIMOGEN_MALKAVIAN
 	jobtype = /datum/job/vampire/primogen_malkavian

@@ -18,6 +18,8 @@
 	female_clothes = /obj/item/clothing/under/vampire/salubri/female
 	enlightenment = FALSE
 	subsplat_keys = /obj/item/vamp/keys/salubri
+	roundend_color = "#4a4d5e"
+	roundend_flavor = "The Ghost Clan emerged from extinction, a sure sign of Gehenna."
 
 /datum/subsplat/vampire_clan/salubri/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
 	. = ..()

@@ -17,6 +17,8 @@
 	male_clothes = /obj/item/clothing/under/vampire/brujah
 	female_clothes = /obj/item/clothing/under/vampire/brujah/female
 	subsplat_keys = /obj/item/vamp/keys/brujah
+	roundend_color = "#7a2e12"
+	roundend_flavor = "The streets ran hot with rhetoric and broken knuckles. The rabble ruled the night."
 
 
 /datum/subsplat/vampire_clan/brujah/psychomania_effect(mob/living/target, mob/living/owner)

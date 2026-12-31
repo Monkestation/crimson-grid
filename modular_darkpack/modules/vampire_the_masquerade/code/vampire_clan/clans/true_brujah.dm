@@ -15,3 +15,5 @@
 	female_clothes = /obj/item/clothing/under/vampire/business
 	restricted_disciplines = list(/datum/discipline/celerity)
 	whitelisted = TRUE
+	roundend_color = "#452626"
+	roundend_flavor = "The Elois made a strange resurgence in " + CITY_NAME + ", a sure sign of Gehenna..."

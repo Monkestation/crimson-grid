@@ -1,5 +1,9 @@
 // Just a generic span with class
 #define span_class(class, str) ("<span class='[class]'>" + str + "</span>")
+// DARKPACK EDIT ADD START - ROUNDEND_STATISTICS
+// Generic span with a text color
+#define span_colored(color, str) ("<span style='color:[color];'>" + str + "</span>")
+// DARKPACK EDIT ADD END
 
 // Sorted alphabetically
 #define span_abductor(str) ("<span class='abductor'>" + str + "</span>")
@@ -130,6 +134,15 @@
 #define span_revenwarning(str) ("<span class='revenwarning'>" + str + "</span>")
 #define span_robot(str) ("<span class='robot'>" + str + "</span>")
 #define span_rose(str) ("<span class='rose'>" + str + "</span>")
+// DARKPACK EDIT ADD START - ROUNDEND_STATISTICS
+#define span_roundend_diablerie(str) ("<span class='roundend_diablerie'>" + str + "</span>")
+#define span_roundend_died(str) ("<span class='roundend_died'>" + str + "</span>")
+#define span_roundend_embraced(str) ("<span class='roundend_embraced'>" + str + "</span>")
+#define span_roundend_subheader(str) ("<span class='roundend_subheader'>" + str + "</span>")
+#define span_roundend_tier(str) ("<span class='roundend_tier'>" + str + "</span>")
+#define span_roundend_torpor(str) ("<span class='roundend_torpor'>" + str + "</span>")
+#define span_roundend_vacant(str) ("<span class='roundend_vacant'>" + str + "</span>")
+// DARKPACK EDIT ADD END - ROUNDEND_STATISTICS
 #define span_sans(str) ("<span class='sans'>" + str + "</span>")
 #define span_sciradio(str) ("<span class='sciradio'>" + str + "</span>")
 #define span_secradio(str) ("<span class='secradio'>" + str + "</span>")

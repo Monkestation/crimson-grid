@@ -10,6 +10,10 @@
  */
 
 
+/datum/job_department
+	/// heading for this department's leaders at roundend - uses department_name if null
+	var/roundend_name
+
 // Kindred
 
 // Cammy
@@ -20,6 +24,7 @@
 	department_experience_type = EXP_TYPE_CAMARILLA
 	display_order = 1
 	ui_color = "#6681a5"
+	roundend_name = "The Camarilla"
 
 /datum/job_department/church
 	department_name = DEPARTMENT_CHURCH
@@ -53,6 +58,7 @@
 	department_experience_type = EXP_TYPE_ANARCH
 	display_order = 5
 	ui_color = "#a56666"
+	roundend_name = "The Anarchs"
 
 // Antuk or whatever
 /datum/job_department/giovanni
@@ -62,6 +68,7 @@
 	department_experience_type = EXP_TYPE_GIOVANNI
 	display_order = 6
 	ui_color = "#66a569ff"
+	roundend_name = "The Giovanni"
 
 /datum/job_department/chantry
 	department_name = DEPARTMENT_CHANTRY
@@ -78,6 +85,7 @@
 	department_experience_type = EXP_TYPE_MANOR
 	display_order = 8
 	ui_color = "#a066a5ff"
+	roundend_name = "Clan Tzimisce"
 
 // Antag*
 /datum/job_department/sabbat
@@ -87,6 +95,7 @@
 	department_experience_type = EXP_TYPE_SABBAT
 	display_order = 9
 	ui_color = "#4e4e4eff"
+	roundend_name = "The Sabbat"
 
 // Fera
 /datum/job_department/gaia

@@ -15,3 +15,5 @@
 	enlightenment = FALSE
 	whitelisted = TRUE
 	subsplat_keys = /obj/item/vamp/keys/daughters
+	roundend_color = "#5a2e4c"
+	roundend_flavor = "Strange, pale celebrities walked the streets among the living."

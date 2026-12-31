@@ -26,6 +26,11 @@
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_VENTRUE)
 
+	roundend_section = ROUNDEND_PRIMOGEN
+	roundend_title = "Ventrue Primogen"
+	roundend_survived = "survived, and the web of blood oaths binding " + CITY_NAME + " to the Blue Bloods held fast - one more board won in the Jyhad."
+	roundend_died = "was killed in " + CITY_NAME + ", as the Blue Bloods quietly settle the matter of succession."
+
 /datum/outfit/job/vampire/ventrue
 	name = JOB_PRIMOGEN_VENTRUE
 	jobtype = /datum/job/vampire/primogen_ventrue

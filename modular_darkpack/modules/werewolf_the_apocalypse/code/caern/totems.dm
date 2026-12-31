@@ -92,6 +92,7 @@
 	if(broken)
 		return
 	broken = TRUE
+	add_roundend_event(new /datum/roundend_event/totem_broken(name))
 	set_light(0)
 	update_icon(UPDATE_ICON)
 	var/obj/umbra_portal/prev = locate() in get_step(src, SOUTH)
