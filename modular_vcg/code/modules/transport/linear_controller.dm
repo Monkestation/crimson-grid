@@ -61,6 +61,8 @@
 	var/lift_z = prime_lift.z
 	// We're already at the desired z-level!
 	if(target_z == lift_z)
+		floor_queue -= "[target_z]"
+		check_floor_queue(loop_callback, user) // emergency fallback
 		return FALSE
 
 	// The amount of z levels between the our and target_z
