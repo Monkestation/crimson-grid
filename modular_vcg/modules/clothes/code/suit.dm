@@ -93,6 +93,40 @@
 	desc = "A red and white japanese racing jacket."
 	icon_state = "redwhite_racejacket"
 
+/datum/armor/racing_jacket/fake
+	melee = 0
+	bullet = 0
+	laser = 0
+	energy = 0
+	bomb = 0
+	fire = 0
+	acid = 0
+	wound = 0
+
+/obj/item/clothing/suit/vampire/racing_jacket/fake/blackblue
+	name = "Black and Blue racing jacket"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "blackblue_racejacket"
+
+/obj/item/clothing/suit/vampire/racing_jacket/fake/whitered
+	name = "White and Red racing jacket"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "whitered_racejacket"
+
+/obj/item/clothing/suit/vampire/racing_jacket/fake/whiteyellow
+	name = "White and Yellow racing jacket"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "whiteyellow_racejacket"
+
+/obj/item/clothing/suit/vampire/racing_jacket/fake/bluewhite
+	name = "Blue and White racing jacket"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "bluewhite_racejacket"
+
+/obj/item/clothing/suit/vampire/racing_jacket/fake/redwhite
+	name = "Red and White racing jacket"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "redwhite_racejacket"
 // Knight Armor Changes
 
 /obj/item/clothing/suit/armor/riot/knight

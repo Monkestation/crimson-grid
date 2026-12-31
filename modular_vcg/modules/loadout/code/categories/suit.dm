@@ -28,27 +28,27 @@
 
 /datum/loadout_item/suit/jacket/racingjacket
 	name = "Black and Yellow Racing Jacket"
-	item_path = /obj/item/clothing/suit/vampire/racing_jacket
+	item_path = /obj/item/clothing/suit/vampire/racing_jacket/fake
 
 /datum/loadout_item/suit/jacket/racingjacket/blackblue
 	name = "Black and Blue Racing Jacket"
-	item_path = /obj/item/clothing/suit/vampire/racing_jacket/blackblue
+	item_path = /obj/item/clothing/suit/vampire/racing_jacket/fake/blackblue
 
 /datum/loadout_item/suit/jacket/racingjacket/whitered
 	name = "White and Red Racing Jacket"
-	item_path = /obj/item/clothing/suit/vampire/racing_jacket/whitered
+	item_path = /obj/item/clothing/suit/vampire/racing_jacket/fake/whitered
 
 /datum/loadout_item/suit/jacket/racingjacket/whiteyellow
 	name = "White and Yellow Racing Jacket"
-	item_path = /obj/item/clothing/suit/vampire/racing_jacket/whiteyellow
+	item_path = /obj/item/clothing/suit/vampire/racing_jacket/fake/whiteyellow
 
 /datum/loadout_item/suit/jacket/racingjacket/bluewhite
 	name = "Blue and White Racing Jacket"
-	item_path = /obj/item/clothing/suit/vampire/racing_jacket/bluewhite
+	item_path = /obj/item/clothing/suit/vampire/racing_jacket/fake/bluewhite
 
 /datum/loadout_item/suit/jacket/racingjacket/redwhite
 	name = "Red and White Racing Jacket"
-	item_path = /obj/item/clothing/suit/vampire/racing_jacket/redwhite
+	item_path = /obj/item/clothing/suit/vampire/racing_jacket/fake/redwhite
 
 /datum/loadout_item/suit/trenchcoat/whitecoat
 	name = "Trenchcoat (White)"

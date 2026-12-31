@@ -37,3 +37,27 @@
 /datum/loadout_item/head/voodoo_hat
 	name = "Voodoo Hat"
 	item_path = /obj/item/clothing/head/vampire/voodoohat
+
+/datum/loadout_item/head/bikehelmet_white
+	name = "bike helmet (white)"
+	item_path = /obj/item/clothing/head/vampire/bikehelmet/fake/white
+
+/datum/loadout_item/head/bikehelmet_yellow
+	name = "bike helmet (yellow)"
+	item_path = /obj/item/clothing/head/vampire/bikehelmet/fake/yellow
+
+/datum/loadout_item/head/bikehelmet_red
+	name = "bike helmet (red)"
+	item_path = /obj/item/clothing/head/vampire/bikehelmet/fake/red
+
+/datum/loadout_item/head/bikehelmet_blue
+	name = "bike helmet (blue)"
+	item_path = /obj/item/clothing/head/vampire/bikehelmet/fake/blue
+
+/datum/loadout_item/head/bikehelmet_raceblue
+	name =  "racing helmet (white)"
+	item_path = /obj/item/clothing/head/vampire/bikehelmet/fake/raceblue
+
+/datum/loadout_item/head/bikehelmet_racewhite
+	name = "racing helmet (white)"
+	item_path = /obj/item/clothing/head/vampire/bikehelmet/fake/racewhite
