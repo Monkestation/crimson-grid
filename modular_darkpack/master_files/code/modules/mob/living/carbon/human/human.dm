@@ -2,6 +2,11 @@
 	// DARKPACK TODO - reimplement in a sane way.
 	if(href_list["masquerade_violation"])
 		if(!ismundane(usr))
+//CG ADD
+	if(istype(living_user) && !can_see(living_user, Topic, DEFAULT_SIGHT_DISTANCE))
+		if(!silent)
+			to_chat(user, span_warning("You can't see them!"))
+//CG ADD END
 			return
 		var/mob/living/carbon/human/reporter = usr
 		if(IS_UNCONSCIOUS_OR_CRIT(reporter))
