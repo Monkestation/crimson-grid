@@ -192,6 +192,7 @@
 	if(successes >= 1)
 		return TRUE
 	else
+		do_cooldown(TRUE) // CRIMSON GRID EDIT ADD: Makes failed rolls trigger the cooldown so it can't be spammed until you succeed
 		return FALSE
 
 /datum/discipline_power/obeah/anesthetic_touch/activate(mob/living/target)
