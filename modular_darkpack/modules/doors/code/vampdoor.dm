@@ -298,6 +298,7 @@
 	if(istype(tool, /obj/item/door_repair_kit))
 		return try_repair(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
 
+//CRIMSON GRID EDIT - Added door repair with door item
 	if(istype(tool, /obj/item/shield/door))
 		if(tool.icon_state == base_icon_state)
 			var/obj/item/other_item = user.get_inactive_held_item()
@@ -306,6 +307,7 @@
 			else balloon_alert(user, "need a screwdriver in your other hand!")
 		else balloon_alert(user, "wrong door type for this frame!")
 		return ITEM_INTERACT_BLOCKING
+//CRIMSON GRID EDIT END
 
 	if(istype(tool, /obj/item/vamp/keys/hack))
 		return try_lockpick(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
