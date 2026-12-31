@@ -196,7 +196,8 @@
 		return FALSE
 
 	if(!istype(gangy_form))
-		gangy_form = new gangy_form(owner.mind)
+		var/form_type = initial(gangy_form)
+		gangy_form = new form_type(owner.mind)
 	gangy_form.Grant(owner)
 	//Cancelled player input, cancel the ability.
 	if(!gangy_form.Activate(owner))
