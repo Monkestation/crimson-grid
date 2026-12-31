@@ -301,7 +301,7 @@
 	if(istype(tool, /obj/item/shield/door))
 		if(tool.icon_state == base_icon_state)
 			var/obj/item/other_item = user.get_inactive_held_item()
-			if(istype(other_item, /obj/item/screwdriver))
+			if(other_item?.tool_behaviour == TOOL_SCREWDRIVER)
 				return try_repair(user, tool) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING
 			else balloon_alert(user, "need a screwdriver in your other hand!")
 		else balloon_alert(user, "wrong door type for this frame!")
