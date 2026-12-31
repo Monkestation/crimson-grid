@@ -97,3 +97,18 @@
 			trance = TRUE
 			psychonaut.apply_status_effect(/datum/status_effect/trance, 30 SECONDS, TRUE)
 
+/datum/reagent/silver
+	overdose_threshold = 100
+	var/kiasyd = FALSE
+
+/datum/reagent/silver/overdose_process(mob/living/affected_mob, seconds_per_tick, metabolization_ratio)
+	. = ..()
+	if (!kiasyd)
+		kiasyd = TRUE
+		if(get_shifter_splat(affected_mob))
+			affected_mob.gib(DROP_ALL_REMAINS)
+			return
+		var/mob/living/carbon/human/owner = affected_mob
+		owner.set_body_sprite("kiasyd")
+		owner.update_body_parts()
+		owner.update_body()
