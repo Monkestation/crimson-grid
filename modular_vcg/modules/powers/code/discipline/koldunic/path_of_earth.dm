@@ -37,10 +37,15 @@
 
 /datum/discipline_power/path_of_earth/grasp_of_earth/proc/immobilize_target(mob/living/target, duration = 4 SECONDS)
 	ADD_TRAIT(target, TRAIT_IMMOBILIZED, DISCIPLINE_TRAIT(type))
+	RegisterSignal(target, COMSIG_MOB_APPLY_DAMAGE, on_damaged())
 
 /datum/discipline_power/path_of_earth/grasp_of_earth/proc/release_target(mob/living/target)
 	to_chat(target, span_danger("You feel the earth fall away you are able to move again"))
 	REMOVE_TRAIT(target, TRAIT_IMMOBILIZED, DISCIPLINE_TRAIT(type))
+	UnregisterSignal(target, COMSIG_MOB_APPLY_DAMAGE)
+
+/datum/discipline_power/path_of_earth/grasp_of_earth/proc/on_damaged(mob/living/target)
+	release_target(target)
 
 /datum/discipline_power/path_of_earth/grasp_of_earth/activate(mob/living/target)
 	. = ..()
@@ -51,7 +56,6 @@
 //		var/mutable_appearance/serpentis_overlay = mutable_appearance('modular_darkpack/modules/powers/icons/serpentis.dmi', "serpentis", -POWERS_LAYER)
 //		H.overlays_standing[POWERS_LAYER] = serpentis_overlay           //overlay stuff please ignore remove once finished
 //		H.apply_overlay(POWERS_LAYER)
-	immobilize_target(target)
 
 /datum/discipline_power/path_of_earth/grasp_of_earth/deactivate(mob/living/target)
 	. = ..()
@@ -340,4 +344,4 @@
 	for(var/mob/living/victim in range(3, impact_center))
 		victim.apply_damage(80, BRUTE,BODY_ZONE_L_LEG)
 		victim.apply_damage(80, BRUTE,BODY_ZONE_R_LEG)
-		victim.Knockdown(45 SECONDS)
+		victim.Knockdown(10 SECONDS)

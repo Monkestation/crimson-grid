@@ -263,7 +263,7 @@
 			var/mob/living/carbon/human/H = attacker
 			H.electrocution_animation(40)
 		attacker.adjust_jitter_up_to(2 SECONDS, 15)
-		attacker.Stun(3 SECONDS)
+		attacker.Stun(1 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL - ORIGINAL: attacker.Stun(3 SECONDS)
 		attacker.adjust_fire_loss(30)
 
 /datum/discipline_power/thaumaturgy/path/levinbolt/three/proc/powerarray_target_click(mob/source, atom/target, params)
@@ -331,8 +331,8 @@
 	// Better chance to stun with more successes
 	var/stun_chance = min(30 + (success_count * 15), 85)
 	if(bolt_energy >= 20 && prob(stun_chance))
-		var/stun_duration = (success_count) SECONDS
-		current_target.Paralyze(stun_duration)
+		var/stun_duration = 2 SECONDS // CRIMSON GRID EDIT: HARDSTUN REMOVAL - ORIGINAL: var/stun_duration = (success_count) SECONDS
+		current_target.Knockdown(stun_duration) // CRIMSON GRID EDIT: HARDSTUN REMOVAL - ORIGINAL: current_target.Paralyze(stun_duration)
 		current_target.visible_message(span_warning("[current_target] convulses violently from the electrical shock!"))
 
 	already_hit += current_target
@@ -477,7 +477,7 @@
 		var/mob/living/carbon/human/H = attacker
 		H.electrocution_animation(60)
 	addtimer(CALLBACK(attacker, TYPE_PROC_REF(/mob, emote), "scream"), 1)
-	attacker.Stun(4 SECONDS)
+	attacker.Stun(1 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL - ORIGINAL: attacker.Stun(4 SECONDS)
 	attacker.electrocute_act(rand(10,20), owner, siemens_coeff = 1, flags = NONE)
 	var/datum/effect_system/basic/spark_spread/spark_system = new(get_turf(attacker), 5, 1)
 	spark_system.start()

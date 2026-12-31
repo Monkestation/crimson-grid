@@ -87,7 +87,7 @@ Presence powers, etc
 	dementation_overlay.pixel_z = 1
 	target.overlays_standing[POWERS_LAYER] = dementation_overlay
 	target.apply_overlay(POWERS_LAYER)
-	target.Stun(duration_length)
+	target.Stun(1 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL - ORIGINAL: target.Stun(duration_length)
 	target.emote(pick("laugh","scream","cry")) // pick a random emotion for them to experience
 	var/attack_text = spooky_font_replace(dementation_phrase) // malk-ify what the attacker said
 	owner.say(attack_text, spans = list("bold", "singing")) // the malk speech uses bold and singing spans
