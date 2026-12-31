@@ -282,7 +282,6 @@
 	fire_delay = 1
 	burst_size = 1
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
-	projectile_damage_multiplier = 1.1
 	masquerade_violating = FALSE
 	custom_price = 1500
 	serial_type = "JS"
@@ -301,7 +300,6 @@
 	weapon_weight = WEAPON_MEDIUM
 	fire_delay = 3
 	fire_sound_volume = 100
-	projectile_damage_multiplier = 0.75
 	spread = 5
 	recoil = 6
 	custom_price = 1300
