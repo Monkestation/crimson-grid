@@ -16,6 +16,7 @@
 
 	var/floor_key = "[target_z]"
 	if(floor_queue[floor_key])
+		check_floor_queue(loop_callback, user) // emergency fallback
 		return
 	if(!direction)
 		// Direction (up/down) needed to go to reach target_z

@@ -320,6 +320,11 @@
 				return TRUE // Something is inaccurate, update UI
 
 			var/datum/transport_controller/linear/lift = lift_weakref?.resolve()
+
+			if(istype(lift, /datum/transport_controller/linear/elevator))
+				INVOKE_ASYNC(lift, TYPE_PROC_REF(/datum/transport_controller/linear/elevator, add_to_queue), desired_z, CALLBACK(src, PROC_REF(check_panel)), usr)
+				return TRUE
+
 			if(!lift || lift.controller_status & CONTROLS_LOCKED)
 				return TRUE // We shouldn't be moving anything, update UI
 
@@ -349,6 +354,12 @@
 			deltimer(door_reset_timerid)
 			reset_doors()
 			return TRUE // We closed all the doors, update the UI so the door button is replaced correctly
+
+		if("door_open")
+			var/datum/transport_controller/linear/elevator/lift = lift_weakref?.resolve()
+			if(istype(lift))
+				lift.hold_doors_open(CALLBACK(src, PROC_REF(check_panel)), usr)
+			return
 
 /// Callback for move_to_zlevel to ensure the elevator can continue to move.
 /obj/machinery/elevator_control_panel/proc/check_panel()
