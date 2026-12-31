@@ -26,7 +26,7 @@
 		victim.Knockdown(2 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL - ORIGINAL: victim.Knockdown(3 SECONDS)
 		// victim.Immobilize(3 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL
 		playsound(caster, 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/gifts/falling_touch_activate.ogg', 75, FALSE) // red-tailed hawk sound mixed with disintegrate.ogg
-		SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION)
+		// SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION) // CRIMSON GRID EDIT: HARDSTUN REMOVAL
 		if(holding)
 			victim.attackby(holding, caster)
 		else
