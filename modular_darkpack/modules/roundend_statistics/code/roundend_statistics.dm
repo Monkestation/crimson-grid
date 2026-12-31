@@ -80,8 +80,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	parts += roundend_bar_chart("Garou Tribes", tribes)
 	parts += notable_deeds_report()
 	parts += "</div>"
-	var/report = parts.Join()
-	return "[roundend_portrait_styles(report)][report]"
+	return parts.Join()
 
 /// the city's leaders and primogen, and if they survived
 /datum/controller/subsystem/ticker/proc/court_report()
@@ -332,10 +331,7 @@ GLOBAL_ALIST_INIT(roundend_factions, alist(
 	var/lineage = body.get_clan()?.name || get_garou_splat(body)?.tribe?.name
 	var/rank = (ishuman(body) && get_kindred_splat(body)) ? roundend_kindred_rank(body, player_mind) : main_splat?.name
 	var/description = main_splat ? "\a [rank][lineage ? " of the [lineage]" : ""]" : "a mortal"
-	var/portrait = roundend_portrait(player_mind, body)
-	if(portrait)
-		parts += "<style>[roundend_portrait_style(player_mind.roundend_portrait_id)]</style>"
-	parts += "<br>You were [portrait][roundend_name(player_mind.name)], [description], the [player_mind.assigned_role.title]."
+	parts += "<br>You were [roundend_portrait(player_mind, body)][roundend_name(player_mind.name)], [description], the [player_mind.assigned_role.title]."
 
 	if(get_kindred_splat(body))
 		parts += "<br>Generation: [body.get_generation()]"

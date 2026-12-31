@@ -422,6 +422,7 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 	roundend_report.stylesheets = list()
 	roundend_report.add_stylesheet("roundend", 'html/browser/roundend.css')
 	roundend_report.add_stylesheet("font-awesome", 'html/font-awesome/css/all.min.css')
+	add_roundend_portraits(roundend_report, C, last_round = !isnull(report_type)) // DARKPACK EDIT ADD - ROUNDEND_STATISTICS
 	roundend_report.open(FALSE)
 
 /datum/controller/subsystem/ticker/proc/personal_report(client/C, popcount)
@@ -460,6 +461,7 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 	GLOB.common_report = build_roundend_report()
 	GLOB.survivor_report = survivor_report(popcount)
 	log_roundend_report()
+	generate_roundend_portraits() // DARKPACK EDIT ADD - ROUNDEND_STATISTICS
 	for(var/client/C in GLOB.clients)
 		show_roundend_report(C)
 		give_show_report_button(C)
