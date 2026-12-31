@@ -664,6 +664,7 @@ GLOBAL_LIST_INIT(cardboard_recipes, list ( \
 		new /datum/stack_recipe("bandage box", /obj/item/storage/box/bandages, crafting_flags = NONE, category = CAT_CONTAINERS)
 		)),
 
+//CRIMSON GRID EDIT ADD
 	new/datum/stack_recipe_list("empty ammo boxes", list(
 		new /datum/stack_recipe("ammo box (9mm)", /obj/item/ammo_box/darkpack/c9mm/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
 		new /datum/stack_recipe("ammo box (9mm, +P)", /obj/item/ammo_box/darkpack/c9mm/plus/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
@@ -693,6 +694,7 @@ GLOBAL_LIST_INIT(cardboard_recipes, list ( \
 		new /datum/stack_recipe("cartriage bag (.75 ball)", /obj/item/ammo_box/darkpack/c75/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
 		new /datum/stack_recipe("cartriage bag (.75 silver ball)", /obj/item/ammo_box/darkpack/c75/silver/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS)
 		)),
+	//CRIMSON GRID EDIT END
 
 	null, \
 ))
