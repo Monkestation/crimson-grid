@@ -101,12 +101,11 @@
 	overdose_threshold = 100
 	var/kiasyd = FALSE
 
-/datum/reagent/silver/overdose_process(mob/living/affected_mob, seconds_per_tick, metabolization_ratio)
+/datum/reagent/silver/overdose_process(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
 	. = ..()
 	if (!kiasyd)
 		kiasyd = TRUE
 		if(get_shifter_splat(affected_mob))
-			fera_silver_damage(affected_mob, 5)
 			holder.del_reagent(type)
 			affected_mob.vomit(VOMIT_CATEGORY_BLOOD, lost_nutrition = rand(20, 30))
 			return
