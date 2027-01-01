@@ -47399,8 +47399,24 @@
 "kda" = (
 /obj/structure/table/wood/fancy/black,
 /obj/effect/turf_decal/siding/grey/inner_corner,
-/obj/machinery/button/curtain{
-	id = "venOfficeCurtain"
+/obj/item/folder/yellow{
+	pixel_y = 7
+	},
+/obj/item/stamp/void{
+	pixel_y = 13;
+	pixel_x = 10
+	},
+/obj/item/folder/red{
+	pixel_y = 3
+	},
+/obj/item/folder/blue,
+/obj/item/stamp/denied{
+	pixel_y = 7;
+	pixel_x = 10
+	},
+/obj/item/stamp/granted{
+	pixel_x = 10;
+	pixel_y = -1
 	},
 /obj/item/smartphone/crownblue_stationary{
 	pixel_y = 8
@@ -53826,24 +53842,8 @@
 "lAC" = (
 /obj/structure/table/wood/fancy/black,
 /obj/effect/turf_decal/siding/grey,
-/obj/item/folder/yellow{
-	pixel_y = 7
-	},
-/obj/item/folder/red{
-	pixel_y = 3
-	},
-/obj/item/folder/blue,
-/obj/item/stamp/void{
-	pixel_y = 13;
-	pixel_x = 10
-	},
-/obj/item/stamp/denied{
-	pixel_y = 7;
-	pixel_x = 10
-	},
-/obj/item/stamp/granted{
-	pixel_x = 10;
-	pixel_y = -1
+/obj/machinery/button/curtain{
+	id = "venOfficeCurtain"
 	},
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/jazzclub)
@@ -55623,12 +55623,12 @@
 /area/vtm/interior/supply)
 "lWC" = (
 /obj/structure/table/wood/fancy/black,
+/obj/effect/turf_decal/siding/grey/inner_corner{
+	dir = 8
+	},
 /obj/item/documents/nanotrasen{
 	desc = "A handful of papers detailing the profits and losses of various Ventrue-owned businesses in the city.";
 	name = "profit and loss reports"
-	},
-/obj/effect/turf_decal/siding/grey/inner_corner{
-	dir = 8
 	},
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/jazzclub)
