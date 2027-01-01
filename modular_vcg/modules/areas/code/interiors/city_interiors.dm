@@ -11,6 +11,15 @@
 	name = "Antique Store"
 	icon_state = "shop_antique"
 
+// Crimson Grid Edit: Leopold Church Music - Start
+
+/area/vtm/interior/oldchurch
+	ambience_index = AMBIENCE_OFFICE
+	music_index = MUSIC_CHURCH
+
+// Crimson Grid Edit: Leopold Church Music - End
+
+
 // Crimson Grid Addition: Helios Overnight Services: Nest and Bawn Addition - Start
 
 /area/vtm/interior/hos
