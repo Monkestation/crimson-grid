@@ -339,7 +339,7 @@
 	vehicle_move_delay += 1
 
 /datum/component/riding/vehicle/scooter/skateboard/wheelys
-	vehicle_move_delay = 0
+	vehicle_move_delay = 2 // DARKPACK EDIT CHANGE - ORIGINAL: vehicle_move_delay = 0
 	can_slow_down = FALSE
 
 /datum/component/riding/vehicle/scooter/skateboard/wheelys/rollerskates
