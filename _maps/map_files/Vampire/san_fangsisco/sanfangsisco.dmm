@@ -13626,6 +13626,11 @@
 /obj/effect/turf_decal/bordur/corner,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/supply)
+"cep" = (
+/obj/machinery/light/prince/directional/north,
+/mob/living/carbon/human/npc/bouncer/voivodate,
+/turf/open/floor/plating/sidewalkalt,
+/area/vtm/outside/pacificheights/old)
 "cer" = (
 /obj/machinery/chem_dispenser{
 	pixel_y = 4;
@@ -17565,21 +17570,6 @@
 /obj/structure/flora/bush/sparsegrass/style_random,
 /turf/open/misc/dirt,
 /area/vtm/interior/wyld/caern/internal)
-"cVK" = (
-/obj/effect/turf_decal/siding/wideplating/dark,
-/obj/effect/mapping_helpers/door/bash_difficulty/five,
-/obj/structure/vampdoor/wood{
-	dir = 1;
-	lock_id = "tzimiscemanor";
-	locked = 1;
-	lockpick_difficulty = 18
-	},
-/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
-/obj/effect/mapping_helpers/door/bash_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/tzimisce_manor)
 "cVM" = (
 /obj/structure/coclock,
 /obj/machinery/light/prince/directional/north,
@@ -17908,6 +17898,10 @@
 	},
 /turf/open/misc/grass,
 /area/vtm/interior/bianchiBank)
+"daG" = (
+/mob/living/carbon/human/npc/bouncer/voivodate,
+/turf/open/floor/plating/sidewalkalt,
+/area/vtm/outside/pacificheights/old)
 "daK" = (
 /obj/effect/landmark/npcwall,
 /turf/open/misc/grass,
@@ -21338,6 +21332,22 @@
 /obj/structure/closet/cardboard,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/sewer)
+"dMk" = (
+/obj/effect/turf_decal/siding/wideplating/dark,
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
+/obj/structure/vampdoor/wood{
+	dir = 1;
+	lock_id = "tzimiscemanor";
+	locked = 1;
+	lockpick_difficulty = 18
+	},
+/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/vip_barrier/voivodate,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/tzimisce_manor)
 "dMu" = (
 /obj/structure/lattice/catwalk{
 	pixel_x = 1
@@ -23312,6 +23322,24 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
+"ehP" = (
+/obj/structure/vampdoor/wood{
+	dir = 1;
+	lock_id = "tzimiscemanor";
+	locked = 1;
+	lockpick_difficulty = 10
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/vip_barrier/voivodate,
+/turf/open/floor/wood/old,
+/area/vtm/interior/tzimisce_manor)
 "ehZ" = (
 /obj/structure/dresser,
 /turf/open/floor/wood/smooth/old,
@@ -26561,6 +26589,29 @@
 	},
 /turf/open/water/beach,
 /area/vtm/outside/chinatown)
+"eSH" = (
+/obj/structure/table/wood,
+/obj/item/pen/fourcolor,
+/obj/structure/platform/lowwall/painted,
+/obj/machinery/pc_card_reader,
+/obj/machinery/pc_card_reader/loan{
+	pixel_y = 11
+	},
+/obj/item/reagent_containers/cup/glass/vampirewater{
+	pixel_y = 10;
+	pixel_x = 12
+	},
+/obj/item/reagent_containers/cup/glass/coffee/vampire{
+	pixel_y = 10;
+	pixel_x = -11
+	},
+/obj/item/reagent_containers/cup/glass/coffee/vampire{
+	pixel_x = -12;
+	pixel_y = 3
+	},
+/obj/effect/mapping_helpers/networked/network_id/bianchi,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/bianchiBank)
 "eST" = (
 /obj/structure/disposalpipe/trunk,
 /turf/open/water/vamp_sewer,
@@ -35364,6 +35415,11 @@
 	},
 /turf/open/misc/beach/vamp,
 /area/vtm)
+"gPF" = (
+/obj/machinery/light/prince/directional/north,
+/mob/living/carbon/human/npc/bouncer/voivodate,
+/turf/open/misc/dirt,
+/area/vtm/outside/pacificheights/old)
 "gPK" = (
 /obj/structure/vampdoor/wood{
 	lock_id = "banuhaqim";
@@ -42547,23 +42603,6 @@
 /obj/item/reagent_containers/cup/glass/drinkingglass/wine_glass,
 /turf/open/floor/wood/old,
 /area/vtm/interior/oldchurch)
-"iuX" = (
-/obj/effect/turf_decal/siding/wideplating/dark{
-	dir = 1
-	},
-/obj/structure/vampdoor/reinf{
-	dir = 1;
-	lock_id = "tzimisce";
-	locked = 1;
-	lockpick_difficulty = 18
-	},
-/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
-/obj/effect/mapping_helpers/door/bash_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock,
-/obj/effect/landmark/navigate_destination,
-/turf/open/floor/iron/dark,
-/area/vtm/interior/tzimisce_manor)
 "ivf" = (
 /obj/structure/chair/wood/darkpack/red{
 	dir = 1
@@ -42811,23 +42850,6 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
-"ixV" = (
-/obj/structure/vampdoor/wood{
-	dir = 1;
-	lock_id = "tzimiscemanor";
-	locked = 1;
-	lockpick_difficulty = 10
-	},
-/obj/effect/turf_decal/siding/wood,
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
-/obj/effect/mapping_helpers/door/bash_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock,
-/turf/open/floor/wood/old,
-/area/vtm/interior/tzimisce_manor)
 "ixX" = (
 /obj/structure/vampdoor/glass,
 /obj/effect/turf_decal/bordur{
@@ -54110,6 +54132,26 @@
 /obj/effect/mapping_helpers/door/lock,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/house/sanfran/ut_3)
+"kXs" = (
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 1
+	},
+/obj/structure/vampdoor/reinf{
+	dir = 1;
+	lock_id = "tzimisce";
+	locked = 1;
+	lockpick_difficulty = 18
+	},
+/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 1
+	},
+/obj/effect/landmark/navigate_destination,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/tzimisce_manor)
 "kXu" = (
 /obj/structure/vampdoor/wood{
 	dir = 8
@@ -66636,6 +66678,10 @@
 	},
 /turf/open/floor/carpet/darkpack/redsilver,
 /area/vtm/interior/tzimisce_sanctum)
+"nFI" = (
+/obj/effect/vip_barrier/voivodate,
+/turf/open/floor/iron/dark,
+/area/vtm/outside/pacificheights/old)
 "nFJ" = (
 /obj/effect/decal/wallpaper/stone/low{
 	pixel_y = 24
@@ -67967,29 +68013,6 @@
 	},
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
-"nSs" = (
-/obj/structure/table/wood,
-/obj/item/pen/fourcolor,
-/obj/structure/platform/lowwall/painted,
-/obj/machinery/pc_card_reader,
-/obj/machinery/pc_card_reader/loan{
-	pixel_y = 11
-	},
-/obj/item/reagent_containers/cup/glass/vampirewater{
-	pixel_y = 10;
-	pixel_x = 12
-	},
-/obj/item/reagent_containers/cup/glass/coffee/vampire{
-	pixel_y = 10;
-	pixel_x = -11
-	},
-/obj/item/reagent_containers/cup/glass/coffee/vampire{
-	pixel_x = -12;
-	pixel_y = 3
-	},
-/obj/effect/mapping_helpers/networked/network_id/bianchi,
-/turf/open/floor/plating/rough,
-/area/vtm/interior/bianchiBank)
 "nSA" = (
 /obj/effect/turf_decal/bordur{
 	dir = 6
@@ -71303,6 +71326,11 @@
 /obj/machinery/light/small/dim/directional/west,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/banu/haven)
+"oEb" = (
+/obj/structure/flora/bush/lavendergrass/style_random,
+/mob/living/carbon/human/npc/bouncer/voivodate,
+/turf/open/misc/grass,
+/area/vtm/outside/pacificheights/old)
 "oEe" = (
 /obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/wood/smooth/old,
@@ -71664,21 +71692,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/fishermanswharf/ghetto)
-"oIL" = (
-/obj/structure/vampdoor/wood{
-	dir = 1;
-	lock_id = "tzimisce";
-	locked = 1;
-	lockpick_difficulty = 15;
-	name = "Basement Door"
-	},
-/obj/effect/turf_decal/siding/wideplating/dark,
-/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
-/obj/effect/mapping_helpers/door/bash_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock,
-/turf/open/floor/carpet/green,
-/area/vtm/interior/tzimisce_manor)
 "oIO" = (
 /obj/effect/turf_decal/bordur/corner{
 	dir = 1
@@ -71891,6 +71904,10 @@
 /obj/structure/closet/crate/bin,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/clinic)
+"oLA" = (
+/mob/living/carbon/human/npc/bouncer/voivodate,
+/turf/open/misc/grass,
+/area/vtm/outside/pacificheights/old)
 "oLC" = (
 /obj/effect/turf_decal/darkpack/dirt{
 	dir = 1
@@ -72150,14 +72167,6 @@
 /obj/structure/roadsign,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
-"oOS" = (
-/obj/structure/table/wood,
-/obj/structure/platform/lowwall/painted,
-/obj/structure/vampfence/rich{
-	pixel_y = 6
-	},
-/turf/open/floor/plating/rough,
-/area/vtm/interior/bianchiBank)
 "oOT" = (
 /obj/machinery/sprinkler/area_managed,
 /turf/open/floor/plating/sidewalk/old,
@@ -74580,10 +74589,6 @@
 /mob/living/basic/mouse/vampire,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/house/sanfran/fh_2)
-"ptG" = (
-/obj/machinery/light/prince/directional/north,
-/turf/open/misc/dirt,
-/area/vtm/outside/pacificheights/old)
 "ptH" = (
 /obj/machinery/vending/snack,
 /turf/open/floor/wood/smooth/old,
@@ -78957,6 +78962,10 @@
 	},
 /turf/open/floor/city/toilet,
 /area/vtm/interior/shop/sanfran/fn_baco_s)
+"qra" = (
+/mob/living/carbon/human/npc/bouncer/voivodate,
+/turf/open/misc/dirt,
+/area/vtm/outside/pacificheights/old)
 "qrb" = (
 /obj/structure/table/wood,
 /turf/open/floor/wood/smooth/old,
@@ -94317,6 +94326,22 @@
 "tGz" = (
 /turf/open/floor/plating/granite,
 /area/vtm/interior/endron_facility)
+"tGA" = (
+/obj/structure/vampdoor/wood{
+	dir = 1;
+	lock_id = "tzimisce";
+	locked = 1;
+	lockpick_difficulty = 15;
+	name = "Basement Door"
+	},
+/obj/effect/turf_decal/siding/wideplating/dark,
+/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock,
+/obj/effect/vip_barrier/voivodate,
+/turf/open/floor/carpet/green,
+/area/vtm/interior/tzimisce_manor)
 "tGI" = (
 /obj/structure/vampdoor/reinf{
 	lock_id = "primNosferatu";
@@ -110193,6 +110218,22 @@
 /obj/effect/decal/cleanable/cardboard,
 /turf/open/floor/plating/rough/cave,
 /area/vtm/interior/house/sanfran/ph_17)
+"xdN" = (
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 1
+	},
+/obj/structure/vampdoor/reinf{
+	dir = 1;
+	lock_id = "tzimisce";
+	locked = 1;
+	lockpick_difficulty = 18
+	},
+/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
+/obj/effect/mapping_helpers/door/bash_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock_difficulty/eight,
+/obj/effect/mapping_helpers/door/lock,
+/turf/open/floor/iron/dark,
+/area/vtm/interior/tzimisce_manor)
 "xdP" = (
 /obj/structure/railing/darkpack/metal{
 	dir = 10
@@ -110535,6 +110576,14 @@
 /obj/structure/closet/crate/bin,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/house/sanfran/fh_7)
+"xhN" = (
+/obj/structure/table/wood,
+/obj/structure/platform/lowwall/painted,
+/obj/structure/vampfence/rich{
+	pixel_y = 6
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/interior/bianchiBank)
 "xhP" = (
 /obj/structure/vampdoor/glass,
 /obj/effect/mapping_helpers/door/autoname,
@@ -111595,22 +111644,6 @@
 /obj/structure/bed/medical/emergency,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/clinic)
-"xrw" = (
-/obj/effect/turf_decal/siding/wideplating/dark{
-	dir = 1
-	},
-/obj/structure/vampdoor/reinf{
-	dir = 1;
-	lock_id = "tzimisce";
-	locked = 1;
-	lockpick_difficulty = 18
-	},
-/obj/effect/mapping_helpers/door/access/old_clan_tzimisce,
-/obj/effect/mapping_helpers/door/bash_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock_difficulty/eight,
-/obj/effect/mapping_helpers/door/lock,
-/turf/open/floor/iron/dark,
-/area/vtm/interior/tzimisce_manor)
 "xrG" = (
 /obj/structure/vampstatue,
 /obj/structure/railing{
@@ -133858,8 +133891,8 @@ pHv
 set
 set
 set
-oOS
-nSs
+xhN
+eSH
 set
 set
 vps
@@ -235210,7 +235243,7 @@ rOo
 rOo
 gPf
 rOo
-ptG
+gPF
 vLv
 vLv
 kxZ
@@ -235466,7 +235499,7 @@ uRa
 guZ
 uRa
 uRa
-cVK
+dMk
 kxZ
 kxZ
 kxZ
@@ -235724,7 +235757,7 @@ uRa
 uRa
 uRa
 rOo
-wxM
+oEb
 vLv
 kxZ
 vLv
@@ -236740,7 +236773,7 @@ vLv
 vLv
 aUI
 lVw
-kxZ
+qra
 cOH
 cOH
 cOH
@@ -236751,7 +236784,7 @@ lSa
 qMr
 lSa
 lSa
-oIL
+tGA
 cOH
 cOH
 cOH
@@ -237009,7 +237042,7 @@ rOo
 oXt
 lSa
 rOo
-fjA
+cep
 cOH
 cOH
 cOH
@@ -239328,10 +239361,10 @@ cSd
 ati
 hNN
 rOo
-fjA
+cep
 cOH
 vXx
-cOH
+daG
 cOH
 kAK
 tkh
@@ -239584,10 +239617,10 @@ xxu
 ctX
 ctX
 ctX
-iuX
+kXs
 aAj
 aAj
-aAj
+nFI
 aAj
 aAj
 tkh
@@ -239841,10 +239874,10 @@ xxu
 ctX
 ctX
 ctX
-xrw
+xdN
 aAj
 aAj
-aAj
+nFI
 aAj
 aAj
 tkh
@@ -240099,10 +240132,10 @@ iLz
 cGm
 gXg
 rOo
-fjA
+cep
 cOH
 ryS
-cOH
+daG
 cOH
 qUU
 tkh
@@ -242668,7 +242701,7 @@ get
 ixp
 ixp
 get
-ixV
+ehP
 cOH
 vLv
 bHo
@@ -242912,7 +242945,7 @@ aUI
 gWN
 vLv
 aUI
-vLv
+oLA
 rOo
 ixp
 ixp
@@ -242926,7 +242959,7 @@ rOd
 ixp
 ixp
 rOo
-cOH
+daG
 vLv
 vLv
 vLv
