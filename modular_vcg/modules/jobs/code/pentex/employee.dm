@@ -3,4 +3,4 @@
 	spawn_positions = 4
 
 /datum/outfit/job/vampire/employee
-	ears = /obj/item/radio/headset/darkpack
+	// No radio as per radio_limits.dm.
