@@ -6,11 +6,13 @@
 	icon_state = "p25"
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/radios/icons/onfloor.dmi')
 	freqlock = RADIO_FREQENCY_LOCKED
+	slot_flags = ITEM_SLOT_BELT
 
 // Military Radio
 /obj/item/radio/headset/darkpack/military
 	name = "military radio"
 	radio_network = NETWORK_MILITARY
+	slot_flags = ITEM_SLOT_EARS
 
 /obj/item/radio/headset/darkpack/military/Initialize(mapload)
 	. = ..()
@@ -20,6 +22,7 @@
 /obj/item/radio/headset/darkpack/pmc
 	name = "military radio"
 	radio_network = NETWORK_ENDRON
+	slot_flags = ITEM_SLOT_EARS
 
 /obj/item/radio/headset/darkpack/pmc/Initialize(mapload)
 	. = ..()
@@ -36,6 +39,7 @@
 	custom_price = 50
 	maptext_width = 40
 	maptext_x = -4
+	slot_flags = ITEM_SLOT_EARS
 
 /obj/item/radio/headset/darkpack/police/Destroy(force)
 	. = ..()

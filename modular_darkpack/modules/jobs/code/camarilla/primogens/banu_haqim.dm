@@ -30,11 +30,11 @@
 	name = JOB_PRIMOGEN_BANU_HAQIM
 	jobtype = /datum/job/vampire/primogen_banu
 
-	ears = /obj/item/radio/headset/darkpack
+//	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/primogen
 	glasses = /obj/item/clothing/glasses/vampire/yellow
 	uniform = /obj/item/clothing/under/vampire/turtleneck_navy
 	suit = /obj/item/clothing/suit/vampire/jacket
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	l_pocket = /obj/item/smartphone/banu_primo
-	backpack_contents = list(/obj/item/vamp/keys/banuhaqim/primogen=1, /obj/item/card/credit/elder=1, /obj/item/card/whip, /obj/item/card/steward, /obj/item/card/myrmidon)
+	backpack_contents = list(/obj/item/vamp/keys/banuhaqim/primogen=1, /obj/item/card/credit/elder=1, /obj/item/card/whip, /obj/item/card/steward, /obj/item/card/myrmidon, /obj/item/radio/headset/darkpack=1)

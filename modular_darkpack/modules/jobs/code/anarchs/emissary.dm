@@ -24,10 +24,10 @@
 	jobtype = /datum/job/vampire/emissary
 
 	id = /obj/item/card/emissary
-	ears = /obj/item/radio/headset/darkpack
+//	ears = /obj/item/radio/headset/darkpack
 	uniform = /obj/item/clothing/under/vampire/bouncer
 	suit = /obj/item/clothing/suit/vampire/jacket
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	r_pocket = /obj/item/storage/wallet/darkpack
 	l_pocket = /obj/item/smartphone/emissary
-	wallet_contents = list(/obj/item/vamp/keys/anarch, /obj/item/vamp/keys/hack=1, /obj/item/card/credit/rich=1)
+	wallet_contents = list(/obj/item/vamp/keys/anarch, /obj/item/vamp/keys/hack=1, /obj/item/card/credit/rich=1, /obj/item/radio/headset/darkpack=1)

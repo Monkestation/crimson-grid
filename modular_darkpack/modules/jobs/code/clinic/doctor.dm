@@ -39,7 +39,7 @@
 	name = JOB_DOCTOR
 	jobtype = /datum/job/vampire/doctor
 
-	ears = /obj/item/radio/headset/darkpack
+//	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/clinic
 	uniform = /obj/item/clothing/under/vampire/nurse
 	shoes = /obj/item/clothing/shoes/vampire/white
@@ -47,6 +47,6 @@
 	gloves = /obj/item/clothing/gloves/vampire/latex
 	l_pocket = /obj/item/smartphone/doctor
 	r_pocket = /obj/item/vamp/keys/clinic
-	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/storage/medkit/darkpack/doctor=1)
+	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/storage/medkit/darkpack/doctor=1, /obj/item/radio/headset/darkpack=1)
 
 	skillchips = list(/obj/item/skillchip/entrails_reader)

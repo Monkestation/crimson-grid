@@ -31,7 +31,7 @@
 	name = JOB_PRIMOGEN_MALKAVIAN
 	jobtype = /datum/job/vampire/primogen_malkavian
 
-	ears = /obj/item/radio/headset/darkpack
+//	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/primogen
 	glasses = /obj/item/clothing/glasses/vampire/sun
 	uniform = /obj/item/clothing/under/vampire/primogen_malkavian
@@ -45,4 +45,5 @@
 		/obj/item/card/whip,
 		/obj/item/card/steward,
 		/obj/item/card/myrmidon,
+		/obj/item/radio/headset/darkpack=1
 	)

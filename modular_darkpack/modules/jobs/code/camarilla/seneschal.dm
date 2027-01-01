@@ -42,10 +42,10 @@
 	name = JOB_SENESCHAL
 	jobtype = /datum/job/vampire/clerk
 
-	ears = /obj/item/radio/headset/darkpack
+//	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/clerk
 	uniform = /obj/item/clothing/under/vampire/clerk
 	shoes = /obj/item/clothing/shoes/vampire/brown
 	l_pocket = /obj/item/smartphone/seneschal
 	r_pocket = /obj/item/vamp/keys/clerk
-	backpack_contents = list(/obj/item/phone_book=1, /obj/item/card/credit/seneschal=1)
+	backpack_contents = list(/obj/item/phone_book=1, /obj/item/card/credit/seneschal=1, /obj/item/radio/headset/darkpack=1)
