@@ -3,6 +3,7 @@
 	bumper_text = "Sidestep"
 	difficulty = 6
 	roll_output_type = ROLL_FLAG_ROLLER
+	//no aplicable Stat cuz Gnosis is not a stat in the game
 
 /datum/action/cooldown/power/gift/sidestep //The usual
 	name = "Sidestep"
@@ -32,8 +33,7 @@
 /datum/action/cooldown/power/gift/sidestep/proc/is_in_umbra(mob/living/user)
 	var/turf/user_turf = get_turf(user)
 	return user_turf && SSmapping.level_trait(user_turf.z, ZTRAIT_BASETURF) == /turf/open/umbra
-	return user_turf && SSmapping.level_trait(user_turf.z, ZTRAIT_BASETURF) == /turf/open/umbra
-	return user_turf && SSmapping.level_trait(user_turf.z, ZTRAIT_BASETURF) == /turf/open/umbra
+
 
 /datum/action/cooldown/power/gift/sidestep/IsAvailable(feedback)//checks for avalability of the Ability
 	. = ..()
