@@ -3,6 +3,7 @@
 	max_specific_storage = WEIGHT_CLASS_SMALL
 	open_sound = 'sound/items/handling/cardboard_box/cardboard_box_open.ogg'
 	rustle_sound = 'sound/items/handling/cardboard_box/cardboard_box_rustle.ogg'
+	max_slots = 9 // CRIMSON GRID EDIT
 
 ///Debug tools box
 /datum/storage/box/debug

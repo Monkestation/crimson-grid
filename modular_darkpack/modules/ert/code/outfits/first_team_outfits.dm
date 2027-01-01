@@ -11,7 +11,7 @@
 	belt = /obj/item/gun/ballistic/automatic/darkpack/px66f
 	suit = /obj/item/clothing/suit/vampire/darkpack_ert/firstteam_armor
 	head = /obj/item/clothing/head/vampire/darkpack_ert/firstteam_helmet
-	back = /obj/item/storage/backpack/satchel
+	back = /obj/item/storage/backpack
 	implants = list(/obj/item/implant/explosive)
 	backpack_contents = list(
 		/obj/item/ammo_box/magazine/darkpack/px66f = 3,
@@ -51,7 +51,7 @@
 
 /datum/outfit/job/vampire/ert/pentex/medic
 	name = "First Team Medic"
-	back = /obj/item/storage/backpack/satchel
+	back = /obj/item/storage/backpack
 	backpack_contents = list(
 		/obj/item/ammo_box/magazine/darkpack/px66f = 3,
 		/obj/item/gun/ballistic/automatic/pistol/darkpack/mk23_socom=1,
