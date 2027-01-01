@@ -1,4 +1,5 @@
 /// Global list to track mobs grabbed by any tentacle
+/* CRIMSON EDIT REMOVED DISCIPLINE THAT HAS TO DO WITH ABYSS TENTACLES REWORKING
 GLOBAL_LIST_EMPTY(global_tentacle_grabs)
 
 /mob/living/basic/abyss_tentacle
@@ -211,3 +212,4 @@ GLOBAL_LIST_EMPTY(global_tentacle_grabs)
 
 /mob/living/proc/clear_tentacle_grab()
 	tentacle_escape_attempt = 0
+*/
