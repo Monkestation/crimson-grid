@@ -664,6 +664,38 @@ GLOBAL_LIST_INIT(cardboard_recipes, list ( \
 		new /datum/stack_recipe("bandage box", /obj/item/storage/box/bandages, crafting_flags = NONE, category = CAT_CONTAINERS)
 		)),
 
+//CRIMSON GRID EDIT ADD
+	new/datum/stack_recipe_list("empty ammo boxes", list(
+		new /datum/stack_recipe("ammo box (9mm)", /obj/item/ammo_box/darkpack/c9mm/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (9mm, +P)", /obj/item/ammo_box/darkpack/c9mm/plus/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (9mm silver)", /obj/item/ammo_box/darkpack/c9mm/silver/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (.45 ACP)", /obj/item/ammo_box/darkpack/c45acp/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (.45 ACP HP)", /obj/item/ammo_box/darkpack/c45acp/hp/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (.45 ACP silver)", /obj/item/ammo_box/darkpack/c45acp/silver/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (.44)", /obj/item/ammo_box/darkpack/c44/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (.44 silver)", /obj/item/ammo_box/darkpack/c44/silver/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (.50 AE)", /obj/item/ammo_box/darkpack/c50ae/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (.50 BMG)", /obj/item/ammo_box/darkpack/c50/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (5.56)", /obj/item/ammo_box/darkpack/c556/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("incendiary ammo box (5.56)", /obj/item/ammo_box/darkpack/c556/incendiary/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (5.56 silver)", /obj/item/ammo_box/darkpack/c556/silver/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (5.45)", /obj/item/ammo_box/darkpack/c545/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (4.6mm)", /obj/item/ammo_box/darkpack/c46pdw/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (12g)", /obj/item/ammo_box/darkpack/c12g/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("silver ammo box (12g)", /obj/item/ammo_box/darkpack/c12g/silver/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (12g, 00 buck)", /obj/item/ammo_box/darkpack/c12g/buck/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (12g, rubber shot)", /obj/item/ammo_box/darkpack/c12g/rubber/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (12g, High Impact Incapacitation Round)", /obj/item/ammo_box/darkpack/c12g/incap/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (12g, Dragon's Breath)", /obj/item/ammo_box/darkpack/c12g/buck/incendiary/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (arrows)", /obj/item/ammo_box/darkpack/arrows/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("ammo box (7.62x51mm)", /obj/item/ammo_box/darkpack/c762x51mm/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("incendiary ammo box (7.62x51)", /obj/item/ammo_box/darkpack/c762x51mm/incendiary/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("silver ammo box (7.62x51)", /obj/item/ammo_box/darkpack/c762x51mm/silver/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("cartriage bag (.75 ball)", /obj/item/ammo_box/darkpack/c75/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS), \
+		new /datum/stack_recipe("cartriage bag (.75 silver ball)", /obj/item/ammo_box/darkpack/c75/silver/empty,  crafting_flags = CRAFT_SKIP_MATERIALS_PARITY, category = CAT_CONTAINERS)
+		)),
+	//CRIMSON GRID EDIT END
+
 	null, \
 ))
 // DARKPACK EDIT CHANGE END
