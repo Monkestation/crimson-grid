@@ -1,4 +1,4 @@
-//Crimson Grid Addition - Adds Code For Sidestepping Power
+// Adds Code For Sidestepping Power
 GLOBAL_LIST_EMPTY(umbral_exits)
 
 /obj/transfer_point_vamp/umbral/exit/Initialize(mapload)//Crimson Grid addition - GLobal List for sidestepping
