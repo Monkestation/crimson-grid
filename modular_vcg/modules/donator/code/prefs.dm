@@ -1,37 +1,6 @@
-/datum/persistent_client
-	/// Patreon data for this player.
-	var/datum/patreon_data/patreon
-	/// Twitch subscription data for this player.
-	var/datum/twitch_data/twitch
-
-/client/proc/is_donator()
-	if(persistent_client?.patreon?.has_access(ACCESS_ASSISTANT_RANK))
-		return TRUE
-	if(persistent_client?.twitch?.has_access(ACCESS_TWITCH_SUB_TIER_1))
-		return TRUE
-	return FALSE
-
-/datum/persistent_client/proc/is_donator()
-	if(patreon?.has_access(ACCESS_ASSISTANT_RANK))
-		return TRUE
-	if(twitch?.has_access(ACCESS_TWITCH_SUB_TIER_1))
-		return TRUE
-	return FALSE
-
-/datum/persistent_client/New(ckey, client)
-	. = ..()
-	patreon = new(ckey, src)
-	twitch = new(ckey, src)
-
-/datum/preferences
-	/// If our owner is patreon or twitch sub
-	var/donator = FALSE
-
 /datum/preferences/refresh_membership()
 	. = ..()
-	donator = parent?.persistent_client?.is_donator()
-
-	if(donator)
+	if(parent?.persistent_client?.is_donator())
 		max_save_slots += CONFIG_GET(number/extra_save_slots_donator)
 
 /datum/preference/text/headshot/is_valid(value)
@@ -66,6 +35,6 @@
 	savefile_identifier = PREFERENCE_PLAYER
 
 /datum/preference/toggle/patreon_public/is_accessible(datum/preferences/preferences)
-	if(preferences.parent?.persistent_client?.patreon?.access_rank < 1)
+	if(preferences.parent?.persistent_client?.patreon_access < 1)
 		return FALSE
 	return ..()
