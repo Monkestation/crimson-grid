@@ -31,7 +31,7 @@
 	)
 	time = 10 SECONDS
 	category = CAT_WEAPON_RANGED
-	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /datum/crafting_recipe/riflestock
 	name = "Wooden Rifle Stock"
@@ -43,7 +43,7 @@
 	)
 	time = 5 SECONDS
 	category = CAT_WEAPON_RANGED
-	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /datum/crafting_recipe/gun_maint_kit
 	name = "Makeshift Gun Maintenance Kit"
@@ -57,7 +57,7 @@
 	)
 	time = 5 SECONDS
 	category = CAT_WEAPON_RANGED
-	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /* // DARKPACK EDIT REMOVAL
 /datum/crafting_recipe/beam_rifle
@@ -96,7 +96,7 @@
 	)
 	time = 5 SECONDS
 	category = CAT_WEAPON_RANGED
-	skill_dots_minimum = 5 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 5 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /*
 /datum/crafting_recipe/flamethrower
@@ -129,7 +129,7 @@
 	tool_behaviors = list(TOOL_SCREWDRIVER)
 	time = 5 SECONDS
 	category = CAT_WEAPON_RANGED
-	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /datum/crafting_recipe/pipepistol
 	name = "Pipe Pistol"
@@ -146,7 +146,7 @@
 	tool_behaviors = list(TOOL_SCREWDRIVER)
 	time = 5 SECONDS
 	category = CAT_WEAPON_RANGED
-	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /datum/crafting_recipe/rebarxbow
 	name = "Heated Rebar Crossbow"
@@ -162,7 +162,7 @@
 	tool_behaviors = list(TOOL_WELDER)
 	time = 5 SECONDS
 	category = CAT_WEAPON_RANGED
-	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /datum/crafting_recipe/rebarxbowforced
 	name = "Forced Rebar Crossbow"
@@ -178,7 +178,7 @@
 	tool_behaviors = list(TOOL_CROWBAR)
 	time = 1 SECONDS
 	category = CAT_WEAPON_RANGED
-	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /datum/crafting_recipe/pipegun_prime
 	name = "Regal Pipegun"
@@ -258,7 +258,7 @@
 	time = 15 SECONDS
 	category = CAT_WEAPON_RANGED
 	crafting_flags = CRAFT_CHECK_DENSITY
-	skill_dots_minimum = 5 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 5 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /* // DARKPACK EDIT REMOVAL
 /datum/crafting_recipe/ratvarian_repeater
@@ -301,7 +301,7 @@
 	time = 8 SECONDS
 	category = CAT_WEAPON_RANGED
 	crafting_flags = CRAFT_CHECK_DENSITY
-	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELER_STATS
+	skill_dots_minimum = 4 // DARKPACK EDIT ADD - STORYTELLER_STATS
 
 /datum/crafting_recipe/trash_cannon
 	name = "Trash Cannon"

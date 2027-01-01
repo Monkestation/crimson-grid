@@ -108,3 +108,19 @@
 /obj/item/storage/box/flubuster/PopulateContents()
 	for(var/i in 1 to 7)
 		new /obj/item/reagent_containers/hypospray/medipen/flubuster(src)
+
+/obj/item/food/burger/sloppy_moe/wyrm
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment/fat = 5,
+		/datum/reagent/wyrmtaint = 5
+	)
+
+/obj/item/storage/box/papersack/otolleys_meal
+	name = "$3 meal deal"
+	desc = "Yeah this 3 dollar meal deal is sweet huh?"
+	custom_price = 3
+
+/obj/item/storage/box/papersack/otolleys_meal/PopulateContents()
+	new /obj/item/food/burger/sloppy_moe/wyrm(src)
+	new /obj/item/reagent_containers/cup/soda_cans/summer_thaw(src)
+	new /obj/item/food/chips(src)

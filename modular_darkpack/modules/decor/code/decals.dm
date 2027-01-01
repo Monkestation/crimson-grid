@@ -1,35 +1,52 @@
-/obj/effect/decal/snow_covering
+/obj/effect/decal/snow
+	abstract_type = /obj/effect/decal/snow
+	name = "snow"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	resistance_flags = NONE // Fire breaks these
+
+/obj/effect/decal/snow/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
+
+	var/turf/open/my_turf = get_turf(src)
+	if(istype(my_turf))
+		// We cant even see these.
+		// I would rather you could tho..
+		my_turf.leave_footprints = FALSE
+
+/obj/effect/decal/snow/Destroy(force)
+	. = ..()
+
+	var/turf/open/my_turf = get_turf(src)
+	if(istype(my_turf))
+		my_turf.leave_footprints = my_turf::leave_footprints
+		// my_turf.clear_footprints() // If me make snow track footprints make sure to clear it when you destory it.
+
+/obj/effect/decal/snow/covering
 	name = "snow"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "snow1"
 	base_icon_state = "snow"
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	layer = LOW_FLOOR_LAYER
 	var/sprite_states = 14
 
-/obj/effect/decal/snow_covering/Initialize(mapload)
+/obj/effect/decal/snow/covering/Initialize(mapload)
 	. = ..()
 	var/turf/my_turf = get_turf(src)
-	layer = my_turf.layer // Replicates old behavoir
+	layer = my_turf.layer+0.001 // Replicates old behavoir
 	if(sprite_states)
 		icon_state = "[base_icon_state][rand(1, sprite_states)]"
-	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
 
-/obj/effect/decal/snow_covering/rail
+/obj/effect/decal/snow/covering/rail
 	icon_state = "snow_rails"
 	base_icon_state= "snow_rails"
 	sprite_states = null
 
-/obj/effect/decal/snow_overlay
-	name = "snow"
+/obj/effect/decal/snow/overlay
 	icon = 'modular_darkpack/modules/decor/icons/decals.dmi'
 	icon_state = "snow_overlay"
 	alpha = 200
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
-/obj/effect/decal/snow_overlay/Initialize(mapload)
-	. = ..()
-	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
 
 /obj/effect/decal/coastline
 	name = "water"
