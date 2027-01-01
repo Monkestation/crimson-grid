@@ -56,6 +56,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 #define TRAIT_HIDDEN_WYRMTAINT "hidden_wyrmtaint"
 #define TRAIT_BLUSH_OF_HEALTH "blush_of_health"
+#define TRAIT_FRENZY_IMMUNE "frenzy_immune"
+#define TRAIT_GOLCONDA "golconda"
 /// The mob will automatically breach the Masquerade when seen by others, with no exceptions
 #define TRAIT_UNMASQUERADE "unmasquerade"
 /// The mob always dodges melee attacks

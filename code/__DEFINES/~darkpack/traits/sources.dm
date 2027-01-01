@@ -3,6 +3,8 @@
 /// Trait given by a splat's subsplat
 #define SUBSPLAT_TRAIT "subsplat"
 
+#define ROTTEN_TRAIT "rotten"
+
 #define GIFT_TRAIT "gift"
 
 #define STAKE_TRAIT "stake"
@@ -16,3 +18,5 @@
 #define FRENZY_TRAIT "frenzy" // FRENZY
 
 #define ZONE_TRAIT "zone_trait"
+
+#define BLOODHUNT_TRAIT "blood_hunt"

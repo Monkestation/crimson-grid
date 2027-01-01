@@ -117,3 +117,81 @@
   - rscadd: phone calls can now be sent and received from different maps
   - code_imp: added ZTRAIT_NO_SIGNAL to mark a Z as not having cell service (i.e.
       Umbra)
+2026-12-20:
+  FalloutFalcon:
+  - bugfix: CIty map gets covered in snow properly
+  Wunderwaffle11:
+  - rscadd: Ability to set your phone contact name under Character Lore on your character
+      sheet
+  - code_imp: Tweaked _phone.dm to automatically set your preferred contact name on
+      init.
+  breadcrombs:
+  - bugfix: Added a sanity check to howling
+  - rscadd: Added a new concealed carry merit
+  chazzyjazzy:
+  - sound: reduces snowy footstep volume from 75 to 35 barefoot and from 10 to 5 with
+      shoes
+  - rscadd: completely reworked the animalism discipline from the ground up to be
+      based on the TTRPG
+2026-12-21:
+  Dusk-a:
+  - rscadd: More produce available at grocery stores
+2026-12-23:
+  FalloutFalcon:
+  - bugfix: Daemonic possession uses rotten sprites again
+  - balance: Daemonic possession comes with less random TG zombie balance
+2026-12-24:
+  Absolucy:
+  - bugfix: fix npcs having wallhax for masquerade violations
+  JohnFulpWillard:
+  - rscadd: Golconda now exists (don't let anyone know I told you that)
+2026-12-25:
+  Absolucy:
+  - bugfix: Phantom Speaker actually works now.
+  - bugfix: Fixed Phantom Speaker still costing blood even if you didn't select anyone.
+  - bugfix: Virtuosa should actually work now.
+  - qol: The Missing Voice and Phantom Speaker show guestbook names for the hearer.
+  - bugfix: 'Madrigal: cancelling the emotion picker no longer applies a blank emotion
+      to everyone nearby, and refunds your blood.'
+  - bugfix: 'Madrigal: two people using Madrigal on the same person no longer end
+      each other''s effect early.'
+  - bugfix: Siren's Beckoning no longer gets stuck permanently active when cast with
+      Virtuosa and nobody in earshot.
+  - bugfix: Siren's Beckoning now shows its roll to each victim, and works on the
+      first click after toggling Virtuosa.
+  - bugfix: Siren's Beckoning's permanent derangement no longer disappears a scene
+      later.
+  - bugfix: Shattering Crescendo no longer asks for a target it doesn't use, and no
+      longer throws runtime errors when it ends.
+  Greenfire575:
+  - qol: Police radio now shows the coordinates when you hover over them.
+  JohnFulpWillard:
+  - bugfix: Presence now properly takes disfigurement into account.
+  Wunderwaffle11:
+  - bugfix: Makes it so Gargoyles can actually attempt to resist Dominate (albeit
+      at a penalty)
+  chazzyjazzy:
+  - qol: when a round extension vote passes, the round end time 'sunrise' is printed
+      on the byond hub, the statpanel, and the escape menu
+  svtn-cc:
+  - bugfix: The Apecraft's Blessings gift now shows its proper icon instead of a placeholder
+2026-12-26:
+  Greenfire575:
+  - rscadd: new skin tones for kindred
+2026-12-27:
+  JohnFulpWillard:
+  - bugfix: Ventrue Antitribu doesn't get Jazz club keys anymore.
+  - admin: VV editing someone's gender now updates their name.
+  - qol: Item pixel shift keybind in the settings is now grouped with other pixel
+      shift keybindings.
+  - qol: Kindred protected from the sun will now know they are protected.
+2026-12-29:
+  JohnFulpWillard:
+  - bugfix: Eyes of Chaos' timer now works properly, and has a botch effect.
+  - rscadd: Humans and whatnot no longer see attraction in dogs.
+  Magisterium2022:
+  - balance: Prevents Megafauna from gibbing or otherwise destroying dead or unconscious
+      players, and makes them stop attacking dead and hard-crit players.
+  dwinters99:
+  - bugfix: slapcrafting on iron rods no longer causes a runtime
+  - spellcheck: fixed a typo in many random comments
