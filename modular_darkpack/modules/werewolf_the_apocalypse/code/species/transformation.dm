@@ -121,6 +121,7 @@
 		owner.set_species(form_to_transform)
 
 	restore_dedicated_items() // no effect if stash is empty
+	update_rage_effects() //CRIMSON GRID ADDITION - passive rage effects
 
 /datum/splat/werewolf/shifter/proc/is_breed_form()
 	if(!owner?.dna)

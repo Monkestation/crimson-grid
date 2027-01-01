@@ -26,6 +26,7 @@
 #define AURA_CONFUSED "Confused"
 #define AURA_DAYDREAMING "Daydreaming"
 #define AURA_PSYCHOTIC "Psychotic"
+#define AURA_INFERNO "Corruption" // CRIMSON GRID ADD: DARK THAUMATURGY
 
 // Modifier auras.
 
@@ -72,6 +73,7 @@ GLOBAL_LIST_INIT(aura_list_to_color, sort_list(list(
 	AURA_CONFUSED = "Confused",
 	AURA_DAYDREAMING = "Daydreaming",
 	AURA_PSYCHOTIC = "Psychotic",
+	AURA_INFERNO = COLOR_VERY_DARK_LIME_GREEN, // CRIMSON GRID ADD: DARK THAUMATURGY
 )))
 
 GLOBAL_LIST_INIT(emotion_to_quality, sort_list(list(
@@ -102,4 +104,5 @@ GLOBAL_LIST_INIT(emotion_to_quality, sort_list(list(
 	AURA_CONFUSED = "confusion",
 	AURA_DAYDREAMING = "absentmindedness",
 	AURA_PSYCHOTIC = "psychosis",
+	AURA_INFERNO = "corruption", // CRIMSON GRID ADD: DARK THAUMATURGY
 )))

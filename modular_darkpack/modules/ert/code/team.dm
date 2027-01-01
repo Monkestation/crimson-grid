@@ -44,6 +44,7 @@
 	mission = "Assess the situation and assist the deployed FBI Special Agents."
 	polldesc = "the FBI's Special Weapons and Tactics Unit"
 
+
 /datum/ert/proc/apply_forced_splat(mob/living/carbon/human/operative)
 	if(!forced_splat)
 		return

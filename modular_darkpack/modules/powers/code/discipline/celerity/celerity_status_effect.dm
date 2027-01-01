@@ -23,8 +23,10 @@
 
 	UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
 
+/* CRIMSON EDIT REMOVAL START - moved to modular_vcg/modules/powers/code/discipline/celerity/celerity.dm
 /datum/status_effect/celerity/nextmove_modifier()
 	return click_cooldown_modifier
+*/ // CRIMSON EDIT REMOVAL END
 
 // Create Celerity visual effect when moving
 /datum/status_effect/celerity/proc/handle_moved(mob/living/source, atom/newloc, dir)

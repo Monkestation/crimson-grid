@@ -1768,4 +1768,10 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Mobs with this trait will appear as human to medical scanners even if they are not human
 #define TRAIT_HUMAN_DISGUISE "human_disguise"
 
+#define TRAIT_AURA_OF_INFERNO "aura_of_inferno" /// CRIMSON EDIT ADD: Baali content
+
+
 // END TRAIT DEFINES
+
+/// Liverless mob that still processes reagents while it has blood in its stomach/bloodstream
+#define TRAIT_FED_CHEM_PROCESSING "fed_chem_processing" //CRIMSON GRID EDIT - BLOODSTREAM

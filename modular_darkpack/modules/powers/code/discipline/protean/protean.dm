@@ -196,7 +196,8 @@
 		return FALSE
 
 	if(!istype(gangy_form))
-		gangy_form = new gangy_form(owner.mind)
+		var/form_type = initial(gangy_form)
+		gangy_form = new form_type(owner.mind)
 	gangy_form.Grant(owner)
 	//Cancelled player input, cancel the ability.
 	if(!gangy_form.Activate(owner))
@@ -255,6 +256,7 @@
 	die_with_shapeshifted_form = FALSE
 	owner_has_control = FALSE
 
+/* CRIMSON GRID REMOVAL START - this is stupid and also stops me from meowing
 // Prevent Gangrel from speaking while shapeshifted
 
 /datum/action/cooldown/spell/shapeshift/gangrel/do_shapeshift(mob/living/caster)
@@ -262,3 +264,4 @@
 	if(new_shape)
 		ADD_TRAIT(new_shape, TRAIT_MUTE, SHAPESHIFT_TRAIT)
 	return new_shape
+*/ // CRIMSON GRID REMOVAL END

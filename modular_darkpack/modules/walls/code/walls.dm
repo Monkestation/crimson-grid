@@ -66,6 +66,19 @@
 	var/obj/effect/wall_frill/wall_frill
 	var/frill_icon = /obj/effect/wall_frill::icon
 
+/turf/closed/wall/vampwall/attackby(obj/item/W, mob/user, params)
+	return
+
+/turf/closed/wall/vampwall/attack_hand(mob/user)
+	return
+
+// CRIMSON EDIT ADD START - Welders no longer deconstruct city walls
+/turf/closed/wall/vampwall/try_decon(obj/item/I, mob/user)
+	if(I.tool_behaviour == TOOL_WELDER)
+		to_chat(user, span_warning("The wall is too solid to cut through."))
+	return FALSE
+// CRIMSON EDIT ADD END - Welders no longer deconstruct city walls
+
 /turf/closed/wall/vampwall/mouse_drop_receive(atom/dropped, mob/user, params)
 	. = ..()
 	if(!isliving(user))
@@ -89,8 +102,13 @@
 	if(above_turf && istype(above_turf, /turf/open/openspace))
 		to_chat(user, span_notice("You start climbing up..."))
 		add_fingerprint(user)
+		// CRIMSON GRID ADDITION START | Makes the City Running gift climbing timer shorter
+		var/climb_delay = 1 TURNS
+		if(user.has_status_effect(/datum/status_effect/city_running)) //if city running is active make climbing faster
+			climb_delay *= 0.25
 
-		var/result = do_after(user, 1 TURNS, src)
+		var/result = do_after(user, climb_delay, src) // CRIMSON EDIT - 682 - ORIGINAL: var/result = do_after(user, 1 TURNS, src)
+		//CRIMSON GRID ADITTION END
 		if(!result || HAS_TRAIT(user, LEANING_TRAIT))
 			to_chat(user, span_notice("You were interrupted and failed to climb up."))
 			return

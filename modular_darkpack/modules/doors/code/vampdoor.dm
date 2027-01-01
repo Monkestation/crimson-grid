@@ -193,7 +193,7 @@
 	set_density(TRUE)
 	if(initial(opacity))
 		set_opacity(TRUE)
-	layer = ABOVE_ALL_MOB_LAYER
+	layer = CLOSED_DOOR_LAYER // CRIMSON GRID ADD - Closed door is closed door layer, not THE ABOVE ALL MOB LAYER -> Default: layer = ABOVE_ALL_MOB_LAYER 4.7
 	to_chat(user, span_notice("You close [src]."))
 	closed = TRUE
 	SEND_SIGNAL(src, COMSIG_AIRLOCK_CLOSE, force)

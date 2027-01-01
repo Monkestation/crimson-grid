@@ -122,6 +122,7 @@
 			/obj/item/toy/crayon,
 			/obj/item/reagent_containers/cup/glass/flask,
 			/obj/item/vamp/keys, // DARKPACK EDIT ADD
+			/obj/item/gun/ballistic/revolver/darkpack/snub, // CRIMSON EDIT ADDITION BOOT SNUB
 		),
 		cant_hold_list = list(
 			/obj/item/screwdriver/power,

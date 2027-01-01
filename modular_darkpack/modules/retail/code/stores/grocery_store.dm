@@ -82,4 +82,8 @@
 		new /datum/data/vending_product("fish fillet", /obj/item/food/fishmeat, 3),
 		new /datum/data/vending_product("cheese wheel", /obj/item/food/cheese/wheel, 12),
 		new /datum/data/vending_product("sandwich", /obj/item/food/sandwich, 3),
+// CRIMSON EDIT ADD START - Shop Inventories Additions
+		new /datum/data/vending_product("raw pork", /obj/item/food/meat/slab/pig, 3),
+		new /datum/data/vending_product("raw meatloaf", /obj/item/food/raw_meatloaf, 4),
+// CRIMSON EDIT ADD END - Shop Inventories Additions
 	)

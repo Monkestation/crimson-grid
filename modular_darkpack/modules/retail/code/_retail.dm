@@ -37,6 +37,10 @@
 
 //whether or not the user can shop at this store.
 /obj/structure/retail/proc/can_shop(mob/user)
+	// CRIMSON EDIT ADDITION START - NO MESSAGE HERE OR ui_status WILL SPAM!!!!
+	if(refuses_police && is_police(user))
+		return FALSE
+	// CRIMSON EDIT ADDITION END
 	return TRUE
 
 /obj/structure/retail/can_interact(mob/user)
@@ -46,6 +50,15 @@
 
 /obj/structure/retail/attackby(obj/item/I, mob/user, params)
 	. = ..()
+	// CRIMSON EDIT ADDITION START - police lockout
+	if(refuses_police && refuse_police_customer(user, my_owner))
+		return
+	// CRIMSON EDIT ADDITION END
+	//CRIMSON GRID EDIT - PC
+	if(closed)
+		to_chat(user, span_alert("The shop is closed."))
+		return
+	//CRIMSON GRID EDIT END - PC
 	if(can_shop(user))
 		if(owner_needed == TRUE && (!my_owner || (get_dist(src, my_owner) > 4) || (my_owner.stat >= HARD_CRIT)))
 			to_chat(user, span_alert("There's no teller here to sell you things..."))
@@ -68,6 +81,10 @@
 	)
 
 /obj/structure/retail/ui_interact(mob/user, datum/tgui/ui)
+	//CRIMSON GRID EDIT - PC
+	if(closed)
+		return
+	//CRIMSON GRID EDIT END - PC
 	if(owner_needed == TRUE)
 		if(!my_owner)
 			return
@@ -124,8 +141,12 @@
 			.["user"]["payment_item"] = REF(held_item)
 			break
 		else if(istype(held_item, /obj/item/stack/dollar))
-			var/obj/item/money = held_item
-			.["user"]["money"] = money.get_item_credit_value()
+// CRIMSON EDIT START - Cash Purchase Update
+//			var/obj/item/money = held_item
+//			.["user"]["money"] = money.get_item_credit_value()
+			for(var/obj/item/stack/dollar/money in user.get_all_contents_type(/obj/item/stack/dollar))
+				.["user"]["money"] += money.get_item_credit_value()
+// CRIMSON EDIT END - Cash Purchase Update
 			.["user"]["payment_item"] = REF(held_item)
 			break
 	return
@@ -138,6 +159,10 @@
 	if(owner_needed == TRUE && (!my_owner || (get_dist(src, my_owner) > 4) || (my_owner.stat >= HARD_CRIT)))
 		to_chat(usr, span_alert("There's no teller here to sell you things..."))
 		return
+	//CRIMSON GRID EDIT - PC
+	if(closed)
+		return
+	//CRIMSON GRID EDIT END - PC
 
 	switch(action)
 		if("purchase")
@@ -174,9 +199,25 @@
 						return
 					//used_account.process_credit_fraud(user, product.price)
 				else if(istype(held_item, /obj/item/stack/dollar))
-					if(!held_item.use(product.price))
-						to_chat(user, span_alert("You don't have enough money in your hand."))
+// CRIMSON EDIT START - Cash Purchase Update
+//					if(!held_item.use(product.price))
+//						to_chat(user, span_alert("You don't have enough money in your hand."))
+//						return
+					var/list/carried_money = user.get_all_contents_type(/obj/item/stack/dollar)
+					var/total_money = 0
+					for(var/obj/item/stack/dollar/money in carried_money)
+						total_money += money.get_item_credit_value()
+					if(total_money < product.price)
+						to_chat(user, span_alert("You don't have enough money on you."))
 						return
+					var/remaining_price = product.price
+					for(var/obj/item/stack/dollar/money in carried_money)
+						var/to_spend = min(remaining_price, money.get_item_credit_value())
+						money.use(to_spend)
+						remaining_price -= to_spend
+						if(!remaining_price)
+							break
+// CRIMSON EDIT END - Cash Purchase Update
 				else
 					return // We have nothing we can pay with.
 
@@ -186,6 +227,13 @@
 				--product.amount
 				update_static_data(usr)
 			SSblackbox.record_feedback("nested tally", "retail_item_bought", 1, list("[type]", "[product.product_path]"))
+			//CRIMSON GRID EDIT - PC
+			sales++
+			revenue += product.price
+			SEND_SIGNAL(src, COMSIG_RETAIL_PURCHASE, product.name, product.price)
+			if(product.amount == 0)
+				SEND_SIGNAL(src, COMSIG_RETAIL_SOLD_OUT, product.name)
+			//CRIMSON GRID EDIT END - PC
 			. = TRUE
 
 #undef SANITIZED_PATH

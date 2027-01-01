@@ -117,6 +117,7 @@
 	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_SPEAK
 
 	cooldown_length = 5 SECONDS
+	vitae_cost = 0 // CRIMSON GRID ADDITION
 
 /datum/discipline_power/melpominee/phantom_speaker/activate()
 	. = ..()

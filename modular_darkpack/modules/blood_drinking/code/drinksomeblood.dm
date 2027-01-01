@@ -61,6 +61,7 @@
 		if(!get_kindred_splat(drunk_from))
 			H.blood_volume = max(H.blood_volume-50, 150)
 
+		siphon_victim_chems(H) // CRIMSON EDIT CHANGE - bloodstream
 		if(H.reagents)
 			if(length(H.reagents.reagent_list))
 				if(prob(50))
@@ -95,7 +96,7 @@
 		adjust_fire_loss(-10, TRUE)
 		update_damage_overlays()
 		update_health_hud()
-
+		add_mood_event("did kissing", /datum/mood_event/did_kiss) // CRIMSON EDIT ADD - vamp bite mood
 	if(drunk_from.bloodpool <= 0)
 		handle_drink_dry(drunk_from)
 		remove_drinking_overlay(drunk_from)
@@ -104,3 +105,60 @@
 	if(grab_state >= GRAB_PASSIVE)
 		stop_sound_channel(CHANNEL_BLOOD)
 		drinksomeblood(drunk_from, intentional_feeding)
+
+// CRIMSON EDIT ADD START - vamp bite mood
+/datum/mood_event/did_kiss
+	description = "Drinking blood from a body makes me feel euphoric."
+	mood_change = 50
+	timeout = 5 MINUTES
+// CRIMSON EDIT ADD END - vamp bite mood
+
+// CRIMSON EDIT ADD - Bloodstream
+/// How much of the victim's chems we pull per sip.
+#define SIPHON_CHEM_AMOUNT 5
+/// How much blood we put in our stomach per sip.
+#define SIPHON_BLOOD_AMOUNT 2
+
+/// Moves some blood and a share of the victim's chems into our stomach (or our bloodstream if we have no stomach).
+/mob/living/carbon/human/proc/siphon_victim_chems(mob/living/carbon/human/victim)
+	var/obj/item/organ/stomach/belly = get_organ_slot(ORGAN_SLOT_STOMACH)
+	var/datum/reagents/destination = belly?.reagents || reagents
+	if(!destination)
+		return
+
+	// The blood itself, so there's something in the stomach to process later
+	destination.add_reagent(/datum/reagent/blood, SIPHON_BLOOD_AMOUNT)
+
+	//slurp
+	if(victim.reagents?.total_volume)
+		victim.reagents.trans_to(destination, min(SIPHON_CHEM_AMOUNT, victim.reagents.total_volume), transferred_by = src, methods = INGEST)
+
+#undef SIPHON_CHEM_AMOUNT
+#undef SIPHON_BLOOD_AMOUNT
+
+/// Whether we should metabolize reagents despite being liverless.
+/mob/living/carbon/proc/processes_reagents_liverless()
+	if(!HAS_TRAIT(src, TRAIT_FED_CHEM_PROCESSING))
+		return FALSE
+	var/obj/item/organ/stomach/belly = get_organ_slot(ORGAN_SLOT_STOMACH)
+	if(belly?.reagents?.has_reagent(/datum/reagent/blood))
+		return TRUE
+	return !!reagents?.has_reagent(/datum/reagent/blood)
+
+/datum/reagent/blood/compute_metabolization(mob/living/carbon/affected_mob, seconds_per_tick)
+	var/metabolizing_out = metabolization_rate * seconds_per_tick
+	if(HAS_TRAIT(affected_mob, TRAIT_FED_CHEM_PROCESSING))
+		metabolizing_out = 0.75 * REAGENTS_METABOLISM * seconds_per_tick
+	if(!(chemical_flags & REAGENT_UNAFFECTED_BY_METABOLISM))
+		if(chemical_flags & REAGENT_REVERSE_METABOLISM)
+			metabolizing_out /= affected_mob.metabolism_efficiency
+		else
+			metabolizing_out *= affected_mob.metabolism_efficiency
+
+	if(!metabolizing)
+		metabolizing = TRUE
+		on_mob_metabolize(affected_mob)
+
+	return min(metabolizing_out, volume)
+
+//CRIMSON GRID END -BLOOD STREAM

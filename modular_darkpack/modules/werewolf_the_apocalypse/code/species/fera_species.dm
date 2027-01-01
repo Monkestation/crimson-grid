@@ -212,13 +212,13 @@
 	return TRUE
 
 /datum/species/human/shifter/homid
-	name = "homid form"
+	name = "Human" //health scanner
 	id = SPECIES_FERA_HOMID
 	species_type = SPECIES_TYPE_HUMANOID
 
 
 /datum/species/human/shifter/bestial
-	name = "bestial form"
+	name = "Bestial form"
 	id = SPECIES_FERA_BESTIAL
 	shift_difficulty = 7
 	species_language_holder = /datum/language_holder/garou
@@ -272,7 +272,7 @@
 
 
 /datum/species/human/shifter/war
-	name = "war form"
+	name = "War form"
 	id = SPECIES_FERA_WAR
 	inherent_traits = list(
 		TRAIT_NO_UNDERWEAR,
@@ -280,6 +280,15 @@
 		TRAIT_NO_LYING_ANGLE,
 		TRAIT_TRANSFORM_UPDATES_ICON,
 		TRAIT_HARDENED_SOLES,
+// CRIMSON GRID ADDITION START - Standardize with other shifter forms
+		TRAIT_NOCRITDAMAGE,
+		TRAIT_PUSHIMMUNE,
+		TRAIT_STRONG_GRABBER,
+		TRAIT_GRABRESISTANCE,
+		TRAIT_QUICK_CARRY,
+		TRAIT_BATON_RESISTANCE,
+		TRAIT_NO_CUFF,
+// CRIMSON GRID ADDITION END - Standardize with other shifter forms
 	)
 	form_causes_delirium = TRUE
 	veil_breaching_form = TRUE
@@ -303,13 +312,14 @@
 	custom_body_render = TRUE
 	custom_damage_render = TRUE
 	fallback_icon = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/garou_forms/crinos.dmi'
+	speed_mod = /datum/movespeed_modifier/shifter/war //CRIMSON GRID ADDITION
 
 /datum/species/human/shifter/war/visible_gender_override(mob/living/carbon/human/holder)
 	return "beast"
 
 
 /datum/species/human/shifter/dire
-	name = "dire form"
+	name = "Dire form"
 	id = SPECIES_FERA_DIRE
 	inherent_traits = list(
 		TRAIT_NO_UNDERWEAR,
@@ -320,6 +330,14 @@
 		TRAIT_SMALL_HANDS,
 		TRAIT_NO_CUFF,
 		TRAIT_HARDENED_SOLES,
+// CRIMSON GRID ADDITION START - Standardize with other shifter forms
+		TRAIT_NOCRITDAMAGE,
+		TRAIT_PUSHIMMUNE,
+		TRAIT_STRONG_GRABBER,
+		TRAIT_GRABRESISTANCE,
+		TRAIT_QUICK_CARRY,
+		TRAIT_BATON_RESISTANCE,
+// CRIMSON GRID ADDITION END - Standardize with other shifter forms
 	)
 	veil_breaching_form = TRUE
 	species_type = SPECIES_TYPE_WEREWOLF
@@ -352,7 +370,7 @@
 
 
 /datum/species/human/shifter/feral
-	name = "feral form"
+	name = "Feral form"
 	id = SPECIES_FERA_FERAL
 	inherent_traits = list(
 		TRAIT_NO_UNDERWEAR,
@@ -362,6 +380,8 @@
 		TRAIT_FERAL_BITER,
 		TRAIT_SMALL_HANDS,
 		TRAIT_NO_CUFF,
+		TRAIT_HARDENED_SOLES, //CRIMSON GRID ADDITION
+		TRAIT_GRABRESISTANCE, // CRIMSON GRID ADDITION - Standardize with other shifter forms
 	)
 	species_type = SPECIES_TYPE_WEREWOLF
 
@@ -414,11 +434,86 @@
 	movetypes = GROUND
 
 /datum/movespeed_modifier/shifter/dire
-	multiplicative_slowdown = -0.2
+	multiplicative_slowdown = -0.45 //CRIMSON GRID EDIT - original multiplicative_slowdown = -0.2
 
 /datum/movespeed_modifier/shifter/feral
-	multiplicative_slowdown = -0.35
+	multiplicative_slowdown = -0.45 //CRMISON GRID EDIT - original multiplicative_slowdown = -0.35
 
+//CRIMSON GRID ADDITON START
+/datum/movespeed_modifier/shifter/war
+	multiplicative_slowdown = -0.15
+//CRMISON GRID ADDITION END
+
+
+//CRIMSON GRID ADDITION START
+/datum/splat/werewolf/shifter
+	COOLDOWN_DECLARE(rage_damage_cd)
+	COOLDOWN_DECLARE(rage_wound_cd)
+	COOLDOWN_DECLARE(rage_botch_cd)
+
+/datum/splat/werewolf/shifter/garou/on_gain()
+	. = ..()
+	RegisterSignal(
+		owner,
+		COMSIG_MOB_AFTER_APPLY_DAMAGE,
+		PROC_REF(on_owner_damage)
+	)
+	RegisterSignal(
+		owner,
+		COMSIG_CARBON_GAIN_WOUND,
+		PROC_REF(on_owner_wound)
+	)
+	RegisterSignal(
+		owner,
+		COMSIG_LIVING_DICE_ROLLED,
+		PROC_REF(on_owner_botch)
+	)
+/datum/splat/werewolf/shifter/proc/on_owner_damage(datum/source,damage_dealt,damagetype,def_zone,blocked,sharpness,attack_direction,attacking_item,wound_clothing)
+
+	SIGNAL_HANDLER
+	if(damage_dealt < 30)
+		return
+	if(!COOLDOWN_FINISHED(src, rage_damage_cd))
+		return
+	if(adjust_rage(1, FALSE))
+		COOLDOWN_START(src, rage_damage_cd, 30 SECONDS)
+		return
+
+/datum/splat/werewolf/shifter/proc/on_owner_wound(datum/source,datum/wound/wound,obj/item/bodypart/limb)
+	SIGNAL_HANDLER
+	if(!COOLDOWN_FINISHED(src, rage_wound_cd))
+		return
+	if(adjust_rage(1 ,FALSE))
+		COOLDOWN_START(src, rage_wound_cd, 2 MINUTES)
+		return
+
+/datum/splat/werewolf/shifter/proc/on_owner_botch(mob/living/roller, datum/storyteller_roll/roll_datum, atom/target, output)
+	SIGNAL_HANDLER
+	if(output != ROLL_BOTCH)
+		return
+	if(!COOLDOWN_FINISHED(src, rage_botch_cd))
+		return
+	if(adjust_rage(1))
+		COOLDOWN_START(src, rage_botch_cd, 3 MINUTES)
+
+/datum/splat/werewolf/shifter/garou/on_lose_or_destroy()
+	. = ..()
+	if(!QDELETED(owner))
+		UnregisterSignal(
+			owner,
+			COMSIG_MOB_AFTER_APPLY_DAMAGE
+		)
+		UnregisterSignal(
+			owner,
+			COMSIG_CARBON_GAIN_WOUND
+		)
+		UnregisterSignal(
+			owner,
+			COMSIG_LIVING_DICE_ROLLED
+		)
+		owner.set_species(/datum/species/human)
+
+//CRIMSON GRID ADDITION END
 // Handles simulating bootleg 'soak'; uses fortitude values.
 // More of a stop-gap till a soak/better system for Garou is added to simulate vampire-soaking.
 /datum/species/human/shifter/war/on_species_gain(mob/living/carbon/human/human_who_gained_species, datum/species/old_species, pref_load, regenerate_icons)
@@ -447,9 +542,22 @@
 	. = ..()
 	owner.remove_inner_armor(/datum/armor/werewolf)
 
-// Equal to Fortitude 4; 4x15 (60) for bash, 4x10 (40) for agg on fort 4
-// If it's too weak you can tune up to Fort 5 (75 bash and 60 agg) but that felt too strong when tried w/ Garou passive regen values.
+// CRIMSON EDIT CHANGE - Crinos soak changed from Dark Pack Fortitude 4 to Fortitude 5
+
 /datum/armor/werewolf
+	acid = 50 // CRIMSON EDIT CHANGE - ORIGINAL: acid = 40
+	bio = 50 // CRIMSON EDIT CHANGE - ORIGINAL: bio = 40
+	bomb = 75 // CRIMSON EDIT CHANGE - ORIGINAL: bomb = 60
+	bullet = 75 // CRIMSON EDIT CHANGE - ORIGINAL: bullet = 60
+	consume = 75 // CRIMSON EDIT CHANGE - ORIGINAL: consume = 60
+	energy = 75 // CRIMSON EDIT CHANGE - ORIGINAL: energy = 60
+	laser = 75 // CRIMSON EDIT CHANGE - ORIGINAL: laser = 60
+	fire = 50 // CRIMSON EDIT CHANGE - ORIGINAL: fire = 40
+	melee = 75 // CRIMSON EDIT CHANGE - ORIGINAL: melee = 60
+	wound = 75 // CRIMSON EDIT CHANGE - ORIGINAL: wound = 60
+
+// CRIMSON EDIT ADD START - Hispo 'soak' armour, equivalent to Dark Pack Fortitude 4 (60 bash/lethal, 40 agg)
+/datum/armor/werewolf_dire
 	acid = 40
 	bio = 40
 	bomb = 60
@@ -460,3 +568,4 @@
 	fire = 40
 	melee = 60
 	wound = 60
+// CRIMSON EDIT ADD END

@@ -1,8 +1,8 @@
 ///////////////////////////////////////////////////////////////////////////
 
 /proc/validate_allowed_image_url(user, value, feedback = TRUE)
-	var/static/link_regex = regex("^https://(files\\.catbox\\.moe|images2\\.imgbox\\.com|i\\.gyazo\\.com)/")
-	var/static/list/valid_extensions = list("jpg", "png", "jpeg") // Regex works fine, if you know how it works
+	var/static/link_regex = regex("^https://(files\\.catbox\\.moe|images2\\.imgbox\\.com|i\\.gyazo\\.com|postimages\\.org|i\\.postimg\\.cc|toyhou\\.se|filegarden\\.com|file\\.garden|file\\.house)/") // CRIMSON EDIT CHANGE - Original: var/static/link_regex = regex("^https://(files\\.catbox\\.moe|images2\\.imgbox\\.com|i\\.gyazo\\.com)/")
+	var/static/list/valid_extensions = list("jpg", "png", "jpeg", "webp") // CRIMSON EDIT CHANGE - Original: var/static/list/valid_extensions = list("jpg", "png", "jpeg") // Regex works fine, if you know how it works
 
 	if(!length(value))
 		return FALSE
@@ -24,7 +24,7 @@
 		return FALSE
 
 	if(findtext(value, link_regex) != 1)
-		to_chat(usr, span_warning("The image must be hosted on one of the following sites: 'Gyazo (i.gyazo.com), Catbox (catbox.moe), Imgbox (images2.imgbox.com)'"))
+		to_chat(usr, span_warning("The image must be hosted on one of the following sites: 'Gyazo (i.gyazo.com), Catbox (catbox.moe), Imgbox (images2.imgbox.com), Postimages (i.postimg.cc), toyhou.se, file.garden, file.house'")) // CRIMSON EDIT CHANGE - Original: to_chat(usr, span_warning("The image must be hosted on one of the following sites: 'Gyazo (i.gyazo.com), Catbox (catbox.moe), Imgbox (images2.imgbox.com)'"))
 		return FALSE
 
 	return TRUE

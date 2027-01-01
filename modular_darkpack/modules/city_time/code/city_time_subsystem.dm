@@ -20,6 +20,11 @@ SUBSYSTEM_DEF(city_time)
 	/// If the light color is currently shifting. Stops another transition from starting.
 	var/shifting_colors = FALSE
 
+	// CRIMSON EDIT ADD START
+	/// Total real time the round has been extended by, shown in the stat panel.
+	var/total_extension = 0
+	// CRIMSON EDIT ADD END
+
 /datum/controller/subsystem/city_time/Initialize(start_timeofday)
 	time_till_daytime = CONFIG_GET(number/time_till_day)
 	time_till_roundend = CONFIG_GET(number/time_till_roundend)
@@ -66,6 +71,7 @@ SUBSYSTEM_DEF(city_time)
 	time_till_daytime += amount * SSticker.city_time_rate_multiplier
 	time_till_roundend += amount * SSticker.city_time_rate_multiplier
 	night_extended = TRUE
+	total_extension += amount // CRIMSON EDIT ADDITION
 	var/sunrise = sunrise_text()
 	for(var/datum/escape_menu/menu as anything in GLOB.escape_menus)
 		menu.send_update(list("sunrise" = sunrise))

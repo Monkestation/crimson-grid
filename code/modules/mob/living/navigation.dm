@@ -1,4 +1,4 @@
-#define MAX_NAVIGATE_RANGE 125
+#define MAX_NAVIGATE_RANGE 300 // CRIMSON EDIT - ORIGINAL: #define MAX_NAVIGATE_RANGE 125
 
 /mob/living
 	/// Are we currently pathfinding for the navigate verb?
@@ -10,7 +10,7 @@
 	/// Images of the path created by navigate().
 	var/list/navigation_images = list()
 
-GAME_VERB_HIDDEN(/mob/living, navigate, "Navigate")
+GAME_VERB(/mob/living, navigate, "Navigate", "IC") // CRIMSON EDIT CHANGE ORIGINAL: GAME_VERB_HIDDEN(/mob/living, navigate, "Navigate")
 
 	if(incapacitated)
 		return
