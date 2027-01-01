@@ -493,8 +493,11 @@
  * Arguments:
  * on_z_level - optional, only open doors on this z-level or list of z-levels
  * action - how do we update the doors? CYCLE_OPEN to make them open, CYCLE_CLOSED to make them shut
+ * ding - sound file that the first elevator door plays when opening
+ * ding_vol - volume of ding sound effect
+ * ding_vary - whether the ding sound varies when played
  */
-/datum/transport_controller/linear/proc/update_lift_doors(on_z_level, action)
+/datum/transport_controller/linear/proc/update_lift_doors(on_z_level, action, ding = 'sound/machines/ping.ogg', ding_vol = 50, ding_vary = TRUE)
 	. = list()
 	if(!isnull(on_z_level) && !islist(on_z_level))
 		on_z_level = list(on_z_level)
@@ -510,7 +513,7 @@
 			if(CYCLE_OPEN)
 				elevator_door.elevator_status = LIFT_PLATFORM_UNLOCKED
 				if(!played_ding)
-					playsound(elevator_door, 'sound/machines/ping.ogg', 50, TRUE)
+					playsound(elevator_door, ding, ding_vol, ding_vary)
 					played_ding = TRUE
 				addtimer(CALLBACK(elevator_door, TYPE_PROC_REF(/obj/machinery/door, open)), 0.7 SECONDS)
 			if(CYCLE_CLOSED)

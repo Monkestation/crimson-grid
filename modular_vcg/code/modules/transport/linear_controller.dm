@@ -72,6 +72,8 @@
 
 	// We can't go that way anymore, or possibly ever
 	if(!Check_lift_move(direction))
+		floor_queue -= "[target_z]"
+		check_floor_queue(loop_callback, user) // emergency fallback
 		return FALSE
 
 	// Okay we're ready to start moving now.
@@ -121,7 +123,7 @@
 			return
 
 	var/list/arrival_z_levels = get_zs_we_are_on()
-	update_lift_doors(arrival_z_levels, action = CYCLE_OPEN)
+	update_lift_doors(arrival_z_levels, action = CYCLE_OPEN, ding = 'modular_vcg/sound/machines/elevator_arrival.ogg', ding_vol = 100, ding_vary = FALSE)
 	for(var/floor in arrival_z_levels)
 		floor_queue -= "[floor]"
 	SEND_SIGNAL(src, COMSIG_LIFT_SET_DIRECTION, 0)
