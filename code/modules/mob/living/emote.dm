@@ -668,6 +668,23 @@
 	animate(user, pixel_w = -1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE|ANIMATION_PARALLEL)
 	animate(pixel_w = 1, time = 0.1 SECONDS, flags = ANIMATION_RELATIVE)
 
+//CRIMSON GRID EDIT ADD
+/datum/emote/living/vomit
+	key = "vomit"
+	key_third_person = "vomits"
+	message = "vomits!"
+	cooldown = 8 SECONDS
+
+/datum/emote/living/vomit/run_emote(mob/living/user, params, type_override, intentional)
+	. = ..()
+
+	if(iscarbon(user))
+		var/mob/living/carbon/carbon_user = user
+		//Using the MOB_VOMIT_STUN flag causes weird 'force_say' errors I don't know how to get around, so no stun for now, just a cooldown.
+		carbon_user.vomit(MOB_VOMIT_FORCE, lost_nutrition = 20, purge_ratio = 0.2)
+
+//CRIMSON GRID EDIT END
+
 /datum/emote/living/wave
 	key = "wave"
 	key_third_person = "waves"
