@@ -22,6 +22,7 @@ GLOBAL_LIST_EMPTY(umbral_exits)
 	rage_cost = null
 	cooldown_time = 60 SECONDS
 	innate_ability = TRUE
+	handles_cooldown = TRUE
 
 	/// The time it takes to enter the Umbra.
 	var/phase_out_time = 5 SECONDS
@@ -36,10 +37,8 @@ GLOBAL_LIST_EMPTY(umbral_exits)
 	))
 
 /datum/action/cooldown/power/gift/sidestep/Activate(atom/target) //activates and checks for fail conditions
-	. = enter_umbra(owner)
-	if(.)
-		StartCooldown()
-	return .
+	. = ..()
+	return enter_umbra(owner)
 
 
 /datum/action/cooldown/power/gift/sidestep/proc/is_in_umbra(mob/living/user)
