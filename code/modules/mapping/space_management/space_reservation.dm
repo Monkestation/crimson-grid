@@ -222,6 +222,9 @@
 		var/tr_x = top_right.x
 		var/tr_y = top_right.y
 
+		if(target.z != bottom_left.z) // CRIMSON EDIT ADDITION - AIRPLANE - each level of a multi-z reservation can sit at a different x and y
+			continue
+
 		if(target.x < bl_x)
 			continue
 
@@ -249,7 +252,7 @@
 
 	var/z_idx = bounds_info["z_idx"]
 	// check what z level, if its the max, then there is no turf below
-	if(z_idx == z_size)
+	if(z_idx >= z_size || z_idx >= length(bottom_left_turfs)) // CRIMSON EDIT CHANGE - AIRPLANE - multi-z reservations can be read while still being made - ORIGINAL: if(z_idx == z_size)
 		return null
 
 	var/offset_x = bounds_info["offset_x"]
