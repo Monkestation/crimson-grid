@@ -20,11 +20,6 @@
 	minimum_masquerade = 3
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_TREMERE)
-	known_contacts = list(
-		JOB_CHANTRY_REGENT,
-		JOB_CHANTRY_ARCHIVIST,
-		JOB_CHANTRY_GARGOYLE
-	)
 
 /datum/outfit/job/vampire/archivist
 	name = JOB_CHANTRY_ARCHIVIST
@@ -39,4 +34,4 @@
 	r_pocket = /obj/item/vamp/keys/archive
 	l_pocket = /obj/item/smartphone/archivist
 	accessory = /obj/item/clothing/accessory/pocketprotector/full
-	backpack_contents = list(/obj/item/ritual_tome/arcane=1, /obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/ritual_tome/arcane=1, /obj/item/card/credit = 1)

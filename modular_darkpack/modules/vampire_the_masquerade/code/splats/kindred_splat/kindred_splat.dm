@@ -3,13 +3,14 @@
 	desc = "Undead predators that have been feeding on humanity since stone was first turned into tools. \
 			They use the powers of their stolen blood to control human societies."
 	id = SPLAT_KINDRED
-	
+
 	splat_traits = list(
 		TRAIT_LIMBATTACHMENT,
 		TRAIT_NOHUNGER,
 		TRAIT_NOBREATH,
 		TRAIT_NOCRITDAMAGE,
 		TRAIT_LIVERLESS_METABOLISM,
+		TRAIT_FED_CHEM_PROCESSING, // CRIMSON EDIT ADD - bloodstream
 		TRAIT_RADIMMUNE,
 		TRAIT_CAN_ENTER_TORPOR,
 		TRAIT_VTM_MORALITY,
@@ -155,13 +156,14 @@
 	. = ..()
 
 	if(COOLDOWN_FINISHED(src, frenzy_roll_cooldown) && COOLDOWN_FINISHED(src, frenzy_target_check_cooldown))
-		var/atom/nearby_fire = get_closest_atom(/atom, owner.get_fire_frenzy_targets(), owner)
+		var/list/seen = view(DEFAULT_SIGHT_DISTANCE, owner)
+		var/atom/nearby_fire = get_closest_atom(/atom, owner.get_fire_frenzy_targets(seen), owner)
 		if(nearby_fire)
 			owner.trigger_rotschreck(nearby_fire)
 			COOLDOWN_START(src, frenzy_roll_cooldown, 1 SCENES)
 
 		else if(HAS_TRAIT(owner, TRAIT_NEEDS_BLOOD))
-			var/atom/nearby_blood = get_closest_atom(/atom, owner.get_blood_frenzy_targets(), owner)
+			var/atom/nearby_blood = get_closest_atom(/atom, owner.get_blood_frenzy_targets(seen), owner)
 			if(nearby_blood)
 				owner.trigger_kindred_frenzy(nearby_blood, 4, 0, "The hunger")
 				COOLDOWN_START(src, frenzy_roll_cooldown, 1 SCENES)

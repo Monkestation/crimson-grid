@@ -73,7 +73,7 @@
 /datum/action/cooldown/power/gift/apecrafts_blessings
 	name = "Apecraft's Blessings"
 	desc = "Grants a bonus to the next roll made to employ any tool."
-	button_icon_state = "apecrafts_blessing"
+	button_icon_state = "apecraft_blessing"
 	rank = 1
 
 /datum/action/cooldown/power/gift/apecrafts_blessings/IsAvailable(feedback)
@@ -91,7 +91,7 @@
 		return FALSE
 
 	. = ..()
-	if(!do_after(owner, 1 TURNS))
+	if(!do_after(owner, 1 FAST_TURNS, interaction_key = DOAFTER_SOURCE_GENERIC_ACTION))
 		return
 
 	var/datum/storyteller_roll/gift/apecrafts_blessings/roll_datum = new()

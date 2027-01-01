@@ -146,11 +146,13 @@
 		/obj/item/melee/baton,
 		/obj/item/restraints/handcuffs,
 		/obj/item/gun/ballistic/shotgun/vampire,
-		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun
+		/obj/item/gun/ballistic/automatic/darkpack/autoshotgun,
+		/obj/item/gun/ballistic/shotgun/spas12,
+		/obj/item/gun/ballistic/shotgun/vamp_remington
 	)
 	flags_inv = HIDEJUMPSUIT
 	clothing_flags = THICKMATERIAL
-	slowdown = 0.5
+	slowdown = 0.25
 	w_class = WEIGHT_CLASS_BULKY
 	armor_type = /datum/armor/riot_suit
 
@@ -163,3 +165,11 @@
 	fire = 45
 	acid = 10
 	wound = 50
+
+/obj/item/clothing/suit/vampire/nippatch
+	name = "nip-patch"
+	desc = "A patch that covers a single nipple. Only someone CRAZY would wear this."
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "nipatch"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')

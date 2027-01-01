@@ -22,14 +22,6 @@
 	minimal_generation = 10 // Crimson Grid Addition: #PR 663 - Adding requirements for Voivode (Wasnt there before???)
 	minimum_masquerade = 2
 
-	known_contacts = list(
-		JOB_PRINCE,
-		JOB_BARON,
-		JOB_SHERIFF,
-		JOB_BOGATYR,
-		JOB_ZADRUGA
-	)
-
 /datum/outfit/job/vampire/voivode
 	name = JOB_VOIVODE
 	jobtype = /datum/job/vampire/voivode

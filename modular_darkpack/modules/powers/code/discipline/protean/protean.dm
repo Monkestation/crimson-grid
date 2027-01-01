@@ -79,10 +79,10 @@
 
 /datum/discipline_power/protean/feral_claws/pre_activation_checks(atom/target)
 	. = ..()
-	if(do_after(owner, 1 SECONDS, timed_action_flags = IGNORE_USER_LOC_CHANGE)) // CRIMSON GRID EDIT - 5-> 1 seconds ORIGINAL: if(do_after(owner, 1 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
+	if(do_after(owner, 1 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
-		to_chat(owner, span_warning("You are rendered unable to transform!"))
+		to_chat(owner, span_warning("You are unable to transform!"))
 		return FALSE
 
 /datum/discipline_power/protean/feral_claws/activate()
@@ -106,6 +106,7 @@
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
 
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 
 	cancelable = TRUE
 	duration_length = 1 SCENES
@@ -113,7 +114,7 @@
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/shape_of_the_beast,
-		/datum/discipline_power/protean/mist_form
+		/datum/discipline_power/protean/shape_of_the_beast/mist
 	)
 	var/obj/effect/decal/dirt_pile/D
 
@@ -153,98 +154,94 @@
 //SHAPE OF THE BEAST
 /datum/discipline_power/protean/shape_of_the_beast
 	name = "Shape of the Beast"
-	desc = "Assume the form of an animal and retain your power."
+	desc = "Assume the form of an animal and retain your power. You can activate twice to skip the timer at the cost of an extra blood point."
 
 	level = 4
 
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
 
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 	toggled = TRUE
 	cancelable = TRUE
 	duration_length = 0
 	cooldown_length = 1 TURNS
+	disc_interaction_key = DOAFTER_TRANSFORMATION
+	allow_skipping = TRUE
+
+	ttrpg_sources = list(
+		//Costs 1BP in 3 Turns to transform, but can use extra BP to speed it up.
+		//^ Technically each BP is -1 turn, but it doesn't seem to translate well, so we're taking liberties here.
+		//(This also applies to Mist Form)
+		/datum/source_book/vtm20 = 200,
+	)
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/earth_meld,
-		/datum/discipline_power/protean/mist_form
+		/datum/discipline_power/protean/shape_of_the_beast/mist,
 	)
 
-	var/datum/action/cooldown/spell/shapeshift/gangrel/beast_form/gangy_form
+	///Boolean on whether we've skipped over our do after, using another BP.
+	var/skipped_over = FALSE
+	var/datum/action/cooldown/spell/shapeshift/gangrel/gangy_form = /datum/action/cooldown/spell/shapeshift/gangrel/beast_form
 
 /datum/discipline_power/protean/shape_of_the_beast/pre_activation_checks(atom/target)
-	. = ..()
-	if(do_after(owner, 3 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
-		return TRUE
-	else
-		to_chat(owner, span_warning("You are rendered unable to transform!"))
+	//Spending a second bloodpoint to skip the do after, let's hardset so it cant be stacked by repeatedly cancelling.
+	if(LAZYACCESS(owner.do_afters, disc_interaction_key))
+		owner.adjust_blood_pool(-1)
+		skipped_over = TRUE
+	//Otherwise, 3 TURN wait.
+	else if(!do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, \
+			extra_checks = CALLBACK(src, PROC_REF(still_transforming)), interaction_key = disc_interaction_key))
 		return FALSE
+
+	if(!istype(gangy_form))
+		var/form_type = initial(gangy_form)
+		gangy_form = new form_type(owner.mind)
+	gangy_form.Grant(owner)
+	//Cancelled player input, cancel the ability.
+	if(!gangy_form.Activate(owner))
+		skipped_over = FALSE
+		QDEL_NULL(gangy_form)
+		return FALSE
+	return ..()
 
 /datum/discipline_power/protean/shape_of_the_beast/activate()
 	. = ..()
-	if(gangy_form)
-		CRASH("[src] somehow already has a spell?")
 	owner.drop_all_held_items()
-	gangy_form = new(owner.mind)
-	gangy_form.Grant(owner)
-	gangy_form.Activate(owner)
+	vitae_cost = 0
 	RegisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT, PROC_REF(deactivate))
+	addtimer(VARSET_CALLBACK(src, vitae_cost, initial(vitae_cost)), 1 SCENES, TIMER_UNIQUE)
+
+/datum/discipline_power/protean/shape_of_the_beast/proc/still_transforming()
+	return !skipped_over
 
 /datum/discipline_power/protean/shape_of_the_beast/deactivate()
 	UnregisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT)
 	gangy_form.Remove(owner)
-	. = ..()
 	QDEL_NULL(gangy_form)
+	. = ..()
 	owner.Stun(1 TURNS)
 	owner.do_jitter_animation(15)
+	skipped_over = FALSE
 
 //MIST FORM
-/datum/discipline_power/protean/mist_form
+/datum/discipline_power/protean/shape_of_the_beast/mist
 	name = "Mist Form"
-	desc = "Dissipate your body and move as mist."
+	desc = "Dissipate your body and move as mist. You can activate twice to skip the timer at the cost of an extra blood point."
 
 	level = 5
 
-	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
-
-	violates_masquerade = TRUE
-
-	cancelable = TRUE
+	toggled = FALSE
 	duration_length = 1 SCENES
 	cooldown_length = 1 TURNS
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/earth_meld,
-		/datum/discipline_power/protean/shape_of_the_beast
+		/datum/discipline_power/protean/shape_of_the_beast,
 	)
 
-	var/datum/action/cooldown/spell/shapeshift/gangrel/mist/mist_form
-
-/datum/discipline_power/protean/mist_form/pre_activation_checks(atom/target)
-	. = ..()
-	if(do_after(owner, 3 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
-		return TRUE
-	else
-		to_chat(owner, span_warning("You are rendered unable to transform!"))
-		return FALSE
-
-/datum/discipline_power/protean/mist_form/activate()
-	. = ..()
-	if(mist_form)
-		CRASH("[src] somehow already has a spell?")
-	owner.drop_all_held_items()
-	mist_form = new(owner.mind)
-	mist_form.Grant(owner)
-	mist_form.Activate(owner)
-	RegisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT, PROC_REF(deactivate))
-
-/datum/discipline_power/protean/mist_form/deactivate()
-	UnregisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT)
-	. = ..()
-	mist_form.Remove(owner)
-	QDEL_NULL(mist_form)
-	owner.Stun(1 TURNS)
-	owner.do_jitter_animation(15)
+	gangy_form = /datum/action/cooldown/spell/shapeshift/gangrel/mist
 
 /datum/action/cooldown/spell/shapeshift/gangrel
 	abstract_type = /datum/action/cooldown/spell/shapeshift/gangrel
@@ -257,7 +254,7 @@
 	cooldown_time = 5 SECONDS
 	revert_on_death = TRUE
 	die_with_shapeshifted_form = FALSE
-	owner_has_control = TRUE
+	owner_has_control = FALSE
 
 /* CRIMSON GRID REMOVAL START - this is stupid and also stops me from meowing
 // Prevent Gangrel from speaking while shapeshifted

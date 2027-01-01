@@ -25,20 +25,11 @@
 		/datum/job_department/gaia,
 	)
 
-	known_contacts = list(
-		JOB_GAROU_COUNCIL,
-		JOB_GAROU_TRUTHCATCHER,
-		JOB_GAROU_WARDER,
-		JOB_GAROU_WYRMFOE,
-		JOB_GAROU_GUARDIAN,
-		JOB_GAROU_KEEPER
-	)
-
 /datum/outfit/job/vampire/keeper
 	name = JOB_GAROU_KEEPER
 	jobtype = /datum/job/vampire/keeper
 
-	id = /obj/item/card/park_ranger/staff
+	id = /obj/item/card/nps/staff
 	uniform =  /obj/item/clothing/under/vampire/office
 	suit = /obj/item/clothing/suit/vampire/coat/winter/alt
 	gloves = /obj/item/clothing/gloves/vampire/work

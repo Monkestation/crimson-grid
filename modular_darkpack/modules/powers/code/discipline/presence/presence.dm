@@ -41,11 +41,11 @@
 	var/theirpower = difficulty || target.st_get_stat(STAT_TEMPORARY_WILLPOWER)
 
 	// Do we have traits to modify our difficulties?
-	if((!(owner.obscured_slots & HIDEFACE))&(HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE))) // Are we visibly disfigured?
+	if((!(owner.obscured_slots & HIDEFACE)) && HAS_TRAIT(owner, TRAIT_DISFIGURED_APPEARANCE)) // Are we visibly disfigured?
 		theirpower += 2 // Increase the difficulty by two.
 
 	// CRIMSON EDIT ADDITION START - PRINCE DIPLOMACY
-	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR)
+	if(owner.mind?.assigned_role == JOB_PRINCE || owner.mind?.assigned_role == JOB_PRIMOGEN_TOREADOR || owner.mind?.assigned_role == JOB_PRIMOGEN_VENTRUE)
 		theirpower -= 2
 	// CRIMSON EDIT ADDITION END - PRINCE DIPLOMACY
 
@@ -212,7 +212,7 @@
 		switch(extended_action_prompt)
 			if("Yes")
 				ADD_TRAIT(owner, TRAIT_IMMOBILIZED, DISCIPLINE_TRAIT(type))
-				if(do_after(owner, 3 SECONDS))
+				if(do_after(owner, 3 SECONDS, interaction_key = disc_interaction_key))
 					to_chat(owner, span_warning("You force [target] to cower to your mere presence!"))
 					to_chat(target, span_userdanger("You are consumed with an overhwelming sense of dread, forced to cower before [owner] as even your legs betray you and your very being is rocked to its core!"))
 					target.Stun(1 TURNS)	//~5 seconds
@@ -296,14 +296,15 @@
 	frenzy_usable = FALSE
 
 /datum/discipline_power/presence/summon/pre_activation_checks(mob/living/target)
-	var/mob/living/summon_target = owner?.mind?.guestbook.pick_known_guy(owner)
-	if(!istype(summon_target))
+	var/mob/living/carbon/human/chosen = owner?.mind?.guestbook.pick_known_guy(owner)
+	if(!ishuman(chosen))
 		return FALSE
 
 	//this ability has a difficulty of 4 or 5 or something for people the summoner has met, and 8 for those they've only met briefly.
 	//i thought that was too low and the ability for the misuse of this disc caused me to raise it to 7 difficulty
-	successes = presence_check(owner, summon_target, list(STAT_CHARISMA, STAT_SUBTERFUGE), 7)
+	successes = presence_check(owner, chosen, list(STAT_CHARISMA, STAT_SUBTERFUGE), 7)
 	if(successes > 0)
+		summon_target = chosen // actually store it on the datum
 		return TRUE
 
 	do_cooldown(cooldown_length)
@@ -315,7 +316,7 @@
 		to_chat(owner, span_warning("Your summons failed to reach [summon_target ? summon_target.real_name : "your target"]."))
 		return
 
-	apply_presence_overlay(summon_target, 5 MINUTES)
+	apply_presence_overlay(summon_target)
 
 	var/turf/owner_turf = get_turf(owner)
 	var/location_info = "[get_area_name(owner_turf)], X:[owner_turf.x] Y:[owner_turf.y] Z:[owner_turf.z]"
@@ -339,6 +340,7 @@
 /datum/discipline_power/presence/summon/deactivate(mob/living/carbon/human/target)
 	. = ..()
 	summon_target?.remove_overlay(POWERS_LAYER)
+	summon_target = null
 
 // MAJESTY
 /datum/discipline_power/presence/majesty
@@ -381,11 +383,11 @@
 			to_chat(hearer, span_info("Your will allows you to resist for [pacifism_delay / 10] seconds before you're forced into pacifism.")) // CRIMSON EDIT - Majesty pacifism breaks after being attacked
 			addtimer(CALLBACK(src, PROC_REF(apply_pacifism), hearer), pacifism_delay)
 		else
-			ADD_TRAIT(hearer, TRAIT_PACIFISM, "Majesty")
+			ADD_TRAIT(hearer, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 			to_chat(hearer, span_info("You are completely unable to oppose [owner].")) // CRIMSON EDIT - Majesty pacifism breaks after being attacked
 
 		to_chat(hearer, span_hypnophrase("You find yourself overwhelmed by the Majesty of [owner]. Speaking against them is difficult. Striking them is unthinkable.")) // CRIMSON EDIT - Majesty pacifism breaks after being attacked
-		ADD_TRAIT(owner, TRAIT_PACIFISM, "Majesty")
+		ADD_TRAIT(owner, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 
 		if(hearer_successes > 0)
 			to_chat(hearer, span_info("Your will allows you to make [hearer_successes] contradictory action\s until you're allowed to leave [owner]'s company.")) // CRIMSON EDIT - Majesty pacifism breaks after being attacked
@@ -399,19 +401,19 @@
 
 /datum/discipline_power/presence/majesty/deactivate(mob/living/carbon/human/target)
 	. = ..()
-	REMOVE_TRAIT(owner, TRAIT_PACIFISM, "Majesty")
+	REMOVE_TRAIT(owner, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 	UnregisterSignal(owner, list(COMSIG_MOB_APPLY_DAMAGE, COMSIG_ATOM_HITBY)) // CRIMSON EDIT ADD - Majesty pacifism breaks after being attacked
 	for(var/mob/living/carbon/human/affected_target in affected_targets)
 		if(affected_target)
 			UnregisterSignal(affected_target, list(COMSIG_MOB_APPLY_DAMAGE, COMSIG_ATOM_HITBY)) // CRIMSON EDIT ADD - Majesty pacifism breaks after being attacked
 			affected_target.remove_overlay(POWERS_LAYER)
 			to_chat(affected_target, span_hypnophrase("The overwhelming presence of [owner] fades, and your will returns to normal. You are still aware of what they did to you.")) // CRIMSON EDIT - Majesty pacifism breaks after being attacked
-			REMOVE_TRAIT(affected_target, TRAIT_PACIFISM, "Majesty")
+			REMOVE_TRAIT(affected_target, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 	affected_targets.Cut()
 
 /datum/discipline_power/presence/majesty/proc/apply_pacifism(mob/living/carbon/human/hearer)
 	if(hearer && (hearer in affected_targets))
-		ADD_TRAIT(hearer, TRAIT_PACIFISM, "Majesty")
+		ADD_TRAIT(hearer, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 		to_chat(hearer, span_warning("Your resistance crumbles. You can no longer bring yourself to oppose [owner]!")) // CRIMSON EDIT - Majesty pacifism breaks after being attacked
 
 // CRIMSON EDIT ADD START - Majesty pacifism breaks after being attacked
@@ -437,7 +439,7 @@
 /datum/discipline_power/presence/majesty/proc/break_majesty(mob/living/carbon/human/attacked_mob)
 	UnregisterSignal(attacked_mob, list(COMSIG_MOB_APPLY_DAMAGE, COMSIG_ATOM_HITBY))
 	affected_targets -= attacked_mob
-	REMOVE_TRAIT(attacked_mob, TRAIT_PACIFISM, "Majesty")
+	REMOVE_TRAIT(attacked_mob, TRAIT_PACIFISM, DISCIPLINE_TRAIT(type))
 	if(attacked_mob == owner)
 		to_chat(attacked_mob, span_warning("Blood and pain break your regal calm. You can fight back."))
 		return

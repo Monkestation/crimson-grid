@@ -51,11 +51,17 @@ SUBSYSTEM_DEF(statpanels)
 			"Server Time: [server_timestamp(format = "YYYY-MM-DD hh:mm:ss")]", // DARKPACK EDIT CHANGE - CITY_TIME
 			"Round Time: [(SSticker.current_state < GAME_STATE_PLAYING) ? "Pre-Game" : round_timestamp()]", // DARKPACK EDIT CHANGE - CITY_TIME
 			"Actual Round Timer: [(SSticker.current_state < GAME_STATE_PLAYING) ? "Pre-Game" : time2text(real_round_time, "hh:mm:ss", 0)]", // CRIMSON EDIT ADD
+			"Round Extended: [SScity_time.total_extension ? DisplayTimeText(SScity_time.total_extension) : "No"]", // CRIMSON EDIT ADD - CITY_TIME
 			"Time Dilation: [round(SStime_track.time_dilation_current,1)]% AVG:([round(SStime_track.time_dilation_avg_fast,1)]%, [round(SStime_track.time_dilation_avg,1)]%, [round(SStime_track.time_dilation_avg_slow,1)]%)",
 			"\n", // DARKPACK EDIT ADD
 			"Canon: [GLOB.canon_event ? "Yes" : "No"]", // DARKPACK EDIT ADD
 			"Masquerade: [SSmasquerade.get_description()]", // DARKPACK EDIT ADD
 		)
+		// DARKPACK EDIT ADD START - CITY_TIME
+		var/sunrise = SScity_time.sunrise_text()
+		if(sunrise)
+			global_data += "Sunrise: [sunrise]"
+		// DARKPACK EDIT ADD END
 
 		if(SSshuttle.emergency)
 			var/ETA = SSshuttle.emergency.getModeStr()
@@ -70,7 +76,7 @@ SUBSYSTEM_DEF(statpanels)
 		var/client/target = currentrun[length(currentrun)]
 		currentrun.len--
 
-		if(!target.stat_panel?.is_ready()) // CRIMSON GRID ADD 
+		if(!target.stat_panel?.is_ready()) // CRIMSON GRID ADD
 			continue
 
 		if(target.stat_tab == "Status" && num_fires % status_wait == 0)

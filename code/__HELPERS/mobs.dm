@@ -125,6 +125,13 @@ GLOBAL_LIST_INIT(skin_tones, sort_list(list(
 	"african2"
 	)))
 
+// DARKPACK EDIT ADD START - (Skin tones)
+GLOBAL_LIST_INIT(kindred_skin_tones, sort_list(list(
+	"ashen",
+	"ashen2",
+	)))
+//DARKPACK EDIT ADD END
+
 GLOBAL_LIST_INIT(skin_tone_names, list(
 	"african1" = "Medium brown",
 	"african2" = "Dark brown",
@@ -142,6 +149,10 @@ GLOBAL_LIST_INIT(skin_tone_names, list(
 	"mixed2" = "Walnut",
 	"mixed3" = "Coffee",
 	"mixed4" = "Macadamia",
+	// DARKPACK EDIT ADD START - (Skin tones)
+	"ashen" = "Ashen (Kindred-only)",
+	"ashen2" = "Ashed (Kindred-only)",
+	// DARKPACK EDIT ADD END
 ))
 
 /proc/age2agedescription(age)
@@ -307,9 +318,9 @@ GLOBAL_LIST_INIT(skin_tone_names, list(
 				var/turf_link = TURF_LINK(M, turf_target)
 				rendered_message = "[turf_link] [message]"
 
-			to_chat(M, rendered_message, avoid_highlighting = speaker_key == M.key)
+			to_chat(M, rendered_message, avoid_highlighting = speaker_key == M.key, confidential = admin_only) // CRIMSON EDIT CHANGE - REPLAYS - added confidential
 		else
-			to_chat(M, message, avoid_highlighting = speaker_key == M.key)
+			to_chat(M, message, avoid_highlighting = speaker_key == M.key, confidential = admin_only) // CRIMSON EDIT CHANGE - REPLAYS - added confidential
 
 		// Ghost runechat
 		if(original_message && ((override & SEE_DEADCHAT_NORMAL) || M.see_invisible >= follow_target.invisibility) && (!SSlag_switch.measures[DISABLE_DEAD_RUNECHAT] || HAS_TRAIT(M, TRAIT_BYPASS_MEASURES)) && M.runechat_prefs_check(M))

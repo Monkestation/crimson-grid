@@ -2,6 +2,7 @@
 	name = "plating"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "canal1"
+	base_icon_state = "canal"
 	footstep = FOOTSTEP_FLOOR
 
 /turf/open/floor/plating/canal/Enter(atom/movable/mover, atom/oldloc)
@@ -16,12 +17,14 @@
 
 /turf/open/floor/plating/canal/Initialize(mapload)
 	. = ..()
-	icon_state = "canal[rand(1, 3)]"
+	icon_state = "[base_icon_state][rand(1, 3)]"
+	base_icon_state = icon_state
 
 /turf/open/floor/plating/canalplating
 	name = "plating"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "canal_plating1"
+	base_icon_state = "canal_plating"
 	footstep = FOOTSTEP_PARKET
 	barefootstep = FOOTSTEP_PARKET
 
@@ -37,12 +40,14 @@
 
 /turf/open/floor/plating/canalplating/Initialize(mapload)
 	. = ..()
-	icon_state = "canal_plating[rand(1, 4)]"
+	icon_state = "[base_icon_state][rand(1, 4)]"
+	base_icon_state = icon_state
 
 /turf/open/water/vamp_sewer
 	name = "sewage"
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
 	icon_state = "shit"
+	base_icon_state = "shit"
 	fishing_datum = /datum/fish_source/sewer
 
 /turf/open/water/vamp_sewer/Initialize(mapload)
@@ -52,3 +57,4 @@
 
 /turf/open/water/vamp_sewer/border
 	icon_state = "shit_border"
+	base_icon_state = "shit_border"

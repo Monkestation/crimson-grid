@@ -1,5 +1,6 @@
 /obj/structure/retail/otolleys_menu
 	product_types = list(
+		/obj/item/storage/box/papersack/otolleys_meal, // CRIMSON EDIT ADD - Meal Deal
 		/obj/item/food/burger/rib,
 		/obj/item/food/burger/cheese,
 		/obj/item/food/burger/plain,

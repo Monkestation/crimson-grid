@@ -101,3 +101,7 @@
 /datum/loadout_item/uniform/salubri_female
 	name = "Grey Attire (Skirt)"
 	item_path = /obj/item/clothing/under/vampire/salubri/female
+
+/datum/loadout_item/uniform/pentagram
+	name = "Pentagram Outfit"
+	item_path = /obj/item/clothing/under/vampire/baali

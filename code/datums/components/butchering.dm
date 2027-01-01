@@ -54,6 +54,14 @@
 	if (!source.get_sharpness() && !can_be_blunt)
 		return
 
+	// DARKPACK EDIT CHANGE START - Easy Bleeding Infliction
+	if (LAZYACCESS(modifiers, RIGHT_CLICK) && !user.combat_mode)
+		if (ishuman(victim) && source.force)
+			if (user == victim || user.pulling == victim && user.grab_state >= GRAB_PASSIVE && user.zone_selected != BODY_ZONE_HEAD)
+				INVOKE_ASYNC(src, PROC_REF(start_body_slice), source, victim, user)
+				return COMPONENT_CANCEL_ATTACK_CHAIN
+	// DARKPACK EDIT CHANGE END - Easy Bleeding Infliction
+
 	if (!user.combat_mode)
 		return
 
@@ -118,7 +126,7 @@
 		return CONTEXTUAL_SCREENTIP_SET
 
 	if (ishuman(victim))
-		context[SCREENTIP_CONTEXT_RMB] = "(Combat Mode) Butcher"
+		context[SCREENTIP_CONTEXT_RMB] = "(Non-Combat Mode + Grab) Cut Open (Combat Mode) Butcher" // DARKPACK EDIT CHANGE - Easy Bleeding Infliction
 		return CONTEXTUAL_SCREENTIP_SET
 
 	return NONE

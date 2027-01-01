@@ -56,6 +56,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 #define TRAIT_HIDDEN_WYRMTAINT "hidden_wyrmtaint"
 #define TRAIT_BLUSH_OF_HEALTH "blush_of_health"
+#define TRAIT_FRENZY_IMMUNE "frenzy_immune"
+#define TRAIT_GOLCONDA "golconda"
 /// The mob will automatically breach the Masquerade when seen by others, with no exceptions
 #define TRAIT_UNMASQUERADE "unmasquerade"
 /// The mob always dodges melee attacks
@@ -222,6 +224,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_THIRST_OF_AGES "thirst_of_ages"
 #define TRAIT_TIME_SENSE "time_sense"
 #define TRAIT_UNCONTROLLABLE "uncontrollable"
+#define TRAIT_UNDOCUMENTED "undocumented" // GOVERNMENT
 #define TRAIT_VAMPIRE_TERRITORIAL "territorial"
 #define TRAIT_VICTIM_OF_THE_MASQUERADE "victim_of_the_masquerade"
 #define TRAIT_WEAK_WILLED "weak_willed"
