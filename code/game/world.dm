@@ -145,6 +145,10 @@ GLOBAL_VAR(restart_counter)
 	if(NO_INIT_PARAMETER in params)
 		return
 
+#ifndef UNIT_TESTS
+	SEND_TEXT(world.log, "replay recorder: [replay_recorder_begin()]") // CRIMSON EDIT ADDITION - REPLAYS
+#endif
+
 	Master.Initialize(10, FALSE, TRUE)
 
 	RunUnattendedFunctions()
@@ -372,6 +376,9 @@ GLOBAL_VAR_INIT(last_maptick_time, 0)
 	FinishTestRun()
 	return
 	#else
+	// CRIMSON EDIT ADDITION START - REPLAYS - before a hard reboot kills the process, or the replay never gets its end
+	replay_recorder_end()
+	// CRIMSON EDIT ADDITION END
 	if(check_hard_reboot())
 		log_world("World hard rebooted at [server_timestamp()]")
 		SSplexora.notify_shutdown(PLEXORA_SHUTDOWN_KILLDD) // CRIMSON ADDITION
@@ -394,6 +401,7 @@ GLOBAL_VAR_INIT(last_maptick_time, 0)
 	#endif
 
 /world/Del()
+	replay_recorder_end() // CRIMSON EDIT ADDITION - REPLAYS
 	QDEL_NULL(Tracy)
 	QDEL_NULL(Debugger)
 	. = ..()
@@ -462,6 +470,11 @@ GLOBAL_VAR_INIT(last_maptick_time, 0)
 			new_status += "<br>Starting: <b>Now</b>"
 		else if(SSticker.IsRoundInProgress())
 			new_status += "<br>Time: <b>[round_timestamp("hh:mm")]</b>"
+			// DARKPACK EDIT ADD START - CITY_TIME
+			var/sunrise = SScity_time.sunrise_text("hh:mm")
+			if(sunrise)
+				new_status += " | Sunrise: <b>[sunrise]</b>"
+			// DARKPACK EDIT ADD END
 			if(SSshuttle?.emergency && SSshuttle?.emergency?.mode != (SHUTTLE_IDLE || SHUTTLE_ENDGAME))
 				new_status += " | Shuttle: <b>[SSshuttle.emergency.getModeStr()] [SSshuttle.emergency.getTimerStr()]</b>"
 		else if(SSticker.current_state == GAME_STATE_FINISHED)
