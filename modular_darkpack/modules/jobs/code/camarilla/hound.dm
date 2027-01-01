@@ -28,7 +28,7 @@
 	name = JOB_HOUND
 	jobtype = /datum/job/vampire/hound
 
-	ears = /obj/item/radio/headset/darkpack
+//	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/camarilla
 	uniform = /obj/item/clothing/under/vampire/hound
 	gloves = /obj/item/clothing/gloves/vampire/work
@@ -36,4 +36,4 @@
 	shoes = /obj/item/clothing/shoes/vampire
 	r_pocket = /obj/item/vamp/keys/camarilla
 	l_pocket = /obj/item/smartphone/hound
-	backpack_contents = list(/obj/item/vampire_stake=3, /obj/item/masquerade_contract=1, /obj/item/vamp/keys/hack=1, /obj/item/card/credit = 1)
+	backpack_contents = list(/obj/item/vampire_stake=3, /obj/item/masquerade_contract=1, /obj/item/vamp/keys/hack=1, /obj/item/card/credit = 1, /obj/item/radio/headset/darkpack=1)

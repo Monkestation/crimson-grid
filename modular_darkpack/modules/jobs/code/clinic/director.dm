@@ -45,7 +45,7 @@
 	name = JOB_CLINIC_DIRECTOR
 	jobtype = /datum/job/vampire/clinic_director
 
-	ears = /obj/item/radio/headset/darkpack
+//	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/clinic/director
 	uniform = /obj/item/clothing/under/vampire/nurse
 	shoes = /obj/item/clothing/shoes/vampire/white
@@ -53,7 +53,7 @@
 	gloves = /obj/item/clothing/gloves/vampire/latex
 	l_pocket = /obj/item/smartphone/clinic_director
 	r_pocket = /obj/item/vamp/keys/clinics_director
-	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/storage/medkit/darkpack/doctor=1)
+	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/storage/medkit/darkpack/doctor=1, /obj/item/radio/headset/darkpack=1)
 
 	backpack = /obj/item/storage/backpack
 	satchel = /obj/item/storage/backpack/satchel

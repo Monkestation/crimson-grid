@@ -38,7 +38,7 @@
 	jobtype = /datum/job/vampire/bruiser
 
 	id = /obj/item/card/bruiser
-	ears = /obj/item/radio/headset/darkpack
+//	ears = /obj/item/radio/headset/darkpack
 	uniform = /obj/item/clothing/under/vampire/bouncer
 	suit = /obj/item/clothing/suit/vampire/jacket
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
@@ -46,4 +46,4 @@
 	l_pocket = /obj/item/smartphone/bruiser
 	r_hand = /obj/item/melee/baseball_bat/vamp
 	backpack_contents = list(/obj/item/vampire_stake=3)
-	wallet_contents = list(/obj/item/vamp/keys/hack=1, /obj/item/vamp/keys/anarch, /obj/item/card/credit = 1)
+	wallet_contents = list(/obj/item/vamp/keys/hack=1, /obj/item/vamp/keys/anarch, /obj/item/card/credit = 1, /obj/item/radio/headset/darkpack=1)
