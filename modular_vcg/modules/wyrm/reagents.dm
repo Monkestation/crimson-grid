@@ -106,7 +106,9 @@
 	if (!kiasyd)
 		kiasyd = TRUE
 		if(get_shifter_splat(affected_mob))
-			affected_mob.gib(DROP_ALL_REMAINS)
+			fera_silver_damage(affected_mob, 5)
+			holder.del_reagent(type)
+			affected_mob.vomit(VOMIT_CATEGORY_BLOOD, lost_nutrition = rand(20, 30))
 			return
 		var/mob/living/carbon/human/owner = affected_mob
 		owner.set_body_sprite("kiasyd")
