@@ -1,6 +1,7 @@
 /// Ensure the frequency is within bounds of what it should be sending/receiving at
 /proc/sanitize_frequency(frequency, free = FALSE, syndie = FALSE)
 	frequency = round(frequency)
+	. = frequency
 	/* // DARKPACK EDIT REMOVAL START
 	if(free)
 		. = clamp(frequency, MIN_FREE_FREQ, MAX_FREE_FREQ)

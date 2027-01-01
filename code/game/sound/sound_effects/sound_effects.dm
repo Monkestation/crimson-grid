@@ -427,6 +427,11 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/machines/computer/keyboard_clicks_7.ogg',
 	)
 
+/datum/sound_effect/button_click
+	file_paths = list(
+		'sound/effects/hl2/button-click.ogg',
+	)
+
 /datum/sound_effect/stone_drop
 	file_paths = list(
 		'sound/items/stones/stone_drop1.ogg',
