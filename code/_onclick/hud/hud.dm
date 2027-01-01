@@ -41,6 +41,8 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 	var/list/datum/plane_master_group/master_groups = list()
 	///Assoc list of controller groups, associated with key string group name with value of the plane master controller ref
 	var/list/atom/movable/plane_master_controller/plane_master_controllers = list()
+	/// Whether this HUD has the full multi-z game plane stack active (FALSE for minimal lobby HUDs until upgraded)
+	var/uses_game_planes = TRUE
 
 	/// UI for screentips that appear when you mouse over things
 	/// Stored directly as it is used in very hot MouseEntered code
@@ -97,8 +99,7 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 	add_screen_object(/atom/movable/screen/palette_scroll/down, HUD_MOB_PALETTE_DOWN)
 	add_screen_object(/atom/movable/screen/palette_scroll/up, HUD_MOB_PALETTE_UP)
 
-	var/datum/plane_master_group/main/main_group = new(PLANE_GROUP_MAIN)
-	main_group.attach_to(src)
+	setup_main_planes()
 
 	var/datum/preferences/preferences = owner?.client?.prefs
 	if(preferences)
@@ -110,13 +111,6 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 	for(var/mytype in subtypesof(/atom/movable/plane_master_controller))
 		var/atom/movable/plane_master_controller/controller_instance = new mytype(null,src)
 		plane_master_controllers[controller_instance.name] = controller_instance
-
-	owner.overlay_fullscreen("see_through_darkness", /atom/movable/screen/fullscreen/see_through_darkness)
-
-	// Register onto the global spacelight appearances
-	// So they can be render targeted by anything in the world
-	for(var/obj/starlight_appearance/starlight as anything in GLOB.starlight_objects)
-		register_reuse(starlight)
 
 	RegisterSignal(SSmapping, COMSIG_PLANE_OFFSET_INCREASE, PROC_REF(on_plane_increase))
 	RegisterSignal(mymob, COMSIG_MOB_LOGIN, PROC_REF(client_refresh))
@@ -242,10 +236,21 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 		return
 	SEND_SIGNAL(src, COMSIG_HUD_Z_CHANGED, eye_turf.z)
 
+/// Sets up the main plane master group and game-plane screen extras.
+/datum/hud/proc/setup_main_planes()
+	var/datum/plane_master_group/main/main_group = new(PLANE_GROUP_MAIN)
+	main_group.attach_to(src)
+
+	mymob.overlay_fullscreen("see_through_darkness", /atom/movable/screen/fullscreen/see_through_darkness)
+
+	for(var/obj/starlight_appearance/starlight as anything in GLOB.starlight_objects)
+		register_reuse(starlight)
+
 /datum/hud/proc/on_plane_increase(datum/source, old_max_offset, new_max_offset)
 	SIGNAL_HANDLER
-	for(var/i in old_max_offset + 1 to new_max_offset)
-		register_reuse(GLOB.starlight_objects[i + 1])
+	if(uses_game_planes)
+		for(var/i in old_max_offset + 1 to new_max_offset)
+			register_reuse(GLOB.starlight_objects[i + 1])
 	build_plane_groups(old_max_offset + 1, new_max_offset)
 
 /// Creates the required plane masters to fill out new z layers (because each "level" of multiz gets its own plane master set)
@@ -257,19 +262,21 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 /// Returns the plane master that matches the input plane from the passed in group
 /datum/hud/proc/get_plane_master(plane, group_key = PLANE_GROUP_MAIN) as /atom/movable/screen/plane_master
 	var/datum/plane_master_group/group = master_groups[group_key]
-	return group.plane_masters[plane]
+	return group?.plane_masters[plane]
 
 /// Returns a list of all plane masters that match the input true plane, drawn from the passed in group (ignores z layer offsets)
 /datum/hud/proc/get_true_plane_masters(true_plane, group_key = PLANE_GROUP_MAIN) as /list
 	var/list/atom/movable/screen/plane_master/masters = list()
 	for(var/plane in TRUE_PLANE_TO_OFFSETS(true_plane))
-		masters += get_plane_master(plane, group_key)
+		var/atom/movable/screen/plane_master/master = get_plane_master(plane, group_key)
+		if(master)
+			masters += master
 	return masters
 
 /// Returns all the planes belonging to the passed in group key
 /datum/hud/proc/get_planes_from(group_key) as /alist
 	var/datum/plane_master_group/group = master_groups[group_key]
-	return group.plane_masters
+	return group?.plane_masters
 
 /// Returns the corresponding plane group datum if one exists
 /datum/hud/proc/get_plane_group(key) as /datum/plane_master_group

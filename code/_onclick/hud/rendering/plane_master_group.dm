@@ -23,6 +23,8 @@
 	/// Controls the screen_loc that owned plane masters will use when generating relays. Due to a Byond bug, relays using the CENTER positional loc
 	/// Will be improperly offset
 	var/relay_loc = "1,1"
+	/// If the last offset build scaled our planes, so we know to reset them once when scaling turns off
+	var/planes_scaled = FALSE
 
 /datum/plane_master_group/New(key, map = "")
 	. = ..()
@@ -60,9 +62,6 @@
 		return
 
 	set_hud(viewing_hud)
-	our_hud.master_groups[key] = src
-	show_hud()
-	refresh_planes_offset()
 
 /// Well, refresh our group, mostly useful for plane specific updates
 /datum/plane_master_group/proc/refresh_hud()
@@ -208,6 +207,10 @@
 	// So we can talk in 1 -> max_offset * 2 + 1, rather then -max_offset -> max_offset
 	var/offset_offset = SSmapping.max_plane_offset + 1
 
+	// Unscaled transforms are all identity, so once they've been reset there's no point animating every plane to them again
+	var/update_transforms = use_scale || planes_scaled
+	planes_scaled = use_scale
+
 	for(var/plane_key, _plane in plane_masters)
 		var/atom/movable/screen/plane_master/plane = _plane
 		if(plane.offsetting_flags & BLOCKS_PLANE_OFFSETTING)
@@ -225,7 +228,7 @@
 		else if(plane.is_outside_bounds)
 			plane.inside_bounds(our_mob)
 
-		if(!plane.multiz_scaled)
+		if(!update_transforms || !plane.multiz_scaled)
 			continue
 
 		if(plane.force_hidden || plane.is_outside_bounds || visual_offset < 0)
@@ -240,6 +243,43 @@
 /// This is because it's annoying to get turfs to position inside it correctly
 /// If you wanna try someday feel free, but I can't manage it
 /datum/plane_master_group/popup
+
+/// Popup group for views that never show the map, like the character preview
+/// Only builds planes for offset 0, since the ones for lower z levels would never get used
+/datum/plane_master_group/popup/no_multiz
+
+/datum/plane_master_group/popup/no_multiz/build_plane_masters(starting_offset, ending_offset)
+	if(starting_offset > 0)
+		return
+	return ..(0, 0)
+
+/datum/plane_master_group/popup/no_multiz/build_planes_offset(new_offset)
+	return
+
+/// Minimal popup group for character/sprite previews (Character Setup, Records).
+/// Only builds the offset-0 game/emissive planes needed to display a dummy mob cleanly.
+/datum/plane_master_group/popup/no_multiz/preview
+
+/datum/plane_master_group/popup/no_multiz/preview/get_plane_types()
+	return list(
+		/atom/movable/screen/plane_master/game,
+		/atom/movable/screen/plane_master/game_world_above,
+		/atom/movable/screen/plane_master/emissive,
+		/atom/movable/screen/plane_master/rendering_plate/game_world,
+		/atom/movable/screen/plane_master/rendering_plate/master,
+	)
+
+/datum/plane_master_group/popup/no_multiz/preview/prep_plane_instance(atom/movable/screen/plane_master/instance)
+	if(istype(instance, /atom/movable/screen/plane_master/rendering_plate/game_world))
+		var/atom/movable/render_plane_relay/old_relay = instance.get_relay_to(RENDER_PLANE_UNLIT_GAME)
+		instance.remove_relay_from(RENDER_PLANE_UNLIT_GAME)
+		qdel(old_relay)
+		instance.add_relay_to(RENDER_PLANE_MASTER)
+	else if(istype(instance, /atom/movable/screen/plane_master/emissive))
+		for(var/atom/movable/render_plane_relay/relay as anything in instance.relays)
+			instance.remove_relay_from(relay.plane)
+			qdel(relay)
+		instance.set_alpha(0)
 
 /// Holds the main plane master
 /datum/plane_master_group/main
@@ -261,6 +301,29 @@
 
 /datum/plane_master_group/main/should_scale()
 	return our_hud?.should_use_scale() || FALSE
+
+/// Minimal main plane master group for lobby players (/mob/dead/new_player).
+/// Only builds offset-0 UI/splash planes so lobby clients skip the multi-z game stack.
+/datum/plane_master_group/main/lobby
+
+/datum/plane_master_group/main/lobby/get_plane_types()
+	return list(
+		/atom/movable/screen/plane_master/fullscreen,
+		/atom/movable/screen/plane_master/hud,
+		/atom/movable/screen/plane_master/above_hud,
+		/atom/movable/screen/plane_master/splashscreen,
+		/atom/movable/screen/plane_master/escape_menu,
+		/atom/movable/screen/plane_master/rendering_plate/non_game,
+		/atom/movable/screen/plane_master/rendering_plate/master,
+	)
+
+/datum/plane_master_group/main/lobby/build_plane_masters(starting_offset, ending_offset)
+	if(starting_offset > 0)
+		return
+	return ..(0, 0)
+
+/datum/plane_master_group/main/lobby/build_planes_offset(new_offset)
+	return
 
 /// Hudless group. Exists for testing
 /datum/plane_master_group/hudless
