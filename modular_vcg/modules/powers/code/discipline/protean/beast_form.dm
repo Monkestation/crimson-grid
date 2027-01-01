@@ -230,6 +230,20 @@
 	deactivcation_violates_masquerade = !isnull(gangy_form.shapeshift_type)
 	return ..()
 
+/// Gives the animal/mist form the same languages the caster has.
+/datum/action/cooldown/spell/shapeshift/gangrel/do_shapeshift(mob/living/caster)
+	var/selected_language = caster.get_selected_language()
+	. = ..()
+	var/mob/living/new_shape = .
+	if(!new_shape)
+		return
+
+	new_shape.remove_all_languages(LANGUAGE_ATOM) // so you can't dodge language barrier
+	new_shape.copy_languages(caster)
+	for(var/language, amount in caster.get_language_holder().best_mutual_languages)
+		new_shape.grant_partial_language(language, amount, LANGUAGE_ATOM)
+	new_shape.set_active_language(selected_language)
+
 /datum/action/cooldown/spell/shapeshift/gangrel/beast_form/do_shapeshift(mob/living/caster)
 	SEND_SIGNAL(caster, COMSIG_MASQUERADE_VIOLATION)
 	return ..()

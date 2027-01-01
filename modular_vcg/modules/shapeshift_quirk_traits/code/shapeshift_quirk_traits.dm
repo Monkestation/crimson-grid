@@ -71,3 +71,21 @@
 
 /datum/quirk/darkpack/thirst_of_ages
 	keep_trait_on_shapeshift = TRUE
+
+/datum/quirk/darkpack/acute_sense
+	keep_trait_on_shapeshift = TRUE
+
+// the trait depends on which sense you picked, so mob_trait can't be set until the pref is read
+/datum/quirk/darkpack/acute_sense/add(client/client_source)
+	. = ..()
+	switch(sense)
+		if("hearing")
+			mob_trait = TRAIT_ACUTE_HEARING
+		if("smell")
+			mob_trait = TRAIT_KEEN_NOSE
+		if("sight")
+			mob_trait = TRAIT_NIGHT_VISION
+		if("taste")
+			mob_trait = TRAIT_DETECTIVES_TASTE
+		if("touch")
+			mob_trait = TRAIT_SELF_AWARE
