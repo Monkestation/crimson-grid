@@ -1,11 +1,11 @@
 // Adds Code For Sidestepping Power
 GLOBAL_LIST_EMPTY(umbral_exits)
 
-/obj/transfer_point_vamp/umbral/exit/Initialize(mapload)//Crimson Grid addition - GLobal List for sidestepping
+/obj/transfer_point_vamp/umbral/exit/Initialize(mapload)//GLobal List for sidestepping
 	. = ..()
 	GLOB.umbral_exits += src
 
-/obj/transfer_point_vamp/umbral/exit/Destroy(force)//Crimson Grod addition - Global List for sidestepping
+/obj/transfer_point_vamp/umbral/exit/Destroy(force)//Global List for sidestepping
 	GLOB.umbral_exits -= src
 	return ..()
 
