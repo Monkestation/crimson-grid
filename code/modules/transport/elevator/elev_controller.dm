@@ -13,16 +13,16 @@
 /obj/machinery/button/elevator/Initialize(mapload, ndir, built)
 	. = ..()
 	// Kind of a cop-out
-	AddElement(/datum/element/contextual_screentip_bare_hands, lmb_text = "Call Elevator")
+	AddElement(/datum/element/contextual_screentip_bare_hands, lmb_text = "Call Elevator Upwards", rmb_text = "Call Elevator Downwards")
 
 MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/button/elevator, 32)
 
 /obj/item/assembly/control/elevator
 	name = "elevator controller"
 	desc = "A small device used to call elevators to the current floor."
+	activation_cooldown = 2 SECONDS
 	/// A weakref to the transport_controller datum we control
 	var/datum/weakref/lift_weakref
-	COOLDOWN_DECLARE(elevator_cooldown)
 
 /obj/item/assembly/control/elevator/Initialize(mapload)
 	. = ..()
@@ -100,27 +100,36 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/button/elevator, 32)
 	balloon_alert(user, "safeties reset")
 	obj_flags &= ~EMAGGED
 
-/obj/item/assembly/control/elevator/activate(mob/activator)
-	if(!COOLDOWN_FINISHED(src, elevator_cooldown))
+/obj/item/assembly/control/elevator/activate(mob/activator, direction = UP)
+	. = ..()
+	if(!.)
 		return
-
 	// Actually try to call the elevator - this sleeps.
 	// If we failed to call it, play a buzz sound.
-	if(!call_elevator(activator))
+	if(!call_elevator(activator, direction))
 		playsound(loc, 'sound/machines/buzz/buzz-two.ogg', 50, TRUE)
-
-	// Finally, give people a chance to get off after it's done before going back off cooldown
-	COOLDOWN_START(src, elevator_cooldown, 2 SECONDS)
 
 /// Actually calls the elevator.
 /// Returns FALSE if we failed to setup the move.
 /// Returns TRUE if the move setup was a success, EVEN IF the move itself fails afterwards
-/obj/item/assembly/control/elevator/proc/call_elevator(mob/activator)
+/obj/item/assembly/control/elevator/proc/call_elevator(mob/activator, direction)
 	// We can't call an elevator that doesn't exist
 	var/datum/transport_controller/linear/lift = lift_weakref?.resolve()
 	if(!lift)
 		loc.balloon_alert(activator, "no elevator connected!")
 		return FALSE
+
+	if(istype(lift, /datum/transport_controller/linear/elevator))
+		var/obj/structure/transport/linear/prime_lift = lift.return_closest_platform_to_z(loc.z)
+		if(prime_lift.z == loc.z && !(lift.controller_status & CONTROLS_LOCKED))
+			INVOKE_ASYNC(lift, TYPE_PROC_REF(/datum/transport_controller/linear, open_lift_doors_callback))
+			loc.balloon_alert(activator, "elevator is here!")
+			return TRUE
+		var/datum/transport_controller/linear/elevator/elevator_lift = lift
+		if(elevator_lift.add_to_queue(loc.z, CALLBACK(src, PROC_REF(check_button)), activator, direction))
+			if(activator)
+				loc.balloon_alert(activator, "elevator called [dir2text(direction)]wards")
+		return TRUE
 
 	// We can't call an elevator that's moving. You may say "you totally can do that", but that's not modelled
 	if(lift.controller_status & CONTROLS_LOCKED)

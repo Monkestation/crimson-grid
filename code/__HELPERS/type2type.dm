@@ -35,6 +35,10 @@
 			return "northwest"
 		if(SOUTHWEST)
 			return "southwest"
+		if(UP)
+			return "up"
+		if(DOWN)
+			return "down"
 
 	return NONE
 
@@ -57,6 +61,10 @@
 			return SOUTHEAST
 		if("SOUTHWEST")
 			return SOUTHWEST
+		if("UP")
+			return UP
+		if("DOWN")
+			return DOWN
 
 	return NONE
 
