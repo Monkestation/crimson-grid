@@ -1492,12 +1492,6 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/mail_office)
-"aeP" = (
-/obj/effect/spawner/random/occult/artifact,
-/obj/item/melee/baseball_bat/vamp,
-/obj/structure/table,
-/turf/open/floor/wood/smooth/old,
-/area/vtm/interior/house/sanfran/fh_6)
 "aeQ" = (
 /obj/fusebox,
 /turf/open/floor/wood/smooth/old,
@@ -29261,6 +29255,14 @@
 /obj/item/folder/blue,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/banu/haven)
+"fyu" = (
+/obj/structure/table/wood,
+/obj/structure/platform/lowwall/painted,
+/obj/structure/vampfence/rich{
+	pixel_y = 6
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/interior/bianchiBank)
 "fyy" = (
 /obj/structure/barricade/sandbags,
 /turf/open/floor/wood/smooth/old,
@@ -57349,6 +57351,29 @@
 /obj/effect/decal/cleanable/cardboard,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/supply)
+"lGn" = (
+/obj/structure/table/wood,
+/obj/item/pen/fourcolor,
+/obj/structure/platform/lowwall/painted,
+/obj/machinery/pc_card_reader,
+/obj/machinery/pc_card_reader/loan{
+	pixel_y = 11
+	},
+/obj/item/reagent_containers/cup/glass/vampirewater{
+	pixel_y = 10;
+	pixel_x = 12
+	},
+/obj/item/reagent_containers/cup/glass/coffee/vampire{
+	pixel_y = 10;
+	pixel_x = -11
+	},
+/obj/item/reagent_containers/cup/glass/coffee/vampire{
+	pixel_x = -12;
+	pixel_y = 3
+	},
+/obj/effect/mapping_helpers/networked/network_id/bianchi,
+/turf/open/floor/plating/rough,
+/area/vtm/interior/bianchiBank)
 "lGx" = (
 /obj/machinery/shower/directional/east,
 /obj/structure/curtain,
@@ -67967,29 +67992,6 @@
 	},
 /turf/open/floor/plating/canal,
 /area/vtm/interior/sewer)
-"nSs" = (
-/obj/structure/table/wood,
-/obj/item/pen/fourcolor,
-/obj/structure/platform/lowwall/painted,
-/obj/machinery/pc_card_reader,
-/obj/machinery/pc_card_reader/loan{
-	pixel_y = 11
-	},
-/obj/item/reagent_containers/cup/glass/vampirewater{
-	pixel_y = 10;
-	pixel_x = 12
-	},
-/obj/item/reagent_containers/cup/glass/coffee/vampire{
-	pixel_y = 10;
-	pixel_x = -11
-	},
-/obj/item/reagent_containers/cup/glass/coffee/vampire{
-	pixel_x = -12;
-	pixel_y = 3
-	},
-/obj/effect/mapping_helpers/networked/network_id/bianchi,
-/turf/open/floor/plating/rough,
-/area/vtm/interior/bianchiBank)
 "nSA" = (
 /obj/effect/turf_decal/bordur{
 	dir = 6
@@ -72150,14 +72152,6 @@
 /obj/structure/roadsign,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
-"oOS" = (
-/obj/structure/table/wood,
-/obj/structure/platform/lowwall/painted,
-/obj/structure/vampfence/rich{
-	pixel_y = 6
-	},
-/turf/open/floor/plating/rough,
-/area/vtm/interior/bianchiBank)
 "oOT" = (
 /obj/machinery/sprinkler/area_managed,
 /turf/open/floor/plating/sidewalk/old,
@@ -96218,6 +96212,11 @@
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/house/sanfran/cn_1)
+"udh" = (
+/obj/effect/spawner/random/occult/artifact,
+/obj/structure/table,
+/turf/open/floor/wood/smooth/old,
+/area/vtm/interior/house/sanfran/fh_6)
 "udi" = (
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/wood/smooth,
@@ -133858,8 +133857,8 @@ pHv
 set
 set
 set
-oOS
-nSs
+fyu
+lGn
 set
 set
 vps
@@ -264386,7 +264385,7 @@ fkk
 fkk
 xZi
 umQ
-aeP
+udh
 krZ
 krZ
 neW
