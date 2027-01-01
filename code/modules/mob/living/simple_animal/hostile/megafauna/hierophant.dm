@@ -445,11 +445,11 @@ Difficulty: Hard
 	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(hierophant_burst), null, get_turf(src), 10)
 	set_stat(STABLE) // deathgasp won't run if dead, stupid
 	..()
-
+/* //DARKPACK EDIT REMOVAL START - MEGAFAUNA CHANGES
 /mob/living/simple_animal/hostile/megafauna/hierophant/celebrate_kill(mob/living/L)
 	visible_message(span_hierophant_warning("\"[pick(kill_phrases)]\""))
 	visible_message(span_hierophant_warning("[src] absorbs [L]'s life force!"),span_userdanger("You absorb [L]'s life force, restoring your health!"))
-
+*/ //DARKPACK EDIT REMOVAL END - MEGAFAUNA CHANGES
 /mob/living/simple_animal/hostile/megafauna/hierophant/CanAttack(atom/the_target)
 	. = ..()
 	if(istype(the_target, /mob/living/basic/mining/legion_brood)) //ignore temporary targets in favor of more permanent targets
@@ -474,7 +474,7 @@ Difficulty: Hard
 	if(!blinking)
 		if(target && isliving(target))
 			var/mob/living/L = target
-			if(L.stat != DEAD)
+			if(L.stat < HARD_CRIT) //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: if(L.stat != DEAD)
 				if(ranged_cooldown <= world.time)
 					calculate_rage()
 					update_cooldowns(list(COOLDOWN_UPDATE_SET_RANGED = max(0.5 SECONDS, ranged_cooldown_time - anger_modifier * 0.75)), ignore_staggered = TRUE)
@@ -483,10 +483,10 @@ Difficulty: Hard
 					burst_range = 3
 					INVOKE_ASYNC(src, PROC_REF(burst), get_turf(src), 0.25) //melee attacks on living mobs cause it to release a fast burst if on cooldown
 				OpenFire()
-				if(L.health <= L.dead_threshold && HAS_TRAIT(L, TRAIT_NODEATH)) //Nope, it still kills yall
-					devour(L)
+				/*if(L.health <= L.dead_threshold && HAS_TRAIT(L, TRAIT_NODEATH)) //Nope, it still kills yall //DARKPACK EDIT REMOVAL START - MEGAFAUNA CHANGES
+					devour(L)*/ //DARKPACK EDIT REMOVAL END - MEGAFAUNA CHANGES
 			else
-				devour(L)
+				return ..() //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: devour(L)
 		else
 			return ..()
 

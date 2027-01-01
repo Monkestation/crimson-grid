@@ -18,7 +18,7 @@
 	base_icon_state = "asphalt"
 	footstep = FOOTSTEP_ASPHALT
 	barefootstep = FOOTSTEP_ASPHALT
-	snow_overlay = /obj/effect/decal/snow_overlay
+	snow_overlay = /obj/effect/decal/snow/overlay
 
 /turf/open/floor/plating/asphalt/Initialize(mapload)
 	. = ..()
@@ -167,7 +167,7 @@
 	name = "rails"
 	icon_state = "dirt_rails"
 	base_icon_state = "dirt_rails"
-	snow_overlay = /obj/effect/decal/snow_covering/rail
+	snow_overlay = /obj/effect/decal/snow/covering/rail
 
 /turf/open/misc/beach/vamp
 	name = "sand"

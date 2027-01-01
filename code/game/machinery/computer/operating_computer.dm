@@ -11,7 +11,7 @@
 	interaction_flags_machine = parent_type::interaction_flags_machine | INTERACT_MACHINE_REQUIRES_STANDING
 
 	light_color = LIGHT_COLOR_GREEN
-	// DARKPACK EDIT ADD START - STORYTELER_STATS
+	// DARKPACK EDIT ADD START - STORYTELLER_STATS
 	skill_required_for_use = STAT_MEDICINE
 	skill_dots_minimum = 1
 	// DARKPACK EDIT ADD END

@@ -122,4 +122,4 @@
 
 /obj/item/shockpaddles/cyborg/vicissitude/Initialize(mapload)
 	. = ..()
-	ADD_TRAIT(src, TRAIT_NEEDS_TWO_HANDS, "implant_requirement")
+	ADD_TRAIT(src, TRAIT_NEEDS_TWO_HANDS, INNATE_TRAIT)

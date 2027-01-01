@@ -8,7 +8,7 @@
 	armor_type = /datum/armor/machinery_computer
 	interaction_flags_machine = INTERACT_MACHINE_ALLOW_SILICON|INTERACT_MACHINE_REQUIRES_LITERACY
 	voice_filter = "alimiter=0.9,acompressor=threshold=0.2:ratio=20:attack=10:release=50:makeup=2,highpass=f=1000"
-	// DARKPACK EDIT ADD START - STORYTELER_STATS
+	// DARKPACK EDIT ADD START - STORYTELLER_STATS
 	skill_required_for_use = STAT_COMPUTER
 	// V20 p. 108 says for 1 dot "Student: You can navigate touch-screen and traditional point-and-click GUIs"
 	skill_dots_minimum = 1
