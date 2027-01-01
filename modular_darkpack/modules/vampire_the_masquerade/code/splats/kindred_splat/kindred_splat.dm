@@ -239,6 +239,8 @@
 /datum/splat/vampire/kindred/proc/on_kindred_death(mob/living/carbon/human/kindred, gibbed)
 	SIGNAL_HANDLER
 
+	kindred.roll_final_death_discipline_loss() // CRIMSON EDIT ADD - 50% chance of losing 50% of your discs on final death
+
 	if(gibbed)
 		return
 
