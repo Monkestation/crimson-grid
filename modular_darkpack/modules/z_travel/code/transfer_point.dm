@@ -1,5 +1,4 @@
 GLOBAL_LIST_EMPTY(unallocted_transfer_points)
-GLOBAL_LIST_EMPTY(umbral_exits)
 
 /obj/transfer_point_vamp
 	icon = 'modular_darkpack/modules/z_travel/icons/z_travel.dmi'
@@ -101,14 +100,6 @@ GLOBAL_LIST_EMPTY(umbral_exits)
 	invisibility = INVISIBILITY_OBSERVER
 	density = FALSE
 	one_way = TRUE
-
-/obj/transfer_point_vamp/umbral/exit/Initialize(mapload)//Crimson Grid addition - GLobal List for sidestepping
-	. = ..()
-	GLOB.umbral_exits += src
-
-/obj/transfer_point_vamp/umbral/exit/Destroy(force)//Crimson Grod addition - Global List for sidestepping
-	GLOB.umbral_exits -= src
-	return ..()
 
 /obj/transfer_point_vamp/umbral/Initialize(mapload)
 	. = ..()

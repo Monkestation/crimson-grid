@@ -1,4 +1,14 @@
 //Crimson Grid Addition - Adds Code For Sidestepping Power
+GLOBAL_LIST_EMPTY(umbral_exits)
+
+/obj/transfer_point_vamp/umbral/exit/Initialize(mapload)//Crimson Grid addition - GLobal List for sidestepping
+	. = ..()
+	GLOB.umbral_exits += src
+
+/obj/transfer_point_vamp/umbral/exit/Destroy(force)//Crimson Grod addition - Global List for sidestepping
+	GLOB.umbral_exits -= src
+	return ..()
+
 /datum/storyteller_roll/gift/sidestep
 	bumper_text = "Sidestep"
 	difficulty = 6
@@ -26,8 +36,10 @@
 	))
 
 /datum/action/cooldown/power/gift/sidestep/Activate(atom/target) //activates and checks for fail conditions
-	. = ..()
-	return enter_umbra(owner)
+	. = enter_umbra(owner)
+	if(.)
+		StartCooldown()
+	return .
 
 
 /datum/action/cooldown/power/gift/sidestep/proc/is_in_umbra(mob/living/user)
