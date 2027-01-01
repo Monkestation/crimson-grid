@@ -2,6 +2,10 @@
 	name = "Eyepatch"
 	item_path = /obj/item/clothing/glasses/eyepatch
 
+/datum/loadout_item/glasses/whiteeyepatch
+	name = "Medical Eyepatch"
+	item_path = /obj/item/clothing/glasses/eyepatch/medical
+
 /datum/loadout_item/glasses/blue
 	name = "Blue Aviators"
 	item_path = /obj/item/clothing/glasses/vampire/blue
