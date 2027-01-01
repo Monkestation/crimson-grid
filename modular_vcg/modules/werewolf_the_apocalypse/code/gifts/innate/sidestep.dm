@@ -95,7 +95,7 @@
 	var/obj/transfer_point_vamp/umbral/exit/nearest
 	var/nearest_distance = 40
 
-	for(var/obj/transfer_point_vamp/umbral/exit/candidate in world)
+	for(var/obj/transfer_point_vamp/umbral/exit/candidate in GLOB.umbral_exits)
 		if(!candidate.exit)
 			continue
 
