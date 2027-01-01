@@ -46,8 +46,8 @@
 		return
 	original_name = owner.name
 	active = TRUE
-	ADD_TRAIT(owner, TRAIT_IMMOBILIZED, "statue_form")
-	ADD_TRAIT(owner, TRAIT_MUTE, "statue_form")
+	ADD_TRAIT(owner, TRAIT_IMMOBILIZED, ACTION_TRAIT)
+	ADD_TRAIT(owner, TRAIT_MUTE, ACTION_TRAIT)
 	REMOVE_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, SUBSPLAT_TRAIT)
 	owner.name = "Statue of a Gargoyle"
 	var/newcolor = list(rgb(77,77,77), rgb(150,150,150), rgb(28,28,28), rgb(0,0,0))
@@ -61,8 +61,8 @@
 
 	active = FALSE
 
-	REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, "statue_form")
-	REMOVE_TRAIT(owner, TRAIT_MUTE, "statue_form")
+	REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, ACTION_TRAIT)
+	REMOVE_TRAIT(owner, TRAIT_MUTE, ACTION_TRAIT)
 	ADD_TRAIT(owner, TRAIT_MASQUERADE_VIOLATING_FACE, SUBSPLAT_TRAIT)
 
 	owner.remove_atom_colour(FIXED_COLOUR_PRIORITY)
