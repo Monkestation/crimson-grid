@@ -86,7 +86,7 @@
 	playsound(destination_turf, 'modular_darkpack/modules/deprecated/sounds/portal_enter.ogg', 75, FALSE)
 	return TRUE
 
-//Crimson Grid Addition - Finds the nearest Umbral Exit for the user
+// Finds the nearest Umbral Exit for the user
 /datum/action/cooldown/power/gift/sidestep/proc/find_nearest_umbral_exit(mob/living/user)
 	var/turf/user_turf = get_turf(user)
 	if(!user_turf)
