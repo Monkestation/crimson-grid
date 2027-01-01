@@ -11,6 +11,7 @@
 		// CRIMSON EDIT ADDITION START - only allow recent examines
 		var/last_examine = last_examined_by[REF(reporter)]
 		if(!last_examine || world.time > (last_examine + 1 MINUTES))
+			to_chat(reporter, span_warning("You can't report someone unless you have examined them recently!"))
 			return
 		// CRIMSON EDIT ADDITION END
 		var/reason = tgui_input_text(reporter, "Write a description of violation", "Spot a Masquerade violation", null, MAX_MESSAGE_LEN)
