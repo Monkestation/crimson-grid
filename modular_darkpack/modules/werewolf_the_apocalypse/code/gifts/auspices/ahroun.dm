@@ -23,10 +23,10 @@
 	var/datum/splat/werewolf/casting_splat = get_werewolf_splat(owner)
 	var/holding = caster.get_active_held_item()
 	if(caster.combat_mode)
-		victim.Knockdown(3 SECONDS) //CRIMSON GRID EDIT - original victim.Knockdown(1 TURNS)
-		victim.Immobilize(3 SECONDS) //CRIMSON GRID EDIT - original victim.Immobilize(1 TURNS)
+		victim.Knockdown(2 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL - ORIGINAL: victim.Knockdown(3 SECONDS)
+		// victim.Immobilize(3 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL
 		playsound(caster, 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/gifts/falling_touch_activate.ogg', 75, FALSE) // red-tailed hawk sound mixed with disintegrate.ogg
-		SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION)
+		// SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION) // CRIMSON GRID EDIT: HARDSTUN REMOVAL
 		if(holding)
 			victim.attackby(holding, caster)
 		else
@@ -38,7 +38,7 @@
 			caster.st_set_stat(STAT_TEMPORARY_WILLPOWER, max((caster.st_get_stat(STAT_TEMPORARY_WILLPOWER) - 1),0))
 			to_chat(caster, span_userdanger("You used <b>WILLPOWER</b> to cast [src]!"))
 	else
-		victim.Knockdown(4 SECONDS) //CRIMSON GRID EDIT - original victim.Knockdown(1 TURNS)
+		victim.Knockdown(2 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL - ORIGINAL: victim.Knockdown(4 SECONDS)
 		to_chat(caster, span_notice("You brush up against [victim], knocking them prone!"))
 		to_chat(victim, span_userdanger("You fall prone!"))
 

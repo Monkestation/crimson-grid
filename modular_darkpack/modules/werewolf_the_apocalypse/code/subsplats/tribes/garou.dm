@@ -136,7 +136,7 @@
 /datum/subsplat/werewolf/tribe/garou/blackspiraldancers/psychomania_effect(mob/living/target, mob/living/owner)
 	target.playsound_local(target, "modular_darkpack/modules/powers/sounds/daimonion_laughs/demonlaugh3.ogg", 50, FALSE)
 	target.visible_message(span_warning("[target] whines in animalistic fear"), span_cult("VISIONS OF BRIMSTONE AND FLAME FLASH BEFORE MY EYES"))
-	target.Paralyze(5 SECONDS)
+	// target.Paralyze(5 SECONDS) // CRIMSON GRID EDIT: HARDSTUN REMOVAL
 
 	// CRIMSON GRID ADD END: DARK THAUMATURGY
 	to_chat(target, span_cult("THE BEAST SCREAMS IN MY MIND TO RUN"))

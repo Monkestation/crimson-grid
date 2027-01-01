@@ -28,7 +28,7 @@
 
 	if(isliving(launched_object))
 		var/mob/living/living_target = launched_object
-		living_target.Knockdown(5 SECONDS)
+		living_target.Knockdown(2 SECONDS)
 
 	if(do_sound)
 		playsound(launched_object, 'sound/effects/magic/repulse.ogg', 100, TRUE)
@@ -95,7 +95,7 @@
 	var/mob/living/living_target = target
 
 	to_chat(living_target, span_warning("You feel forced into the ground!"))
-	living_target.Knockdown(5 SECONDS)
+	living_target.Knockdown(2 SECONDS)
 
 /**
  * Manipulate - Level 2
@@ -278,6 +278,7 @@
 		to_chat(grabbed_atom, span_userdanger("You feel strange force lift you into the air!"))
 		grabbed_atom.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED), REF(src))
 		RegisterSignal(grabbed_atom, COMSIG_LIVING_RESIST, PROC_REF(on_resist))
+		RegisterSignal(grabbed_atom, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_damaged))
 
 	RegisterSignal(grabbed_atom, COMSIG_MOVABLE_SET_ANCHORED, PROC_REF(on_setanchored))
 	RegisterSignal(grabbed_atom, COMSIG_MOVABLE_MOVED, PROC_REF(on_target_moved))
@@ -303,7 +304,7 @@
 
 	if(!grabbed_atom)
 		return
-	UnregisterSignal(grabbed_atom, list(COMSIG_MOVABLE_SET_ANCHORED, COMSIG_MOVABLE_MOVED, COMSIG_LIVING_RESIST))
+	UnregisterSignal(grabbed_atom, list(COMSIG_MOVABLE_SET_ANCHORED, COMSIG_MOVABLE_MOVED, COMSIG_LIVING_RESIST, COMSIG_MOB_APPLY_DAMAGE))
 	if(isliving(grabbed_atom))
 		grabbed_atom.remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED), REF(src))
 	if(!isitem(grabbed_atom))
@@ -407,6 +408,11 @@
 
 	if(resist_result > control_result)
 		clear_grab()
+
+/datum/discipline_power/thaumaturgy/path/mind_movement/five/proc/on_damaged()
+	SIGNAL_HANDLER
+
+	clear_grab()
 
 /datum/storyteller_roll/telekinesis_caster
 	applicable_stats = list(STAT_PERMANENT_WILLPOWER)

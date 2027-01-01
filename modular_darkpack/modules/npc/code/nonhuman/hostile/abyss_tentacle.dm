@@ -140,7 +140,7 @@ GLOBAL_LIST_EMPTY(global_tentacle_grabs)
 	visible_message(span_danger("[src] grabs hold of [target]!"))
 
 	playsound(src, 'sound/misc/moist_impact.ogg', 50, FALSE)
-	target.Stun(5)
+	// target.Stun(5) // CRIMSON GRID EDIT: HARDSTUN REMOVAL
 	target.forceMove(get_turf(src))
 	target.set_tentacle_grab(src)
 
