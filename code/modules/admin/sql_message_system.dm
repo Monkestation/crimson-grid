@@ -713,7 +713,7 @@
 		text += "<font color='[COLOR_RED]' size='3'><b>Admin message left by [span_prefix("[message.admin_key]")] on [message.timestamp]</b></font>"
 		text += "<br><font color='[COLOR_RED]'>[message.text] <A href='byond://?messageread=[message.id]'>(Click here to verify you have read this message)</A></font><br>"
 	if(length(text))
-		to_chat(display_to, text.Join())
+		to_chat(display_to, text.Join(),, confidential = TRUE) // CRIMSON EDIT CHANGE - REPLAYS - added confidential
 
 /proc/display_unread_notes(client/display_to, show_after)
 	var/list/text = list()
@@ -721,7 +721,7 @@
 		text += "<font color='[COLOR_RED]' size='3'><b>Note left by [span_prefix("[message.admin_key]")] on [message.timestamp]</b></font>"
 		text += "<br><font color='[COLOR_RED]'>[message.text]</font><br>"
 	if(length(text))
-		to_chat(display_to, text.Join())
+		to_chat(display_to, text.Join(), confidential = TRUE) // CRIMSON EDIT CHANGE - REPLAYS - added confidential
 
 /proc/display_admin_memos(client/display_to)
 	var/list/text = list()
@@ -731,7 +731,7 @@
 			text += "<br>[span_memoedit("Last edit by [message.editor_key] <A href='byond://?_src_=holder;[HrefToken()];messageedits=[message.id]'>(Click here to see edit log)</A>")]"
 		text += "<br>[message.text]</span><br>"
 	if(length(text))
-		to_chat(display_to, text.Join())
+		to_chat(display_to, text.Join(), confidential = TRUE) // CRIMSON EDIT CHANGE - REPLAYS - added confidential
 
 /proc/scream_about_watchlists(client/read_from)
 	for(var/datum/admin_message/message in get_message_output("watchlist entry", read_from.ckey))

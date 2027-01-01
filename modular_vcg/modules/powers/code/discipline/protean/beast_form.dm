@@ -234,6 +234,10 @@
 	SEND_SIGNAL(caster, COMSIG_MASQUERADE_VIOLATION)
 	return ..()
 
+/datum/action/cooldown/spell/shapeshift/gangrel/mist/do_shapeshift(mob/living/caster)
+	SEND_SIGNAL(caster, COMSIG_MASQUERADE_VIOLATION)
+	return ..()
+
 /datum/action/cooldown/spell/shapeshift/gangrel/beast_form/create_shapeshift_mob(atom/loc)
 	var/mob/living/basic/new_shape = ..()
 	if(!chosen_icon_state)

@@ -15,6 +15,9 @@
 /datum/species/proc/update_damage_overlays(mob/living/carbon/human/human)
 	return
 
+/datum/species
+	///What species is your 'type' to feel attraction to.
+	var/species_type = SPECIES_TYPE_HUMANOID
 
 /datum/species/human/shifter
 	abstract_type = /datum/species/human/shifter
@@ -211,6 +214,7 @@
 /datum/species/human/shifter/homid
 	name = "Human" //health scanner
 	id = SPECIES_FERA_HOMID
+	species_type = SPECIES_TYPE_HUMANOID
 
 
 /datum/species/human/shifter/bestial
@@ -219,6 +223,7 @@
 	shift_difficulty = 7
 	species_language_holder = /datum/language_holder/garou
 	fallback_icon = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/garou_forms/glabro.dmi'
+	species_type = SPECIES_TYPE_WEREWOLF
 	veil_breaching_form = TRUE
 	bodypart_overrides = list(
 		BODY_ZONE_L_ARM = /obj/item/bodypart/arm/left,
@@ -335,6 +340,7 @@
 // CRIMSON GRID ADDITION END - Standardize with other shifter forms
 	)
 	veil_breaching_form = TRUE
+	species_type = SPECIES_TYPE_WEREWOLF
 
 	skinned_type = /obj/item/stack/sheet/animalhide/generic
 	mutantbrain = /obj/item/organ/brain/fera
@@ -377,6 +383,7 @@
 		TRAIT_HARDENED_SOLES, //CRIMSON GRID ADDITION
 		TRAIT_GRABRESISTANCE, // CRIMSON GRID ADDITION - Standardize with other shifter forms
 	)
+	species_type = SPECIES_TYPE_WEREWOLF
 
 	skinned_type = /obj/item/stack/sheet/animalhide/generic
 	mutantbrain = /obj/item/organ/brain/fera

@@ -70,6 +70,14 @@
 		return
 
 	var/picked_name = tgui_input_list(owner, "Choose an item to steal", "Darkling Trickery", choices)
+	if(!picked_name || QDELETED(target))
+		return
+	if(!check_discipline_flags(TRUE))
+		return
+	if(owner.z != target.z || get_dist(owner, target) > range)
+		to_chat(owner, span_warning("[target] is not within range."))
+		return
+
 	var/obj/item/stolen_item = choices[picked_name]
 	if(QDELETED(stolen_item) || !(stolen_item in target.get_all_contents()))
 		return
