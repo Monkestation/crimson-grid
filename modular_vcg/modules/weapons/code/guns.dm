@@ -220,3 +220,125 @@
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/spas12/stedos
 	custom_price = 2500//Premium pricing
 	icon_state = "gov124"
+
+// credit to Infared Baron for the gun and mag sprites below
+
+/obj/item/ammo_box/magazine/darkpack556/civ
+	name = "civilian carbine magazine (5.56mm)"
+	icon = 'modular_vcg/modules/weapons/icons/ammo.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/ammo_onfloor.dmi')
+	icon_state = "civar15"
+	max_ammo = 20
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+
+/obj/item/gun/ballistic/automatic/darkpack/ar15/civ
+	name = "Civilian Legal CAR-15"
+	desc = "A civilian-legal CAR-15, the wooden furnishings makes it look less threatening."
+	burst_size = 1
+	spawn_magazine_type = /obj/item/ammo_box/magazine/darkpack556/civ
+	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/guns_on_mob.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	icon_state = "civar15"
+	inhand_icon_state = "civar15"
+	worn_icon_state = "civar15"
+	burst_fire_selection = FALSE
+	custom_price = 2000
+	actions_types = list()
+
+/obj/item/ammo_box/magazine/internal/vampire/bolt_action
+	name = "bolt action internal magazine"
+	ammo_type = /obj/item/ammo_casing/vampire/c762x51mm
+	caliber = CALIBER_762NATO
+	max_ammo = 5
+
+/obj/item/gun/ballistic/rifle/darkpack/bolt_action
+	name = "Jamie Sue"
+	desc = "A popular and ubiquitous bolt action hunting rifle."
+	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	worn_icon = 'modular_vcg/modules/weapons/icons/guns_on_mob.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	icon_state = "jaime"
+	inhand_icon_state = "jaime"
+	worn_icon_state = "jaime"
+	w_class = WEIGHT_CLASS_BULKY
+	weapon_weight = WEAPON_MEDIUM
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampire/bolt_action
+	bolt_wording = "bolt"
+	need_bolt_lock_to_interact = TRUE
+	bolt_type = BOLT_TYPE_LOCKING
+	semi_auto = FALSE
+	internal_magazine = TRUE
+	fire_sound = 'modular_darkpack/modules/deprecated/sounds/sniper.ogg'
+	vary_fire_sound = FALSE
+	rack_sound = 'sound/items/weapons/gun/rifle/bolt_out.ogg'
+	bolt_drop_sound = 'sound/items/weapons/gun/rifle/bolt_in.ogg'
+	tac_reloads = FALSE
+	recoil = 3
+	fire_delay = 1
+	burst_size = 1
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
+	masquerade_violating = FALSE
+	custom_price = 1500
+	serial_type = "JS"
+
+/obj/item/gun/ballistic/revolver/darkpack/hunting
+	name = "hunting revolver"
+	desc = "A huge revolver taking in 12 gauge rounds, has issues with extreme recoil, inaccuracy, and underwhelming ballistics, good luck hunting."
+	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	icon_state = "huntingrev"
+	inhand_icon_state = "huntingrev"
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/hunting
+	w_class = WEIGHT_CLASS_NORMAL
+	weapon_weight = WEAPON_MEDIUM
+	fire_delay = 3
+	fire_sound_volume = 100
+	spread = 5
+	recoil = 6
+	custom_price = 1300
+	serial_type = "HR"
+	burst_fire_selection = FALSE
+
+/obj/item/ammo_box/magazine/internal/cylinder/hunting
+	ammo_type = /obj/item/ammo_casing/vampire/c12g
+	caliber = CALIBER_12G
+	max_ammo = 5
+
+/obj/item/gun/ballistic/rifle/darkpack/broomhandle
+	name = "Broomhandle"
+	desc = "A .45 ACP handgun that uses a internal magazine."
+	icon = 'modular_vcg/modules/weapons/icons/guns40x32.dmi'
+	lefthand_file = 'modular_vcg/modules/weapons/icons/guns_lefthand.dmi'
+	righthand_file = 'modular_vcg/modules/weapons/icons/guns_righthand.dmi'
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/weapons/icons/gun_onfloor.dmi')
+	icon_state = "boxpistol"
+	inhand_icon_state = "boxpistol"
+	w_class = WEIGHT_CLASS_SMALL
+	weapon_weight = WEAPON_LIGHT
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/broomhandle
+	need_bolt_lock_to_interact = TRUE
+	semi_auto = TRUE
+	internal_magazine = TRUE
+	fire_sound = 'modular_darkpack/modules/weapons/sounds/m1911.ogg'
+	load_sound = 'sound/items/weapons/gun/shotgun/insert_shell.ogg'
+	vary_fire_sound = FALSE
+	fire_sound_volume = 100
+	rack_sound = 'sound/items/weapons/gun/pistol/rack_small.ogg'
+	lock_back_sound = 'sound/items/weapons/gun/pistol/lock_small.ogg'
+	bolt_drop_sound = 'sound/items/weapons/gun/pistol/drop_small.ogg'
+	serial_type = "BP"
+	burst_fire_selection = FALSE
+
+/obj/item/ammo_box/magazine/internal/broomhandle
+	name = "Broomhandle internal magazine"
+	ammo_type = /obj/item/ammo_casing/vampire/c45acp
+	caliber = CALIBER_45ACP
+	max_ammo = 15
+	masquerade_violating = FALSE

@@ -262,3 +262,15 @@
 
 /datum/supply_pack/weapons/ammo556/incendiart
 	cost = 3000
+
+/datum/supply_pack/weapons/weaponkatana
+	cost = 1450
+
+/datum/supply_pack/weapons/weaponsabre
+	cost = 1500
+
+/datum/supply_pack/weapons/weaponlongsword
+	cost = 1600
+
+/datum/supply_pack/weapons/weaponrapier
+	cost = 1400
