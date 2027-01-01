@@ -8,6 +8,11 @@
 			return
 		if(usr == src)
 			return
+		// CRIMSON EDIT ADDITION START - only allow recent examines
+		var/last_examine = last_examined_by[REF(reporter)]
+		if(!last_examine || world.time > (last_examine + 1 MINUTES))
+			return
+		// CRIMSON EDIT ADDITION END
 		var/reason = tgui_input_text(reporter, "Write a description of violation", "Spot a Masquerade violation", null, MAX_MESSAGE_LEN)
 		if(!reason)
 			return
