@@ -310,14 +310,16 @@
 	if(blocked)
 		return SUCCESSFUL_BLOCK
 
+	log_hit_combat(throwingdatum?.get_thrower(), thrown_item)
 	if(nosell_hit)
-		log_hit_combat(throwingdatum?.get_thrower(), thrown_item)
+		return ..()
+	if(throwingdatum?.gentle) // CRIMSON GRID EDIT - Gib and throwing changes
+		hitpush = FALSE
 		return ..()
 
 	visible_message(span_danger("[src] is hit by [thrown_item]!"),
 		span_userdanger("You're hit by [thrown_item]!"))
 	if(!thrown_item.throwforce)
-		log_hit_combat(throwingdatum?.get_thrower(), thrown_item)
 		return
 
 	var/armor = run_armor_check(
@@ -331,7 +333,6 @@
 		thrown_item.weak_against_armour,
 	)
 	apply_damage(thrown_item.throwforce, thrown_item.damtype, zone, armor, sharpness = thrown_item.get_sharpness(), wound_bonus = (nosell_hit * CANT_WOUND), attacking_item = thrown_item)
-	log_hit_combat(throwingdatum?.get_thrower(), thrown_item)
 
 	if(QDELETED(src)) //Damage can delete the mob.
 		return

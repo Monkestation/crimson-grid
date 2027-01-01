@@ -21,6 +21,10 @@
 #define DROP_BODYPARTS (1<<2)
 /// Mobs will drop items
 #define DROP_ITEMS (1<<3)
+/// If DROP_BRAIN is passed, mobs will drop head organs (except brain) even if DROP_BODYPARTS is passed
+#define DROP_HEAD_ORGANS	(1<<4)	// CRIMSON GRID EDIT - Gib and throwing changes
+/// Mob will drop organs and bodyparts gently
+#define DROP_GENTLY	(1<<5)	// CRIMSON GRID EDIT - Gib and throwing changes
 
 /// Mobs will drop everything
 #define DROP_ALL_REMAINS (DROP_BRAIN | DROP_ORGANS | DROP_BODYPARTS | DROP_ITEMS)
