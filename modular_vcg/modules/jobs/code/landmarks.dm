@@ -32,4 +32,13 @@ JOB_START_HELPER(hos/hos_lead, JOB_HOS_COORDINATOR)
 JOB_START_HELPER(hos/hos_executive, JOB_HOS_EXECUTIVE)
 JOB_START_HELPER(hos/hos_garrison, JOB_HOS_GARRISON)
 
+// Mall - Crimson Grid Addition
+/obj/effect/landmark/start/darkpack/mall
+	name = "generic mall start"
+
+JOB_START_HELPER(mall/specialist, JOB_MALL_SPECIALIST)
+JOB_START_HELPER(mall/security, JOB_MALL_SECURITY)
+JOB_START_HELPER(mall/manager, JOB_MALL_MANAGER)
+JOB_START_HELPER(mall/owner, JOB_MALL_OWNER)
+
 #undef JOB_START_HELPER

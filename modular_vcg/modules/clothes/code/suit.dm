@@ -93,6 +93,13 @@
 	desc = "A red and white japanese racing jacket."
 	icon_state = "redwhite_racejacket"
 
+/obj/item/clothing/suit/vampire/trench/voivode/purple
+	name = "purple regal coat"
+	icon = 'modular_vcg/modules/clothes/icons/clothing.dmi'
+	worn_icon = 'modular_vcg/modules/clothes/icons/worn.dmi'
+	icon_state = "purplevoicoat"
+	ONFLOOR_ICON_HELPER('modular_vcg/modules/clothes/icons/clothing_onfloor.dmi')
+
 // Knight Armor Changes
 
 /obj/item/clothing/suit/armor/riot/knight

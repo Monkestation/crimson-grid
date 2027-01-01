@@ -10,3 +10,7 @@
 
 #define LOCKACCESS_CLINMALK "Clinic Malkavian Shared"
 // Shared lock access for Clinic and Malkavians - Crimson Grid Addition
+
+// MALL
+#define LOCKACCESS_WEST "Westfield Mall"
+#define LOCKACCESS_WESTEVIL "Westfield Mall Restricted"

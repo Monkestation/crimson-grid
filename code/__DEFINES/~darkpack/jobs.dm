@@ -221,6 +221,11 @@
 #define DEPARTMENT_HOS "Helios Overnight Services"
 // CRIMSON EDIT ADDITION - Helios Overnight Services - END
 
+// CRIMSON EDIT ADDITION - Mall - START
+#define DEPARTMENT_BITFLAG_MALL (1<<19)
+#define DEPARTMENT_MALL "Westfield Mall"
+// CRIMSON EDIT ADDITION - Mall - END
+
 DEFINE_BITFIELD(departments_bitflags, list(
 	"CITIZEN" = DEPARTMENT_BITFLAG_CITIZEN,
 	"PRINCE" = DEPARTMENT_BITFLAG_PRINCE,
@@ -241,6 +246,7 @@ DEFINE_BITFIELD(departments_bitflags, list(
 	"SOCIETY_OF_LEOPOLD" = DEPARTMENT_BITFLAG_SOCIETY_OF_LEOPOLD,
 	"TRIAD" = DEPARTMENT_BITFLAG_TRIAD, // CRIMSON GRID ADDITION - Triads
 	"HOS" = DEPARTMENT_BITFLAG_HOS, // CRIMSON GRID ADDITION - Helios Overnight Services
+	"MALL" = DEPARTMENT_BITFLAG_MALL, // CRIMSON GRID ADDITION - Mall
 ))
 
 /// Combination flag for jobs which are considered regular crew members of the station.
