@@ -17,7 +17,7 @@
 		var/reason = tgui_input_text(reporter, "Write a description of violation", "Spot a Masquerade violation", null, MAX_MESSAGE_LEN)
 		if(!reason)
 			return
-		reason = sanitize(reason)
+		/* reason = sanitize(reason) */ // CRIMSON GRID REMOVAL - tgui_input_text already sanitizes
 		if(!reporter.on_observed_violation(reporter, src))
 			return
 		message_admins("[ADMIN_LOOKUPFLW(reporter)] spotted [ADMIN_LOOKUPFLW(src)]'s Masquerade violation. Description: [reason]")
