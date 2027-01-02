@@ -149,7 +149,7 @@
 	suit = /obj/item/clothing/suit/vampire/trench/alt/armored
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	glasses = /obj/item/clothing/glasses/vampire/sun
-	l_pocket = /obj/item/vamp/keys/camarilla
+	l_pocket = /obj/item/vamp/keys/hunter
 	backpack_contents = list(
 		/obj/item/vampire_stake=1,
 		/obj/item/intel_report=1,
