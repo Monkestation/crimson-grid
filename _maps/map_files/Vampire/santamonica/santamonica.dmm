@@ -647,6 +647,7 @@
 	dir = 1
 	},
 /obj/structure/stairs/west,
+/obj/structure/railing,
 /turf/open/floor/city/clinic,
 /area/vtm/interior/clinic)
 "ako" = (
@@ -1002,11 +1003,10 @@
 /obj/structure/railing,
 /obj/effect/turf_decal/siding/grey,
 /obj/structure/table,
-/obj/item/clothing/under/rank/medical/coroner,
-/obj/item/clothing/under/rank/medical/scrubs/coroner,
-/obj/item/clothing/gloves/latex/coroner,
 /obj/item/clothing/head/beret/black,
 /obj/item/clothing/suit/vampire/labcoat,
+/obj/item/clothing/under/vampire/nurse/nurseb,
+/obj/item/autopsy_scanner,
 /turf/open/floor/city/plating,
 /area/vtm/interior/clinic)
 "apv" = (
@@ -1313,6 +1313,7 @@
 	icon_keyboard = null;
 	pixel_y = 7
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/police)
 "asQ" = (
@@ -2139,6 +2140,7 @@
 /obj/structure/sign/city/police_department/santamonica/directional/north{
 	pixel_x = -9
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "aDw" = (
@@ -4890,6 +4892,7 @@
 	},
 /obj/structure/hedge,
 /obj/machinery/camera/autoname/directional/west,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "boe" = (
@@ -5225,7 +5228,7 @@
 	dir = 8;
 	pixel_y = 7
 	},
-/obj/effect/mapping_helpers/networked/network_id/bianchi,
+/obj/effect/mapping_helpers/pc/network_id/bianchi,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/bianchiBank)
 "buk" = (
@@ -16157,19 +16160,6 @@
 /obj/effect/landmark/npcwall,
 /turf/open/floor/plating/sidewalkalt,
 /area/vtm/outside/pacificheights/industrial)
-"etI" = (
-/obj/machinery/lift_indicator/directional/north{
-	pixel_x = -5;
-	pixel_y = 20;
-	linked_elevator_id = "Hospital"
-	},
-/obj/machinery/button/elevator/directional/north{
-	id = "Hospital";
-	pixel_y = 35;
-	pixel_x = 9
-	},
-/turf/open/floor/city/clinic,
-/area/vtm/interior/clinic)
 "etO" = (
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 1
@@ -16891,6 +16881,9 @@
 /obj/effect/mapping_helpers/door/lock_difficulty/eight,
 /obj/effect/mapping_helpers/door/bash_difficulty/eight,
 /obj/effect/mapping_helpers/door/lock,
+/obj/structure/curtain/bounty{
+	pixel_y = 15
+	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/millennium_tower/f2)
 "eEu" = (
@@ -18578,6 +18571,14 @@
 /obj/structure/table/wood/fancy/royalblack,
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 6
+	},
+/obj/item/folder{
+	icon_state = "folder_syndie";
+	pixel_y = 3
+	},
+/obj/item/folder{
+	icon_state = "folder_syndie";
+	pixel_y = 3
 	},
 /obj/item/folder{
 	icon_state = "folder_syndie";
@@ -21271,6 +21272,7 @@
 /obj/effect/mapping_helpers/door/access/bank,
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/bianchiBank)
 "fNQ" = (
@@ -21623,6 +21625,7 @@
 	pixel_y = 14
 	},
 /obj/item/knife/vamp,
+/obj/item/blood_hunt,
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/millennium_tower/f4)
 "fSh" = (
@@ -21660,6 +21663,7 @@
 	},
 /obj/effect/decal/cleanable/cobweb,
 /obj/machinery/telecomms/allinone/police,
+/obj/machinery/light/small/red/directional/north,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/police)
 "fSR" = (
@@ -21922,9 +21926,7 @@
 /turf/open/misc/beach/vamp,
 /area/vtm/santamonica/marina/pier/below)
 "fWn" = (
-/obj/vampgrave{
-	max_zombies_per_grave = 0
-	},
+/obj/vampgrave,
 /obj/item/bouquet/sunflower{
 	pixel_y = -17
 	},
@@ -22139,6 +22141,7 @@
 	pixel_y = 24
 	},
 /obj/machinery/light/small/directional/north,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "fZO" = (
@@ -23011,7 +23014,10 @@
 	pixel_x = 6;
 	pixel_y = 10
 	},
-/obj/item/smartphone/seneschal,
+/obj/machinery/button/door{
+	pixel_y = 3;
+	id = "princecurtain"
+	},
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/millennium_tower/f4)
 "gos" = (
@@ -24641,6 +24647,7 @@
 /obj/effect/turf_decal/siding/dark_brown{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/concrete{
 	color = "#bfbfbf"
 	},
@@ -24668,6 +24675,7 @@
 	dir = 8
 	},
 /obj/machinery/camera/autoname/directional/west,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/santamonica/marina/west)
 "gMe" = (
@@ -25538,7 +25546,7 @@
 "haV" = (
 /obj/structure/table/wood/fancy/royalblack,
 /obj/effect/turf_decal/siding/wood/dark/corner,
-/obj/item/blood_hunt,
+/obj/item/smartphone/clean,
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/millennium_tower/f4)
 "hbq" = (
@@ -26116,19 +26124,17 @@
 /obj/item/clothing/suit/vampire/labcoat,
 /obj/item/clothing/suit/vampire/labcoat,
 /obj/item/clothing/suit/vampire/labcoat,
-/obj/item/clothing/accessory/armband/medblue,
-/obj/item/clothing/accessory/armband/medblue,
-/obj/item/clothing/accessory/armband/medblue,
-/obj/item/clothing/gloves/latex/nitrile,
-/obj/item/clothing/gloves/latex/nitrile,
-/obj/item/clothing/gloves/latex/nitrile,
-/obj/item/clothing/under/rank/medical/scrubs/blue,
-/obj/item/clothing/head/utility/surgerycap,
-/obj/item/clothing/head/utility/surgerycap/green,
-/obj/item/clothing/head/utility/surgerycap/purple,
-/obj/item/clothing/under/rank/medical/scrubs/green,
-/obj/item/clothing/under/rank/medical/scrubs/purple,
 /obj/machinery/light/cold/directional/north,
+/obj/item/clothing/under/vampire/nurse/nurseb,
+/obj/item/clothing/under/vampire/nurse/nurseb,
+/obj/item/clothing/under/vampire/nurse,
+/obj/item/clothing/under/vampire/nurse,
+/obj/item/clothing/under/vampire/nurse/nursec,
+/obj/item/clothing/under/vampire/nurse/nursec,
+/obj/item/clothing/under/vampire/nurse/nurseg,
+/obj/item/clothing/under/vampire/nurse/nurseg,
+/obj/item/clothing/under/vampire/nurse/nursep,
+/obj/item/clothing/under/vampire/nurse/nursep,
 /turf/open/floor/city/gummaguts,
 /area/vtm/interior/clinic)
 "hlC" = (
@@ -28114,6 +28120,7 @@
 /obj/machinery/camera/autoname/directional/north{
 	pixel_y = 24
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "hNZ" = (
@@ -31144,6 +31151,7 @@
 /obj/effect/turf_decal/siding/dark_brown{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/concrete{
 	color = "#bfbfbf"
 	},
@@ -32170,6 +32178,13 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/city/bacotell,
 /area/vtm/interior/shop/diner)
+"iTG" = (
+/obj/structure/platform/lowwall/painted/window,
+/obj/structure/curtain/bounty{
+	pixel_y = 15
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/interior/clinic)
 "iTH" = (
 /obj/structure/fluff/tv,
 /turf/open/floor/wood/smooth/old,
@@ -32717,6 +32732,7 @@
 /obj/machinery/camera/autoname/directional/south{
 	pixel_y = 16
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police)
 "jco" = (
@@ -32808,6 +32824,7 @@
 /obj/machinery/camera/autoname/directional/south{
 	pixel_y = 16
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police)
 "jde" = (
@@ -33276,6 +33293,7 @@
 /obj/effect/turf_decal/siding/dark_brown{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/concrete{
 	color = "#bfbfbf"
 	},
@@ -34355,6 +34373,7 @@
 /obj/machinery/camera/autoname/directional/west,
 /obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "jwP" = (
@@ -34780,7 +34799,7 @@
 /obj/machinery/computer/pc/bank/etf{
 	pixel_y = 7
 	},
-/obj/effect/mapping_helpers/networked/network_id/bianchi,
+/obj/effect/mapping_helpers/pc/network_id/bianchi,
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/bianchiBank)
 "jCV" = (
@@ -35441,6 +35460,7 @@
 	pixel_y = 16
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "jMp" = (
@@ -36302,6 +36322,7 @@
 	pixel_y = 24
 	},
 /obj/effect/turf_decal/siding/wood/dark,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "jXL" = (
@@ -36736,7 +36757,7 @@
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 6
 	},
-/obj/effect/mapping_helpers/networked/network_id/bianchi,
+/obj/effect/mapping_helpers/pc/network_id/bianchi,
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/bianchiBank)
 "kfi" = (
@@ -38526,6 +38547,7 @@
 /obj/effect/turf_decal/siding/wood/dark{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/pc/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "kCO" = (
@@ -38583,6 +38605,7 @@
 /obj/machinery/computer/pc/bank/loan{
 	pixel_y = 7
 	},
+/obj/effect/mapping_helpers/pc/network_id/bianchi,
 /obj/effect/mapping_helpers/networked/network_id/bianchi,
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/bianchiBank)
@@ -40287,6 +40310,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/pc/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "lcJ" = (
@@ -45652,9 +45676,7 @@
 /turf/open/floor/plating/roofwalk,
 /area/vtm/santamonica/marina)
 "mDv" = (
-/obj/vampgrave{
-	max_zombies_per_grave = 0
-	},
+/obj/vampgrave,
 /obj/item/bouquet/poppy{
 	pixel_y = -20
 	},
@@ -48192,6 +48214,13 @@
 /obj/machinery/light/red/directional/south,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/millennium_tower)
+"njv" = (
+/obj/structure/platform/lowwall/rich/window/reinforced,
+/obj/structure/curtain/bounty{
+	pixel_y = 15
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/interior/millennium_tower/f2)
 "njE" = (
 /obj/effect/decal/cleanable/cardboard,
 /obj/machinery/light/warm/dim/directional/south,
@@ -50728,6 +50757,7 @@
 /obj/structure/chair/darkpack/green,
 /mob/living/carbon/human/npc/police/static,
 /obj/effect/mapping_helpers/mob_buckler,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/police)
 "nQx" = (
@@ -51116,6 +51146,12 @@
 	},
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/santamonica/marina)
+"nUY" = (
+/obj/structure/railing/corner/end/flip{
+	dir = 8
+	},
+/turf/open/floor/city/clinic,
+/area/vtm/interior/clinic)
 "nVa" = (
 /turf/open/misc/beach/vamp,
 /area/vtm/santamonica/marina/pier/below)
@@ -51703,6 +51739,7 @@
 	pixel_y = 24
 	},
 /obj/structure/sign/warning/secure_area/directional/north,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/santamonica/marina/west)
 "odQ" = (
@@ -51859,9 +51896,12 @@
 	pixel_y = 8
 	},
 /obj/effect/turf_decal/siding/wood/dark,
-/obj/item/flashlight/lamp/green{
-	pixel_x = 10;
-	pixel_y = 8
+/obj/item/stamp/granted{
+	pixel_x = 12
+	},
+/obj/item/stamp/denied{
+	pixel_y = 12;
+	pixel_x = 12
 	},
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/millennium_tower/f4)
@@ -52493,6 +52533,7 @@
 	pixel_y = 7;
 	dir = 8
 	},
+/obj/effect/mapping_helpers/pc/network_id/police,
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/police)
 "ood" = (
@@ -57260,9 +57301,7 @@
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/apartment/fifthave)
 "pCl" = (
-/obj/vampgrave{
-	max_zombies_per_grave = 0
-	},
+/obj/vampgrave,
 /obj/item/bouquet{
 	pixel_y = -20
 	},
@@ -57292,7 +57331,7 @@
 /obj/effect/mapping_helpers/door/lock_difficulty/eight,
 /obj/effect/mapping_helpers/door/bash_difficulty/eight,
 /obj/effect/mapping_helpers/door/lock,
-/obj/effect/mapping_helpers/door/access/police_secure,
+/obj/effect/mapping_helpers/door/access/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police)
 "pCJ" = (
@@ -58362,6 +58401,14 @@
 	},
 /turf/open/floor/city/plating,
 /area/vtm/interior/millennium_tower/f4)
+"pSx" = (
+/obj/structure/platform/lowwall/painted/window,
+/obj/effect/decal/wallpaper/light/low,
+/obj/structure/curtain/bounty{
+	pixel_y = 8
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/interior/clinic)
 "pSE" = (
 /obj/structure/fence{
 	dir = 4
@@ -58594,11 +58641,11 @@
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/santamonica/heritage/italy)
 "pWO" = (
-/obj/machinery/camera/autoname/directional/north{
-	pixel_y = 24
+/obj/machinery/pc_server/mapped{
+	pixel_y = 16;
+	density = 0
 	},
-/obj/machinery/light/small/red/directional/north,
-/obj/machinery/sprinkler,
+/obj/effect/mapping_helpers/pc_server/network_name/police,
 /turf/open/floor/city/factory,
 /area/vtm/interior/police)
 "pWP" = (
@@ -59502,7 +59549,7 @@
 /obj/machinery/computer/pc/bank/etf{
 	pixel_y = 7
 	},
-/obj/effect/mapping_helpers/networked/network_id/bianchi,
+/obj/effect/mapping_helpers/pc/network_id/bianchi,
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/interior/bianchiBank)
 "qkS" = (
@@ -60585,6 +60632,7 @@
 /obj/effect/mapping_helpers/door/access/bank,
 /obj/effect/mapping_helpers/door/unlock,
 /obj/effect/mapping_helpers/door/lock_difficulty/four,
+/obj/effect/mapping_helpers/door/bash_difficulty/five,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/bianchiBank)
 "qAl" = (
@@ -63176,6 +63224,7 @@
 /obj/machinery/camera/autoname/directional/north{
 	pixel_y = 24
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/police)
 "rnc" = (
@@ -64768,6 +64817,7 @@
 /area/vtm/santamonica/commerce)
 "rIs" = (
 /obj/machinery/sprinkler,
+/obj/machinery/pc_area_scanner,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/bianchiBank)
 "rIu" = (
@@ -65154,6 +65204,7 @@
 /obj/structure/chair/office/darkpack/blue{
 	dir = 4
 	},
+/obj/effect/landmark/start/darkpack/hospital/clinic_guard,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/clinic)
 "rOA" = (
@@ -65338,6 +65389,7 @@
 	pixel_y = 7;
 	dir = 4
 	},
+/obj/effect/mapping_helpers/pc/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "rSi" = (
@@ -65732,6 +65784,10 @@
 	dir = 8
 	},
 /obj/machinery/logging_machine,
+/obj/machinery/camera/autoname/directional/north{
+	pixel_y = 24
+	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/police)
 "rYg" = (
@@ -65757,6 +65813,7 @@
 /obj/effect/turf_decal/siding/wood/dark,
 /obj/structure/table/no_smooth/modular_desk,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/pc/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "rYq" = (
@@ -66187,9 +66244,7 @@
 /turf/open/floor/plating/rough,
 /area/vtm/santamonica/interior/oldmansion/courtyard)
 "seI" = (
-/obj/vampgrave{
-	max_zombies_per_grave = 0
-	},
+/obj/vampgrave,
 /obj/item/bouquet{
 	pixel_y = -18
 	},
@@ -66973,6 +67028,7 @@
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/city/plating_mono,
 /area/vtm/interior/police)
 "soR" = (
@@ -67204,6 +67260,9 @@
 "srO" = (
 /obj/structure/platform/lowwall/rich/window/reinforced,
 /obj/effect/decal/wallpaper/paper/fancy/red/low,
+/obj/structure/curtain/bounty{
+	pixel_y = 8
+	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/millennium_tower/f2)
 "srX" = (
@@ -67441,6 +67500,7 @@
 /obj/machinery/camera/autoname/directional/south{
 	pixel_y = 16
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/roofwalk,
 /area/vtm/santamonica/marina/west)
 "svB" = (
@@ -67574,14 +67634,6 @@
 /obj/item/melee/baton/vamp,
 /turf/open/floor/iron/dark,
 /area/vtm/interior/endron_facility/restricted)
-"sxW" = (
-/obj/effect/decal/carpet{
-	icon_state = "rug_blue";
-	pixel_x = 16
-	},
-/obj/effect/landmark/start/darkpack/hospital/doctor,
-/turf/open/floor/wood/smooth,
-/area/vtm/interior/clinic)
 "sxX" = (
 /obj/structure/railing{
 	dir = 8
@@ -70411,7 +70463,7 @@
 /turf/open/floor/city/plating_stone,
 /area/vtm/santamonica/interior/gambling)
 "tlJ" = (
-/obj/structure/reagent_dispensers/watertank/high,
+/obj/structure/reagent_dispensers/cleaningfluid,
 /obj/structure/railing{
 	dir = 10
 	},
@@ -74266,9 +74318,7 @@
 	pixel_y = 24
 	},
 /obj/effect/decal/shadow,
-/obj/vampgrave{
-	max_zombies_per_grave = 0
-	},
+/obj/vampgrave,
 /turf/open/misc/dirt,
 /area/vtm/graveyard)
 "unh" = (
@@ -75362,6 +75412,7 @@
 	},
 /mob/living/carbon/human/npc/police,
 /obj/machinery/camera/autoname/directional/west,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/santamonica/marina/west)
 "uBP" = (
@@ -75939,6 +75990,9 @@
 /obj/effect/mapping_helpers/door/lock_difficulty/six,
 /obj/effect/mapping_helpers/door/bash_difficulty/six,
 /obj/effect/mapping_helpers/door/lock,
+/obj/structure/curtain/bounty{
+	pixel_y = 8
+	},
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/millennium_tower/f2)
 "uIZ" = (
@@ -77293,6 +77347,13 @@
 /obj/machinery/oven/range,
 /turf/open/floor/city/church,
 /area/vtm/interior/millennium_tower/ventrue)
+"vbp" = (
+/obj/structure/platform/lowwall/rich/window/reinforced,
+/obj/structure/curtain/bounty{
+	pixel_y = 8
+	},
+/turf/open/floor/plating/rough,
+/area/vtm/interior/millennium_tower/f2)
 "vbG" = (
 /obj/item/toy/beach_ball/baseball,
 /turf/open/floor/grass{
@@ -77708,6 +77769,7 @@
 /obj/structure/sign/city/police_department/santamonica/directional/north{
 	icon_state = "police4"
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/asphalt,
 /area/vtm/santamonica/marina/west)
 "vho" = (
@@ -77967,6 +78029,7 @@
 /obj/effect/turf_decal/siding/dark_brown{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/concrete{
 	color = "#bfbfbf"
 	},
@@ -78807,9 +78870,7 @@
 	pixel_y = 24
 	},
 /obj/effect/decal/shadow,
-/obj/vampgrave{
-	max_zombies_per_grave = 0
-	},
+/obj/vampgrave,
 /turf/open/misc/dirt,
 /area/vtm/graveyard)
 "vuW" = (
@@ -81865,9 +81926,7 @@
 /turf/open/floor/plating/granite/black,
 /area/vtm/interior/museum)
 "wpi" = (
-/obj/vampgrave{
-	max_zombies_per_grave = 0
-	},
+/obj/vampgrave,
 /turf/open/misc/dirt,
 /area/vtm/graveyard)
 "wpn" = (
@@ -82043,11 +82102,6 @@
 /obj/machinery/telecomms/bus/darkpack/camarilla,
 /turf/open/floor/circuit,
 /area/vtm/interior/sewer/nosferatu_warren)
-"wqW" = (
-/obj/structure/platform/lowwall/market/window,
-/obj/effect/decal/wallpaper/blue/low,
-/turf/open/floor/plating/rough,
-/area/vtm/interior/vjanitor)
 "wrj" = (
 /obj/machinery/light/small/dim/directional/south,
 /obj/structure/toilet{
@@ -83274,9 +83328,7 @@
 	pixel_y = 24
 	},
 /obj/effect/decal/shadow,
-/obj/vampgrave{
-	max_zombies_per_grave = 0
-	},
+/obj/vampgrave,
 /turf/open/misc/dirt,
 /area/vtm/graveyard)
 "wMi" = (
@@ -85805,6 +85857,7 @@
 /obj/machinery/camera/autoname/directional/north{
 	pixel_y = 24
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "xyc" = (
@@ -86644,6 +86697,7 @@
 /obj/machinery/camera/autoname/directional/south{
 	pixel_y = 16
 	},
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/santamonica/marina/west)
 "xJt" = (
@@ -86737,6 +86791,10 @@
 "xKF" = (
 /obj/structure/table/wood/fancy/royalblack,
 /obj/effect/turf_decal/siding/wood/dark,
+/obj/item/flashlight/lamp/green{
+	pixel_x = 10;
+	pixel_y = 8
+	},
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/millennium_tower/f4)
 "xKR" = (
@@ -88434,6 +88492,7 @@
 "yhU" = (
 /obj/machinery/camera/autoname/directional/west,
 /obj/structure/hedge,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/police)
 "yia" = (
@@ -88622,6 +88681,7 @@
 /obj/structure/table,
 /obj/machinery/camera/autoname/directional/east,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/networked/network_id/police,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/police)
 "ykV" = (
@@ -104007,7 +104067,7 @@ hMq
 hMq
 hMq
 yjH
-etI
+vKU
 vKU
 vKU
 mti
@@ -117201,7 +117261,7 @@ boU
 jzA
 iSa
 tTD
-wqW
+oEb
 cwW
 gTT
 lGX
@@ -117355,7 +117415,7 @@ vaT
 rTQ
 iSa
 tTD
-wqW
+oEb
 gcx
 qXl
 muQ
@@ -117509,7 +117569,7 @@ rzf
 jzA
 iSa
 tTD
-wqW
+oEb
 tlJ
 muQ
 gZt
@@ -127415,7 +127475,7 @@ yjH
 uVi
 wPq
 lTG
-vKU
+nUY
 vKU
 sCn
 vKU
@@ -128183,7 +128243,7 @@ fdg
 rGs
 lkj
 qnG
-sxW
+jSn
 fPM
 yjH
 nXe
@@ -128645,11 +128705,11 @@ uNc
 hwK
 hwK
 hwK
-uNc
+iTG
 hwK
 hwK
 hwK
-uNc
+iTG
 hwK
 hwK
 nqr
@@ -137469,7 +137529,7 @@ wnn
 wnn
 fRH
 pWO
-wDG
+sap
 pCF
 kWm
 kWm
@@ -148202,13 +148262,13 @@ utc
 ebY
 luF
 luF
-mWP
-mWP
+njv
+njv
 aBV
 eEl
 luF
-mWP
-mWP
+njv
+njv
 luF
 luF
 omR
@@ -148518,7 +148578,7 @@ ngM
 rel
 ivh
 lDu
-mWP
+vbp
 omR
 omR
 xSk
@@ -148672,7 +148732,7 @@ fHS
 fHS
 kiV
 lDu
-mWP
+vbp
 omR
 omR
 xSk
@@ -148826,7 +148886,7 @@ pAO
 wsG
 tEu
 aza
-mWP
+vbp
 omR
 omR
 xSk
@@ -149126,13 +149186,13 @@ mWP
 mWP
 luF
 luF
-mWP
-mWP
+njv
+njv
 luF
-mWP
+njv
 luF
-mWP
-mWP
+njv
+njv
 luF
 luF
 omR
@@ -149586,8 +149646,8 @@ omR
 omR
 hwK
 hwK
-uNc
-uNc
+iTG
+iTG
 hwK
 hwK
 hwK
@@ -149738,7 +149798,7 @@ omR
 omR
 omR
 omR
-lkj
+pSx
 sMx
 sSD
 bSn
@@ -149892,7 +149952,7 @@ omR
 omR
 omR
 omR
-lkj
+pSx
 bNI
 xID
 tdj
@@ -150046,7 +150106,7 @@ omR
 omR
 omR
 omR
-lkj
+pSx
 pnw
 weo
 gDy
