@@ -21,14 +21,26 @@ GLOBAL_VAR_INIT(navmap_pathfinder_library, null)
 #define NAVMAP_PATHFINDER (GLOB.navmap_pathfinder_library || __detect_navmap_pathfinder())
 #endif
 
-#if DM_VERSION >= 515
-#define NAVMAP_PATHFINDER_CALL call_ext
+#ifdef OPENDREAM
+#define NAVMAP_PATHFINDER_CALL(symbol) call_ext(NAVMAP_PATHFINDER, "byond:" + #symbol)
 #else
-#define NAVMAP_PATHFINDER_CALL call
+GLOBAL_VAR(navmap_ext_get_version)
+GLOBAL_VAR(navmap_ext_navmap_pathfinder_ffi)
+GLOBAL_VAR(navmap_ext_navmap_pathfinder_start_ffi)
+GLOBAL_VAR(navmap_ext_navmap_pathfinder_resume_ffi)
+GLOBAL_VAR(navmap_ext_navmap_pathfinder_cancel_ffi)
+GLOBAL_VAR(navmap_ext_navmap_update_ffi)
+GLOBAL_VAR(navmap_ext_navmap_bulk_update_ffi)
+GLOBAL_VAR(navmap_ext_navmap_topology_update_ffi)
+GLOBAL_VAR(navmap_ext_navmap_links_update_ffi)
+GLOBAL_VAR(navmap_ext_navmap_pathfinder_state_ffi)
+
+#define NAVMAP_PATHFINDER_CALL(symbol) call_ext(GLOB.navmap_ext_##symbol ||= load_ext(NAVMAP_PATHFINDER, "byond:" + #symbol))
 #endif
 
+/// Returns the version reported by the native pathfinder.
 /proc/navmap_pathfinder_get_version()
-	return NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:get_version")()
+	return NAVMAP_PATHFINDER_CALL(get_version)()
 
 /**
  * Navmap A*. Each start/resume call works for about 5ms, then returns a list
@@ -55,33 +67,32 @@ GLOBAL_VAR_INIT(navmap_pathfinder_library, null)
 
 /** Synchronous call. Use this sparingly for long distances. */
 #define navmap_pathfinder(start, end, pass_info, is_flying, max_range, min_target_distance, simulated_only, avoid_turf, diagonal_handling, skip_first, allow_multiz, max_path_cost, allow_nav_links, cost_modifiers) \
-	NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_pathfinder_ffi")(start, end, pass_info, is_flying, max_range, min_target_distance, simulated_only, avoid_turf, diagonal_handling, skip_first, allow_multiz, max_path_cost, allow_nav_links, cost_modifiers)
+	NAVMAP_PATHFINDER_CALL(navmap_pathfinder_ffi)(start, end, pass_info, is_flying, max_range, min_target_distance, simulated_only, avoid_turf, diagonal_handling, skip_first, allow_multiz, max_path_cost, allow_nav_links, cost_modifiers)
 
 #define navmap_pathfinder_start(start, end, pass_info, is_flying, max_range, min_target_distance, simulated_only, avoid_turf, diagonal_handling, skip_first, allow_multiz, max_path_cost, allow_nav_links, cost_modifiers) \
-	NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_pathfinder_start_ffi")(start, end, pass_info, is_flying, max_range, min_target_distance, simulated_only, avoid_turf, diagonal_handling, skip_first, allow_multiz, max_path_cost, allow_nav_links, cost_modifiers)
+	NAVMAP_PATHFINDER_CALL(navmap_pathfinder_start_ffi)(start, end, pass_info, is_flying, max_range, min_target_distance, simulated_only, avoid_turf, diagonal_handling, skip_first, allow_multiz, max_path_cost, allow_nav_links, cost_modifiers)
 
 /** Resume an in-progress job. Re-supply the current mover pass_info. */
 #define navmap_pathfinder_resume(job_id, pass_info) \
-	NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_pathfinder_resume_ffi")(job_id, pass_info)
+	NAVMAP_PATHFINDER_CALL(navmap_pathfinder_resume_ffi)(job_id, pass_info)
 
 /** Drop an in-progress job immediately. Jobs expire after 30 seconds. */
 #define navmap_pathfinder_cancel(job_id) \
-	NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_pathfinder_cancel_ffi")(job_id)
+	NAVMAP_PATHFINDER_CALL(navmap_pathfinder_cancel_ffi)(job_id)
 
 #define navmap_update(x, y, z, nav_pass, nav_cost_flags) \
-	NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_update_ffi")(x, y, z, nav_pass, nav_cost_flags)
+	NAVMAP_PATHFINDER_CALL(navmap_update_ffi)(x, y, z, nav_pass, nav_cost_flags)
 
 #define navmap_bulk_update(flat_list) \
-	NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_bulk_update_ffi")(flat_list)
+	NAVMAP_PATHFINDER_CALL(navmap_bulk_update_ffi)(flat_list)
 
 #define navmap_topology_update(generation, flat_list) \
-	NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_topology_update_ffi")(generation, flat_list)
+	NAVMAP_PATHFINDER_CALL(navmap_topology_update_ffi)(generation, flat_list)
 
 #define navmap_links_update(generation, flat_list) \
-	NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_links_update_ffi")(generation, flat_list)
+	NAVMAP_PATHFINDER_CALL(navmap_links_update_ffi)(generation, flat_list)
 
-// Cache the extension probe so a missing or unloadable library does not produce
-// repeated call_ext errors from the game.
+// Cache the probe result so a missing or unloadable library is only tried once.
 GLOBAL_VAR_INIT(navmap_pathfinder_available, null)
 GLOBAL_VAR_INIT(navmap_pathfinder_version, null)
 GLOBAL_VAR_INIT(navmap_pathfinder_error, null)
@@ -150,6 +161,6 @@ GLOBAL_VAR_INIT(navmap_pathfinder_error, null)
 	if(!navmap_pathfinder_available())
 		return null
 	try
-		return NAVMAP_PATHFINDER_CALL(NAVMAP_PATHFINDER, "byond:navmap_pathfinder_state_ffi")()
+		return NAVMAP_PATHFINDER_CALL(navmap_pathfinder_state_ffi)()
 	catch
 		return null
