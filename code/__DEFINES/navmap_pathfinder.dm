@@ -60,8 +60,8 @@ GLOBAL_VAR(navmap_ext_navmap_pathfinder_state_ffi)
 /proc/nav_cost_modifiers_equal(alist/first, alist/second)
 	if(length(first) != length(second))
 		return FALSE
-	for(var/flag in first)
-		if(first[flag] != second[flag])
+	for(var/flag, value in first)
+		if(value != second[flag])
 			return FALSE
 	return TRUE
 
