@@ -124,6 +124,46 @@
 	desc = "A white race helmet.. Deja Vu?.. "
 	icon_state = "white_racehelmet"
 
+datum/armor/bike_helmet/fake
+	melee = 0
+	bullet = 0
+	laser = 0
+	energy = 0
+	bomb = 0
+	fire = 0
+	acid = 0
+	wound = 0
+
+/obj/item/clothing/head/vampire/bikehelmet/fake/white
+	name = "white bike helmet"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "white_bikehelmet"
+
+/obj/item/clothing/head/vampire/bikehelmet/fake/yellow
+	name = "yellow bike helmet"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "yellow_bikehelmet"
+
+/obj/item/clothing/head/vampire/bikehelmet/fake/red
+	name = "red bike helmet"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "red_bikehelmet"
+
+/obj/item/clothing/head/vampire/bikehelmet/fake/blue
+	name = "blue bike helmet"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "blue_bikehelmet"
+
+/obj/item/clothing/head/vampire/bikehelmet/fake/raceblue
+	name = "blue race helmet"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "blue_racehelmet"
+
+/obj/item/clothing/head/vampire/bikehelmet/fake/racewhite
+	name = "white race helmet"
+	desc = "EZRIDE brand blue and white racing jacket. a tag on the back warns this is only imitation bike gear and waives responsibility in the event of a crash"
+	icon_state = "white_racehelmet"
+
 /datum/armor/eod_helmet
 	melee = 55
 	bullet = 55
