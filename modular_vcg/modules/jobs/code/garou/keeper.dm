@@ -29,7 +29,7 @@
 	name = JOB_GAROU_KEEPER
 	jobtype = /datum/job/vampire/keeper
 
-	id = /obj/item/card/park_ranger/staff
+	id = /obj/item/card/nps/staff
 	uniform =  /obj/item/clothing/under/vampire/office
 	suit = /obj/item/clothing/suit/vampire/coat/winter/alt
 	gloves = /obj/item/clothing/gloves/vampire/work

@@ -9,5 +9,5 @@
 	. = ..()
 	// DECOR
 	var/area/my_area = astype(loc)
-	if(snow_overlay && my_area?.outdoors && check_holidays(FESTIVE_SEASON))
+	if(mapload && snow_overlay && my_area?.outdoors && check_holidays(FESTIVE_SEASON))
 		new snow_overlay(src) // MERRRRRRRRRRY CHRISTMAS
