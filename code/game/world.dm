@@ -260,6 +260,8 @@ GLOBAL_VAR(restart_counter)
 
 	logger.init_logging()
 
+	if(Tracy.enabled && GLOB.round_id) // CRIMSON ADDITION
+		Tracy.rename_for_round(GLOB.round_id) // CRIMSON ADDITION
 	if(Tracy.trace_path)
 		rustg_file_write("[Tracy.trace_path]", "[GLOB.log_directory]/tracy.loc")
 
