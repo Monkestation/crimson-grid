@@ -875,7 +875,7 @@
 
 	offset_x = new_x
 	offset_y = new_y
-	animate(src, pixel_x = new_x, pixel_y = new_y, time = world.tick_lag, flags = ANIMATION_PARALLEL | ANIMATION_CONTINUE)
+	animate(src, pixel_x = round(new_x, 1), pixel_y = round(new_y, 1), time = world.tick_lag, flags = ANIMATION_END_NOW)
 	update_rider_cameras(seconds, from_x, from_y)
 	if(crossed)
 		handle_npc_dodge()
@@ -920,9 +920,9 @@
 		var/client/rider_client = rider.client
 		if(!rider_client)
 			continue
-		rider_client.pixel_x = from_x + old_lead_x
-		rider_client.pixel_y = from_y + old_lead_y
-		animate(rider_client, pixel_x = offset_x + camera_lead_x, pixel_y = offset_y + camera_lead_y, time = world.tick_lag, flags = ANIMATION_PARALLEL | ANIMATION_CONTINUE)
+		rider_client.pixel_x = round(from_x + old_lead_x, 1)
+		rider_client.pixel_y = round(from_y + old_lead_y, 1)
+		animate(rider_client, pixel_x = round(offset_x + camera_lead_x, 1), pixel_y = round(offset_y + camera_lead_y, 1), time = world.tick_lag, flags = ANIMATION_END_NOW)
 
 /obj/darkpack_car/relaymove(mob/living/user, direction)
 	if(user != driver)

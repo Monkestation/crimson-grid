@@ -159,6 +159,15 @@
  */
 /client/var/list/tgui_windows = list()
 
+/// Windows outlive their menus in the pool. Break the links back to this client before BYOND goes looking for them.
+/client/proc/clear_tgui_references()
+	tgui_panel?.client = null
+	tgui_say?.client = null
+	for(var/window_id, value in tgui_windows)
+		var/datum/tgui_window/window = value
+		window.unsubscribe(window.subscriber_object)
+		window.client = null
+
 /**
  * global
  *

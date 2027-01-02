@@ -94,7 +94,10 @@
 
 /// quick viewcheck for UI interactions
 /mob/living/proc/view_can_ui_interact(atom/target, range = 5)
-	return target in view(range, src)
+	var/dist = get_dist(target, src)
+	if(dist > range)
+		return FALSE
+	return target in view(dist, src)
 
 /// Whether we can see the target the way the client's screen draws it.
 /mob/living/proc/sight_can_ui_interact(atom/target)
@@ -132,7 +135,7 @@
 
 	var/dist = get_dist(src_object, src)
 	// If the object is obscured or too far away, close it.
-	if (dist > 5 || (viewcheck && !view_can_ui_interact(src_object)))
+	if (dist > 5 || (viewcheck && !view_can_ui_interact(src_object, dist)))
 		return UI_CLOSE
 	// Disable if further than 2 tiles
 	if (dist > 2)

@@ -1,21 +1,25 @@
 // Updates the phone's contacts, for when a new contact joins the game.
 /obj/item/smartphone/proc/update_contacts()
-	for(var/datum/contact_network/contact_network as anything in contact_networks)
-		for(var/datum/contact/our_contact in contact_network.contacts)
-			if(our_contact.number == sim_card.phone_number)
-				continue
+	if(!LAZYLEN(contact_networks))
+		return
 
-			var/already_in_contact = FALSE
-			for(var/datum/phonecontact/phone_contact as anything in contacts)
-				if(our_contact.number == phone_contact.number)
-					already_in_contact = TRUE
-					break
-			if(already_in_contact)
+	var/list/known_numbers = list()
+	var/own_number = sim_card?.phone_number
+	if(own_number)
+		known_numbers[own_number] = TRUE
+	for(var/datum/phonecontact/phone_contact as anything in contacts)
+		if(phone_contact.number)
+			known_numbers[phone_contact.number] = TRUE
+
+	for(var/datum/contact_network/contact_network as anything in contact_networks)
+		for(var/datum/contact/our_contact as anything in contact_network.contacts)
+			if(!our_contact.number || known_numbers[our_contact.number])
 				continue
+			known_numbers[our_contact.number] = TRUE
 
 			var/contact_name = "[our_contact.name] - [our_contact.role]"
 			var/new_phone_contact = new /datum/phonecontact(contact_name, our_contact.number)
-			contacts |= new_phone_contact
+			contacts += new_phone_contact
 
 // Gets the displayed contact's name if they are in contacts or published. If not, show the number.
 /obj/item/smartphone/proc/get_number_contact_name(contact_num)
