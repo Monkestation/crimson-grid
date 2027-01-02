@@ -10,7 +10,7 @@
 			return
 		// CRIMSON EDIT ADDITION START - only allow recent examines
 		var/datum/known_identity/our_identity = LAZYACCESS(reporter.mind?.guestbook?.known_identity_datums, src)
-		if(!our_identity || world.time > (our_identity.last_examine_time + 1 MINUTES))
+		if(!our_identity || world.time > (our_identity.last_examine_time + 2 MINUTES))
 			to_chat(reporter, span_warning("You can't report someone unless you have examined them recently!"))
 			return
 		// CRIMSON EDIT ADDITION END
