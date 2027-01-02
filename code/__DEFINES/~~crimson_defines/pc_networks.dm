@@ -10,6 +10,7 @@
 
 #define PC_NETWORK_ENDRON "Endron Internationals"
 #define PC_NETWORK_BIANCHI_BANK "Bianchi Bank"
+#define PC_NETWORK_POLICE "Police Department"
 
 #define PC_ACCESS_NONE 0
 #define PC_ACCESS_USER 1

@@ -54,3 +54,6 @@
 
 /obj/effect/mapping_helpers/networked/network_id/bianchi
 	network_id = PC_NETWORK_BIANCHI_BANK
+
+/obj/effect/mapping_helpers/networked/network_id/police
+	network_id = PC_NETWORK_POLICE

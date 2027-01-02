@@ -90,3 +90,6 @@
 
 /obj/effect/mapping_helpers/pc_server/network_name/bianchi
 	network_name = PC_NETWORK_BIANCHI_BANK
+
+/obj/effect/mapping_helpers/pc_server/network_name/police
+	network_name = PC_NETWORK_POLICE
