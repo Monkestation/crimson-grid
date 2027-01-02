@@ -48,4 +48,4 @@
 /datum/outfit/job/vampire/priest/pre_equip(mob/living/carbon/human/H)
 	. = ..()
 	if(H.mind)
-		H.mind.set_holy_role(HOLY_ROLE_PRIEST)
+		H.mind.set_holy_role(HOLY_ROLE_HIGHPRIEST) //CG EDIT: Original - HOLY_ROLE_PRIEST

@@ -218,12 +218,11 @@
 	name = "gothic cross"
 	icon_state = "hunter_gothic"
 
-/* //CRIMSON EDIT: Removes hunter cross stun
 /obj/item/card/hunter/attack_self(mob/living/user)
 	. = ..()
 	if(!user.mind)
 		return
-	if(!user.mind?.holy_role)
+	if(user.mind?.holy_role < HOLY_ROLE_HIGHPRIEST) // CG Edit: Only highpriests can cross-flash
 		return
 	if(!COOLDOWN_FINISHED(user, true_faith_cd))
 		return
@@ -246,7 +245,6 @@
 	living_mob.flash_act(affect_silicon = 1)
 	living_mob.Paralyze(max(10/max(1, distance), 5))
 	living_mob.Knockdown(max(100/max(1, distance), 40))
-*/
 
 /obj/item/card/hunter/attack(mob/living/target, mob/living/user)
 	. = ..()
