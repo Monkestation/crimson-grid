@@ -154,7 +154,7 @@
 	///What was our power state the last time we updated its appearance?
 	///TRUE for on, FALSE for off, -1 for never checked
 	var/appearance_power_state = -1
-	// DARKPACK EDIT ADD START - STORYTELER_STATS
+	// DARKPACK EDIT ADD START - STORYTELLER_STATS
 	/// Stat define/typepath required for use of this device. No check if null
 	var/datum/st_stat/skill_required_for_use
 	// 0 minimum means you have to have an active DEBUFF rather then just no dots.
@@ -713,7 +713,7 @@
 
 //Return a non FALSE value to interrupt attack_hand propagation to subtypes.
 /obj/machinery/interact(mob/user)
-	// DARKPACK EDIT ADD START - STORYTELER_STATS
+	// DARKPACK EDIT ADD START - STORYTELLER_STATS
 	// Likely worth making a dice roll after #633
 	if(isliving(user) && skill_required_for_use)
 		var/mob/living/living_user = user
