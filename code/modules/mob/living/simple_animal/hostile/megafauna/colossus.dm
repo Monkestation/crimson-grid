@@ -200,10 +200,10 @@
 /obj/projectile/colossus/on_hit(atom/target, blocked = 0, pierce_hit)
 	. = ..()
 	if(isliving(target))
-		var/mob/living/dust_mob = target
+		/*var/mob/living/dust_mob = target //DARKPACK EDIT REMOVAL START - MEGAFAUNA CHANGES
 		if(dust_mob.stat == DEAD)
 			dust_mob.investigate_log("has been dusted by a death bolt (colossus).", INVESTIGATE_DEATHS)
-			dust_mob.dust()
+			dust_mob.dust()*/ //DARKPACK EDIT REMOVAL END - MEGAFAUNA CHANGES
 		return
 	if(!explode_hit_objects || istype(target, /obj/vehicle/sealed))
 		return

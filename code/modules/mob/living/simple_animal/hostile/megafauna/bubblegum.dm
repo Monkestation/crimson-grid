@@ -171,8 +171,8 @@ Difficulty: Hard
 	if(targets.len)
 		target_two = pick_n_take(targets)
 		var/turf/target_two_turf = get_turf(target_two)
-		if(IS_UNCONSCIOUS_OR_CRIT(target_two) || prob(10))
-			bloodgrab(target_two_turf, handedness)
+		if(IS_UNCONSCIOUS_OR_CRIT(target_two)) //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: if(IS_UNCONSCIOUS_OR_CRIT(target_two) || prob(10))
+			return //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: bloodgrab(target_two_turf, handedness)
 		else
 			bloodsmack(target_two_turf, handedness)
 
@@ -181,8 +181,8 @@ Difficulty: Hard
 		if(pools.len)
 			target_one_turf = get_turf(target_one)
 			if(target_one_turf)
-				if(IS_UNCONSCIOUS_OR_CRIT(target_one) || prob(10))
-					bloodgrab(target_one_turf, !handedness)
+				if(IS_UNCONSCIOUS_OR_CRIT(target_one)) //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: if(IS_UNCONSCIOUS_OR_CRIT(target_one) || prob(10))
+					return //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: bloodgrab(target_one_turf, !handedness)
 				else
 					bloodsmack(target_one_turf, !handedness)
 
@@ -191,8 +191,8 @@ Difficulty: Hard
 		if(poolstwo.len)
 			target_one_turf = get_turf(target_one)
 			if(target_one_turf)
-				if(IS_UNCONSCIOUS_OR_CRIT(target_one) || prob(10))
-					bloodgrab(target_one_turf, handedness)
+				if(IS_UNCONSCIOUS_OR_CRIT(target_one)) //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: if(IS_UNCONSCIOUS_OR_CRIT(target_one) || prob(10))
+					return //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: bloodgrab(target_one_turf, handedness)
 				else
 					bloodsmack(target_one_turf, handedness)
 
@@ -209,7 +209,7 @@ Difficulty: Hard
 			var/limb_to_hit = L.get_bodypart(L.get_random_valid_zone(even_weights = TRUE))
 			L.apply_damage(10, BRUTE, limb_to_hit, L.run_armor_check(limb_to_hit, MELEE, null, null, armour_penetration), wound_bonus = CANT_WOUND)
 	SLEEP_CHECK_DEATH(3, src)
-
+/* //DARKPACK EDIT REMOVAL START - MEGAFAUNA CHANGES
 /mob/living/simple_animal/hostile/megafauna/bubblegum/proc/bloodgrab(turf/T, handedness)
 	if(handedness)
 		new /obj/effect/temp_visual/bubblegum_hands/rightpaw(T)
@@ -234,7 +234,7 @@ Difficulty: Hard
 	if(. == TRUE) // a corpse was devoured
 		// bubblegum bubblegum in a dish, how many corpses do you wish?
 		new /obj/item/food/bubblegum/bubblegum(loc)
-
+*/ //DARKPACK EDIT REMOVAL END - MEGAFAUNA CHANGES
 /mob/living/simple_animal/hostile/megafauna/bubblegum/proc/be_aggressive()
 	if(BUBBLEGUM_IS_ENRAGED)
 		return TRUE
