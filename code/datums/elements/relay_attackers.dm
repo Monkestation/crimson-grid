@@ -17,6 +17,7 @@
 		RegisterSignal(target, COMSIG_ATOM_HULK_ATTACK, PROC_REF(on_attack_hulk))
 		RegisterSignal(target, COMSIG_ATOM_ATTACK_MECH, PROC_REF(on_attack_mech))
 		RegisterSignal(target, COMSIG_POWER_ACTIVATE_ON, PROC_REF(on_power_use)) // DARKPACK EDIT ADD
+		RegisterSignal(target, COMSIG_CAR_IMPACT, PROC_REF(on_car_impact)) // DARKPACK EDIT ADD
 	ADD_TRAIT(target, TRAIT_RELAYING_ATTACKER, REF(src))
 
 /datum/element/relay_attackers/Detach(datum/source, ...)
@@ -33,6 +34,7 @@
 		COMSIG_ATOM_HULK_ATTACK,
 		COMSIG_ATOM_ATTACK_MECH,
 		COMSIG_POWER_ACTIVATE_ON, // DARKPACK EDIT ADD
+		COMSIG_CAR_IMPACT, // DARKPACK EDIT ADD
 	))
 	REMOVE_TRAIT(source, TRAIT_RELAYING_ATTACKER, REF(src))
 
@@ -66,7 +68,7 @@
 		return
 	if(!ismob(hit_projectile.firer))
 		return
-	relay_attacker(target, hit_projectile.firer, ATTACK_RANGED | hit_projectile.damage_type == STAMINA ? ATTACKER_STAMINA_ATTACK : ATTACKER_DAMAGING_ATTACK, get_dir(target, hit_projectile))
+	relay_attacker(target, hit_projectile.firer, ATTACK_RANGED | (hit_projectile.damage_type == STAMINA ? ATTACKER_STAMINA_ATTACK : ATTACKER_DAMAGING_ATTACK), get_dir(target, hit_projectile)) // DARKPACK EDIT CHANGE - HUMAN_NPC
 
 /// Even if another component blocked this hit, someone still threw something
 /datum/element/relay_attackers/proc/on_hitby(atom/target, atom/movable/hit_atom, datum/thrownthing/throwingdatum)
@@ -79,7 +81,7 @@
 	var/atom/thrown_by = throwingdatum?.get_thrower()
 	if(!istype(thrown_by))
 		return
-	relay_attacker(target, thrown_by, ATTACK_RANGED | hit_item.damtype == STAMINA ? ATTACKER_STAMINA_ATTACK : ATTACKER_DAMAGING_ATTACK, get_dir(target, hit_atom))
+	relay_attacker(target, thrown_by, ATTACK_RANGED | (hit_item.damtype == STAMINA ? ATTACKER_STAMINA_ATTACK : ATTACKER_DAMAGING_ATTACK), get_dir(target, hit_atom)) // DARKPACK EDIT CHANGE - HUMAN_NPC
 
 /datum/element/relay_attackers/proc/on_attack_hulk(atom/target, mob/attacker)
 	SIGNAL_HANDLER
@@ -95,6 +97,12 @@
 
 	if(hostile_usage)
 		relay_attacker(target, used_power.discipline.owner, ATTACKER_DAMAGING_ATTACK)
+
+/datum/element/relay_attackers/proc/on_car_impact(atom/target, atom/car, atom/driver)
+	SIGNAL_HANDLER
+
+	if(driver)
+		relay_attacker(target, driver, ATTACKER_DAMAGING_ATTACK)
 // DARKPACK EDIT ADD END
 
 /// Send out a signal identifying whoever just attacked us (usually a mob but sometimes a mech or turret)

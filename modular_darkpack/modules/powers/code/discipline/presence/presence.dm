@@ -164,6 +164,7 @@
 		apply_presence_overlay(target)
 		to_chat(target, span_yellowteamradio("You feel extremely attracted to and persuaded by [owner]'s words, no matter what they're saying!"))
 		target.apply_status_effect(STATUS_EFFECT_AWE, owner)
+		target.ai_controller?.change_npc_reputation(owner, 25)
 		affected_targets += target
 
 	var/affected_count = length(affected_targets)
@@ -219,6 +220,7 @@
 					target.emote("tremble")	//Shaking emote for visibility
 					target.emote(pick("scream","cry"))	//Audible emote
 					target.apply_status_effect(/datum/status_effect/dread_gaze)	//Debuffs for set time
+					target.ai_controller?.change_npc_reputation(owner, -25)
 				REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, DISCIPLINE_TRAIT(type))
 				return TRUE
 	if(successes <= 3) // already checked for above 0 in pre_activation
@@ -271,6 +273,7 @@
 	to_chat(target, span_hypnophrase("You find yourself becoming completely entraced by [owner]. You are now their willing servant."))
 	to_chat(target, span_info("You are now the willing servant of [owner]. You will seek to please them and fulfill their every desire, but this desire will fade soon."))
 	addtimer(CALLBACK(src, PROC_REF(end_entrancement), target), successes * 1 MINUTES) // CRIMSON GRID EDIT - Original: addtimer(CALLBACK(src, PROC_REF(end_entrancement), target), successes * 10 MINUTES)
+	target.ai_controller?.change_npc_reputation(owner, 100)
 
 /datum/discipline_power/presence/entrancement/proc/end_entrancement(mob/living/carbon/human/target)
 	to_chat(target, span_hypnophrase("Your desire to fulfill [owner]'s every desire fades."))

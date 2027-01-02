@@ -8,13 +8,11 @@
 
 //drug dealing
 /mob/living/carbon/human/npc/proc/cancel_talking()
-	if(!is_talking)
+	if(!talk_finish_timer && !HAS_TRAIT_FROM(src, TRAIT_THINKING_IN_CHARACTER, CURRENTLY_TYPING_TRAIT))
 		return
-	is_talking = FALSE
-	deltimer(talk_start_timer)
-	deltimer(talk_finish_timer)
-	talk_start_timer = null
-	talk_finish_timer = null
+	if(talk_finish_timer)
+		deltimer(talk_finish_timer)
+		talk_finish_timer = null
 	remove_typing_indicator()
 	REMOVE_TRAIT(src, TRAIT_THINKING_IN_CHARACTER, CURRENTLY_TYPING_TRAIT)
 
@@ -40,21 +38,20 @@
 	var/datum/component/selling/selling_comp = tool.GetComponent(/datum/component/selling)
 	if(!selling_comp || !(selling_comp.object_category in npc_buyable_categories))
 		return NONE
+	var/datum/ai_controller/npc/npc_ai = ai_controller
 	// dont deal drugs to cops
 	if(istype(src, /mob/living/carbon/human/npc/police))
 		announce_drug_line(socialrole?.drug_witness_phrases)
-		last_antagonised = world.time
-		Aggro(user, TRUE)
-		SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, CRIME_DRUG_SALE, get_turf(src))
+		npc_ai?.retaliate(user)
+		SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, new /datum/crime_report(CRIME_DRUG_SALE, get_turf(src), user, src))
 		return ITEM_INTERACT_SUCCESS
 	// dont deal drugs to drug dealers
 	if(istype(src, /mob/living/carbon/human/npc/bandit) && prob(50))
 		announce_drug_line(socialrole?.drug_turf_phrases)
-		last_antagonised = world.time
-		Aggro(user, TRUE)
+		npc_ai?.retaliate(user)
 		return ITEM_INTERACT_SUCCESS
 
-	if(danger_source == user)
+	if(ai_controller?.blackboard[BB_CURRENT_TARGET] == user || LAZYACCESS(ai_controller?.blackboard[BB_BASIC_MOB_RETALIATE_LIST], user))
 		return ITEM_INTERACT_SUCCESS
 
 	// drug purchases reset after 10 minutes
@@ -86,15 +83,17 @@
 	user.put_in_hands(cash)
 
 	// dont deal drugs infront of cops
+	var/witnessed = FALSE
 	for(var/mob/living/carbon/human/npc/police/witness in oviewers(DEFAULT_SIGHT_DISTANCE, src))
 		witness.announce_drug_line(witness.socialrole?.drug_witness_phrases)
-		witness.last_antagonised = world.time
-		witness.Aggro(user, TRUE)
-		fleeing_from = witness
+		var/datum/ai_controller/npc/witness_ai = witness.ai_controller
+		witness_ai?.retaliate(user)
+		ai_controller?.set_blackboard_key(BB_CURRENT_FLEE_TARGET, witness)
+		witnessed = TRUE
 		cancel_talking()
-		SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, CRIME_DRUG_SALE, get_turf(src))
+		SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, new /datum/crime_report(CRIME_DRUG_SALE, get_turf(src), user, src))
 
-	if(!fleeing_from)
+	if(!witnessed)
 		cancel_talking()
 		realistic_say(pick(socialrole?.drug_purchase_phrases))
 
@@ -111,7 +110,7 @@
 		. += span_warning("[p_They()] [p_are()] an officer of the SFPD. Committing a crime in [p_their()] view is a bad idea.")
 	else if(istype(src, /mob/living/carbon/human/npc/bandit))
 		. += span_warning("[p_They()] [p_have()] several gang tattoos. It may be a bad idea to provoke [p_them()].")
-	else if(istype(src, /mob/living/carbon/human/npc/hobo))
+	else if(istype(src, /mob/living/carbon/human/npc/poor))
 		. += span_notice("[p_They()] look[p_s()] like [p_theyre()] down on [p_their()] luck and [p_do()]n't have much money to spare.")
 	else if(drug_price >= 2)
 		. += span_notice("[p_They()] look[p_s()] well dressed, [p_theyre()] probably carrying a lot of money.")

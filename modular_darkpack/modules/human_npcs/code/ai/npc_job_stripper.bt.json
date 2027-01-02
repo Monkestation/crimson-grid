@@ -1,0 +1,15 @@
+{
+	"dm_type": "/datum/bt_node/subtree/npc_job_clubbing",
+	"type": "decorator",
+	"decorator": "/datum/bt_node/decorator/random_chance",
+	"vars": {
+		"chance": 0.1
+	},
+	"child": {
+		"type": "leaf",
+		"behavior": "/datum/bt_node/ai_behavior/use_on_object",
+		"vars": {
+			"target_key": "BB_NPC_JOB_STATION"
+		}
+	}
+}

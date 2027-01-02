@@ -43,7 +43,7 @@
 /turf/open/misc/beach/vamp,
 /area/vtm/outside/pacificheights)
 "aN" = (
-/obj/effect/landmark/npcbeacon/directed{
+/obj/effect/landmark/npcbeacon{
 	dir = 1
 	},
 /turf/open/floor/plating/sidewalk,
@@ -1081,7 +1081,7 @@
 /turf/closed/indestructible/the_matrix,
 /area/vtm)
 "rF" = (
-/obj/effect/landmark/npcbeacon/directed{
+/obj/effect/landmark/npcbeacon{
 	dir = 4
 	},
 /turf/open/floor/plating/sidewalk,
@@ -2040,7 +2040,7 @@
 /turf/open/misc/beach/vamp,
 /area/vtm/outside/pacificheights)
 "Hd" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "Hh" = (
@@ -2066,7 +2066,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 4
 	},
-/obj/effect/landmark/npcbeacon/directed{
+/obj/effect/landmark/npcbeacon{
 	dir = 8
 	},
 /turf/open/floor/plating/sidewalk,
@@ -2242,7 +2242,7 @@
 /turf/closed/wall/vampwall/brick_old,
 /area/vtm/outside/ghetto)
 "Ko" = (
-/obj/effect/landmark/npcbeacon/directed{
+/obj/effect/landmark/npcbeacon{
 	dir = 8
 	},
 /turf/open/floor/plating/sidewalk,
@@ -2949,7 +2949,9 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
 "Td" = (
-/mob/living/carbon/human/npc/bouncer/endron/endron_lab,
+/mob/living/carbon/human/npc/bouncer/endron/lab{
+	protected_zone_id = "endron_lab"
+	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/clinic)
 "Ti" = (
@@ -3304,7 +3306,7 @@
 /area/vtm/outside/pacificheights)
 "XW" = (
 /obj/effect/turf_decal/bordur,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
 "XX" = (
@@ -3313,7 +3315,7 @@
 /area/vtm/interior/graveyard)
 "XZ" = (
 /obj/structure/chair/stool/bar/directional/west,
-/mob/living/carbon/human/npc/incel,
+/mob/living/carbon/human/npc/average/standing/incel,
 /turf/open/misc/beach/vamp,
 /area/vtm/outside/pacificheights)
 "Ys" = (

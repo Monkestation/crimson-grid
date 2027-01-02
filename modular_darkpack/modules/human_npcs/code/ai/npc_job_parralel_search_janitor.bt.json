@@ -1,0 +1,16 @@
+{
+	"dm_type": "/datum/bt_node/subtree/npc_job_parralel_search_janitor",
+	"type": "leaf",
+	"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_interaction_target",
+	"vars": {
+		"time_between_perform": "3 SECONDS",
+		"target_key": "BB_CURRENT_CLEAN_TARGET",
+		"targeting_strategy": "/datum/targeting_strategy/pickup_item",
+		"target_source": "/datum/target_source/oview_typed/from_bb_key/cleanable",
+		"vision_range": 5,
+		"ignore_list_key": "BB_TEMPORARY_IGNORE_LIST",
+		"must_be_reachable": true,
+		"minimum_distance": 1,
+		"reach_distance": 15
+	}
+}

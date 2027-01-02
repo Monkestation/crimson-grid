@@ -1,0 +1,61 @@
+{
+	"dm_type": "/datum/bt_node/subtree/npc_job_bouncer",
+	"type": "selector",
+	"children": [
+		{
+			"type": "decorator",
+			"decorator": "/datum/bt_node/decorator/bb_key_set",
+			"vars": {
+				"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+				"key": "BB_BOUNCER_SPEECH_TARGET"
+			},
+			"child": {
+				"type": "leaf",
+				"behavior": "/datum/bt_node/ai_behavior/human_react_bouncer"
+			}
+		},
+		{
+			"type": "decorator",
+			"decorator": "/datum/bt_node/decorator/key_off_cooldown",
+			"vars": {
+				"cooldown_key": "BB_YEARN_FOR_HOME_COOLDOWN"
+			},
+			"child": {
+				"type": "decorator",
+				"decorator": "/datum/bt_node/decorator/is_at_distance",
+				"vars": {
+					"target_key": "BB_CURRENT_HOME",
+					"min_distance": 1
+				},
+				"child": {
+					"type": "sequence",
+					"children": [
+						{
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/move_to_target/npc_home",
+							"vars": {
+								"target_key": "BB_CURRENT_HOME",
+								"required_dist": 0,
+								"finish_on_arrival": true
+							}
+						},
+						{
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/face_target_or_face_initial",
+							"vars": {
+								"target_key": "BB_NPC_JOB_STATION "
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"type": "leaf",
+			"behavior": "/datum/bt_node/ai_behavior/wait",
+			"vars": {
+				"duration": "2 SECONDS"
+			}
+		}
+	]
+}

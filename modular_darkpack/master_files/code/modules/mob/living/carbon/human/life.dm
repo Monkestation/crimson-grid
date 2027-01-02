@@ -1,7 +1,6 @@
 /mob/living/carbon/human/Life(seconds_per_tick)
-	if(!get_kindred_splat(src))
-		if(prob(5))
-			adjust_agg_loss(-5, TRUE)
+	if(health < maxHealth && !get_kindred_splat(src) && prob(5))
+		adjust_agg_loss(-5, TRUE)
 	. = ..()
 
 	// SPLATS

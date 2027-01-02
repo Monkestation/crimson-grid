@@ -283,13 +283,13 @@
 	if(roll_output != ROLL_SUCCESS)
 		to_chat(user, span_warning("You get a bad feeling about selling that supernatural item..."))
 		SEND_SIGNAL(user, COMSIG_MASQUERADE_VIOLATION)
-		if(shop_role && length(shop_role.masquerade_item_failure_phrases))
-			owner.realistic_say(pick(shop_role.masquerade_item_failure_phrases))
+		if(shop_role && length(shop_role.masquerade_item_failure_phrases) && owner?.ai_controller.able_to_run)
+			owner.realistic_say(shop_role.get_phrase("masquerade_item_failure_phrases"))
 		return FALSE
 	else
 		to_chat(user, span_notice("You successfully fence the supernatural item with enough finesse that the sale won't be traced back to you."))
-		if(shop_role && length(shop_role.masquerade_item_phrases))
-			owner.realistic_say(pick(shop_role.masquerade_item_phrases))
+		if(shop_role && length(shop_role.masquerade_item_phrases) && owner?.ai_controller.able_to_run)
+			owner.realistic_say(shop_role.get_phrase("masquerade_item_phrases"))
 		return TRUE
 
 /obj/lombard/blackmarket

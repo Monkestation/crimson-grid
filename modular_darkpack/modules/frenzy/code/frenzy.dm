@@ -27,6 +27,8 @@
 	SEND_SOUND(src, sound('modular_darkpack/modules/frenzy/sounds/frenzy.ogg', volume = 50))
 
 /mob/living/proc/exit_frenzy_mode()
+	if(HAS_TRAIT(src, TRAIT_PERMANENT_FRENZY))
+		return
 	if(!HAS_TRAIT(src, TRAIT_IN_FRENZY))
 		return
 	log_message("exited frenzy.", LOG_ATTACK, color="red")

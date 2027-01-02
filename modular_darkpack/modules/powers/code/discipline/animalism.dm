@@ -249,7 +249,9 @@
 
 	if(isnpc(target))
 		var/mob/living/carbon/human/npc/npc = target
-		npc.end_combat()
+		npc.ai_controller?.clear_blackboard_key(BB_CURRENT_TARGET)
+		npc.ai_controller?.clear_blackboard_key(BB_BASIC_MOB_RETALIATE_LIST)
+		npc.ai_controller?.set_blackboard_key(BB_IN_COMBAT, FALSE)
 
 /datum/status_effect/quelled
 	id = "quelled"

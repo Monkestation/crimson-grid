@@ -11,7 +11,8 @@
 	anchored = TRUE
 	density = TRUE
 	opacity = TRUE
-	flags_1 = IGNORE_TURF_PIXEL_OFFSET_1
+	flags_1 = IGNORE_TURF_PIXEL_OFFSET_1 | NAV_ALWAYS_CONDITIONAL_1
+	can_astar_pass = CANASTARPASS_ALWAYS_PROC
 	pass_flags_self = PASSDOORS
 
 	max_integrity = 350
@@ -326,8 +327,7 @@
 	if(locked)
 		proc_unlock(5)
 		playsound(src, 'modular_darkpack/modules/doors/sounds/hack.ogg', 100, TRUE)
-		for(var/mob/living/carbon/human/npc/police/P in oviewers(DEFAULT_SIGHT_DISTANCE, src))
-			P.Aggro(user)
+		aggro_police_npcs(user)
 		if(do_after(user, 1 TURNS, src, interaction_key = DOAFTER_SOURCE_DOOR))
 			if(!locked)
 				return

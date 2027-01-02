@@ -1,3 +1,5 @@
+GLOBAL_LIST_EMPTY(active_jukeboxes)
+
 /obj/machinery/jukebox
 	name = "jukebox"
 	desc = "A classic music player."
@@ -141,6 +143,7 @@
 		return FALSE
 
 	music_player.start_music()
+	GLOB.active_jukeboxes |= src
 	update_use_power(ACTIVE_POWER_USE)
 	update_appearance(UPDATE_ICON_STATE)
 	if(!music_player.sound_loops)
@@ -152,6 +155,7 @@
 		deltimer(song_timerid)
 
 	music_player.unlisten_all()
+	GLOB.active_jukeboxes -= src
 
 	if(!QDELING(src))
 		COOLDOWN_START(src, jukebox_song_cd, 10 SECONDS)
