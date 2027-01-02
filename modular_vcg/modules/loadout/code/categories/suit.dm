@@ -53,3 +53,11 @@
 /datum/loadout_item/suit/trenchcoat/whitecoat
 	name = "Trenchcoat (White)"
 	item_path = /obj/item/clothing/suit/vampire/trench/malkav
+
+/datum/loadout_item/suit/chef_apron
+	name = "chef's vest"
+	item_path = /obj/item/clothing/suit/toggle/chef
+
+/datum/loadout_item/suit/cook_apron
+	name = "cook's apron"
+	item_path = /obj/item/clothing/suit/apron/chef

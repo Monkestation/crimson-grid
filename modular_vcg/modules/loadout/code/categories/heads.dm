@@ -61,3 +61,7 @@
 /datum/loadout_item/head/bikehelmet_racewhite
 	name = "racing helmet (white)"
 	item_path = /obj/item/clothing/head/vampire/bikehelmet/fake/racewhite
+
+/datum/loadout_item/head/cookhat
+	name = "chefs hat"
+	item_path = /obj/item/clothing/head/utility/chefhat
